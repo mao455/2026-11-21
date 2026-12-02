@@ -3821,10 +3821,16 @@ SelfAwareGeometry.check = s9_timed('path_checks', SelfAwareGeometry.check)
 
 def main(ctx):
     global _ACTIVE_DESCRIPTION, CAMERAS, STAGE3_SUPPORT_CAMERAS
-    roles=S11_CONFIG['required_digit_roles']
     supplied=ctx.robot_description['fingereye_calibration']
+    roles=S11_CONFIG['required_digit_roles']
+    modules=list(dict.fromkeys(c['finger_module'] for c in supplied.values()))
+    if not all(any(role in module.lower() for module in modules) for role in roles):
+        # URDFs without anatomical names use their first two camera-bearing
+        # digit chains; the same shared planner and six-stream cap apply.
+        roles=modules[:2]
+        S11_CONFIG['required_digit_roles']=roles
     allowed=[name for name,c in supplied.items()
-             if any(role in c['finger_module'].lower() for role in roles)]
+             if any(role.lower() in c['finger_module'].lower() for role in roles)][:6]
     ctx.set_camera_input(allowed)
     s5_note(ctx,'policy_camera_inputs',dict(names=allowed,count=len(allowed),
         allowed_digit_roles=roles,blocked_before_policy_observation=True))
