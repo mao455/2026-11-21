@@ -55,6 +55,7 @@ def main():
         protocol.flush()
         if _request_start is not None:_active_requests.append(dict(start_wall_s=_request_start,end_wall_s=time.perf_counter()))
     out = args.output.resolve()
+    globals()['_REPORT_OUTPUT'] = out
     out.mkdir(parents=True, exist_ok=True)
     public = out / 'public'
     public.mkdir(exist_ok=True)
@@ -404,12 +405,12 @@ FULL=False
 def _measure_idle(seconds):_idle[0]+=seconds
 
 def _dump():
-    output=Path(sys.argv[sys.argv.index('--output')+1])
+    output=_REPORT_OUTPUT
     save(output/'backend_timing.json',dict(marks=_marks,categories=dict(TIMES),stdin_idle_s=_idle[0]))
 
 if __name__=='__main__':
     from resources import simulator_slot
-    output=Path(sys.argv[sys.argv.index('--output')+1]);output.mkdir(parents=True,exist_ok=True)
+    output=_REPORT_OUTPUT;output.mkdir(parents=True,exist_ok=True)
     from contact_diagnostics import install
     install(output)
     from geometry_acceleration import install as accelerate
