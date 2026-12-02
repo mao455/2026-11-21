@@ -217,11 +217,6 @@ def prepare(source, destination):
     for mesh in root.findall('.//mesh'):
         path = resolve_mesh(source, mesh.get('filename')).resolve()
         if not path.is_file():
-            marker = '/assets/xhand3camFE_left/'
-            original = mesh.get('filename')
-            if marker in original:
-                path = HERE.parents[1] / 'assets/xhand3camFE_left' / original.split(marker, 1)[1]
-        if not path.is_file():
             raise FileNotFoundError('Source hand mesh is missing: ' + str(path))
         source_hashes[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
         # The Isaac importer derives USD prim names from mesh basenames.

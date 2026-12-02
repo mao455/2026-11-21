@@ -213,3 +213,21 @@ def plan_finger_rrt_connect(
         return finish(None, 'extension_budget_exhausted')
     except BudgetExpired as exc:
         return finish(None, str(exc))
+
+
+def compress_collinear_path(path, tolerance=1e-9):
+    """Remove verification sites, retaining the identical piecewise linear path.
+
+    Dense collision samples remain verified by RRT. They are not independent
+    stops: keeping every one incurs a controller timing quantum at each site.
+    Every actual interpolated command still passes the caller's path guard.
+    """
+    points=[np.asarray(x,float).copy()for x in path]
+    if len(points)<3:return points
+    result=[points[0]]
+    for a,b,c in zip(points,points[1:],points[2:]):
+        u=b-a;v=c-b;nu=np.linalg.norm(u);nv=np.linalg.norm(v)
+        if nu<=tolerance or nv<=tolerance:continue
+        if np.linalg.norm(u/nu-v/nv)>tolerance:result.append(b)
+    if not np.array_equal(result[-1],points[-1]):result.append(points[-1])
+    return result

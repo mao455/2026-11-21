@@ -18,7 +18,7 @@ class ContactIntent:
         self.height_uncertainty_m=float((info or {}).get("position_uncertainty_m",.0015))
         cloud=None if info is None else np.asarray(info['collision_points'],float)
         hull=None
-        if cloud is not None:
+        if cloud is not None and 'contact_surface' not in info:
             cached=getattr(robot,'_contact_intent_hull_cache',None)
             if cached is not None and cached[0] is info['collision_points']:hull=cached[1]
             else:
@@ -27,9 +27,11 @@ class ContactIntent:
             cloud=cloud[hull.vertices]
         for target,normal,patch in zip(self.targets,-self.inward,robot.selected_patches):
             region=None
-            if hull is not None:
-                plane=hull.equations[np.argmax(hull.equations[:,:3]@normal)]
-                vertices=np.unique(np.round(cloud[abs(cloud@plane[:3]+plane[3])<2e-7],10),axis=0)
+            from observed_surface import local_facet
+            local=None if info is None else local_facet(info,target,normal)
+            if hull is not None or local is not None:
+                plane=hull.equations[np.argmax(hull.equations[:,:3]@normal)] if local is None else np.r_[local[1],-local[1]@local[0][0]]
+                vertices=np.unique(np.round(cloud[abs(cloud@plane[:3]+plane[3])<2e-7] if local is None else local[0],10),axis=0)
                 if len(vertices)>=3:
                     try:
                         # Edge and partial-footprint contacts are physically valid.

@@ -83,6 +83,10 @@ def main():
         mesh_path=create(case['object_id'])
     payload = {'object_mesh_path': str(mesh_path), 'object_pose_env': object_pose,
                'object_scale': np.ones(3), 'q_start': q_start}
+    if 'object_id' in case:
+        from objects import collision_asset
+        collider=collision_asset(case['object_id'])
+        if collider is not None:payload['source_candidate']={'object_collision_mesh_path':str(collider)}
     sys.argv = [str(HERE / 'simulator.py'), '--motion_pkl', str(out / 'scene.pkl'),
                 '--device', 'cpu', '--headless', '--save_video', '--video_width', '320',
                 '--video_height', '240', '--camera-fps', '5',
@@ -125,6 +129,15 @@ def main():
         if os.environ.get('FINGEREYE_HAND_DESCRIPTION'):
             from hand_runtime import configure_physics as configure, audit_runtime, audit_cameras, capture_cameras
         configure(cfg)
+        # Cap public streams in calibrated URDF declaration order.
+        # The rule is independent of object identity or simulation truth.
+        camera_limit = case.get('max_live_fingereye_cameras')
+        if camera_limit is not None:
+            finger_names = list(cfg.xhand_camera_configs)[:camera_limit]
+            cfg.xhand_camera_configs = {n: cfg.xhand_camera_configs[n] for n in finger_names}
+            cfg.xhand_camera_metadata = {n: cfg.xhand_camera_metadata[n] for n in finger_names}
+            cfg.recording_only_camera_names = list(finger_names)
+            cfg.camera_name_list = ['third_view', *finger_names]
         env = backend.gym.make(backend.args_cli.task, cfg=cfg).unwrapped
         from lighting import configure_lights
         configure_lights(env, out)
@@ -146,7 +159,11 @@ def main():
         env.scene.update(dt=0.)
         meshes, manifest = usd_collision_meshes(env.sim.stage, '/World/envs/env_0/Robot', env.hand.body_names)
         object_mesh = trimesh.load(mesh_path, force='mesh', process=True)
-        audit = Audit(meshes, object_mesh)
+        if object_mesh.is_convex:
+            audit = Audit(meshes, object_mesh)
+        else:
+            from nonconvex_object_audit import ConcaveAudit
+            audit = ConcaveAudit(meshes, object_mesh)
         contacts = Contacts(env)
         from self_contacts import NativeSelfContacts
         self_contacts = NativeSelfContacts(env, out)
@@ -178,6 +195,17 @@ def main():
         def _s16_finalize():
             nonlocal _s16_finalized
             if _s16_finalized:return
+            # Persist PRIVATE measured states before the expensive offline audit.
+            # A resource preemption can then finish the unchanged evaluator on
+            # CPU without rerunning physics. Never included in worker inputs.
+            snapshot=out/'private_motion.pkl'
+            temporary=out/'private_motion.pkl.tmp'
+            with temporary.open('wb') as handle:
+                pickle.dump(dict(records=records,body_names=list(env.hand.body_names),
+                    initial_object_z=float(initial_object_z),
+                    hand_meshes={name:dict(vertices=np.asarray(mesh.vertices),faces=np.asarray(mesh.faces)) for name,mesh in meshes.items()},
+                    object_mesh=dict(vertices=np.asarray(object_mesh.vertices),faces=np.asarray(object_mesh.faces))),handle,protocol=5)
+            temporary.replace(snapshot)
             _marks['private_finalize_start']=time.perf_counter()
             if _S16_MODE == 'deferred':
                 details=_s16_finalize_records(records,audit,env.hand.body_names,stream,out,_measure)

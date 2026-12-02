@@ -1,0 +1,11 @@
+{
+  "objects": [
+    {
+      "object_id": "tapered_plinth",
+      "asset": "object.obj",
+      "sha256": "3454d57d63834bb37b566b24dfe07ced326b3728c3d48c6edfab4eee5556597c",
+      "collision_asset": "compound.usda",
+      "collision_sha256": "90b9ada3a3128ecfabd887f18c273b07c9088eb40898b81049be06ad8f56dfc7"
+    }
+  ]
+}
