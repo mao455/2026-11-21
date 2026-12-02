@@ -410,7 +410,7 @@ def _dump():
 
 if __name__=='__main__':
     from resources import simulator_slot
-    output=_REPORT_OUTPUT;output.mkdir(parents=True,exist_ok=True)
+    output=Path(sys.argv[sys.argv.index('--output')+1]);output.mkdir(parents=True,exist_ok=True)
     from contact_diagnostics import install
     install(output)
     from geometry_acceleration import install as accelerate
