@@ -162,7 +162,7 @@ def main():
         if object_mesh.is_convex:
             audit = Audit(meshes, object_mesh)
         else:
-            from nonconvex_object_audit import ConcaveAudit
+            from object_geometry import ConcaveAudit
             audit = ConcaveAudit(meshes, object_mesh)
         contacts = Contacts(env)
         from self_contacts import NativeSelfContacts

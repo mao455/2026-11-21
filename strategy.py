@@ -64,6 +64,7 @@ S5_CAP = 0.0045
 S5_RGB_SDF_ALLOWANCE_PX = -0.75
 S5_RGB_CONTACT_STANDOFF_M = 0.0003
 STAGE3_ATTEMPT = 1
+_S6_IK_CACHE = {}
 
 class _PlanningComparisonComplete(BaseException):
     """Leave unfinished search without relabelling it as geometric refusal."""
@@ -1166,6 +1167,42 @@ def origin(node):
         t[:3, 3] = vector(node, 'xyz')
     return t
 
+def _R13_ESTIMATE(observation):
+    """RGB tabletop homography. Height is an explicit uncertain shape prior."""
+    cam = observation['initial_overhead']
+    rgb = np.load(cam['rgb_path']).astype(float) / 255
+    saturation = rgb.max(-1) - rgb.min(-1)
+    mask = color_foreground(np.uint8(np.rint(rgb * 255)), initial=True)
+    yy, xx = np.indices(mask.shape)
+    mask &= (abs(xx - mask.shape[1] / 2) < mask.shape[1] * 0.25) & (abs(yy - mask.shape[0] / 2) < mask.shape[0] * 0.3)
+    components, count = label(mask)
+    parts = []
+    for k in range(1, count + 1):
+        pixels = np.argwhere(components == k)
+        if len(pixels) >= 8:
+            parts.append(pixels)
+    if not parts:
+        raise RuntimeError('No confident RGB foreground in initial overhead')
+    pixels = max(parts, key=len)
+    uv = pixels[:, [1, 0]].astype(float) + 0.5
+    K = np.asarray(cam['intrinsics'])
+    pose = np.asarray(cam['camera_pose_world'])
+    R = Rotation.from_quat(pose[[4, 5, 6, 3]]).as_matrix()
+    rays = np.c_[(uv[:, 0] - K[0, 2]) / K[0, 0], (uv[:, 1] - K[1, 2]) / K[1, 1], np.ones(len(uv))] @ R.T
+    world = pose[:3] + rays * (-pose[2] / rays[:, 2])[:, None]
+    center = world[:, :2].mean(0)
+    _, axes = np.linalg.eigh(np.cov(world[:, :2].T))
+    axes = axes[:, ::-1]
+    if np.linalg.det(axes) < 0:
+        axes[:, 1] *= -1
+    local = (world[:, :2] - center) @ axes
+    pixel = pose[2] / K[0, 0]
+    lo, hi = (local.min(0), local.max(0))
+    half = (hi - lo) / 2 + pixel * 0.5
+    height = float(np.clip(2 * max(half), 0.008, 0.03))
+    center += axes @ ((lo + hi) / 2)
+    color = np.median(rgb[pixels[:, 0], pixels[:, 1]], axis=0)
+    return {'center': np.r_[center, height / 2], 'half': np.r_[half, height / 2], 'axes': axes, 'table_z': 0.0, 'top_z': height, 'pixel_m': float(pixel), 'color': color, 'height_source': 'uncertain footprint-scale prior; not measured'}
 
 class RobotVisibility:
 
@@ -1841,6 +1878,71 @@ def _s3_retime_approach(acts, initial):
         i = j + 1
     return out
 
+
+def solve_close_ik(robot, q, targets, normal_weight=1.0, held_fingers=()):
+    """Track pad targets with declared palm pose and selected finger joints.
+
+    Preserve original target/normal/movement/clearance residual weights, solver
+    evaluation ceilings and final source guard. Use physical bounded Euler
+    coordinates so closure follows a continuous declared joint branch. The full
+    path and measured posture guards enforce the common vertical task.
+    """
+    reference = np.asarray(q, float).copy()
+    desired = robot.tips(reference)[1]
+    selected = np.r_[robot.base_indices[:3], robot.active_finger_indices]
+    if held_fingers:
+        # Preserve the legal preload command on a resisted digit and the palm;
+        # solve only the remaining digits. An infeasible increment is refused
+        # by the same exact closure path check, never by moving the held side.
+        groups={p.finger:[robot.description.index[n] for n in p.joint_names]
+                for p in robot.description.pads}
+        frozen=set(robot.base_indices)
+        frozen.update(j for finger in held_fingers for j in groups[finger])
+        selected=np.asarray([j for j in selected if j not in frozen],dtype=int)
+        if not len(selected):return reference
+    scale=np.asarray([.01 if j in robot.base_indices[:3] else .3 for j in selected])
+    lower, upper = robot.lo + 1e-7, robot.hi - 1e-7
+    radius = min(patch['support_radius_m'] for patch in robot.selected_patches)
+    xyz = robot.base_indices[:3]
+    lower[xyz] = np.maximum(lower[xyz], reference[xyz] - radius)
+    upper[xyz] = np.minimum(upper[xyz], reference[xyz] + radius)
+    lower, upper = lower[selected], upper[selected]
+
+    def decode(x):
+        cur = reference.copy()
+        cur[selected] = x
+        return cur
+
+    def residual(x, collision=False):
+        cur = decode(x)
+        points, normals, _, poses = robot.tips(cur)
+        terms = [(points - targets).ravel() * 1500,
+                 (normals - desired).ravel() * normal_weight,
+                 (cur[selected] - reference[selected]) * .03]
+        if collision:
+            terms.append(robot.ik_checker.optimization_clearance(poses, object_check=False) * 3000)
+        return np.concatenate(terms)
+
+    fit = least_squares(residual,
+        np.clip(reference[selected], lower + 1e-7, upper - 1e-7),
+        bounds=(lower, upper), max_nfev=45)
+    base = decode(fit.x)
+    checker = getattr(robot, 'ik_checker', None)
+    if checker is None or checker.check(base, object_check=False)['passed']:
+        return base
+    fit = least_squares(lambda x: residual(x, True), fit.x,
+        bounds=(lower, upper),
+        x_scale=scale,
+        diff_step=1e-4, max_nfev=45)
+    coupled = decode(fit.x)
+    if checker.check(coupled, object_check=False)['passed']:
+        return coupled
+    recovery=_recover_geometry_least_squares(lambda x:residual(x,True),base[selected],
+        bounds=(lower,upper),x_scale=scale,
+        max_nfev=45)
+    recovered=decode(recovery.x)
+    if checker.check(recovered,object_check=False)['passed']:return recovered
+    return base
 
 def close_ik(robot, q, targets, normal_weight=1.0, held_fingers=()):
     key = (id(robot), id(getattr(robot, 'ik_checker', None)), tuple(robot.contact_links), robot.contact_points.tobytes(), robot.contact_normals.tobytes(), np.asarray(q, dtype=float).tobytes(), np.asarray(targets, dtype=float).tobytes(), float(normal_weight), tuple(sorted(held_fingers)))

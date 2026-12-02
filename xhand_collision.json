@@ -2,9 +2,9 @@
   "scope": "Cooking-only private asset; no simulation run and no success claim.",
   "mode": "fine",
   "collider_scope": "all",
-  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/experiments/rax_dexbin_tinyobj/assets/round7b_xhand_selfcollisions.usdc",
+  "source": "round7b_xhand_selfcollisions.usdc",
   "source_sha256": "b11a4b83710fda89a3c8ef567289f4ca683258484bbe86f632e5a1ce0443ec58",
-  "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/experiments/rax_dexbin_tinyobj/assets/round7b_xhand_allfine.usdc",
+  "output": "round7b_xhand_allfine.usdc",
   "output_sha256": "8e71b5d55604a26dd78bd7d75d79c8d699fc54edc50f6119b830a35c9dc72807",
   "builder_sha256": "354df1295f5bfbcd89f8b1f00fd3c30c8de7897431e710c69d5bfbd25283a835",
   "target_collision_paths": [
