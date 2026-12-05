@@ -1,0 +1,59 @@
+{
+  "scope": "offline replay of recorded successful poses; changing task axis and tightening its cone is not capability-preserving",
+  "cases": [
+    {
+      "case": "v35init_parallel_wuji_box",
+      "physical_success": true,
+      "old_forward_tilt_deg": 43.57234894894831,
+      "new_approach_kind": "palmar_normal",
+      "new_axis_tilt_deg": 64.486151817326,
+      "new_tilt_limit_deg": 20.0,
+      "new_axis_rejects_previous_success": true
+    },
+    {
+      "case": "v35init_parallel_xhand_56856",
+      "physical_success": true,
+      "old_forward_tilt_deg": 41.10872325091496,
+      "new_approach_kind": "palmar_normal",
+      "new_axis_tilt_deg": 50.48251066135,
+      "new_tilt_limit_deg": 20.0,
+      "new_axis_rejects_previous_success": true
+    },
+    {
+      "case": "v35init_parallel_xhand_box",
+      "physical_success": true,
+      "old_forward_tilt_deg": 41.386706703434044,
+      "new_approach_kind": "palmar_normal",
+      "new_axis_tilt_deg": 56.480979647562656,
+      "new_tilt_limit_deg": 20.0,
+      "new_axis_rejects_previous_success": true
+    },
+    {
+      "case": "v35init_threefinger_15836",
+      "physical_success": true,
+      "old_forward_tilt_deg": 38.52736486393969,
+      "new_approach_kind": "finger_cage_axis",
+      "new_axis_tilt_deg": 43.21721697585978,
+      "new_tilt_limit_deg": 20.0,
+      "new_axis_rejects_previous_success": true
+    },
+    {
+      "case": "v35init_xhand_15836",
+      "physical_success": true,
+      "old_forward_tilt_deg": 41.68628741335907,
+      "new_approach_kind": "palmar_normal",
+      "new_axis_tilt_deg": 57.19858608261084,
+      "new_tilt_limit_deg": 20.0,
+      "new_axis_rejects_previous_success": true
+    },
+    {
+      "case": "v35init_xhand_cylinder",
+      "physical_success": true,
+      "old_forward_tilt_deg": 41.275465244780456,
+      "new_approach_kind": "palmar_normal",
+      "new_axis_tilt_deg": 56.05261306061814,
+      "new_tilt_limit_deg": 20.0,
+      "new_axis_rejects_previous_success": true
+    }
+  ]
+}

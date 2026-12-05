@@ -1,0 +1,28 @@
+{
+  "old": {
+    "passed": true,
+    "checked_nodes": 1,
+    "min_table_clearance_m": 0.01,
+    "first_rejection": null,
+    "unused_repair": false,
+    "search_cpu_s": 0.0
+  },
+  "fixed": {
+    "passed": false,
+    "checked_nodes": 1,
+    "min_table_clearance_m": 0.01,
+    "first_rejection": {
+      "node": 0,
+      "gate": "unused_RGB_object_collision",
+      "collisions": [
+        "idle_link"
+      ]
+    },
+    "unused_repair": false,
+    "search_cpu_s": 0.0,
+    "idle_links": [
+      "idle_link"
+    ],
+    "repair_status": "cpu_reserve"
+  }
+}

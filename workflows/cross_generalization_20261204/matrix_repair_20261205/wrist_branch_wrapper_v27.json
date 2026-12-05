@@ -1,0 +1,269 @@
+{
+  "scope": "actual candidate wrapper public replay; full path and nominal closure, no physics success claim",
+  "complete": true,
+  "selected_q": [
+    0.018525735276772724,
+    -0.11550632248146574,
+    0.23420856143161153,
+    1.8253223302465424,
+    2.6344358908376733,
+    0.04157980917434978,
+    0.01097487762673538,
+    0.6804028045865523,
+    0.8673642181441742,
+    0.22941171799950755,
+    1.871861875,
+    0.490875,
+    0.490875,
+    -0.3681244504025437,
+    0.31516636939022596,
+    -0.000632354844096038,
+    -0.7719156860212726
+  ],
+  "choice": {
+    "original_q": [
+      0.018525735276772724,
+      -0.11550632248146574,
+      0.23420856143161153,
+      -1.3162703233432507,
+      0.5071567627521198,
+      -3.1000128444154433,
+      0.01097487762673538,
+      0.6804028045865523,
+      0.8673642181441742,
+      0.22941171799950755,
+      1.871861875,
+      0.490875,
+      0.490875,
+      -0.3681244504025437,
+      0.31516636939022596,
+      -0.000632354844096038,
+      -0.7719156860212726
+    ],
+    "execution_q": [
+      0.018525735276772724,
+      -0.11550632248146574,
+      0.23420856143161153,
+      1.8253223302465424,
+      2.6344358908376733,
+      0.04157980917434978,
+      0.01097487762673538,
+      0.6804028045865523,
+      0.8673642181441742,
+      0.22941171799950755,
+      1.871861875,
+      0.490875,
+      0.490875,
+      -0.3681244504025437,
+      0.31516636939022596,
+      -0.000632354844096038,
+      -0.7719156860212726
+    ],
+    "source": "equivalent ZYX endpoint within original joint limits; full path rechecked"
+  },
+  "path": {
+    "passed": true,
+    "audit_complete": true,
+    "total_nodes": 492,
+    "checked_nodes": 492,
+    "first_rejection": null,
+    "failed_path_nodes": [],
+    "min_table_clearance_m": 0.0009974253864526092,
+    "commanded_peak_translation_m_s": 0.08647978298273795,
+    "commanded_peak_joint_rad_s": 0.9694839139663936,
+    "native_rate_hz": 120,
+    "object_guard_scope": "original close/probe exemption retained"
+  },
+  "closure": {
+    "passed": true,
+    "min_table_clearance_m": 0.0007544291511269313,
+    "first_rejection": null,
+    "achievable_squeeze_m": 0.0014192980255735197,
+    "closure_cap_m": 0.0055,
+    "squeeze_stop": {
+      "squeeze_m": [
+        0.005193333312000002,
+        0.0014966666610000006
+      ],
+      "audit": {
+        "passed": false,
+        "first_rejection": {
+          "gate": "closure_target_unreachable",
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.005193333312000002,
+            0.0014966666610000006
+          ],
+          "commanded_squeeze_m": [
+            0.000805875651273443,
+            0.001175983571638457
+          ],
+          "target_error_m": [
+            0.004513502485685898,
+            0.0004826351222779038
+          ],
+          "source": "actual commanded FK; not physical contact"
+        }
+      }
+    },
+    "checked_nodes": 324,
+    "initial_close": {
+      "passed": true,
+      "audit_complete": true,
+      "total_nodes": 202,
+      "checked_nodes": 202,
+      "first_rejection": null,
+      "failed_path_nodes": [],
+      "min_table_clearance_m": 0.0007544291511269313,
+      "commanded_peak_translation_m_s": 0.02382553302220279,
+      "commanded_peak_joint_rad_s": 0.7840199855706881,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained",
+      "measured_connection_passed": true,
+      "max_selected_pad_delta_m": 0.0,
+      "max_selected_normal_delta": 0.0,
+      "task_space_resolution_m": 0.00010999999949999999,
+      "task_space_segments": 57,
+      "task_space_start_points_world_m": [
+        [
+          0.023562577658749754,
+          -0.013773709054979433,
+          0.0062148150225403865
+        ],
+        [
+          -0.02356230921381327,
+          -0.013277082020959282,
+          0.005242029945814668
+        ]
+      ],
+      "task_space_goal_points_world_m": [
+        [
+          0.017312807997762365,
+          -0.013773737565980984,
+          0.00621487022915513
+        ],
+        [
+          -0.017312525324430932,
+          -0.013277244039042676,
+          0.005241743443718291
+        ]
+      ],
+      "task_space_base": "same nominal q; original palm attitude and variables",
+      "initial_squeeze_m": 0.00025,
+      "backtracking_refusals": [
+        {
+          "squeeze_m": 0.0005,
+          "audit": {
+            "passed": false,
+            "audit_complete": false,
+            "total_nodes": 192,
+            "checked_nodes": 17,
+            "first_rejection": {
+              "node": 16,
+              "phase": "s5_close",
+              "steps": 6,
+              "object_guard_enabled": false,
+              "commanded_q": [
+                0.016529684383450743,
+                -0.1146938792059688,
+                0.23878266352644079,
+                1.8780150240799274,
+                2.5896761079316195,
+                0.07377135559506076,
+                0.15486894786538274,
+                0.8643527335038086,
+                0.7897155878587943,
+                0.5282603080265793,
+                1.871861875,
+                0.490875,
+                0.490875,
+                -0.3960410191071721,
+                0.4986968124627602,
+                -0.10918358365705585,
+                -0.7870867676905648
+              ],
+              "gate": "clearance_collision",
+              "geometry": {
+                "table_clearance_m": 0.0006314955788013984,
+                "table_clearance_link": "Empty_Link3",
+                "thresholds": {
+                  "table_clearance_m": 0.00065,
+                  "self_overlap_m": 0.0,
+                  "object_overlap_m": 0.0
+                },
+                "self_collisions": [],
+                "object_collisions": [],
+                "passed": false,
+                "clearance_witnesses": [
+                  {
+                    "kind": "table",
+                    "links": [
+                      "Empty_Link3",
+                      "table"
+                    ],
+                    "clearance_m": 0.0006314955788013984,
+                    "threshold_m": 0.00065,
+                    "passed": false,
+                    "measurement": "transformed full collision-mesh minimum z"
+                  }
+                ],
+                "first_failed_guard": {
+                  "kind": "table",
+                  "links": [
+                    "Empty_Link3",
+                    "table"
+                  ],
+                  "clearance_m": 0.0006314955788013984,
+                  "threshold_m": 0.00065,
+                  "passed": false,
+                  "measurement": "transformed full collision-mesh minimum z"
+                }
+              }
+            },
+            "failed_path_nodes": [
+              16
+            ],
+            "min_table_clearance_m": 0.0006314955788013984,
+            "commanded_peak_translation_m_s": 0.015048809299370025,
+            "commanded_peak_joint_rad_s": 0.7600227299985685,
+            "native_rate_hz": 120,
+            "object_guard_scope": "original close/probe exemption retained",
+            "task_space_resolution_m": 0.00010999999949999999,
+            "task_space_segments": 60,
+            "task_space_start_points_world_m": [
+              [
+                0.023562577658749754,
+                -0.013773709054979433,
+                0.0062148150225403865
+              ],
+              [
+                -0.02356230921381327,
+                -0.013277082020959282,
+                0.005242029945814668
+              ]
+            ],
+            "task_space_goal_points_world_m": [
+              [
+                0.017062807997762365,
+                -0.013773737555226434,
+                0.00621487022915513
+              ],
+              [
+                -0.017062525324430932,
+                -0.013277244049797226,
+                0.005241743443718291
+              ]
+            ],
+            "task_space_base": "same nominal q; original palm attitude and variables"
+          }
+        }
+      ]
+    },
+    "source": "same _s5_motion_path and close_ik as actual servo",
+    "nominal_increment_source": "same per-pad physical schedule as online closure",
+    "uncertainty": "feedback may hold individual digits; every live proposal checked before send"
+  },
+  "approach_steps": 2952,
+  "contact_delta_m": 4.785447810286878e-17
+}

@@ -1,0 +1,407 @@
+{
+  "scope": "fixed public closure task; no native object data",
+  "reference": [
+    -0.0002464402087463976,
+    0.060910887043343416,
+    0.27019645734866865,
+    1.60375518365079,
+    -3.126579604560006,
+    0.0036984163437532303,
+    0.01664032840688496,
+    1.241693503851784,
+    0.8140928654693002,
+    0.569389220243171,
+    1.4975162744522084,
+    1.0207214355468757,
+    1.0210628509521482,
+    -0.0811418611956383,
+    1.1898753396433512,
+    -0.634549587171205,
+    -0.7856774945408597
+  ],
+  "last": [
+    -0.0017106093158693182,
+    0.05841088705286454,
+    0.26966190101532145,
+    1.60375518365079,
+    -3.126579604560006,
+    0.0036984163437532303,
+    1.0000000000000001e-07,
+    1.2315287904596852,
+    0.8288736806819583,
+    0.5822380936785762,
+    1.4975162744522084,
+    1.0207214355468757,
+    1.0210628509521482,
+    -0.008960241350248322,
+    1.1832276558151968,
+    -0.6483805216904258,
+    -0.7962492657647038
+  ],
+  "points": [
+    [
+      0.017747175076748493,
+      0.0004806858033450205,
+      0.016516615927190413
+    ],
+    [
+      -0.0157481395513039,
+      0.0004753303491982254,
+      0.016509241790851545
+    ]
+  ],
+  "targets": [
+    [
+      0.01489717507674855,
+      0.00048068522851584195,
+      0.016516615927190413
+    ],
+    [
+      -0.012898139551303957,
+      0.00047533092402740395,
+      0.016509241790851545
+    ]
+  ],
+  "rows": [
+    {
+      "label": "original_fixed_attitude",
+      "error_m": [
+        0.0006548549915659844,
+        5.922166890420945e-07
+      ],
+      "translation_limit_m": 0.0028500000000000005,
+      "rotation_limit_rad": 0.08488207731867892,
+      "actual_rotation_rad": 0.0,
+      "geometry": {
+        "table_clearance_m": 0.003621557585053038,
+        "table_clearance_link": "Empty_Link4",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "posture": {
+        "passed": true,
+        "forward_world": [
+          0.007160447462836096,
+          -0.09029398608358234,
+          -0.9958894135742532
+        ],
+        "angle_from_down_rad": 0.09070177142963193,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "near_limits": [
+        "hand_joint_1"
+      ],
+      "q": [
+        -0.0014464402087463973,
+        0.05971088704334342,
+        0.2689964573486687,
+        1.60375518365079,
+        -3.126579604560006,
+        0.0036984163437532303,
+        1.0000000000000001e-07,
+        1.218796948069476,
+        0.6935492752295989,
+        0.7587242420503917,
+        1.4975162744522084,
+        1.0207214355468757,
+        1.0210628509521482,
+        -0.007921418722130242,
+        1.202097391207341,
+        -0.6552014876016015,
+        -0.8075493777385042
+      ]
+    },
+    {
+      "label": "translation",
+      "error_m": [
+        0.00010993737754153462,
+        0.00010993737880260806
+      ],
+      "translation_limit_m": 0.0028500000000000005,
+      "rotation_limit_rad": 0.08488207731867892,
+      "actual_rotation_rad": 0.0,
+      "geometry": {
+        "table_clearance_m": 0.0024276781567042494,
+        "table_clearance_link": "Empty_Link4",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "posture": {
+        "passed": true,
+        "forward_world": [
+          0.007160447462836096,
+          -0.09029398608358234,
+          -0.9958894135742532
+        ],
+        "angle_from_down_rad": 0.09070177142963193,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "near_limits": [
+        "hand_joint_1",
+        "hand_joint_8"
+      ],
+      "q": [
+        -0.0019749771302910325,
+        0.059178670506197496,
+        0.269232338224727,
+        1.60375518365079,
+        -3.126579604560006,
+        0.0036984163437532303,
+        1.0000000000000001e-07,
+        1.2371024211989337,
+        0.8036189706597876,
+        0.6258110320139613,
+        1.4975162744522084,
+        1.0207214355468757,
+        1.0210628509521482,
+        -1.0000000000000001e-07,
+        1.2025106340803475,
+        -0.6806475039848536,
+        -0.7733968184032866
+      ]
+    },
+    {
+      "label": "original_seed",
+      "error_m": [
+        0.00010236855328449743,
+        0.00010237862644348953
+      ],
+      "translation_limit_m": 0.0028500000000000005,
+      "rotation_limit_rad": 0.08488207731867892,
+      "actual_rotation_rad": 0.06649764459235327,
+      "geometry": {
+        "table_clearance_m": 0.00342570584617774,
+        "table_clearance_link": "Empty_Link4",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "posture": {
+        "passed": true,
+        "forward_world": [
+          0.0017489237121279348,
+          -0.14767262704038758,
+          -0.9890347498894262
+        ],
+        "angle_from_down_rad": 0.14822515553216212,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "near_limits": [
+        "hand_joint_1",
+        "hand_joint_8"
+      ],
+      "q": [
+        0.000577863802099734,
+        0.05826107447430878,
+        0.26901411210627085,
+        1.5707336114158885,
+        -3.0689698701123467,
+        0.0012685401688244953,
+        1.0000000000000001e-07,
+        1.0669518739940378,
+        0.7966549230898576,
+        0.5555858687896574,
+        1.4975162744522084,
+        1.0207214355468757,
+        1.0210628509521482,
+        -1.0000000000000001e-07,
+        1.033606255601044,
+        -0.6426560852615443,
+        -0.7343856648596041
+      ]
+    },
+    {
+      "label": "translation_seed",
+      "error_m": [
+        0.00010236992893345293,
+        0.00010236994977689913
+      ],
+      "translation_limit_m": 0.0028500000000000005,
+      "rotation_limit_rad": 0.08488207731867892,
+      "actual_rotation_rad": 0.032810295451388444,
+      "geometry": {
+        "table_clearance_m": 0.002419078264652992,
+        "table_clearance_link": "Empty_Link4",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "posture": {
+        "passed": true,
+        "forward_world": [
+          0.0017112686370378,
+          -0.09070334429556433,
+          -0.9958764857617894
+        ],
+        "angle_from_down_rad": 0.09084438621570325,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "near_limits": [
+        "hand_joint_1",
+        "hand_joint_8"
+      ],
+      "q": [
+        0.0005787004375383002,
+        0.059266489943568326,
+        0.26945399848352825,
+        1.5710790589939647,
+        -3.126355875389557,
+        0.0011957710127090792,
+        1.0000000000000001e-07,
+        1.230990546870086,
+        0.8033811939235895,
+        0.620745989295225,
+        1.4975162744522084,
+        1.0207214355468757,
+        1.0210628509521482,
+        -1.0000000000000001e-07,
+        1.2018569261080343,
+        -0.674065476905296,
+        -0.7695645011620358
+      ]
+    },
+    {
+      "label": "last_command_seed",
+      "error_m": [
+        0.00010237466290492028,
+        0.00010237430584392993
+      ],
+      "translation_limit_m": 0.0028500000000000005,
+      "rotation_limit_rad": 0.08488207731867892,
+      "actual_rotation_rad": 0.035755985255480634,
+      "geometry": {
+        "table_clearance_m": 0.002691421021056316,
+        "table_clearance_link": "Empty_Link4",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "posture": {
+        "passed": true,
+        "forward_world": [
+          0.0017117508547338633,
+          -0.10459841027965071,
+          -0.994513068026751
+        ],
+        "angle_from_down_rad": 0.10480417038614982,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "near_limits": [
+        "hand_joint_1",
+        "hand_joint_8"
+      ],
+      "q": [
+        0.0005790679229640455,
+        0.058849333162510134,
+        0.2691502515587728,
+        1.5710845240939972,
+        -3.11239393627236,
+        0.0011917414915917736,
+        1.0000000000000001e-07,
+        1.1976550687140881,
+        0.8263082956997426,
+        0.5879174590522569,
+        1.4975162744522084,
+        1.0207214355468757,
+        1.0210628509521482,
+        -1.0000000000000001e-07,
+        1.1605786623816738,
+        -0.6603448758703516,
+        -0.7796692447350342
+      ]
+    },
+    {
+      "label": "selected",
+      "error_m": [
+        0.0006548549915659844,
+        5.922166890420945e-07
+      ],
+      "translation_limit_m": 0.0028500000000000005,
+      "rotation_limit_rad": 0.08488207731867892,
+      "actual_rotation_rad": 0.0,
+      "geometry": {
+        "table_clearance_m": 0.003621557585053038,
+        "table_clearance_link": "Empty_Link4",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "posture": {
+        "passed": true,
+        "forward_world": [
+          0.007160447462836096,
+          -0.09029398608358234,
+          -0.9958894135742532
+        ],
+        "angle_from_down_rad": 0.09070177142963193,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "near_limits": [
+        "hand_joint_1"
+      ],
+      "q": [
+        -0.0014464402087463973,
+        0.05971088704334342,
+        0.2689964573486687,
+        1.60375518365079,
+        -3.126579604560006,
+        0.0036984163437532303,
+        1.0000000000000001e-07,
+        1.218796948069476,
+        0.6935492752295989,
+        0.7587242420503917,
+        1.4975162744522084,
+        1.0207214355468757,
+        1.0210628509521482,
+        -0.007921418722130242,
+        1.202097391207341,
+        -0.6552014876016015,
+        -0.8075493777385042
+      ]
+    }
+  ]
+}

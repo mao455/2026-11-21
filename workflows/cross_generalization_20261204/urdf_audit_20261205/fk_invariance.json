@@ -1,0 +1,26 @@
+[
+  {
+    "hand": "wuji",
+    "links": 40,
+    "joints": 26,
+    "states": 12,
+    "max_transform_error": 0.0,
+    "scope": "same URDF and physical state, permuted command vector; no physical success claim"
+  },
+  {
+    "hand": "threefinger",
+    "links": 34,
+    "joints": 17,
+    "states": 12,
+    "max_transform_error": 0.0,
+    "scope": "same URDF and physical state, permuted command vector; no physical success claim"
+  },
+  {
+    "hand": "xhand",
+    "links": 47,
+    "joints": 18,
+    "states": 12,
+    "max_transform_error": 0.0,
+    "scope": "same URDF and physical state, permuted command vector; no physical success claim"
+  }
+]

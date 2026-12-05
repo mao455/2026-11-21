@@ -1,0 +1,219 @@
+{
+  "scope": "exact fixed-command public pre-proof encoder window, runtime tangential module and complete original path gate; no physical command sent; v32 uses ORIGINAL nominal tangential reference to prevent integrating constant deflection",
+  "cases": {
+    "v28_wuji_15836": {
+      "step": 9300,
+      "window": {
+        "available": true,
+        "steps": [
+          9276,
+          9300
+        ],
+        "sample_count": 5,
+        "pad_motion_bound_m": [
+          5.7567598831536235e-08,
+          4.6377562879470973e-08
+        ],
+        "resolution_m": 5e-05,
+        "stable": [
+          true,
+          true
+        ],
+        "contact_confirmed": false,
+        "source": "fixed-command public encoder window in palm coordinates"
+      },
+      "task": {
+        "active": [
+          true,
+          true
+        ],
+        "tangential_error_m": [
+          [
+            -0.00045468511292931805,
+            0.0,
+            -0.0014299162568196418
+          ],
+          [
+            0.00015624167196630259,
+            0.0,
+            0.00045402369555749833
+          ]
+        ],
+        "correction_m": [
+          [
+            -8.880768084310138e-05,
+            0.0,
+            -0.00027928679201718546
+          ],
+          [
+            7.498597244836488e-05,
+            0.0,
+            0.00021790222734765737
+          ]
+        ],
+        "uncertainty_limit_m": [
+          0.0015,
+          0.0015
+        ],
+        "tracking_band_m": 0.0003,
+        "normal_squeeze_added_m": [
+          0.0,
+          0.0
+        ],
+        "contact_confirmed": false,
+        "force_observable": false
+      },
+      "command_sent": false,
+      "reach": {
+        "passed": true,
+        "fraction": 1.0,
+        "target_error_m": [
+          7.828671682386373e-09,
+          7.616882943276019e-09
+        ],
+        "achieved_progress_m": [
+          0.00029307116952650243,
+          0.0002304479560834976
+        ],
+        "target_tolerance_m": 0.0001,
+        "progress_resolution_m": 5e-05,
+        "refusals": [],
+        "contact_confirmed": false
+      },
+      "path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 4,
+        "checked_nodes": 4,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.0008907411724151278,
+        "commanded_peak_translation_m_s": 0.0017657641018616055,
+        "commanded_peak_joint_rad_s": 0.12142648356430086,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained",
+        "measured_connection_passed": true,
+        "max_selected_pad_delta_m": 0.0,
+        "max_selected_normal_delta": 0.0,
+        "unused_repair": false,
+        "search_cpu_s": 0.0,
+        "idle_links": [
+          "__sim_optical_left_finger1_fingereye_link_back",
+          "__sim_optical_left_finger1_fingereye_link_front1",
+          "__sim_optical_left_finger1_fingereye_link_front2",
+          "__sim_optical_left_finger2_fingereye_link_back",
+          "__sim_optical_left_finger2_fingereye_link_front1",
+          "__sim_optical_left_finger2_fingereye_link_front2",
+          "left_finger1_fingereye_link",
+          "left_finger1_link1",
+          "left_finger1_link2",
+          "left_finger1_link2_softbody",
+          "left_finger1_link3",
+          "left_finger1_link4",
+          "left_finger2_fingereye_link",
+          "left_finger2_link1",
+          "left_finger2_link2",
+          "left_finger2_link3",
+          "left_finger2_link4",
+          "left_finger5_link1",
+          "left_finger5_link2",
+          "left_finger5_link3",
+          "left_finger5_link4"
+        ]
+      },
+      "path_nodes": 4,
+      "target_q": [
+        0.04417072151197124,
+        -0.03137218020885366,
+        0.17407702325859484,
+        -1.5790298299845773,
+        3.0787313317086795,
+        0.285949052469912,
+        0.9615504416072302,
+        0.3551855298035617,
+        1.2478460856948652,
+        0.8392038463017037,
+        0.21133868647939946,
+        -0.20198619911946467,
+        0.020511405496553798,
+        1.2921767601680512,
+        0.8099336012874294,
+        0.06727271451678107,
+        0.22025302714835723,
+        0.12188430102821488,
+        -0.019394823718673498,
+        -0.12977234191165504,
+        0.8680879873778895,
+        0.11069250007901989,
+        0.5607721148632908,
+        -0.15394308426739678,
+        -0.15637917787920028,
+        0.7192199237540179
+      ]
+    },
+    "v27_xhand_15836": {
+      "step": 9288,
+      "window": {
+        "available": true,
+        "steps": [
+          9264,
+          9288
+        ],
+        "sample_count": 5,
+        "pad_motion_bound_m": [
+          2.6371849821250954e-07,
+          2.2335625698324866e-07
+        ],
+        "resolution_m": 5e-05,
+        "stable": [
+          true,
+          true
+        ],
+        "contact_confirmed": false,
+        "source": "fixed-command public encoder window in palm coordinates"
+      },
+      "task": {
+        "active": [
+          false,
+          false
+        ],
+        "tangential_error_m": [
+          [
+            -9.843202722267509e-05,
+            4.234368931876897e-12,
+            0.00021208445746358218
+          ],
+          [
+            -2.0690596609628413e-05,
+            8.900723040550229e-13,
+            0.00025485369780443856
+          ]
+        ],
+        "correction_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "uncertainty_limit_m": [
+          0.0015,
+          0.0015
+        ],
+        "tracking_band_m": 0.0003,
+        "normal_squeeze_added_m": [
+          0.0,
+          0.0
+        ],
+        "contact_confirmed": false,
+        "force_observable": false
+      },
+      "command_sent": false
+    }
+  }
+}

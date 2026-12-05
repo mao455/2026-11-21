@@ -1,0 +1,97 @@
+{
+  "scope": "Public q/URDF complete approach path replay; no physics or success claim",
+  "rows": [
+    {
+      "label": "original",
+      "q": [
+        0.018525735276772724,
+        -0.11550632248146574,
+        0.23420856143161153,
+        -1.3162703233432507,
+        0.5071567627521198,
+        -3.1000128444154433,
+        0.01097487762673538,
+        0.6804028045865523,
+        0.8673642181441742,
+        0.22941171799950755,
+        1.871861875,
+        0.490875,
+        0.490875,
+        -0.3681244504025437,
+        0.31516636939022596,
+        -0.000632354844096038,
+        -0.7719156860212726
+      ],
+      "within_limits": true,
+      "angular_delta": [
+        -4.4447030740451545,
+        0.4314105766745251,
+        -6.241155212732094
+      ],
+      "pad_error": 0.0,
+      "normal_error": 0.0,
+      "palm_pose_error": 0.0,
+      "steps": 3624,
+      "orientation_steps": 1416,
+      "path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 604,
+        "checked_nodes": 604,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.000990690973490145,
+        "commanded_peak_translation_m_s": 0.08648541623676453,
+        "commanded_peak_joint_rad_s": 0.9923681258964479,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained"
+      }
+    },
+    {
+      "label": "equivalent",
+      "q": [
+        0.018525735276772724,
+        -0.11550632248146574,
+        0.23420856143161153,
+        1.825322330246543,
+        2.6344358908376737,
+        0.04157980917434978,
+        0.01097487762673538,
+        0.6804028045865523,
+        0.8673642181441742,
+        0.22941171799950755,
+        1.871861875,
+        0.490875,
+        0.490875,
+        -0.3681244504025437,
+        0.31516636939022596,
+        -0.000632354844096038,
+        -0.7719156860212726
+      ],
+      "within_limits": true,
+      "angular_delta": [
+        -1.3031104204553614,
+        2.558689704760079,
+        -3.0995625591423006
+      ],
+      "pad_error": 1.2894259225729268e-16,
+      "normal_error": 5.640599496620651e-16,
+      "palm_pose_error": 4.718447854656915e-16,
+      "steps": 2904,
+      "orientation_steps": 696,
+      "path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 484,
+        "checked_nodes": 484,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.0010002431523508312,
+        "commanded_peak_translation_m_s": 0.08647959937135075,
+        "commanded_peak_joint_rad_s": 0.9823390589091519,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained"
+      }
+    }
+  ]
+}

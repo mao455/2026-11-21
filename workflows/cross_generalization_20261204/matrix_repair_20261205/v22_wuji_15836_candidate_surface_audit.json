@@ -1,0 +1,26 @@
+[
+  {
+    "candidate": "1-joint-regions-86",
+    "points_mm": [
+      [
+        -17.691023904978373,
+        -0.531773081470388,
+        5.484441915396293
+      ],
+      [
+        17.69072887456381,
+        -0.5125533127235335,
+        5.518441863683575
+      ]
+    ],
+    "distance_mm": [
+      11.517926877387778,
+      11.536860205675184
+    ],
+    "forward_ray_hit_mm": [
+      13.722274244978387,
+      13.721979214563822
+    ],
+    "scope": "offline initial true mesh diagnostic only; not policy input or a physical contact certificate"
+  }
+]

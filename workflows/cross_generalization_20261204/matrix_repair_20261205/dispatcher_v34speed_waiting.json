@@ -1,0 +1,20 @@
+{
+  "pid": 249654,
+  "command": [
+    "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+    "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/launch_speed_after_v34.py"
+  ],
+  "start_unix": 1796440700.5129623,
+  "status": "waiting_only_for_current_own_v34_trial",
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v34speed",
+  "changed_files": [
+    "object_geometry.py",
+    "resources.py",
+    "host.py",
+    "concave_acceleration.py",
+    "test_backend_timing.py",
+    "sim_backend.py",
+    "test_concave_acceleration.py"
+  ],
+  "policy_identical_to_v34": true
+}

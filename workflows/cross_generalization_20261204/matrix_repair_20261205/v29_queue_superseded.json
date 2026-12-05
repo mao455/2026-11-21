@@ -1,0 +1,8 @@
+{
+  "time_unix": 1796436068.0276833,
+  "dispatcher_pid": 224200,
+  "command": "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python run_matrix.py v29 threefinger_cylinder wuji_cylinder xhand_15836 xhand_cylinder threefinger_15836 wuji_15836 ",
+  "no_child_receipts": true,
+  "no_children": true,
+  "reason": "Entirely queued snapshot superseded by validated v30 coverage correction; no physical result"
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "object_id": "56856",
+    "audit": "ConcaveAudit",
+    "extents_mm": [
+      37.3923164,
+      19.99990828,
+      26.2088384
+    ],
+    "outside_passed": true,
+    "inside_rejected": true,
+    "interior_witnesses": 62,
+    "seconds": 0.27632817500034434
+  },
+  {
+    "object_id": "15836",
+    "audit": "ConcaveAudit",
+    "extents_mm": [
+      31.750001,
+      39.6862664,
+      6.34999992
+    ],
+    "outside_passed": true,
+    "inside_rejected": true,
+    "interior_witnesses": 63,
+    "seconds": 0.008580845999858866
+  }
+]

@@ -1,0 +1,127 @@
+"""Physical task-unit invariance and rejection of fictitious closure reserve."""
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+import numpy as np
+from motor_feedback import pad_interval_feedback
+import strategy as s
+
+
+class SliderHand:
+    # Analytic test mechanism: two independent opposable pads and a free palm.
+    # The gear changes joint units while preserving the same pad motion.
+    def __init__(self, gear=1.):
+        self.gear=gear; self.palm_link='palm'; self.finger_names=('a','b')
+        self.selected_patches=[dict(support_radius_m=.001)]*2
+    def tips(self,q):
+        q=np.asarray(q);palm=np.eye(4);palm[0,3]=q[0]
+        p=np.array([[-.01+q[1]*self.gear,0.,0.],[.01-q[2]*self.gear,0.,0.]])
+        p[:,0]+=q[0]
+        return p,np.array([[1.,0,0],[-1.,0,0]]),None,{'palm':palm}
+
+
+def observation(q, v=(0,0,0)):
+    return dict(actual_q=list(q),actual_qvel=list(v))
+
+
+class TaskFeedbackTests(unittest.TestCase):
+    def test_identical_motion_with_different_joint_units(self):
+        reports=[]
+        for gear in (1.,.05,2.):
+            robot=SliderHand(gear)
+            reports.append(pad_interval_feedback(robot,observation([0,0,0]),
+                observation([0,.0001/gear,.0002/gear],[0,.001/gear,.001/gear]),
+                [0,0,0],[0,.0002/gear,.0002/gear]))
+        for report in reports:
+            self.assertAlmostEqual(report['fingers']['a']['drive_deficit'],.5)
+            self.assertEqual(report['fingers']['a']['evidence_state'],'settled_resistance_proxy')
+            self.assertAlmostEqual(report['fingers']['b']['drive_deficit'],0.)
+            self.assertAlmostEqual(report['fingers']['a']['pad_speed_m_s'],.001,places=8)
+
+    def test_wrist_compensation_cannot_fake_finger_progress(self):
+        report=pad_interval_feedback(SliderHand(),observation([0,0,0]),
+            observation([.001,0,0],[.1,0,0]),[0,0,0],[.001,.0003,.0003])
+        for row in report['fingers'].values():
+            self.assertAlmostEqual(row['drive_deficit'],1.)
+            self.assertAlmostEqual(row['pad_speed_m_s'],0.)
+            self.assertFalse(row['contact_confirmed'])
+
+    def test_small_or_zero_command_cannot_indicate_resistance(self):
+        for delta in (0.,1e-6,4e-5):
+            report=pad_interval_feedback(SliderHand(),observation([0,0,0]),
+                observation([0,-.0001,-.0001]),[0,0,0],[0,delta,delta])
+            self.assertIsNone(report['fingers']['a']['drive_deficit'])
+
+    def test_unsettled_motion_is_lag_not_contact(self):
+        report=pad_interval_feedback(SliderHand(),observation([0,0,0]),
+            observation([0,0,0],[0,.01,.01]),[0,0,0],[0,.0003,.0003])
+        self.assertEqual(report['fingers']['a']['evidence_state'],'suspected_lag')
+
+    def test_already_at_target_is_not_resistance(self):
+        report=pad_interval_feedback(SliderHand(),observation([0,.0003,.0003]),
+            observation([0,.0003,.0003]),[0,0,0],[0,.0003,.0003])
+        self.assertEqual(report['fingers']['a']['evidence_state'],'following_command')
+        self.assertAlmostEqual(report['fingers']['a']['pad_tracking_error_m'],0.)
+
+    def test_nonfinite_encoder_fails(self):
+        with self.assertRaises(ValueError):
+            pad_interval_feedback(SliderHand(),observation([0,0,0]),
+                observation([0,np.nan,0]),[0,0,0],[0,.001,.001])
+
+
+class ClosureReachTests(unittest.TestCase):
+    def test_optimizer_return_is_not_achieved_squeeze(self):
+        robot=SliderHand();p=robot.tips([0,0,0])[0];n=robot.tips([0,0,0])[1]
+        report=s.closure_target_report(robot,[0,.002,.002],p,n,.0075)
+        self.assertFalse(report['passed'])
+        np.testing.assert_allclose(report['commanded_squeeze_m'],[.002,.002])
+        self.assertTrue(s.closure_target_report(robot,[0,.002,.002],p,n,.002)['passed'])
+
+    def test_preview_stops_at_reachable_limit(self):
+        robot=SliderHand();robot.unused_finger_indices=np.array([],int)
+        robot.base_indices=np.array([0,1,2]);robot.surface_search_start_cpu=0.
+        p,n=robot.tips([0,0,0])[:2]
+        audit=dict(passed=True,min_table_clearance_m=.001,first_rejection=None,checked_nodes=1,idle_links=[])
+        def ik(robot,q,target):
+            amount=min(.002,float(target[0,0]-p[0,0]));return np.array([0,amount,amount])
+        with patch.object(s,'_s5_initial_close_motion',return_value=([(np.array([0,.0005,.0005]),24,'s5_close')],.0005,audit)), \
+             patch.object(s,'_s5_unused_links',return_value=set()), \
+             patch.object(s,'close_ik',side_effect=ik), \
+             patch.object(s,'_s5_incremental_close_plan',side_effect=lambda r,c,a,l,t,**kw:([(t,24,'s5_close')],audit)), \
+             patch.object(s,'_s5_motion_path',side_effect=lambda a,b,n,p:[(b,n,p)]), \
+             patch.object(s,'_s12_path_gate',return_value=audit):
+            _,result=s._s5_servo_preview(robot,None,np.zeros(3),np.zeros(3),p,n)
+        self.assertLessEqual(result['achievable_squeeze_m'],.002)
+        self.assertEqual(result['squeeze_stop']['audit']['first_rejection']['gate'],'closure_target_unreachable')
+
+
+class ProbeBudgetTests(unittest.TestCase):
+    def test_small_patch_does_not_truncate_physical_search_distance(self):
+        radius=.0002198
+        rounds=s.closure_round_budget(.0055,.0005,[radius,.001],18000)
+        self.assertGreater(rounds,28)
+        self.assertGreaterEqual(.0005+(rounds-2)*radius/3,.0055)
+
+    def test_standard_patch_preserves_original_round_allowance(self):
+        self.assertEqual(s.closure_round_budget(.0055,.0005,[.001,.002],18000),28)
+
+    def test_limited_episode_budget_keeps_proof_reserve(self):
+        self.assertEqual(s.closure_round_budget(.0075,.0005,[.0001],3000),5)
+        self.assertEqual(s.closure_round_budget(.0075,.0005,[.0001],2000),0)
+
+    def test_invalid_patch_refused(self):
+        with self.assertRaises(ValueError):s.closure_round_budget(.0055,.0005,[0.],10000)
+
+
+class GeometryRepresentationTests(unittest.TestCase):
+    def test_clearance_is_independent_of_clear_mesh_density(self):
+        original=np.array([[0,0,0.0005],[0,0,.02]])
+        dense=np.vstack([original,np.tile([0,0,.02],(10000,1))])
+        np.testing.assert_allclose(s.table_clearance_residual(original,0),
+                                   s.table_clearance_residual(dense,0))
+        # A rigid vertical scene/table translation is also just coordinates.
+        np.testing.assert_allclose(s.table_clearance_residual(original,0),
+            s.table_clearance_residual(original+[0,0,.25],.25))
+
+
+if __name__=='__main__': unittest.main()

@@ -13,3 +13,4 @@ embreex==4.4.0
 toml==0.10.2
 PyYAML==6.0.2
 psutil==5.9.8
+warp-lang==1.12.0

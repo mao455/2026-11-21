@@ -1,0 +1,139 @@
+{
+  "version": "v31",
+  "expected": 12,
+  "required_cases": 12,
+  "required_successful": 0,
+  "completed": 0,
+  "successful": 0,
+  "all_targets_successful": false,
+  "cases": [
+    {
+      "hand": "xhand",
+      "object": "cylinder",
+      "label": "v31_xhand_cylinder",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "box",
+      "label": "v31_xhand_box",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "56856",
+      "label": "v31_xhand_56856",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "15836",
+      "label": "v31_xhand_15836",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "cylinder",
+      "label": "v31_wuji_cylinder",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "box",
+      "label": "v31_wuji_box",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "56856",
+      "label": "v31_wuji_56856",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "15836",
+      "label": "v31_wuji_15836",
+      "status": "running",
+      "success": null,
+      "required": true,
+      "runtime_modules_checked": [
+        "hand_description.py",
+        "initial_rgb_geometry.py",
+        "contact_regions.py",
+        "kinematic_candidates.py",
+        "contact_intent.py",
+        "grasp_mechanics.py",
+        "motor_feedback.py",
+        "worker.py",
+        "joint_path.py",
+        "strategy.py",
+        "surface_repair.py",
+        "closure_task.py"
+      ],
+      "runtime_source_matches": true,
+      "runtime_source_mismatches": []
+    },
+    {
+      "hand": "threefinger",
+      "object": "cylinder",
+      "label": "v31_threefinger_cylinder",
+      "status": "running",
+      "success": null,
+      "required": true,
+      "runtime_modules_checked": [
+        "hand_description.py",
+        "initial_rgb_geometry.py",
+        "contact_regions.py",
+        "kinematic_candidates.py",
+        "contact_intent.py",
+        "grasp_mechanics.py",
+        "motor_feedback.py",
+        "worker.py",
+        "joint_path.py",
+        "strategy.py",
+        "surface_repair.py",
+        "closure_task.py"
+      ],
+      "runtime_source_matches": true,
+      "runtime_source_mismatches": []
+    },
+    {
+      "hand": "threefinger",
+      "object": "box",
+      "label": "v31_threefinger_box",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "56856",
+      "label": "v31_threefinger_56856",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "15836",
+      "label": "v31_threefinger_15836",
+      "status": "queued",
+      "success": null,
+      "required": true
+    }
+  ]
+}

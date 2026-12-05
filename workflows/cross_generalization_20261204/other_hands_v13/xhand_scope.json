@@ -1,0 +1,17 @@
+{
+  "note": "Historical v12 runs; the one-line v13 change fixes a fallback branch these completed traces did not exercise. This is not a fresh v13 physical run.",
+  "trials": {
+    "cross_v12_15836": {
+      "joint_region_fallback_exercised": false,
+      "result": true
+    },
+    "cross_v12_56856": {
+      "joint_region_fallback_exercised": false,
+      "result": true
+    },
+    "cross_v12_cylinder_correct_manifest": {
+      "joint_region_fallback_exercised": false,
+      "result": true
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "commit": "7b9cb0031969c63e5cc69bcc566b6abd441d57da",
+  "branch": "fix/cross-embodiment-generalization-20261204",
+  "worktree": "/home/CNS2025331827/docs/fingereye_cross_generalization_20261204",
+  "strategy_sha256": "3f502bc873f0c2ef4ea807939b0c4d01e3b8bd731c91a95aab0397cca1cc8b4b",
+  "patch": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cross_generalization_fix.patch",
+  "patch_sha256": "dafda1dbe03830643e68076c30a9be96d5452bdfde1e79b5ebec8edde1045e3f",
+  "videos": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/exports/cross_embodiment_success20_20261204",
+  "video_count": 20,
+  "tests": {
+    "total": 50,
+    "passed": 49,
+    "skipped": 1,
+    "skip_reason": "optional native DAgger268985 asset absent",
+    "log": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cpu_tests_v10.log"
+  },
+  "native_generalization_recovered": false,
+  "final_native_results": {
+    "abc_56856_native": {
+      "snapshot": "v10",
+      "success": false,
+      "geometry_passed": true,
+      "executed_grasps": 0
+    },
+    "abc_15836_native": {
+      "snapshot": "v9",
+      "success": false,
+      "geometry_passed": true,
+      "executed_grasps": 0,
+      "version_scope": "v10 differs only in local RGB repair, which the v9 15836 trial never reached; no separate v10 15836 run claimed"
+    }
+  }
+}

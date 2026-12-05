@@ -1,0 +1,30 @@
+{
+  "pid": 282124,
+  "command": [
+    "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+    "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/run_matrix.py",
+    "v35init_parallel",
+    "xhand_56856",
+    "wuji_56856",
+    "xhand_box",
+    "wuji_box",
+    "threefinger_box"
+  ],
+  "started_at": "2026-12-05T12:38:32.516450+08:00",
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v35init",
+  "workers": 2,
+  "active_original_cases": [
+    "threefinger_56856"
+  ],
+  "remaining_cases": [
+    "xhand_56856",
+    "wuji_56856",
+    "xhand_box",
+    "wuji_box",
+    "threefinger_box"
+  ],
+  "maximum_total_backends": 5,
+  "minimum_free_memory_before_start_mib": 6144,
+  "algorithm_changed": false,
+  "recording_processes_modified": false
+}

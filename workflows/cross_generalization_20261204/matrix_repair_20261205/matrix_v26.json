@@ -1,0 +1,155 @@
+{
+  "version": "v26",
+  "expected": 18,
+  "required_cases": 12,
+  "required_successful": 0,
+  "completed": 0,
+  "successful": 0,
+  "all_targets_successful": false,
+  "cases": [
+    {
+      "hand": "xhand",
+      "object": "cylinder",
+      "label": "v26_xhand_cylinder",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "box",
+      "label": "v26_xhand_box",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "56856",
+      "label": "v26_xhand_56856",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "15836",
+      "label": "v26_xhand_15836",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "128816",
+      "label": "v26_xhand_128816",
+      "status": "queued",
+      "success": null,
+      "required": false
+    },
+    {
+      "hand": "xhand",
+      "object": "124373",
+      "label": "v26_xhand_124373",
+      "status": "queued",
+      "success": null,
+      "required": false
+    },
+    {
+      "hand": "wuji",
+      "object": "cylinder",
+      "label": "v26_wuji_cylinder",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "box",
+      "label": "v26_wuji_box",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "56856",
+      "label": "v26_wuji_56856",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "15836",
+      "label": "v26_wuji_15836",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "128816",
+      "label": "v26_wuji_128816",
+      "status": "queued",
+      "success": null,
+      "required": false
+    },
+    {
+      "hand": "wuji",
+      "object": "124373",
+      "label": "v26_wuji_124373",
+      "status": "queued",
+      "success": null,
+      "required": false
+    },
+    {
+      "hand": "threefinger",
+      "object": "cylinder",
+      "label": "v26_threefinger_cylinder",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "box",
+      "label": "v26_threefinger_box",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "56856",
+      "label": "v26_threefinger_56856",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "15836",
+      "label": "v26_threefinger_15836",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "128816",
+      "label": "v26_threefinger_128816",
+      "status": "queued",
+      "success": null,
+      "required": false
+    },
+    {
+      "hand": "threefinger",
+      "object": "124373",
+      "label": "v26_threefinger_124373",
+      "status": "queued",
+      "success": null,
+      "required": false
+    }
+  ]
+}

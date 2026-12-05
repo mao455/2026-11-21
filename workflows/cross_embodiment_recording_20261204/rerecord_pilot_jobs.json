@@ -1,0 +1,22 @@
+[
+  {
+    "hand": "wuji",
+    "object_id": "d107_cylinder_28",
+    "label": "slender_cylinder",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/rerecord_cases/wuji_cylinder.json",
+    "manifest": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/source/FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/fixtures/wuji_first/objects.json",
+    "controller": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/rerecord_controllers/wuji_commands.py",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/rerecord_wuji_cylinder_p00",
+    "recording_method": "fresh physical command re-execution from an open pregrasp state"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "r14_cylinder",
+    "label": "slender_cylinder",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/rerecord_cases/threefinger_cylinder.json",
+    "manifest": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/source/FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/fixtures/wuji_first/objects.json",
+    "controller": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/rerecord_controllers/threefinger_commands.py",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/rerecord_threefinger_cylinder_p00",
+    "recording_method": "fresh physical command re-execution from an open pregrasp state"
+  }
+]

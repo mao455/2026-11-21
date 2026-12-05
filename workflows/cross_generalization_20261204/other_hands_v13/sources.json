@@ -1,0 +1,14 @@
+{
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/master_cross_trace/cross_v13",
+  "strategy_sha256": "61a36b4b56c9480d17c396b0f5cdc08f03c42a9b5395745e777599a27602d221",
+  "hands": {
+    "wuji": {
+      "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/master_cross_trace/cross_v13/robots/wuji/hand.urdf",
+      "sha256": "72013b7c572413f59fdbf26bf50b8d27f54d8502a5b3e647dd54add11e001c89"
+    },
+    "threefinger": {
+      "path": "/home/CNS2025331827/docs/urdf_\u6574\u624b\u603b\u88c5-1113-\u5e26\u76f8\u673a-\u4fee\u6b63\u96f6\u4f4d\u4e0e\u9650\u4f4d.SLDASM/urdf/urdf_\u6574\u624b\u603b\u88c5-1113-\u5e26\u76f8\u673a-\u4fee\u6b63\u96f6\u4f4d\u4e0e\u9650\u4f4d.SLDASM.urdf",
+      "sha256": "03588dc287dff03e036b022f8ef19b5ed327e44e51b8635be998658f95733ecc"
+    }
+  }
+}

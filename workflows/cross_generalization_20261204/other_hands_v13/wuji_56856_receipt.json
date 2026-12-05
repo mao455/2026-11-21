@@ -1,0 +1,11 @@
+{
+  "hand": "wuji",
+  "object": "56856",
+  "return_code": 0,
+  "wall_s": 1094.317443370819,
+  "queue_wait_s": 0.000415802001953125,
+  "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/other_hands_v13/wuji_56856",
+  "objects": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cases/objects.json",
+  "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cases/56856.json",
+  "strategy_sha256": "61a36b4b56c9480d17c396b0f5cdc08f03c42a9b5395745e777599a27602d221"
+}

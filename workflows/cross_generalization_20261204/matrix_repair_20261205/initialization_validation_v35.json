@@ -1,0 +1,394 @@
+{
+  "version": "v35init",
+  "scope": "static URDF-derived initial state correction; physical matrix in progress",
+  "tests": {
+    "total": 165,
+    "passed": 164,
+    "optional_skips": 1
+  },
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v35init",
+  "dispatcher": {
+    "pid": 261791,
+    "command": [
+      "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+      "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/run_matrix.py",
+      "v35init",
+      "wuji_15836",
+      "threefinger_cylinder",
+      "xhand_15836",
+      "wuji_cylinder",
+      "xhand_cylinder",
+      "threefinger_15836",
+      "threefinger_56856",
+      "xhand_56856",
+      "wuji_56856",
+      "xhand_box",
+      "wuji_box",
+      "threefinger_box"
+    ],
+    "start_unix": 1796442334.553729,
+    "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v35init",
+    "workers": 1,
+    "maximum_total_backends": 5,
+    "free_memory_reserve_mib": 6144,
+    "changed_files": [
+      "strategy.py",
+      "observation_guard.py",
+      "sim_backend.py",
+      "test_open_hand_initialization.py",
+      "hand_runtime.py",
+      "open_hand_initialization.py"
+    ],
+    "initialization": "URDF open downward posture, same reset and public declaration"
+  },
+  "hand_initialization": [
+    {
+      "case": "v32_xhand_15836",
+      "q": [
+        -0.18,
+        0.0,
+        0.3,
+        1.5319425454005362,
+        0.29421515375657026,
+        2.835895543097866,
+        0.3420580015974669,
+        -0.09079615648813355,
+        1.0000000000874987e-06,
+        0.07118049462302928,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1.0769293528864456e-06,
+        1.000000000395753e-06,
+        1e-06,
+        1e-06
+      ],
+      "report": {
+        "version": "urdf_open_down_v1",
+        "source": "URDF terminal rigid assembly centroids, joint limits, FK and authored collision triangles only",
+        "task_forward_axis_in_palm": [
+          0.28998881808814214,
+          -0.28802588211531016,
+          0.9126596170618814
+        ],
+        "desired_world_forward": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "opening_goal": {
+          "extra_pair_distance_fraction_of_mean_reach": 0.15,
+          "minimum_extension_fraction": 0.95,
+          "working_cone_degrees": 45,
+          "note": "retain an anatomical neutral thumb direction if outside the cone"
+        },
+        "old_forward_world": [
+          0.28998881808814214,
+          -0.28802588211531016,
+          0.9126596170618814
+        ],
+        "neutral_rms_aperture_m": 0.12096110925374998,
+        "selected": {
+          "origin": "geometry_open",
+          "score": 0.01686093613494262,
+          "self_collisions": [],
+          "rms_aperture_m": 0.12213575032678575,
+          "minimum_terminal_pair_distance_m": 0.01515647226311998,
+          "minimum_world_z_m": 0.073116960788731,
+          "q": [
+            -0.18,
+            0.0,
+            0.3,
+            1.5319425454005362,
+            0.29421515375657026,
+            2.835895543097866,
+            0.3420580015974669,
+            -0.09079615648813355,
+            1.0000000000874987e-06,
+            0.07118049462302928,
+            1e-06,
+            1e-06,
+            1e-06,
+            1e-06,
+            1.0769293528864456e-06,
+            1.000000000395753e-06,
+            1e-06,
+            1e-06
+          ]
+        },
+        "candidates_checked": [
+          {
+            "origin": "geometry_open",
+            "score": 0.01686093613494262,
+            "self_collisions": [],
+            "rms_aperture_m": 0.12213575032678575,
+            "minimum_terminal_pair_distance_m": 0.01515647226311998,
+            "minimum_world_z_m": 0.073116960788731,
+            "q": [
+              -0.18,
+              0.0,
+              0.3,
+              1.5319425454005362,
+              0.29421515375657026,
+              2.835895543097866,
+              0.3420580015974669,
+              -0.09079615648813355,
+              1.0000000000874987e-06,
+              0.07118049462302928,
+              1e-06,
+              1e-06,
+              1e-06,
+              1e-06,
+              1.0769293528864456e-06,
+              1.000000000395753e-06,
+              1e-06,
+              1e-06
+            ]
+          }
+        ],
+        "planning_wall_s": 0.908556360998773
+      }
+    },
+    {
+      "case": "v34_wuji_15836",
+      "q": [
+        -0.18,
+        0.0,
+        0.3,
+        -0.6751295496925607,
+        -0.07660722240341222,
+        2.9240927144724163,
+        0.10171140129857931,
+        -0.0406923789330047,
+        0.028067962758342724,
+        0.03473249841753784,
+        0.3934393790068113,
+        0.043596340468801176,
+        0.23384746690258545,
+        0.0885420031471108,
+        -0.164399,
+        0.031115750362712247,
+        -0.40285819329261696,
+        -0.16975566963684074,
+        -0.155399,
+        0.131900948442702,
+        -0.16842494195267438,
+        -0.02265579382235866,
+        -0.01649960063212505,
+        0.20507560389931584,
+        0.01878311216416323,
+        0.027403940890786738
+      ],
+      "report": {
+        "version": "urdf_open_down_v1",
+        "source": "URDF terminal rigid assembly centroids, joint limits, FK and authored collision triangles only",
+        "task_forward_axis_in_palm": [
+          -0.07653231401380163,
+          -0.21515625293871973,
+          0.973576186917625
+        ],
+        "desired_world_forward": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "opening_goal": {
+          "extra_pair_distance_fraction_of_mean_reach": 0.15,
+          "minimum_extension_fraction": 0.95,
+          "working_cone_degrees": 45,
+          "note": "retain an anatomical neutral thumb direction if outside the cone"
+        },
+        "old_forward_world": [
+          -0.07653231401380163,
+          -0.21515625293871973,
+          0.973576186917625
+        ],
+        "neutral_rms_aperture_m": 0.10656111474697155,
+        "selected": {
+          "origin": "geometry_open",
+          "score": 6.549845746500364e-05,
+          "self_collisions": [],
+          "rms_aperture_m": 0.12435943295381055,
+          "minimum_terminal_pair_distance_m": 0.03889010648680411,
+          "minimum_world_z_m": 0.08502126225523211,
+          "q": [
+            -0.18,
+            0.0,
+            0.3,
+            -0.6751295496925607,
+            -0.07660722240341222,
+            2.9240927144724163,
+            0.10171140129857931,
+            -0.0406923789330047,
+            0.028067962758342724,
+            0.03473249841753784,
+            0.3934393790068113,
+            0.043596340468801176,
+            0.23384746690258545,
+            0.0885420031471108,
+            -0.164399,
+            0.031115750362712247,
+            -0.40285819329261696,
+            -0.16975566963684074,
+            -0.155399,
+            0.131900948442702,
+            -0.16842494195267438,
+            -0.02265579382235866,
+            -0.01649960063212505,
+            0.20507560389931584,
+            0.01878311216416323,
+            0.027403940890786738
+          ]
+        },
+        "candidates_checked": [
+          {
+            "origin": "geometry_open",
+            "score": 6.549845746500364e-05,
+            "self_collisions": [],
+            "rms_aperture_m": 0.12435943295381055,
+            "minimum_terminal_pair_distance_m": 0.03889010648680411,
+            "minimum_world_z_m": 0.08502126225523211,
+            "q": [
+              -0.18,
+              0.0,
+              0.3,
+              -0.6751295496925607,
+              -0.07660722240341222,
+              2.9240927144724163,
+              0.10171140129857931,
+              -0.0406923789330047,
+              0.028067962758342724,
+              0.03473249841753784,
+              0.3934393790068113,
+              0.043596340468801176,
+              0.23384746690258545,
+              0.0885420031471108,
+              -0.164399,
+              0.031115750362712247,
+              -0.40285819329261696,
+              -0.16975566963684074,
+              -0.155399,
+              0.131900948442702,
+              -0.16842494195267438,
+              -0.02265579382235866,
+              -0.01649960063212505,
+              0.20507560389931584,
+              0.01878311216416323,
+              0.027403940890786738
+            ]
+          }
+        ],
+        "planning_wall_s": 2.052325550990645
+      }
+    },
+    {
+      "case": "v34speed_threefinger_cylinder",
+      "q": [
+        -0.18,
+        0.0,
+        0.35601271124052747,
+        3.131141175672707,
+        0.06017431472494983,
+        3.1412781005484254,
+        0.2744763805359107,
+        0.5660653798956086,
+        1.000000000008833e-06,
+        0.017323456770584146,
+        0.45989251657556574,
+        1.0000000000374674e-06,
+        1e-06,
+        -0.2348056646019745,
+        0.5225100975065694,
+        -9.999999999177334e-07,
+        -0.013991895447776015
+      ],
+      "report": {
+        "version": "urdf_open_down_v1",
+        "source": "URDF terminal rigid assembly centroids, joint limits, FK and authored collision triangles only",
+        "task_forward_axis_in_palm": [
+          0.060138006620093415,
+          -0.00031398371788342896,
+          0.9981900227782216
+        ],
+        "desired_world_forward": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "opening_goal": {
+          "extra_pair_distance_fraction_of_mean_reach": 0.15,
+          "minimum_extension_fraction": 0.95,
+          "working_cone_degrees": 45,
+          "note": "retain an anatomical neutral thumb direction if outside the cone"
+        },
+        "old_forward_world": [
+          0.060138006620093415,
+          -0.00031398371788342896,
+          0.9981900227782216
+        ],
+        "neutral_rms_aperture_m": 0.05037047381315637,
+        "selected": {
+          "origin": "geometry_open",
+          "score": 7.503568814808768e-05,
+          "self_collisions": [],
+          "rms_aperture_m": 0.07315681572919283,
+          "minimum_terminal_pair_distance_m": 0.06808156145128898,
+          "minimum_world_z_m": 0.05000000000000002,
+          "q": [
+            -0.18,
+            0.0,
+            0.35601271124052747,
+            3.131141175672707,
+            0.06017431472494983,
+            3.1412781005484254,
+            0.2744763805359107,
+            0.5660653798956086,
+            1.000000000008833e-06,
+            0.017323456770584146,
+            0.45989251657556574,
+            1.0000000000374674e-06,
+            1e-06,
+            -0.2348056646019745,
+            0.5225100975065694,
+            -9.999999999177334e-07,
+            -0.013991895447776015
+          ]
+        },
+        "candidates_checked": [
+          {
+            "origin": "geometry_open",
+            "score": 7.503568814808768e-05,
+            "self_collisions": [],
+            "rms_aperture_m": 0.07315681572919283,
+            "minimum_terminal_pair_distance_m": 0.06808156145128898,
+            "minimum_world_z_m": 0.05000000000000002,
+            "q": [
+              -0.18,
+              0.0,
+              0.35601271124052747,
+              3.131141175672707,
+              0.06017431472494983,
+              3.1412781005484254,
+              0.2744763805359107,
+              0.5660653798956086,
+              1.000000000008833e-06,
+              0.017323456770584146,
+              0.45989251657556574,
+              1.0000000000374674e-06,
+              1e-06,
+              -0.2348056646019745,
+              0.5225100975065694,
+              -9.999999999177334e-07,
+              -0.013991895447776015
+            ]
+          }
+        ],
+        "planning_wall_s": 22.339019089995418
+      }
+    }
+  ],
+  "previous_trial": "v34speed_threefinger_cylinder interrupted at user request; not scored",
+  "no_recording_script_or_process_modified": true,
+  "initialization_module_sha256": "403d3d87d75acfcc9d2cd48b718acfbedf83d55c9861730abfc274ccb39b383f"
+}

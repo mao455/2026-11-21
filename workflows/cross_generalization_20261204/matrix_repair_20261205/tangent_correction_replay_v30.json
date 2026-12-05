@@ -1,0 +1,432 @@
+{
+  "scope": "offline public encoder-only Cartesian tangential compensation proposals; no command sent, no physical validation, no policy change yet",
+  "cases": {
+    "v28_wuji_15836": [
+      {
+        "fraction": 0.25,
+        "tangential_correction_m": [
+          [
+            -9.480035843380438e-05,
+            0.0,
+            -0.0003628193655813072
+          ],
+          [
+            4.272383989159588e-05,
+            0.0,
+            5.409935584086822e-05
+          ]
+        ],
+        "target_error_m": [
+          7.96046324485392e-09,
+          7.885074665992171e-09
+        ],
+        "geometry": {
+          "table_clearance_m": 0.0008089576296200079,
+          "table_clearance_link": "left_finger3_fingereye_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "posture": {
+          "passed": true,
+          "forward_world": [
+            -0.4896493323973619,
+            -0.12454505560021883,
+            -0.862978597885461
+          ],
+          "angle_from_down_rad": 0.529660601875582,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "passed": true,
+        "path": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 4,
+          "checked_nodes": 4,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.0008089576296200079,
+          "commanded_peak_translation_m_s": 0.0026515963591967895,
+          "commanded_peak_joint_rad_s": 0.11815078216311142,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "unused_repair": false,
+          "search_cpu_s": 0.0,
+          "idle_links": [
+            "__sim_optical_left_finger1_fingereye_link_back",
+            "__sim_optical_left_finger1_fingereye_link_front1",
+            "__sim_optical_left_finger1_fingereye_link_front2",
+            "__sim_optical_left_finger2_fingereye_link_back",
+            "__sim_optical_left_finger2_fingereye_link_front1",
+            "__sim_optical_left_finger2_fingereye_link_front2",
+            "left_finger1_fingereye_link",
+            "left_finger1_link1",
+            "left_finger1_link2",
+            "left_finger1_link2_softbody",
+            "left_finger1_link3",
+            "left_finger1_link4",
+            "left_finger2_fingereye_link",
+            "left_finger2_link1",
+            "left_finger2_link2",
+            "left_finger2_link3",
+            "left_finger2_link4",
+            "left_finger5_link1",
+            "left_finger5_link2",
+            "left_finger5_link3",
+            "left_finger5_link4"
+          ]
+        },
+        "path_nodes": 4
+      },
+      {
+        "fraction": 0.5,
+        "tangential_correction_m": [
+          [
+            -0.00018960071686760876,
+            0.0,
+            -0.0007256387311626144
+          ],
+          [
+            8.544767978319176e-05,
+            0.0,
+            0.00010819871168173643
+          ]
+        ],
+        "target_error_m": [
+          0.00014184988087416253,
+          1.7491087982586574e-09
+        ],
+        "geometry": {
+          "table_clearance_m": 0.000964992996430096,
+          "table_clearance_link": "left_finger3_fingereye_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "posture": {
+          "passed": true,
+          "forward_world": [
+            -0.4896493323973619,
+            -0.12454505560021883,
+            -0.862978597885461
+          ],
+          "angle_from_down_rad": 0.529660601875582,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "passed": false
+      },
+      {
+        "fraction": 1.0,
+        "tangential_correction_m": [
+          [
+            -0.0003792014337352175,
+            0.0,
+            -0.0014512774623252288
+          ],
+          [
+            0.0001708953595663835,
+            0.0,
+            0.00021639742336347287
+          ]
+        ],
+        "target_error_m": [
+          0.0007350676282728903,
+          2.31263769908586e-09
+        ],
+        "geometry": {
+          "table_clearance_m": 0.000830011931403616,
+          "table_clearance_link": "left_finger3_fingereye_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "posture": {
+          "passed": true,
+          "forward_world": [
+            -0.4896493323973619,
+            -0.12454505560021883,
+            -0.862978597885461
+          ],
+          "angle_from_down_rad": 0.529660601875582,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "passed": false
+      }
+    ],
+    "v27_xhand_15836": [
+      {
+        "fraction": 0.25,
+        "tangential_correction_m": [
+          [
+            -1.743159710450164e-06,
+            7.498759642746156e-14,
+            6.981788992896712e-06
+          ],
+          [
+            1.8402953574239113e-05,
+            -7.916619291538363e-13,
+            1.921781462793648e-05
+          ]
+        ],
+        "target_error_m": [
+          1.2250889030266748e-07,
+          1.2250879226166374e-07
+        ],
+        "geometry": {
+          "table_clearance_m": 0.004792616791402762,
+          "table_clearance_link": "left_hand_index_camera_component3_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "posture": {
+          "passed": true,
+          "forward_world": [
+            0.1670410665674716,
+            0.625927224499681,
+            -0.761782378182987
+          ],
+          "angle_from_down_rad": 0.7047363518923695,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "passed": true,
+        "path": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 4,
+          "checked_nodes": 4,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.004775993604776582,
+          "commanded_peak_translation_m_s": 0.000352506963093302,
+          "commanded_peak_joint_rad_s": 0.0033948204110356706,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "unused_repair": false,
+          "search_cpu_s": 0.0,
+          "idle_links": [
+            "left_hand_middle_camera_component1_link",
+            "left_hand_middle_camera_component2_link",
+            "left_hand_middle_camera_component3_link",
+            "left_hand_middle_link1",
+            "left_hand_middle_link2",
+            "left_hand_pinky_link1",
+            "left_hand_pinky_link2",
+            "left_hand_ring_camera_component1_link",
+            "left_hand_ring_camera_component2_link",
+            "left_hand_ring_camera_component3_link",
+            "left_hand_ring_link1",
+            "left_hand_ring_link2",
+            "middle_fingereye_camera_back",
+            "middle_fingereye_camera_front1",
+            "middle_fingereye_camera_front2",
+            "ring_fingereye_camera_back",
+            "ring_fingereye_camera_front1",
+            "ring_fingereye_camera_front2"
+          ]
+        },
+        "path_nodes": 4
+      },
+      {
+        "fraction": 0.5,
+        "tangential_correction_m": [
+          [
+            -3.486319420900328e-06,
+            1.499751928549231e-13,
+            1.3963577985793424e-05
+          ],
+          [
+            3.680590714847823e-05,
+            -1.5833238583076725e-12,
+            3.843562925587296e-05
+          ]
+        ],
+        "target_error_m": [
+          1.2293604564783262e-07,
+          1.2293592403811145e-07
+        ],
+        "geometry": {
+          "table_clearance_m": 0.004811151617398354,
+          "table_clearance_link": "left_hand_index_camera_component3_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "posture": {
+          "passed": true,
+          "forward_world": [
+            0.1670410665674716,
+            0.625927224499681,
+            -0.761782378182987
+          ],
+          "angle_from_down_rad": 0.7047363518923695,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "passed": true,
+        "path": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 4,
+          "checked_nodes": 4,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.0047779106309409,
+          "commanded_peak_translation_m_s": 0.000704916619659185,
+          "commanded_peak_joint_rad_s": 0.006780074181358398,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "unused_repair": false,
+          "search_cpu_s": 0.0,
+          "idle_links": [
+            "left_hand_middle_camera_component1_link",
+            "left_hand_middle_camera_component2_link",
+            "left_hand_middle_camera_component3_link",
+            "left_hand_middle_link1",
+            "left_hand_middle_link2",
+            "left_hand_pinky_link1",
+            "left_hand_pinky_link2",
+            "left_hand_ring_camera_component1_link",
+            "left_hand_ring_camera_component2_link",
+            "left_hand_ring_camera_component3_link",
+            "left_hand_ring_link1",
+            "left_hand_ring_link2",
+            "middle_fingereye_camera_back",
+            "middle_fingereye_camera_front1",
+            "middle_fingereye_camera_front2",
+            "ring_fingereye_camera_back",
+            "ring_fingereye_camera_front1",
+            "ring_fingereye_camera_front2"
+          ]
+        },
+        "path_nodes": 4
+      },
+      {
+        "fraction": 1.0,
+        "tangential_correction_m": [
+          [
+            -6.972638841800656e-06,
+            2.999503857098462e-13,
+            2.7927155971586848e-05
+          ],
+          [
+            7.361181429695645e-05,
+            -3.166647716615345e-12,
+            7.687125851174592e-05
+          ]
+        ],
+        "target_error_m": [
+          1.251463293898253e-07,
+          1.251461017988935e-07
+        ],
+        "geometry": {
+          "table_clearance_m": 0.004848220411272072,
+          "table_clearance_link": "left_hand_index_camera_component3_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "posture": {
+          "passed": true,
+          "forward_world": [
+            0.1670410665674716,
+            0.625927224499681,
+            -0.761782378182987
+          ],
+          "angle_from_down_rad": 0.7047363518923695,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "passed": true,
+        "path": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 4,
+          "checked_nodes": 4,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.004781741339675592,
+          "commanded_peak_translation_m_s": 0.0014101547917388935,
+          "commanded_peak_joint_rad_s": 0.01355263801803508,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "unused_repair": false,
+          "search_cpu_s": 0.0,
+          "idle_links": [
+            "left_hand_middle_camera_component1_link",
+            "left_hand_middle_camera_component2_link",
+            "left_hand_middle_camera_component3_link",
+            "left_hand_middle_link1",
+            "left_hand_middle_link2",
+            "left_hand_pinky_link1",
+            "left_hand_pinky_link2",
+            "left_hand_ring_camera_component1_link",
+            "left_hand_ring_camera_component2_link",
+            "left_hand_ring_camera_component3_link",
+            "left_hand_ring_link1",
+            "left_hand_ring_link2",
+            "middle_fingereye_camera_back",
+            "middle_fingereye_camera_front1",
+            "middle_fingereye_camera_front2",
+            "ring_fingereye_camera_back",
+            "ring_fingereye_camera_front1",
+            "ring_fingereye_camera_front2"
+          ]
+        },
+        "path_nodes": 4
+      }
+    ]
+  }
+}

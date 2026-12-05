@@ -1,0 +1,1008 @@
+{
+  "scope": "exact fixed-command public pre-proof encoder window, runtime tangential module and complete original path gate; no physical command sent",
+  "cases": {
+    "v27_xhand_cylinder": {
+      "step": 9342,
+      "window": {
+        "available": true,
+        "steps": [
+          9318,
+          9342
+        ],
+        "sample_count": 5,
+        "pad_motion_bound_m": [
+          1.8708289769173507e-07,
+          9.506149921514873e-08
+        ],
+        "resolution_m": 5e-05,
+        "stable": [
+          true,
+          true
+        ],
+        "contact_confirmed": false,
+        "source": "fixed-command public encoder window in palm coordinates"
+      },
+      "task": {
+        "active": [
+          false,
+          false
+        ],
+        "tangential_error_m": [
+          [
+            -3.2415571271749165e-05,
+            -6.53804180933415e-12,
+            0.00024416512458402123
+          ],
+          [
+            -0.00011826129851851022,
+            -2.3852646420519097e-11,
+            0.0002151610055137615
+          ]
+        ],
+        "correction_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "uncertainty_limit_m": [
+          0.0015,
+          0.0015
+        ],
+        "tracking_band_m": 0.0003,
+        "normal_squeeze_added_m": [
+          0.0,
+          0.0
+        ],
+        "contact_confirmed": false,
+        "force_observable": false
+      },
+      "command_sent": false
+    },
+    "v27_xhand_box": {
+      "step": 9456,
+      "window": {
+        "available": true,
+        "steps": [
+          9432,
+          9456
+        ],
+        "sample_count": 5,
+        "pad_motion_bound_m": [
+          8.700749108093887e-08,
+          5.641060011980986e-08
+        ],
+        "resolution_m": 5e-05,
+        "stable": [
+          true,
+          true
+        ],
+        "contact_confirmed": false,
+        "source": "fixed-command public encoder window in palm coordinates"
+      },
+      "task": {
+        "active": [
+          false,
+          false
+        ],
+        "tangential_error_m": [
+          [
+            -8.970259149627768e-06,
+            3.9403289658901386e-13,
+            0.00019083660585930695
+          ],
+          [
+            -6.382686803216364e-05,
+            2.803703449960615e-12,
+            0.0002021567813744185
+          ]
+        ],
+        "correction_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "uncertainty_limit_m": [
+          0.0015,
+          0.0015
+        ],
+        "tracking_band_m": 0.0003,
+        "normal_squeeze_added_m": [
+          0.0,
+          0.0
+        ],
+        "contact_confirmed": false,
+        "force_observable": false
+      },
+      "command_sent": false
+    },
+    "v27_xhand_56856": {
+      "step": 10116,
+      "window": {
+        "available": true,
+        "steps": [
+          10092,
+          10116
+        ],
+        "sample_count": 5,
+        "pad_motion_bound_m": [
+          7.065943398037951e-07,
+          1.97753818310528e-07
+        ],
+        "resolution_m": 5e-05,
+        "stable": [
+          true,
+          true
+        ],
+        "contact_confirmed": false,
+        "source": "fixed-command public encoder window in palm coordinates"
+      },
+      "task": {
+        "active": [
+          true,
+          false
+        ],
+        "tangential_error_m": [
+          [
+            2.7387571520029463e-07,
+            5.085832451664475e-05,
+            0.0002974790520066592
+          ],
+          [
+            -5.036480646512104e-07,
+            -9.352671775047587e-05,
+            0.0002778076035677146
+          ]
+        ],
+        "correction_m": [
+          [
+            2.7387571520029463e-07,
+            5.085832451664475e-05,
+            0.0002974790520066592
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "uncertainty_limit_m": [
+          0.0015,
+          0.0015
+        ],
+        "tracking_band_m": 0.0003,
+        "normal_squeeze_added_m": [
+          2.4098087349384845e-19,
+          0.0
+        ],
+        "contact_confirmed": false,
+        "force_observable": false
+      },
+      "command_sent": false,
+      "reach": {
+        "passed": true,
+        "fraction": 1.0,
+        "target_error_m": [
+          4.723149735240756e-07,
+          6.460369028884306e-07
+        ],
+        "achieved_progress_m": [
+          0.0003020246689026657,
+          0.0
+        ],
+        "target_tolerance_m": 0.0001,
+        "progress_resolution_m": 5e-05,
+        "refusals": [],
+        "contact_confirmed": false
+      },
+      "path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 4,
+        "checked_nodes": 4,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.009239640951487334,
+        "commanded_peak_translation_m_s": 0.0018217236335621445,
+        "commanded_peak_joint_rad_s": 0.12620256325036827,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained",
+        "measured_connection_passed": true,
+        "max_selected_pad_delta_m": 0.0,
+        "max_selected_normal_delta": 0.0,
+        "unused_repair": false,
+        "search_cpu_s": 0.0,
+        "idle_links": [
+          "left_hand_middle_camera_component1_link",
+          "left_hand_middle_camera_component2_link",
+          "left_hand_middle_camera_component3_link",
+          "left_hand_middle_link1",
+          "left_hand_middle_link2",
+          "left_hand_pinky_link1",
+          "left_hand_pinky_link2",
+          "left_hand_ring_camera_component1_link",
+          "left_hand_ring_camera_component2_link",
+          "left_hand_ring_camera_component3_link",
+          "left_hand_ring_link1",
+          "left_hand_ring_link2",
+          "middle_fingereye_camera_back",
+          "middle_fingereye_camera_front1",
+          "middle_fingereye_camera_front2",
+          "ring_fingereye_camera_back",
+          "ring_fingereye_camera_front1",
+          "ring_fingereye_camera_front2"
+        ]
+      },
+      "path_nodes": 4,
+      "target_q": [
+        -0.057875646725668375,
+        -0.08416459881275305,
+        0.15738643461147084,
+        2.008547881594928,
+        0.6194451496499167,
+        2.092364349309304,
+        1.1988223153520055,
+        0.5147902017157004,
+        0.01591530009478774,
+        -0.15894625452055328,
+        1.1633303799700605,
+        1.1114769160807762e-06,
+        2e-06,
+        9.884501923806965e-05,
+        0.0001267836632905528,
+        2e-06,
+        0.00010836929141078144,
+        2e-06
+      ]
+    },
+    "v27_xhand_15836": {
+      "step": 9288,
+      "window": {
+        "available": true,
+        "steps": [
+          9264,
+          9288
+        ],
+        "sample_count": 5,
+        "pad_motion_bound_m": [
+          2.6371849821250954e-07,
+          2.2335625698324866e-07
+        ],
+        "resolution_m": 5e-05,
+        "stable": [
+          true,
+          true
+        ],
+        "contact_confirmed": false,
+        "source": "fixed-command public encoder window in palm coordinates"
+      },
+      "task": {
+        "active": [
+          false,
+          false
+        ],
+        "tangential_error_m": [
+          [
+            -9.843202722267509e-05,
+            4.234368931876897e-12,
+            0.00021208445746358218
+          ],
+          [
+            -2.0690596609628413e-05,
+            8.900723040550229e-13,
+            0.00025485369780443856
+          ]
+        ],
+        "correction_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "uncertainty_limit_m": [
+          0.0015,
+          0.0015
+        ],
+        "tracking_band_m": 0.0003,
+        "normal_squeeze_added_m": [
+          0.0,
+          0.0
+        ],
+        "contact_confirmed": false,
+        "force_observable": false
+      },
+      "command_sent": false
+    },
+    "v27_wuji_box": {
+      "step": 8448,
+      "window": {
+        "available": true,
+        "steps": [
+          8424,
+          8448
+        ],
+        "sample_count": 5,
+        "pad_motion_bound_m": [
+          1.849234126763429e-08,
+          1.3412174152815021e-08
+        ],
+        "resolution_m": 5e-05,
+        "stable": [
+          true,
+          true
+        ],
+        "contact_confirmed": false,
+        "source": "fixed-command public encoder window in palm coordinates"
+      },
+      "task": {
+        "active": [
+          true,
+          true
+        ],
+        "tangential_error_m": [
+          [
+            -1.690410438287852e-05,
+            -0.0008949809591272746,
+            0.00011283000573840959
+          ],
+          [
+            0.0,
+            0.0021925798017283695,
+            2.767571332671845e-05
+          ]
+        ],
+        "correction_m": [
+          [
+            -4.317603643400509e-06,
+            -0.00022859377594803938,
+            2.8818755068412692e-05
+          ],
+          [
+            0.0,
+            0.00022117105887788083,
+            2.7917190593682722e-06
+          ]
+        ],
+        "uncertainty_limit_m": [
+          0.0015,
+          0.0015
+        ],
+        "tracking_band_m": 0.0003,
+        "normal_squeeze_added_m": [
+          -1.5352472168984194e-20,
+          0.0
+        ],
+        "contact_confirmed": false,
+        "force_observable": false
+      },
+      "command_sent": false,
+      "reach": {
+        "passed": true,
+        "fraction": 1.0,
+        "target_error_m": [
+          2.1805921114126006e-07,
+          8.737418989974686e-08
+        ],
+        "achieved_progress_m": [
+          0.000230439653540673,
+          0.0002212061429659727
+        ],
+        "target_tolerance_m": 0.0001,
+        "progress_resolution_m": 5e-05,
+        "refusals": [],
+        "contact_confirmed": false
+      },
+      "path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 4,
+        "checked_nodes": 4,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.006721739078447975,
+        "commanded_peak_translation_m_s": 0.0004655325996998083,
+        "commanded_peak_joint_rad_s": 0.02776305667950063,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained",
+        "measured_connection_passed": true,
+        "max_selected_pad_delta_m": 0.0,
+        "max_selected_normal_delta": 0.0,
+        "unused_repair": false,
+        "search_cpu_s": 0.0,
+        "idle_links": [
+          "__sim_optical_left_finger1_fingereye_link_back",
+          "__sim_optical_left_finger1_fingereye_link_front1",
+          "__sim_optical_left_finger1_fingereye_link_front2",
+          "__sim_optical_left_finger2_fingereye_link_back",
+          "__sim_optical_left_finger2_fingereye_link_front1",
+          "__sim_optical_left_finger2_fingereye_link_front2",
+          "__sim_optical_left_finger3_fingereye_link_back",
+          "__sim_optical_left_finger3_fingereye_link_front1",
+          "__sim_optical_left_finger3_fingereye_link_front2",
+          "left_finger1_fingereye_link",
+          "left_finger1_link1",
+          "left_finger1_link2",
+          "left_finger1_link2_softbody",
+          "left_finger1_link3",
+          "left_finger1_link4",
+          "left_finger2_fingereye_link",
+          "left_finger2_link1",
+          "left_finger2_link2",
+          "left_finger2_link3",
+          "left_finger2_link4",
+          "left_finger3_fingereye_link",
+          "left_finger3_link1",
+          "left_finger3_link2",
+          "left_finger3_link3",
+          "left_finger3_link4"
+        ]
+      },
+      "path_nodes": 4,
+      "target_q": [
+        -0.01354703035427256,
+        0.0451897425843326,
+        0.17543255770035499,
+        -1.2425807649872826,
+        2.7090810966931107,
+        0.359371194763658,
+        0.04750200000000463,
+        -0.13869799999999782,
+        -0.46419799999999745,
+        -0.46989800000000076,
+        -0.15849800000000439,
+        -0.36999799999999994,
+        -0.47769799999998636,
+        -0.46829799999999994,
+        -0.164397999685189,
+        -0.3699979996096165,
+        -0.47389799957678586,
+        -0.4683979994745778,
+        0.8427794010560687,
+        0.27781886837396613,
+        -0.4764998999999999,
+        -0.36916860839885207,
+        -0.10248026041695593,
+        0.35684739096949447,
+        0.5318678664427676,
+        0.549663818479939
+      ]
+    },
+    "v27_wuji_56856": {
+      "step": 10866,
+      "window": {
+        "available": true,
+        "steps": [
+          10842,
+          10866
+        ],
+        "sample_count": 5,
+        "pad_motion_bound_m": [
+          8.62425879687557e-08,
+          9.347170528665917e-08
+        ],
+        "resolution_m": 5e-05,
+        "stable": [
+          true,
+          true
+        ],
+        "contact_confirmed": false,
+        "source": "fixed-command public encoder window in palm coordinates"
+      },
+      "task": {
+        "active": [
+          true,
+          true
+        ],
+        "tangential_error_m": [
+          [
+            0.0003940197161040916,
+            0.00034913003779120204,
+            0.001576078864416363
+          ],
+          [
+            0.0004756169351473136,
+            -0.001453776624989829,
+            -0.0018127295164747598
+          ]
+        ],
+        "correction_m": [
+          [
+            5.464322139180663e-05,
+            4.841785618797456e-05,
+            0.00021857288556722607
+          ],
+          [
+            4.4354043708358346e-05,
+            -0.0001355731203032474,
+            -0.0001690475638346431
+          ]
+        ],
+        "uncertainty_limit_m": [
+          0.0015,
+          0.0015
+        ],
+        "tracking_band_m": 0.0003,
+        "normal_squeeze_added_m": [
+          1.1519648082658485e-19,
+          -6.776263578034403e-21
+        ],
+        "contact_confirmed": false,
+        "force_observable": false
+      },
+      "command_sent": false,
+      "reach": {
+        "passed": true,
+        "fraction": 1.0,
+        "target_error_m": [
+          1.6482546967970432e-07,
+          1.0659720122806247e-07
+        ],
+        "achieved_progress_m": [
+          0.0002304076375771573,
+          0.0002212032257868858
+        ],
+        "target_tolerance_m": 0.0001,
+        "progress_resolution_m": 5e-05,
+        "refusals": [],
+        "contact_confirmed": false
+      },
+      "path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 4,
+        "checked_nodes": 4,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.0010022486297247002,
+        "commanded_peak_translation_m_s": 0.0003918846190701514,
+        "commanded_peak_joint_rad_s": 0.042246944937993636,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained",
+        "measured_connection_passed": true,
+        "max_selected_pad_delta_m": 0.0,
+        "max_selected_normal_delta": 0.0,
+        "unused_repair": false,
+        "search_cpu_s": 0.0,
+        "idle_links": [
+          "__sim_optical_left_finger1_fingereye_link_back",
+          "__sim_optical_left_finger1_fingereye_link_front1",
+          "__sim_optical_left_finger1_fingereye_link_front2",
+          "__sim_optical_left_finger2_fingereye_link_back",
+          "__sim_optical_left_finger2_fingereye_link_front1",
+          "__sim_optical_left_finger2_fingereye_link_front2",
+          "__sim_optical_left_finger3_fingereye_link_back",
+          "__sim_optical_left_finger3_fingereye_link_front1",
+          "__sim_optical_left_finger3_fingereye_link_front2",
+          "left_finger1_fingereye_link",
+          "left_finger1_link1",
+          "left_finger1_link2",
+          "left_finger1_link2_softbody",
+          "left_finger1_link3",
+          "left_finger1_link4",
+          "left_finger2_fingereye_link",
+          "left_finger2_link1",
+          "left_finger2_link2",
+          "left_finger2_link3",
+          "left_finger2_link4",
+          "left_finger3_fingereye_link",
+          "left_finger3_link1",
+          "left_finger3_link2",
+          "left_finger3_link3",
+          "left_finger3_link4"
+        ]
+      },
+      "path_nodes": 4,
+      "target_q": [
+        -0.007630869031160153,
+        -0.08236261781960716,
+        0.14011367974430486,
+        -1.9706060187771897,
+        -3.1301698218826735,
+        0.5567807425474007,
+        0.36095721572130346,
+        0.3492538976361345,
+        0.8786568162213101,
+        -0.4359119687021123,
+        0.8532395783259183,
+        -0.14343215056118594,
+        0.5888683147589313,
+        0.6636088053661834,
+        0.39636105942548583,
+        -0.03342847158079859,
+        1.4329849428867156,
+        1.1110617990559812,
+        0.8726771376228952,
+        0.09501434579550949,
+        0.5538688824011657,
+        -0.47769989999944906,
+        1.5252461553356418,
+        0.34260431150544635,
+        -0.47679989999999994,
+        -0.09448257422844282
+      ]
+    },
+    "v27_threefinger_box": {
+      "step": 10428,
+      "window": {
+        "available": true,
+        "steps": [
+          10404,
+          10428
+        ],
+        "sample_count": 5,
+        "pad_motion_bound_m": [
+          0.0003943248582512708,
+          0.00042116761140887103
+        ],
+        "resolution_m": 5e-05,
+        "stable": [
+          false,
+          false
+        ],
+        "contact_confirmed": false,
+        "source": "fixed-command public encoder window in palm coordinates"
+      },
+      "task": {
+        "active": [
+          false,
+          false
+        ],
+        "tangential_error_m": [
+          [
+            -0.00014603705459360062,
+            6.414925014797124e-12,
+            5.623339986999404e-05
+          ],
+          [
+            -0.00011562426564286924,
+            5.078991480861328e-12,
+            5.5202755283791094e-05
+          ]
+        ],
+        "correction_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "uncertainty_limit_m": [
+          0.0015,
+          0.0015
+        ],
+        "tracking_band_m": 0.0003,
+        "normal_squeeze_added_m": [
+          0.0,
+          0.0
+        ],
+        "contact_confirmed": false,
+        "force_observable": false
+      },
+      "command_sent": false
+    },
+    "v28_wuji_cylinder": {
+      "step": 9108,
+      "window": {
+        "available": true,
+        "steps": [
+          9084,
+          9108
+        ],
+        "sample_count": 5,
+        "pad_motion_bound_m": [
+          7.572881029521819e-06,
+          5.145258592351737e-06
+        ],
+        "resolution_m": 5e-05,
+        "stable": [
+          true,
+          true
+        ],
+        "contact_confirmed": false,
+        "source": "fixed-command public encoder window in palm coordinates"
+      },
+      "task": {
+        "active": [
+          true,
+          true
+        ],
+        "tangential_error_m": [
+          [
+            0.0,
+            0.0001391564069905607,
+            -0.0009907492578987223
+          ],
+          [
+            -3.590395968654518e-05,
+            -0.00047481168309821266,
+            0.00041325921152228186
+          ]
+        ],
+        "correction_m": [
+          [
+            0.0,
+            4.076273846892768e-05,
+            -0.0002902177036717343
+          ],
+          [
+            -1.3122859418872948e-05,
+            -0.00017354316967081737,
+            0.00015104580619260995
+          ]
+        ],
+        "uncertainty_limit_m": [
+          0.0015,
+          0.0015
+        ],
+        "tracking_band_m": 0.0003,
+        "normal_squeeze_added_m": [
+          0.0,
+          8.544444855427755e-20
+        ],
+        "contact_confirmed": false,
+        "force_observable": false
+      },
+      "command_sent": false,
+      "reach": {
+        "passed": true,
+        "fraction": 1.0,
+        "target_error_m": [
+          6.036129921975455e-09,
+          4.611476033483799e-09
+        ],
+        "achieved_progress_m": [
+          0.0002930660524440264,
+          0.00023044356732289335
+        ],
+        "target_tolerance_m": 0.0001,
+        "progress_resolution_m": 5e-05,
+        "refusals": [],
+        "contact_confirmed": false
+      },
+      "path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 12,
+        "checked_nodes": 12,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.0010071919503436833,
+        "commanded_peak_translation_m_s": 0.012056716335792222,
+        "commanded_peak_joint_rad_s": 0.5638498747059534,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained",
+        "measured_connection_passed": true,
+        "max_selected_pad_delta_m": 0.0,
+        "max_selected_normal_delta": 0.0,
+        "unused_repair": false,
+        "search_cpu_s": 0.0,
+        "idle_links": [
+          "__sim_optical_left_finger1_fingereye_link_back",
+          "__sim_optical_left_finger1_fingereye_link_front1",
+          "__sim_optical_left_finger1_fingereye_link_front2",
+          "__sim_optical_left_finger3_fingereye_link_back",
+          "__sim_optical_left_finger3_fingereye_link_front1",
+          "__sim_optical_left_finger3_fingereye_link_front2",
+          "left_finger1_fingereye_link",
+          "left_finger1_link1",
+          "left_finger1_link2",
+          "left_finger1_link2_softbody",
+          "left_finger1_link3",
+          "left_finger1_link4",
+          "left_finger3_fingereye_link",
+          "left_finger3_link1",
+          "left_finger3_link2",
+          "left_finger3_link3",
+          "left_finger3_link4",
+          "left_finger5_link1",
+          "left_finger5_link2",
+          "left_finger5_link3",
+          "left_finger5_link4"
+        ]
+      },
+      "path_nodes": 12,
+      "target_q": [
+        0.005734079171247815,
+        0.04767023669221763,
+        0.17259888362761527,
+        -1.319209794148428,
+        0.03035250176491223,
+        3.006859733776199,
+        0.24010366169468683,
+        0.5217862341394742,
+        0.2893088038539007,
+        -0.21828836334764862,
+        0.09640849853516731,
+        -0.06332519222536401,
+        0.9261306832831153,
+        0.9748138772840639,
+        1.0467765077806765,
+        0.09672769971198901,
+        0.7681910861406614,
+        -0.1994896438042029,
+        0.5020926821180887,
+        -0.0075856950718156835,
+        0.2920255485045517,
+        0.5696752476510828,
+        -0.017374717873908062,
+        -0.07493598490281968,
+        0.6143142932373509,
+        1.2567187384678913
+      ]
+    },
+    "v28_wuji_15836": {
+      "step": 9300,
+      "window": {
+        "available": true,
+        "steps": [
+          9276,
+          9300
+        ],
+        "sample_count": 5,
+        "pad_motion_bound_m": [
+          5.7567598831536235e-08,
+          4.6377562879470973e-08
+        ],
+        "resolution_m": 5e-05,
+        "stable": [
+          true,
+          true
+        ],
+        "contact_confirmed": false,
+        "source": "fixed-command public encoder window in palm coordinates"
+      },
+      "task": {
+        "active": [
+          true,
+          true
+        ],
+        "tangential_error_m": [
+          [
+            -0.00045468511292931805,
+            0.0,
+            -0.0014299162568196418
+          ],
+          [
+            0.00015624167196630259,
+            0.0,
+            0.00045402369555749833
+          ]
+        ],
+        "correction_m": [
+          [
+            -8.880768084310138e-05,
+            0.0,
+            -0.00027928679201718546
+          ],
+          [
+            7.498597244836488e-05,
+            0.0,
+            0.00021790222734765737
+          ]
+        ],
+        "uncertainty_limit_m": [
+          0.0015,
+          0.0015
+        ],
+        "tracking_band_m": 0.0003,
+        "normal_squeeze_added_m": [
+          0.0,
+          0.0
+        ],
+        "contact_confirmed": false,
+        "force_observable": false
+      },
+      "command_sent": false,
+      "reach": {
+        "passed": true,
+        "fraction": 1.0,
+        "target_error_m": [
+          7.828671682386373e-09,
+          7.616882943276019e-09
+        ],
+        "achieved_progress_m": [
+          0.00029307116952650243,
+          0.0002304479560834976
+        ],
+        "target_tolerance_m": 0.0001,
+        "progress_resolution_m": 5e-05,
+        "refusals": [],
+        "contact_confirmed": false
+      },
+      "path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 4,
+        "checked_nodes": 4,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.0008907411724151278,
+        "commanded_peak_translation_m_s": 0.0017657641018616055,
+        "commanded_peak_joint_rad_s": 0.12142648356430086,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained",
+        "measured_connection_passed": true,
+        "max_selected_pad_delta_m": 0.0,
+        "max_selected_normal_delta": 0.0,
+        "unused_repair": false,
+        "search_cpu_s": 0.0,
+        "idle_links": [
+          "__sim_optical_left_finger1_fingereye_link_back",
+          "__sim_optical_left_finger1_fingereye_link_front1",
+          "__sim_optical_left_finger1_fingereye_link_front2",
+          "__sim_optical_left_finger2_fingereye_link_back",
+          "__sim_optical_left_finger2_fingereye_link_front1",
+          "__sim_optical_left_finger2_fingereye_link_front2",
+          "left_finger1_fingereye_link",
+          "left_finger1_link1",
+          "left_finger1_link2",
+          "left_finger1_link2_softbody",
+          "left_finger1_link3",
+          "left_finger1_link4",
+          "left_finger2_fingereye_link",
+          "left_finger2_link1",
+          "left_finger2_link2",
+          "left_finger2_link3",
+          "left_finger2_link4",
+          "left_finger5_link1",
+          "left_finger5_link2",
+          "left_finger5_link3",
+          "left_finger5_link4"
+        ]
+      },
+      "path_nodes": 4,
+      "target_q": [
+        0.04417072151197124,
+        -0.03137218020885366,
+        0.17407702325859484,
+        -1.5790298299845773,
+        3.0787313317086795,
+        0.285949052469912,
+        0.9615504416072302,
+        0.3551855298035617,
+        1.2478460856948652,
+        0.8392038463017037,
+        0.21133868647939946,
+        -0.20198619911946467,
+        0.020511405496553798,
+        1.2921767601680512,
+        0.8099336012874294,
+        0.06727271451678107,
+        0.22025302714835723,
+        0.12188430102821488,
+        -0.019394823718673498,
+        -0.12977234191165504,
+        0.8680879873778895,
+        0.11069250007901989,
+        0.5607721148632908,
+        -0.15394308426739678,
+        -0.15637917787920028,
+        0.7192199237540179
+      ]
+    }
+  }
+}

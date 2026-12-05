@@ -1,0 +1,15 @@
+{
+  "pid": 304631,
+  "command": [
+    "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+    "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/run_matrix.py",
+    "v40functional",
+    "wuji_15836",
+    "threefinger_15836",
+    "xhand_15836",
+    "wuji_cylinder",
+    "threefinger_cylinder"
+  ],
+  "start_unix": 1796448582.300899,
+  "scope": "frozen v37 policy plus tested closing-face preference, no concurrent anatomical/video edits"
+}

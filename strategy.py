@@ -1,10 +1,12 @@
 
-from motor_feedback import interval_feedback, surface_interval_feedback, ClosureTravel
+from motor_feedback import interval_feedback, pad_interval_feedback, pad_hold_stability, held_pad_coupling_guard
+from closure_task import (closure_target_report, solve_bounded_probe, probe_coverage,
+                          tangent_tracking_proposal, solve_bounded_task_correction)
 from surface_repair import supported_pair_alternatives
 import copy
 """Shared H/S v2 two/three-finger strategy: call main(ctx) through run_grasp.py.
 
-Shared planning source retained from the physically tested v11 controller.
+Maintained source, extracted from the physically tested Stage17 controller.
 No controller concatenation or runtime algorithm overlays. Static hand paths are
 replaced by the existing worker sandbox using ctx.robot_description.
 See README.md for the public input contract and verified execution command.
@@ -31,7 +33,7 @@ from dataclasses import dataclass
 from hand_description import PadCalibration, HandDescription
 from contact_regions import generate_contact_sets, sort_task_candidates, force_support_possible, region_surface_schedule, finite_support_region, interleave_surface_families, rgb_facet_height_bounds, necessary_table_witnesses, rank_region_tuples, ordered_surface_planes, prioritize_surface_hint, source_domain_corrected_rank
 
-from contact_intent import ContactIntent
+from contact_intent import ContactIntent, ObservedContactSupport, observed_height_fractions, observed_opposition_tangent
 
 def color_reliability(rgb):
     """Photometric validity only; dark/clipped pixels cannot certify free space."""
@@ -57,14 +59,30 @@ def color_projection_known(frame, uv):
         return np.ones(len(uv), dtype=bool)
     return map_coordinates(frame['reliable'].astype(np.uint8), uv[:, ::-1].T, order=0, mode='constant', cval=0).astype(bool)
 CAMERAS = ()
+STAGE3_SUPPORT_CAMERAS = ()
 STAGE3_RELEASE_TICKET = None
 S6_UPDATE_MM = 0.0008
 S5_AXIS = 'auto'
-S5_CAP = 0.0045
-S5_RGB_SDF_ALLOWANCE_PX = -0.75
-S5_RGB_CONTACT_STANDOFF_M = 0.0003
+S5_CLOSURE = 'servo'
+# Same bounded search range as the single-hand RGB controller. Every
+# incremental command still passes the full geometry and encoder guards.
+S5_FIRST_CAP = 0.0055
+S5_CAP = 0.0075
+S5_CONTACT_ROUNDS = 28
+
+
+def s5_closure_cap(attempt):
+    return min(S5_CAP, S5_FIRST_CAP + .001 * max(0, int(attempt) - 1))
+
+STAGE3_REFINEMENT_ATTITUDE_LIMIT_RAD = 0.12
+STAGE3_RECOVERY_VERSION = 'recovery_v4_map_consistency'
 STAGE3_ATTEMPT = 1
+STAGE3_RECOVERY_ATTITUDE_LIMIT_RAD = 0.02
 _S6_IK_CACHE = {}
+STAGE2_DELTA_M = 0.00025
+STAGE3_SUPPORT_VERSION = 'support_v3'
+STAGE3_TOTAL_STEPS = 24000
+STAGE3_RESERVE_ATTEMPT_STEPS = 6000
 
 class _PlanningComparisonComplete(BaseException):
     """Leave unfinished search without relabelling it as geometric refusal."""
@@ -78,7 +96,8 @@ def _remember_verified_candidate(robot,candidate):
     if key not in guard['choices']:guard['choices'][key]=copy.deepcopy(candidate)
     if guard['first_verified_cpu_s'] is None:
         now=time.process_time();guard['first_verified_cpu_s']=now
-        guard['deadline_cpu_s']=min(now+120.,525.)
+        guard['comparison_slice_cpu_s']=30. if getattr(robot,'anatomical_task',False) else 120.
+        guard['deadline_cpu_s']=min(now+guard['comparison_slice_cpu_s'],525.)
 
 
 def planning_progress(robot,stage):
@@ -108,6 +127,10 @@ class Robot:
         self.base_indices=np.array([self.description.index[n] for n in data['base_joint_names']],int)
         self.all_finger_indices=np.array([i for i,n in enumerate(self.names) if n not in data['base_joint_names']],int)
         self.catalog={row['finger']:row for row in data['pads']}
+        self.anatomical_task=data.get('task_frame',{}).get('version')=='flexion_side_v1'
+        self.maximum_tilt=float(data.get('task_frame',{}).get('maximum_tilt_rad',np.pi/4))
+        for name,(low,high) in data.get('task_frame',{}).get('planning_joint_bounds',{}).items():
+            index=self.description.index[name];self.lo[index]=max(self.lo[index],low);self.hi[index]=min(self.hi[index],high)
         self.palm_forward_axis=np.asarray(data['task_frame']['forward_axis_in_palm']) if data.get('task_frame') else self.description.forward_axis_in_palm(self.palm_link,data['pads'])
         neutral=self.description.fk(np.zeros(len(self.names)))[self.palm_link][:3,:3]@self.palm_forward_axis
         self.upright_reference=Rotation.align_vectors([[0.,0.,-1.]],[neutral])[0].as_matrix()
@@ -182,14 +205,14 @@ class Robot:
         # Measured q gets one control interval at the settled wrist bound.
         # This is a shared control assumption, not a physical calibration.
         allowance=.05/20 if measured else 0.
-        return dict(passed=angle<=np.pi/4+allowance+1e-9,forward_world=forward.tolist(),
-            angle_from_down_rad=angle,maximum_angle_rad=float(np.pi/4),
+        return dict(passed=angle<=self.maximum_tilt+allowance+1e-9,forward_world=forward.tolist(),
+            angle_from_down_rad=angle,maximum_angle_rad=float(self.maximum_tilt),
             measured_tracking_allowance_rad=allowance,
-            source='task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control')
+            source='task: broadly vertical from above; anatomical palm/cage approach; limit declared by task frame; measured allowance: .05rad/s settled wrist bound /20Hz control')
 
     def decode_upright(self, x):
         q=np.asarray(x,float).copy();yaw,u,v=q[self.base_indices[3:]]
-        swing=np.array([u,v,0.])*(np.pi/4)/np.sqrt(1.+u*u+v*v)
+        swing=np.array([u,v,0.])*(self.maximum_tilt)/np.sqrt(1.+u*u+v*v)
         rotation=Rotation.from_rotvec(swing).as_matrix()@Rotation.from_euler('z',yaw).as_matrix()@self.upright_reference
         q[self.base_indices[3:]]=Rotation.from_matrix(rotation).as_euler('ZYX')
         return q
@@ -203,8 +226,8 @@ class Robot:
         axis=axis/length if length>1e-9 else np.array([1.,0.,0.])
         original_swing=Rotation.from_rotvec(axis*theta).as_matrix()
         yaw=Rotation.from_matrix(original_swing.T@relative).as_euler('ZYX')[0]
-        theta=min(theta,np.pi/4-.005)
-        uv=axis[:2]*theta/np.sqrt((np.pi/4)**2-theta**2)
+        theta=min(theta,self.maximum_tilt-.005)
+        uv=axis[:2]*theta/np.sqrt((self.maximum_tilt)**2-theta**2)
         x[self.base_indices[3:]]=[yaw,*uv]
         return x
 
@@ -252,7 +275,7 @@ def _S3_ESTIMATE(observation):
 
 class _S3_VOLUME:
 
-    def __init__(self, robot, calibration, info, resolution=0.0005):
+    def __init__(self, robot, calibration, info, resolution=0.001):
         self.robot, self.calibration, self.info = (robot, calibration, info)
         self.resolution = resolution
         # Link-local visual meshes/BVHs are static for this Robot.
@@ -279,7 +302,9 @@ class _S3_VOLUME:
             angle = np.polynomial.polynomial.polyval(radius, c['fisheye_polynomial'])
             self.rays[name] = np.c_[np.sin(angle)[:, None] * xy / np.maximum(radius[:, None], 1e-10), -np.cos(angle)]
             self.rays[name][:, 1] *= -1
-        radius = max(info['half'][:2]) + 0.008
+        # The object can settle/tilt after the only overhead exposure. Use a
+        # bounded search region that contains that motion, not its old mask.
+        radius = max(.045, max(info['half'][:2]) + .008)
         self.lower = np.r_[np.asarray(info['center'])[:2] - radius, info['table_z'] + 0.0005]
         self.axes = [np.arange(self.lower[j], self.lower[j] + 2 * radius + resolution / 2, resolution) for j in range(2)]
         self.axes.append(np.arange(self.lower[2], info['table_z'] + 0.045, resolution))
@@ -305,7 +330,7 @@ class _S3_VOLUME:
         valid = (angle < np.deg2rad(c['fisheye_max_fov'] / 2)) & (uv[:, 0] >= 0) & (uv[:, 0] < self.size[0]) & (uv[:, 1] >= 0) & (uv[:, 1] < self.size[1])
         return (uv - 0.5, np.linalg.norm(local, axis=1), valid)
 
-    def frames(self, obs, include_empty=False):
+    def frames(self, obs):
         obs = s9_exposure(obs)
         poses = self.robot.fk(np.asarray(obs['actual_q']))
         cameras, frames = ({}, {})
@@ -317,17 +342,12 @@ class _S3_VOLUME:
             mask = color_foreground(rgb, self.hue).astype('uint8')
             count, labels, stats, _ = cv2.connectedComponentsWithStats(mask)
             if count < 2 or max(stats[1:, 4]) < 5:
-                if not include_empty:
-                    continue
-                # An empty object silhouette can still exclude occupancy on
-                # reliable, unoccluded rays. Keep unknown and hand masks below.
-                mask = np.zeros_like(mask, dtype=bool)
-            else:
-                mask = labels == 1 + np.argmax(stats[1:, 4])
+                continue
+            mask = labels == 1 + np.argmax(stats[1:, 4])
             camera = poses[self.calibration[name]['camera_link']]
             cameras[name] = (camera, self.rays[name])
             sdf = distance_transform_edt(~mask) - distance_transform_edt(mask)
-            frames[name] = {'rgb': rgb, 'hsv': hsv, 'exposure_step': int(obs['step']), 'mask': mask, 'reliable': color_reliability(rgb), 'sdf': sdf, 'camera': camera}
+            frames[name] = {'mask': mask, 'reliable': color_reliability(rgb), 'sdf': sdf, 'camera': camera}
         depths = self.visibility.depth(poses, cameras)
         for name, frame in frames.items():
             frame['robot_depth'] = depths[name].reshape(self.size[::-1])
@@ -343,21 +363,11 @@ class _S3_VOLUME:
             sdf = map_coordinates(frame['sdf'], uv[:, ::-1].T, order=1, mode='constant', cval=100.0)
             depth = map_coordinates(frame['robot_depth'], uv[:, ::-1].T, order=0, mode='constant', cval=0.0)
             visible = valid & (dist < depth - 0.0005) & color_projection_known(frame, uv)
-            support += visible & (sdf <= S5_RGB_SDF_ALLOWANCE_PX)
-            free += visible & (sdf > S5_RGB_SDF_ALLOWANCE_PX)
-        top = obs['initial_overhead']
-        rgb = np.load(top['rgb_path'], allow_pickle=False)
-        hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
-        delta = abs(hsv[:, :, 0].astype(float) - self.hue)
-        mask = color_foreground(rgb, self.hue)
-        sdf_top = distance_transform_edt(~mask) - distance_transform_edt(mask)
-        pose = np.asarray(top['camera_pose_world'])
-        R = Rotation.from_quat(pose[[4, 5, 6, 3]]).as_matrix()
-        local = (self.grid - pose[:3]) @ R
-        K = np.asarray(top['intrinsics'])
-        uv = local[:, :2] / np.maximum(local[:, 2:3], 1e-09) * [K[0, 0], K[1, 1]] + [K[0, 2], K[1, 2]] - 0.5
-        overhead = map_coordinates(sdf_top, uv[:, ::-1].T, order=1, mode='constant', cval=100.0) <= 0.5
-        keep = (support >= 2) & (free == 0) & overhead
+            support += visible & (sdf <= 1.0)
+            free += visible & (sdf > 1.0)
+        # Initial overhead supplies color/search location, never current free
+        # space. Its silhouette predates gravity settling and hand motion.
+        keep = (support >= 2) & (free == 0)
         single_center = self.grid[keep].mean(0) if keep.any() else None
         if fuse:
             if not hasattr(self, 'map_support'):
@@ -369,23 +379,10 @@ class _S3_VOLUME:
             self.map_free |= free > 0
             self.map_frames += 1
             self.map_cameras.update(frames)
-            keep = self.map_support & ~self.map_free & overhead
-        photometric_report = None
-        if fuse:
-            from rgb_surface import retain_frames, fuse_evidence
-            retain_frames(self, frames, obs['step'])
-            # The first pass supplies the outer volume. The second pass uses
-            # the same raw pixels, never a rendered model or asset geometry.
-            if keep.sum() >= 25:
-                self.points = self.grid[keep]
-                refined, photometric_report = fuse_evidence(self, self.points, mode=getattr(self, 'photometric_mode', 'C'))
-                if len(refined) >= 25:
-                    retained = set(map(tuple, np.round(refined, 9)))
-                    ids = np.flatnonzero(keep)
-                    keep[ids] = [tuple(np.round(p, 9)) in retained for p in self.grid[ids]]
+            keep = self.map_support & ~self.map_free
         volume = keep.reshape(self.shape)
         points = self.grid[keep]
-        report = {'method': 'occlusion_aware_rgb_visual_hull', 'step': obs['step'], 'usable_views': len(frames), 'voxel_m': self.resolution, 'occupied_voxels': int(keep.sum()), 'unknown_voxels': int(((support < 2) & (free == 0) & overhead).sum()), 'fused_frames': getattr(self, 'map_frames', 1), 'single_frame_center_world_m': None if single_center is None else single_center.tolist(), 'valid': False, 'compute_s': time.perf_counter() - start}
+        report = {'method': 'occlusion_aware_rgb_visual_hull', 'step': obs['step'], 'usable_views': len(frames), 'voxel_m': self.resolution, 'occupied_voxels': int(keep.sum()), 'unknown_voxels': int(((support < 2) & (free == 0)).sum()), 'fused_frames': getattr(self, 'map_frames', 1), 'single_frame_center_world_m': None if single_center is None else single_center.tolist(), 'valid': False, 'compute_s': time.perf_counter() - start}
         if len(points) < 25:
             report['reason'] = 'insufficient_multiview_support'
             return report
@@ -399,14 +396,12 @@ class _S3_VOLUME:
         report.update(valid=bool(not truncated and camera_count>=3 and frames), accumulated_camera_count=camera_count,
             fusion_assumption='static object before closure; per-exposure measured q; clear history at closure' if fuse else None,
             truncated=truncated, center_world_m=self.center.tolist(), bounds_world_m=[points.min(0).tolist(), points.max(0).tolist()], volume_mm3=float(len(points) * (1000 * self.resolution) ** 3), compute_s=time.perf_counter() - start)
-        if photometric_report is not None:
-            report['photometric_surface'] = photometric_report
         self.last_report = report
         return report
 
     def reset_fusion(self):
         """A closure can move the object; previous world-frame votes expire."""
-        for name in ('map_support','map_free','map_frames','map_cameras','photometric_frames','photometric_count','photometric_points','photometric_evidence'):
+        for name in ('map_support','map_free','map_frames','map_cameras'):
             self.__dict__.pop(name,None)
 
     def support(self, q):
@@ -432,7 +427,7 @@ class _S3_VOLUME:
             weights = np.exp(-(distances[near] - minimum) / 0.00015)
             p = np.average(world[near], axis=0, weights=weights)
             target = np.average(self.boundary[ids[near]], axis=0, weights=weights)
-            answers.append({'digit': digit, 'shell_point_world_m': p.tolist(), 'volume_point_world_m': target.tolist(), 'gap_m': minimum, 'shell_point_local_m': (pose[:3, :3].T @ (p - pose[:3, 3])).tolist(), 'near_samples': int(near.sum())})
+            answers.append({'digit': patch['finger'], 'shell_point_world_m': p.tolist(), 'volume_point_world_m': target.tolist(), 'gap_m': minimum, 'shell_point_local_m': (pose[:3, :3].T @ (p - pose[:3, 3])).tolist(), 'near_samples': int(near.sum())})
         return answers
 
     def begin_lift(self):
@@ -522,6 +517,423 @@ def smooth_segment(start, end, steps, phase):
     assert steps % 6 == 0
     return [[(start + (end - start) * (10 * t ** 3 - 15 * t ** 4 + 6 * t ** 5)).tolist(), 6, phase] for t in np.arange(1, steps // 6 + 1) / (steps // 6)]
 
+def capture_preload_snapshot(observation, robot, static):
+    """Capture all calibrated/live view slots, raw actual q/qvel and robot FK.
+
+    static is RGBVolume or {calibration, color, optional finger_joint_indices,
+    wrist_joint_indices, depth_bounds_m}. color must come from initial RGB.
+    Unknown-depth bounds are assumptions, explicitly exposed in the evidence.
+    """
+    settings = _s2v_settings(static)
+    calibration = settings['calibration']
+    actual = np.asarray(observation['actual_q'], dtype=float)
+    velocity = np.asarray(observation.get('actual_qvel', []), dtype=float)
+    if actual.ndim != 1 or not len(actual) or (not np.isfinite(actual).all()):
+        raise ValueError('Expected raw finite actual_q')
+    if velocity.shape != actual.shape or not np.isfinite(velocity).all():
+        raise ValueError('Expected finite actual_qvel synchronized with actual_q')
+    color = np.asarray(settings['color'], dtype=float)
+    if color.shape != (3,) or not np.isfinite(color).all():
+        raise ValueError('Initial-RGB color cue must have three finite channels')
+    hue = float(cv2.cvtColor(np.uint8(np.clip(color * 255, 0, 255)).reshape(1, 1, 3), cv2.COLOR_RGB2HSV)[0, 0, 0])
+    poses = robot.fk(actual)
+    groups, wrist, prismatic = _s2v_groups(robot, calibration, settings, len(actual))
+    bounds = np.asarray(settings.get('depth_bounds_m', [0.002, 0.35]), dtype=float)
+    if bounds.shape != (2,) or not np.isfinite(bounds).all() or (not 0 < bounds[0] < bounds[1]):
+        raise ValueError('Expected positive increasing ray-distance bounds')
+    views, records = ({}, observation['fingereye'])
+    for name in sorted(set(calibration) | set(records)):
+        row = calibration.get(name, {})
+        view = dict(finger=str(row.get('finger_module', name)), visible=False, status='missing_rgb', area_px=0, centroid_px=None)
+        views[name] = view
+        if name not in calibration:
+            view['status'] = 'uncalibrated_view'
+            continue
+        if name not in records:
+            continue
+        record = records[name]
+        if record.get('capture_step', observation.get('step')) != observation.get('step'):
+            view['status'] = 'unsynchronized_rgb'
+            continue
+        try:
+            image = _s2v_read_rgb(record)
+            hsv = cv2.cvtColor(image, cv2.COLOR_RGB2HSV)
+            difference = abs(hsv[:, :, 0].astype(float) - hue)
+            mask = color_foreground(image, hue).astype(np.uint8)
+            area = int(mask.sum())
+            camera = np.asarray(poses[row['camera_link']], dtype=float)
+            if camera.shape != (4, 4) or not np.isfinite(camera).all():
+                raise ValueError('Camera FK must be finite 4x4')
+            view.update(status='ok', area_px=area, visible=area >= 12, centroid_px=np.argwhere(mask).mean(axis=0)[::-1].tolist() if area else None, gray=cv2.cvtColor(image, cv2.COLOR_RGB2GRAY), mask=mask, camera=camera.copy(), calibration=_s2v_calibration(row), size=(image.shape[1], image.shape[0]))
+        except (OSError, ValueError, KeyError, cv2.error) as error:
+            view.update(status='invalid_rgb_or_calibration', error=str(error))
+    return dict(step=observation.get('step'), actual_q=actual.copy(), actual_qvel=velocity.copy(), views=views, groups=groups, wrist_joint_indices=wrist, prismatic_indices=prismatic, depth_bounds_m=bounds.tolist())
+
+def stage2_response_action(evidence, round_index, mode):
+    """Convert uncertain response into a finite thumb/index displacement."""
+    if mode in ('motor_sham', 'fixed_motor'):
+        return (np.full(2, STAGE2_DELTA_M if round_index == 0 else 0.00035), 'motor_sham_sensor_independent_schedule')
+    if mode == 'fixed':
+        return (np.full(2, STAGE2_DELTA_M), 'fixed_sensor_independent_schedule')
+    if round_index == 0:
+        return (np.full(2, STAGE2_DELTA_M), 'common_light_diagnostic_probe')
+    if not isinstance(evidence, dict):
+        return (np.zeros(2), 'unknown_response_hold')
+    action = evidence.get('advice', 'hold')
+    confidence = float(evidence.get('confidence', 0.0))
+    threshold = 0.25 if action == 'bounded_squeeze' else 0.5
+    if not np.isfinite(confidence) or confidence < threshold:
+        return (np.zeros(2), 'uncertain_response_hold')
+    if action in ('release', 'backoff', 'reduce'):
+        return (np.full(2, -STAGE2_DELTA_M), 'response_backoff')
+    if action == 'bounded_squeeze':
+        return (np.full(2, STAGE2_DELTA_M), 'response_bilateral_close')
+    if action == 'rebalance':
+        finger = evidence.get('rebalance_finger')
+        if finger in ('thumb', 'index'):
+            delta = np.zeros(2)
+            delta[('thumb', 'index').index(finger)] = STAGE2_DELTA_M
+            return (delta, 'response_close_' + finger)
+    return (np.zeros(2), 'response_hold_' + str(action))
+
+def compare_visual_response(before, after, commanded_delta=None):
+    """Return bounded, JSON-safe evidence; never equate no motion with grasp.
+
+    commanded_delta is the controller's endpoint target minus BEFORE actual q,
+    not the change between two target positions. This preserves servo lag.
+    """
+    if after['actual_q'].shape != before['actual_q'].shape:
+        raise ValueError('Snapshots describe different robot joint inventories')
+    motor = _s2v_motor(before, after, commanded_delta)
+    difference = after['actual_q'] - before['actual_q']
+    wrist_indices = before['wrist_joint_indices']
+    prismatic = set(before['prismatic_indices'])
+    wrist_fixed = bool(wrist_indices) and all((abs(difference[index]) <= (0.0008 if index in prismatic else 0.015) for index in wrist_indices))
+    views, fingers, uncertainty = ({}, {}, ['RGB is not force/contact sensing or success evidence'])
+    if not wrist_fixed:
+        uncertainty.append('wrist moved or URDF wrist-chain inference unavailable')
+    if before.get('step') is not None and after.get('step') is not None:
+        if after['step'] <= before['step']:
+            raise ValueError('Preload snapshots must advance in time')
+    bounds = [min(before['depth_bounds_m'][0], after['depth_bounds_m'][0]), max(before['depth_bounds_m'][1], after['depth_bounds_m'][1])]
+    for name in sorted(set(before['views']) | set(after['views'])):
+        first, last = (before['views'].get(name), after['views'].get(name))
+        finger = (first or last)['finger']
+        row = dict(finger=finger, visible_before=bool(first and first['visible']), visible_after=bool(last and last['visible']), confidence=0.0, registered=False, motion_evidence=False, signed_response_px=[None, None])
+        views[name] = row
+        group = fingers.setdefault(finger, dict(visible_before=0, visible_after=0, registered_views=0, motion_views=0, confidence=0.0, views=[]))
+        group['views'].append(name)
+        group['visible_before'] += row['visible_before']
+        group['visible_after'] += row['visible_after']
+        if not first or not last or first['status'] != 'ok' or (last['status'] != 'ok'):
+            row['status'] = 'missing_or_invalid_view'
+            continue
+        row.update(status='ok', area_before_px=first['area_px'], area_after_px=last['area_px'], area_ratio=float(last['area_px'] / max(first['area_px'], 1)), centroid_shift_px=(np.asarray(last['centroid_px']) - first['centroid_px']).tolist() if row['visible_before'] and row['visible_after'] else None)
+        if first['size'] != last['size']:
+            row['status'] = 'changed_native_dimensions'
+            continue
+        if not row['visible_before'] or not row['visible_after']:
+            row['uncertainty'] = 'not visible; absence is not zero contact'
+            continue
+        row.update(_s2v_response(first, last, bounds))
+        group['registered_views'] += row['registered']
+        group['motion_views'] += row['motion_evidence']
+        group['confidence'] = max(group['confidence'], row['confidence'])
+    visible = [name for name, row in fingers.items() if row['visible_after']]
+    lost = [name for name, row in fingers.items() if row['visible_before'] and (not row['visible_after'])]
+    moving = [name for name, row in fingers.items() if row['motion_views']]
+    registered = [name for name, row in fingers.items() if row['registered_views']]
+    asymmetric = bool(len(moving) == 1 and len(registered) >= 2)
+    confidence = min([fingers[name]['confidence'] for name in visible], default=0.0)
+    advice, reason = ('hold', 'no evidence warrants more squeeze; no-motion is not contact')
+    if not wrist_fixed:
+        advice, reason = ('reobserve', 'preload comparison requires approximately fixed wrist')
+    elif lost:
+        advice, reason = ('replan', 'finger lost object visibility; do not squeeze blindly')
+    elif len(visible) < 2:
+        advice, reason = ('reobserve', 'fewer than two finger groups see the object')
+    elif asymmetric:
+        advice, reason = ('rebalance', 'one-sided registered image response; hold moving side, bounded probe other side')
+        confidence = fingers[moving[0]]['confidence']
+    elif moving:
+        advice, reason = ('hold', 'registered image response beyond camera-only depth envelope; no squeeze escalation')
+    elif len(registered) < 2:
+        advice, reason = ('hold', 'texture/depth uncertainty prevents registered motion sign')
+    else:
+        driven = [row for row in motor['fingers'].values() if row['drive_deficit'] is not None]
+        if len(driven) >= 2 and all((row['settled'] and -0.25 <= row['drive_deficit'] < 0.55 for row in driven)):
+            advice, reason = ('bounded_squeeze', 'bilateral visibility with settled tracked closure; one small bounded probe only')
+        elif any((row['settled'] is False for row in driven)):
+            advice, reason = ('hold', 'motor still settling; do not confuse lag with compliance')
+    classification = {'replan': 'visibility_loss_not_resolved_by_blind_squeeze', 'reobserve': 'insufficient_observability', 'rebalance': 'asymmetric_registered_image_response', 'bounded_squeeze': 'bounded_probe_candidate_not_contact_proof'}.get(advice, 'motion_risk_hold' if moving else 'contact_geometry_unresolved')
+    return dict(schema=1, step_before=before.get('step'), step_after=after.get('step'), wrist_fixed=wrist_fixed, wrist_joint_indices=wrist_indices, depth_bounds_m=bounds, views=views, fingers=fingers, motor=motor, visible_fingers=visible, lost_fingers=lost, moving_fingers=moving, asymmetric_motion=asymmetric, confidence=float(confidence), rebalance_finger=next((name for name in visible if name not in moving), None) if asymmetric else None, advice=advice, reason=reason, uncertainty=uncertainty, classification=classification, object_displacement_m=None, force_estimate_n=None)
+
+def stage3_support_snapshot(observation, robot, static):
+    """Read only native FingerEye RGB, synchronized actual q/qvel and static FK.
+
+    static: {calibration|fingereye_calibration, color|hue, palm_link?,
+             depth_bounds_m?}. Color is the immutable initial-RGB cue in [0,1].
+    The default 2..350 mm ray-distance bound is an exposed modeling assumption.
+    All six slots survive missing/occluded/invalid frames as unknown entries.
+    """
+    if not isinstance(static, dict):
+        static = dict(calibration=static.calibration, color=static.info['color'])
+    calibration = static.get('calibration', static.get('fingereye_calibration'))
+    if calibration is None:
+        raise ValueError('Static camera calibration required')
+    observation=s9_exposure(observation)
+    q = np.asarray(observation['actual_q'], dtype=float)
+    qvel = np.asarray(observation['actual_qvel'], dtype=float)
+    if q.ndim != 1 or not len(q) or qvel.shape != q.shape or (not np.isfinite(np.r_[q, qvel]).all()):
+        raise ValueError('Raw synchronized finite actual q/qvel required')
+    if 'hue' in static:
+        hue = float(static['hue'])
+    else:
+        color = np.asarray(static['color'], dtype=float)
+        if color.shape != (3,) or not np.isfinite(color).all() or np.any((color < 0) | (color > 1)):
+            raise ValueError('Initial RGB color must be three channels in [0,1]')
+        hue = float(cv2.cvtColor(np.uint8(color * 255).reshape(1, 1, 3), cv2.COLOR_RGB2HSV)[0, 0, 0])
+    if not np.isfinite(hue) or not 0 <= hue < 180:
+        raise ValueError('Finite initial RGB hue required')
+    bounds = np.asarray(static.get('depth_bounds_m', [0.002, 0.35]), dtype=float)
+    if bounds.shape != (2,) or not np.isfinite(bounds).all() or (not 0 < bounds[0] < bounds[1]):
+        raise ValueError('Positive increasing ray-distance bounds required')
+    poses = robot.fk(q)
+    palm = np.asarray(poses[static.get('palm_link', robot.palm_link)], dtype=float)
+    if palm.shape != (4, 4) or not np.isfinite(palm).all():
+        raise ValueError('Finite palm FK required')
+    step = observation['step']
+    views = {}
+    for name in STAGE3_SUPPORT_CAMERAS:
+        row = dict(status='missing_rgb', visible=False, finger=calibration[name]['finger_module'], area_px=0)
+        views[name] = row
+        record = observation.get('fingereye', {}).get(name)
+        if record is None or name not in calibration:
+            continue
+        if record.get('capture_step', step) != step:
+            row['status'] = 'unsynchronized_rgb'
+            continue
+        try:
+            rgb = np.asarray(record['rgb']) if 'rgb' in record else np.load(record['rgb_path'], allow_pickle=False)
+            if rgb.ndim != 3 or rgb.shape[2] != 3 or rgb.dtype != np.uint8:
+                raise ValueError('Native uint8 RGB required')
+            if record.get('width', rgb.shape[1]) != rgb.shape[1] or record.get('height', rgb.shape[0]) != rgb.shape[0]:
+                raise ValueError('Native RGB dimension mismatch')
+            hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+            delta = abs(hsv[:, :, 0].astype(float) - hue)
+            mask = color_foreground(rgb, hue).astype(np.uint8)
+            count, labels, stats, _ = cv2.connectedComponentsWithStats(mask)
+            areas = np.sort(stats[1:, cv2.CC_STAT_AREA]) if count > 1 else []
+            ambiguous = bool(len(areas) > 1 and areas[-2] > 0.3 * areas[-1])
+            if count > 1:
+                mask = (labels == 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
+            area = int(mask.sum())
+            border = bool(mask[0].any() or mask[-1].any() or mask[:, 0].any() or mask[:, -1].any())
+            camera = np.asarray(poses[calibration[name]['camera_link']], dtype=float)
+            if camera.shape != (4, 4) or not np.isfinite(camera).all():
+                raise ValueError('Finite camera FK required')
+            row.update(status='ok', visible=area >= 20, area_px=area, mask=mask, gray=cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), centroid_px=np.argwhere(mask).mean(0)[::-1] if area else None, border=border, ambiguous=ambiguous, camera=camera.copy(), calibration=_s3s_calibration(calibration[name]), size=(rgb.shape[1], rgb.shape[0]), frame_id=record.get('frame_id'))
+        except (KeyError, ValueError, OSError, cv2.error) as error:
+            row.update(status='invalid_rgb_or_calibration', error=str(error))
+    return dict(selected_fingers=list(robot.finger_names), version=STAGE3_SUPPORT_VERSION, step=int(step), actual_q=q.copy(), actual_qvel=qvel.copy(), palm=palm.copy(), views=views, depth_bounds_m=bounds.tolist())
+
+def aggregate_support_views(rows, mode, lift_valid, available_cameras):
+    if mode not in ('lift', 'hold'):
+        raise ValueError('phase must be lift or hold')
+    available = set(available_cameras)
+    labels = (('carrying_evidence', 'grounded_evidence', 'relative_motion_risk')
+              if mode == 'lift' else ('image_motion_risk', 'image_consistent'))
+    # Group by calibrated name so duplicated rows cannot create extra support.
+    # Duplicated names carrying conflicting labels remain a contradiction.
+    votes = {}
+    for row in rows:
+        name, label = row.get('camera'), row.get('classification')
+        if name in available and label in labels:
+            votes.setdefault(name, set()).add(label)
+    present = {label for values in votes.values() for label in values}
+    conflicts = len(present) > 1
+    counts = {label: sum(label in values for values in votes.values())
+              for label in labels}
+    state = 'unknown'
+    if (mode == 'hold' or lift_valid) and not conflicts and len(present) == 1:
+        label = next(iter(present))
+        if counts[label] >= 2:
+            state = ('carrying_inconsistent' if label == 'relative_motion_risk'
+                     else label)
+    return dict(state=state, minimum_distinct_views=2,
+                evidence_camera_count=len(votes), counts=counts,
+                contradictory_evidence=conflicts,
+                source='existing fresh per-view classifications; calibrated cameras, no owner filtering',
+                private_success_certified=False)
+
+
+def stage3_support_pair(before, after, mode='lift'):
+    """Compare two snapshots under carried/stationary-world lift hypotheses.
+
+    Neither silhouette centroid nor a quiet color mask is object-pose truth.
+    A 3 mm proof commonly remains unknown under the broad depth envelope.
+    During hold, only ACTUAL camera-stationary views can flag image slip/spin.
+    """
+    if mode not in ('lift', 'hold'):
+        raise ValueError('mode must be lift or hold')
+    step_delta = int(after['step'] - before['step'])
+    palm_delta = after['palm'][:3, 3] - before['palm'][:3, 3]
+    attitude = _s3s_rotation(before['palm'][:3, :3], after['palm'][:3, :3])
+    rows = []
+    for name in STAGE3_SUPPORT_CAMERAS:
+        a, b = (before['views'][name], after['views'][name])
+        row = dict(camera=name, finger=a['finger'], classification='unknown')
+        rows.append(row)
+        stale = a.get('frame_id') is not None and b.get('frame_id') is not None and (b['frame_id'] <= a['frame_id'])
+        if step_delta <= 0 or stale or (not a['visible']) or (not b['visible']) or (a['status'] != 'ok') or (b['status'] != 'ok'):
+            row['reason'] = 'missing_invisible_or_nonincreasing_frames'
+            continue
+        if a['size'] != b['size'] or a.get('ambiguous') or b.get('ambiguous') or a.get('border') or b.get('border'):
+            row['reason'] = 'ambiguous_or_truncated_silhouette'
+            continue
+        shift = b['centroid_px'] - a['centroid_px']
+        union = int(np.logical_or(a['mask'], b['mask']).sum())
+        iou = float(np.logical_and(a['mask'], b['mask']).sum() / max(union, 1))
+        log_area = float(abs(np.log(b['area_px'] / a['area_px'])))
+        camera_translation = float(np.linalg.norm(b['camera'][:3, 3] - a['camera'][:3, 3]))
+        camera_rotation = _s3s_rotation(a['camera'][:3, :3], b['camera'][:3, :3])
+        settled = np.max(abs(before['actual_qvel'][:3])) < 0.001 and np.max(abs(after['actual_qvel'][:3])) < 0.001 and (np.max(abs(before['actual_qvel'][3:])) < 0.02) and (np.max(abs(after['actual_qvel'][3:])) < 0.02)
+        stationary = camera_translation <= 0.0001 and camera_rotation <= 0.003 and settled
+        row.update(shift_px=float(np.linalg.norm(shift)), log_area=log_area, iou=iou, camera_translation_m=camera_translation, camera_rotation_rad=camera_rotation, camera_stationary=bool(stationary))
+        if mode == 'hold':
+            if not stationary:
+                row['reason'] = 'actual_camera_motion'
+                continue
+            angle, tracks = _s3s_texture_rotation(a, b)
+            row.update(image_rotation_rad=angle, texture_tracks=tracks)
+            risk = np.linalg.norm(shift) > 2.5 or log_area > 0.18 or iou < 0.65
+            if angle is not None and abs(angle) > 0.035:
+                risk = True
+            row['classification'] = 'image_motion_risk' if risk else 'image_consistent'
+        else:
+            moved = cv2.warpAffine(a['mask'], np.array([[1.0, 0.0, shift[0]], [0.0, 1.0, shift[1]]]), a['size'], flags=cv2.INTER_NEAREST)
+            shape_iou = float(np.logical_and(moved, b['mask']).sum() / max(np.logical_or(moved, b['mask']).sum(), 1))
+            row['translated_shape_iou'] = shape_iou
+            relative_a = np.linalg.solve(before['palm'], a['camera'])
+            relative_b = np.linalg.solve(after['palm'], b['camera'])
+            rigid_camera = np.linalg.norm(relative_a[:3, 3] - relative_b[:3, 3]) <= 0.00015 and _s3s_rotation(relative_a[:3, :3], relative_b[:3, :3]) <= 0.003
+            row['camera_rigid_to_palm'] = bool(rigid_camera)
+            changing_contour = log_area > 0.35 or shape_iou < 0.65
+            # A stationary object changes apparent scale during camera lift.
+            # Test that calibrated hypothesis before calling scale change slip.
+            bounds = before['depth_bounds_m']
+            if bounds != after['depth_bounds_m']:
+                row['reason'] = 'depth_assumption_changed'
+                continue
+            depths = np.geomspace(bounds[0], bounds[1], 256)
+            carried = _s3s_hypothesis(a, b, before['palm'], after['palm'], depths, 'carried')
+            grounded = _s3s_hypothesis(a, b, before['palm'], after['palm'], depths, 'grounded')
+            row.update(carried=carried, grounded=grounded)
+            if not changing_contour and carried['possible'] is True and grounded['possible'] is False:
+                row['classification'] = 'carrying_evidence'
+            elif (rigid_camera and palm_delta[2] >= .008
+                  and grounded['possible'] is True and carried['possible'] is False
+                  and carried.get('best_sample_error_px',0.) > 3.):
+                row['classification'] = 'grounded_evidence'
+                row['reason'] = 'calibrated_stationary_world_excludes_rigid_carry'
+            elif changing_contour:
+                if rigid_camera:row['classification'] = 'relative_motion_risk'
+                row['reason'] = 'changing_contour_area_or_occlusion'
+            else:
+                row['reason'] = 'hypotheses_overlap_or_neither_fits'
+
+    lift_valid = step_delta > 0 and palm_delta[2] >= 0.002 and (np.linalg.norm(palm_delta[:2]) <= 0.0005) and (attitude <= 0.01)
+    aggregation = aggregate_support_views(rows, mode, lift_valid, STAGE3_SUPPORT_CAMERAS)
+    state = aggregation['state']
+    return dict(version=STAGE3_SUPPORT_VERSION, mode=mode, state=state, before_step=before['step'], step=after['step'], step_delta=step_delta, actual_palm_delta_m=palm_delta.tolist(), actual_palm_rotation_rad=attitude, lift_excitation_valid=bool(lift_valid), views=rows, support_aggregation=aggregation, depth_bounds_m=before['depth_bounds_m'], motor_contact_used=False, native_object_omega_observable=False, private_success_certified=False)
+
+def stage3_support_decision(lift_reports, hold_reports, *, attempt=1, max_attempts=3, remaining_steps=24000, remaining_wall_s=2400.0, motor_scores=None, reobservations=0, feedback=True, phase='final', recovery_reserve_steps=2400, next_attempt_reserve_steps=6000, retry_reserve_wall_s=600.0, use_active_lift_risk=True):
+    """Finite policy for proof continuation, observation, actual retry or stop.
+
+    Root enforces total budgets and original guards. Retry reserves are admission
+    estimates, not timing guarantees; root must check every command and replan.
+    Motor scores are recorded only: never sufficient to continue/stop/retry.
+    """
+    if phase not in ('proof', 'middle', 'final'):
+        raise ValueError('phase must be proof, middle or final')
+    if max_attempts not in (1, 2, 3) or not 1 <= attempt <= max_attempts:
+        raise ValueError('Physical attempt limit must be 1..3')
+    lift = [r for r in lift_reports if r.get('mode') == 'lift']
+    hold = [r for r in hold_reports if r.get('mode') == 'hold']
+    recent = hold[-10:]
+    chronological = all((a.get('step') == b.get('before_step') for a, b in zip(recent, recent[1:])))
+    held_steps = sum((max(0, int(r.get('step_delta', 0))) for r in recent))
+    consistent = len(recent) >= 10 and held_steps >= 240 and chronological and all((r['state'] == 'image_consistent' for r in recent))
+    motion_risk = len(hold) >= 3 and all((r['state'] == 'image_motion_risk' for r in hold[-3:])) and all((a.get('step') == b.get('before_step') for a, b in zip(hold[-3:], hold[-2:])))
+    last_carry = max((i for i, r in enumerate(lift) if r['state'] == 'carrying_evidence'), default=-1)
+    unresolved = lift[last_carry + 1:]
+    active_motion_risk = bool(use_active_lift_risk) and any((a['state'] in ('grounded_evidence', 'carrying_inconsistent') and b['state'] in ('grounded_evidence', 'carrying_inconsistent') and (b.get('before_step', -1) >= a.get('step', 0)) for a, b in zip(unresolved, unresolved[1:])))
+    carried = bool(lift and lift[-1]['state'] == 'carrying_evidence')
+    grounded = bool(lift and lift[-1]['state'] == 'grounded_evidence')
+    # The calibrated grounded classification excludes the carried hypothesis.
+    # Slip, silhouette motion and motor tracking deficits do not prove empty.
+    confirmed_empty = bool(feedback and grounded)
+    scores = None if motor_scores is None else [float(x) if np.isfinite(x) else None for x in motor_scores]
+    result = dict(action=None, reason=None, support_state='unknown', attempt=int(attempt), max_attempts=int(max_attempts), phase=phase, feedback=bool(feedback), motor_contact_hypothesis=scores, motor_contact_used=False, carrying_evidence=carried, grounded_evidence=grounded, persistent_image_motion_risk=motion_risk, repeated_lift_image_risk=active_motion_risk, hold_consistent=bool(consistent), use_active_lift_risk=bool(use_active_lift_risk), remaining_steps=int(remaining_steps), remaining_wall_s=float(remaining_wall_s), private_success_certified=False, native_object_omega_observable=False)
+    result.update(confirmed_empty=confirmed_empty,
+        confirmed_empty_source='current_calibrated_grounded_excludes_carried' if confirmed_empty else None,
+        confirmed_empty_step=int(lift[-1]['step']) if confirmed_empty else None,
+        release_authorized=confirmed_empty)
+
+    def finish(action, reason, support='unknown'):
+        result.update(action=action, reason=reason, support_state=support)
+        return result
+    if remaining_steps < 24 or remaining_wall_s <= 0:
+        return finish('stop_budget', 'episode_budget_exhausted')
+    if phase != 'final' and not confirmed_empty:
+        return finish('continue_lift', 'bounded_larger_proof_needed' if not carried else 'continue_original_lift')
+    if feedback and carried and consistent and (not motion_risk) and (not active_motion_risk):
+        return finish('stop_supported', 'carrying_and_stationary_image_evidence_uncertified', 'carrying_evidence')
+    if not confirmed_empty:
+        if phase == 'final' and reobservations < 1 and (remaining_steps >= 240) and (remaining_wall_s >= 30):
+            return finish('reobserve', 'one_bounded_stationary_observation_window')
+        return finish('stop_unknown', 'unresolved_RGB_do_not_destroy_possible_carried_grasp')
+    if attempt >= max_attempts:
+        return finish('stop_limit', 'physical_attempt_limit', 'failure_evidence')
+    reserve = int(recovery_reserve_steps + next_attempt_reserve_steps)
+    if remaining_steps < reserve or remaining_wall_s < retry_reserve_wall_s:
+        return finish('stop_budget', 'insufficient_recovery_and_next_attempt_reserve', 'failure_evidence')
+    return finish('retry', 'confirmed_empty_from_current_grounded_RGB', 'failure_evidence')
+
+def _S9_LIFT(s, height=0.03, hold=360):
+    ctx = s['ctx']
+    before = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+    target = _s5_height_target(s['robot'], _s5_closure_reference_q(s), s['last'], height)
+    n = 240 if height <= 0.0031 else 300
+    recent = []
+    previous = before
+    s['lift_veto'] = False
+    for q, count, label in smooth_segment(s['last'].copy(), target, n, 's5_proof' if height <= 0.0031 else 's5_lift'):
+        s5_step(s, q, count, label)
+        if abs(float(s['obs']['actual_q'][2]) - float(previous['actual_q'][2])) < 0.0022:
+            continue
+        snap = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+        response = stage3_support_pair(previous, snap, 'lift')
+        previous = snap
+        recent.append(response)
+        s5_note(ctx, 's5_lift_in_progress', response)
+        if len(recent) >= 2 and all((x['state'] == 'grounded_evidence' for x in recent[-2:])):
+            s['lift_veto'] = True
+            s5_note(ctx, 's5_lift_veto', dict(step=s['obs']['step'], reason='two_current_RGB_intervals_grounded', commanded_height_m=height))
+            break
+    after = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+    r = stage3_support_pair(before, after, 'lift')
+    s['lift_reports'].append(r)
+    s5_note(ctx, 's5_lift_response', dict(step=s['obs']['step'], height_m=height, report=r))
+    for _ in range(0 if s['lift_veto'] else hold // 24):
+        s5_step(s, s['last'], 24, 's5_hold')
+        snap = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+        r = stage3_support_pair(after, snap, 'hold')
+        s['hold_reports'].append(r)
+        after = snap
+    if hold and (not s['lift_veto']):
+        s5_note(ctx, 's5_hold_response', dict(step=s['obs']['step'], reports=s['hold_reports'][-hold // 24:]))
+    return r
 
 def grasp_seed(robot, prior, targets, inward, fraction=None, normal_weight=12.0):
     """Vertical-palm planar Procrustes seed using the same IK contact weights."""
@@ -608,6 +1020,12 @@ def surface_ik_seeds(robot, prior, targets, inward, normal_weight=12.0):
     return [row['q']for row in chosen],audit
 
 
+
+
+
+
+
+
 class PadSurfaceError(ValueError):
     """Static patch has no stated source surface; continue other regions."""
 
@@ -631,10 +1049,12 @@ def voxel_surface_representatives(points, spacing_m=.001, origin=None):
     return points[order[keep]].copy()
 
 
+
 def worst_normalized_lead(records):
     """No sum over fingers or mesh vertices, no dilution by an easy contact."""
     values=[r['normalized_lead']for r in records]
     return None if not values or any(v is None for v in values)else float(max(values))
+
 
 
 def convex_support_lead(surfaces, patch_points_local, patch, poses,
@@ -672,12 +1092,14 @@ def convex_support_lead(surfaces, patch_points_local, patch, poses,
     return result
 
 
+
 def seven_barycentric_source_samples(triangles):
     """Same seven on-triangle sites as existing S3Volume.support."""
     tri=np.asarray(triangles,float).reshape(-1,3,3)
     if not len(tri):return np.empty((0,3))
     return np.concatenate([tri[:,0]*a+tri[:,1]*b+tri[:,2]*(1-a-b)
         for a,b in ((0,0),(1,0),(0,1),(.5,.5),(.5,0),(0,.5),(1/3,1/3))])
+
 
 
 def prepare_own_terminal_surfaces(robot, spacing_m=.001):
@@ -777,6 +1199,7 @@ def prepare_own_terminal_surfaces(robot, spacing_m=.001):
     return result
 
 
+
 def prepared_engagement(prepared,poses,hull_equations,supported_radii=None):
     rows=[]
     for index,(surfaces,points,patch)in enumerate(prepared):
@@ -784,6 +1207,7 @@ def prepared_engagement(prepared,poses,hull_equations,supported_radii=None):
         rows.append(convex_support_lead(surfaces,points,patch,poses,hull_equations,radius))
         rows[-1]['source_sampling']=patch.get('source_sampling')
     return dict(per_contact=rows,worst_normalized_lead=worst_normalized_lead(rows),scope='soft geometry guide; fixed source samples/full current public RGB hull; not contact or force certificate')
+
 
 
 def apply_contact_geometry(robot, meta):
@@ -847,12 +1271,15 @@ def solve_surface_ik(robot, prior, targets, inward, info, normal_weight=12.0):
     except ImportError:from contact_regions import planar_contact_cells
     prior=np.asarray(prior,float);inward=np.asarray(inward,float)
     cloud=np.asarray(info['collision_points']);hull=ConvexHull(cloud)
+    support=ObservedContactSupport(info)
+    targets=np.asarray(targets,float)
+    height_uncertainty=float(info.get('position_uncertainty_m',.0015))
+    def height_error(p):
+        return np.maximum(abs(p[:,2]-targets[:,2])-height_uncertainty,0.)
     vertices=[];facets=[];inradii=[];supported_radii=[];weights=[];support_halfspaces=[]
     for target,normal,patch in zip(targets,-inward,robot.selected_patches):
-        from observed_surface import local_facet
-        local=local_facet(info,target,normal)
-        plane=hull.equations[np.argmax(hull.equations[:,:3]@normal)] if local is None else np.r_[local[1],-local[1]@local[0][0]]
-        on=cloud[abs(cloud@plane[:3]+plane[3])<2e-7] if local is None else local[0]
+        plane=hull.equations[np.argmax(hull.equations[:,:3]@normal)]
+        on=cloud[abs(cloud@plane[:3]+plane[3])<2e-7]
         on=np.unique(np.round(on,10),axis=0)
         if len(on)<3:raise ValueError('RGB facet has fewer than three surface vertices')
         center=on.mean(0);_,_,basis=np.linalg.svd(on-center,full_matrices=False)
@@ -924,7 +1351,7 @@ def solve_surface_ik(robot, prior, targets, inward, info, normal_weight=12.0):
             q,p,n,poses=kinematics(x);verts=robot.vertices(poses)
             rotation=Rotation.from_euler('ZYX',q[3:6]).as_matrix()@Rotation.from_euler('ZYX',seed[3:6]).as_matrix().T
             clearance=(robot.ik_checker.optimization_clearance(poses)*3000 if collision else
-                np.atleast_1d(min(float(verts[:,2].min()-robot.ik_checker.table_z-.001),0.)*5000))
+                table_clearance_residual(verts,robot.ik_checker.table_z))
             engagement=engagement_at(x,poses)
             delta=p-points(x)
             if normal_priority:
@@ -932,6 +1359,8 @@ def solve_surface_ik(robot, prior, targets, inward, info, normal_weight=12.0):
                 length=np.linalg.norm(delta,axis=1)
                 delta=delta*np.maximum(0.,1-.0006/np.maximum(length,1e-12))[:,None]
             return np.r_[delta.ravel()*(12000 if normal_priority else 1500)*np.sqrt(2/len(inward)),
+                height_error(p)*1500*np.sqrt(2/len(inward)),
+                support.offsets(p+inward*.0003).ravel()*3000*np.sqrt(2/len(inward)),
                 (n-inward).ravel()*normal_weight*np.sqrt(2/len(inward)),
                 np.maximum(-actual_support_margins(p),0.)/np.maximum(supported_radii,1e-12)*normal_weight*np.sqrt(2/len(inward)),clearance,
                 Rotation.from_matrix(rotation).as_rotvec()*.25,
@@ -941,7 +1370,7 @@ def solve_surface_ik(robot, prior, targets, inward, info, normal_weight=12.0):
         fit=least_squares(residual,x0,bounds=(lower,upper),x_scale=np.r_[[.01]*3,[.3]*(dof-3),np.ones(total_weights)],
             max_nfev=90,ftol=1e-7,xtol=1e-7,gtol=1e-7)
         q,p,n,poses=kinematics(fit.x);goals=points(fit.x)
-        errors=np.linalg.norm(p-goals,axis=1);angles=np.arccos(np.clip(np.sum(n*inward,axis=1),-1,1))
+        errors=np.maximum(np.linalg.norm(p-goals,axis=1),height_error(p));angles=np.arccos(np.clip(np.sum(n*inward,axis=1),-1,1))
         geometry_cost=float(fit.cost);geometry_nfev=int(fit.nfev);refined=False
         geometry_optimality=None if fit.get('optimality') is None else float(fit.optimality);geometry_status=int(fit.status)
         if hasattr(robot,'planning_note'):robot.planning_note('cross_ik_geometry',dict(fingers=list(robot.finger_names),regions=list(robot.contact_region_indices),seed=number,error_m=float(errors.max()),normal_error_rad=angles.tolist(),wall_s=time.perf_counter()-started))
@@ -951,7 +1380,7 @@ def solve_surface_ik(robot, prior, targets, inward, info, normal_weight=12.0):
                 x_scale=np.r_[[.01]*3,[.3]*(dof-3),np.ones(total_weights)],diff_step=1e-4,max_nfev=45,
                 ftol=1e-7,xtol=1e-7,gtol=1e-7)
             q,p,n,poses=kinematics(fit.x);goals=points(fit.x)
-            errors=np.linalg.norm(p-goals,axis=1);angles=np.arccos(np.clip(np.sum(n*inward,axis=1),-1,1));refined=True
+            errors=np.maximum(np.linalg.norm(p-goals,axis=1),height_error(p));angles=np.arccos(np.clip(np.sum(n*inward,axis=1),-1,1));refined=True
             clearance=robot.ik_checker.check(q)
         polish_kept=False
         # Feasibility is established first. Preserve that feasible solution if a
@@ -963,7 +1392,7 @@ def solve_surface_ik(robot, prior, targets, inward, info, normal_weight=12.0):
                 x_scale=np.r_[[.01]*3,[.3]*(dof-3),np.ones(total_weights)],max_nfev=18,
                 ftol=1e-6,xtol=1e-6,gtol=1e-6)
             aq,ap,an,aposes=kinematics(aligned.x)
-            ae=np.linalg.norm(ap-points(aligned.x),axis=1)
+            ae=np.maximum(np.linalg.norm(ap-points(aligned.x),axis=1),height_error(ap))
             aa=np.arccos(np.clip(np.sum(an*inward,axis=1),-1,1))
             am=actual_support_margins(ap)
             ac=robot.ik_checker.check(aq)
@@ -974,7 +1403,7 @@ def solve_surface_ik(robot, prior, targets, inward, info, normal_weight=12.0):
                 fit=aligned;q,p,n,poses=aq,ap,an,aposes;goals=points(fit.x)
                 errors,angles,clearance=ae,aa,ac;polish_kept=True
         table=float(robot.vertices(poses)[:,2].min()-robot.ik_checker.table_z)
-        contact=bool(errors.max()<.0008 and angles.max()<.5 and table>=.00065)
+        contact=bool(errors.max()<.0008 and angles.max()<.5 and table>=.00065 and support.report(p+inward*.0003)["passed"])
         feasible=bool(contact and clearance['passed'] and robot.grasp_posture(q,poses)['passed'] and np.all(q>=robot.lo) and np.all(q<=robot.hi))
         engagement=engagement_at(fit.x,poses)
         engagement.update(weight=normal_weight,squared_residual=float((normal_weight*engagement['worst_normalized_lead'])**2),
@@ -982,7 +1411,8 @@ def solve_surface_ik(robot, prior, targets, inward, info, normal_weight=12.0):
             body_sampling='seven barycentric source-triangle sites, original representatives of 1mm local voxels',
             normalization='one worst normalized lead across selected contacts; no sum over fingers or mesh points',
             scope='selected terminal and fixed descendants only; soft RGB geometry surrogate, not physical contact or gate')
-        meta=dict(hand_contact_points_local_m=hand_points(fit.x).tolist(),
+        meta=dict(rgb_contact_support=support.report(p+inward*.0003),height_hypothesis_error_m=height_error(p).tolist(),height_hypothesis_uncertainty_m=height_uncertainty,
+            hand_contact_points_local_m=hand_points(fit.x).tolist(),
             hand_contact_regions=list(robot.contact_region_indices),
             hand_contact_cells_local_m=[cell.tolist() for cell in hand_cells],
             hand_contact_domain_status=[domain['status'] for domain in hand_domains],
@@ -1028,6 +1458,11 @@ def solve_surface_ik(robot, prior, targets, inward, info, normal_weight=12.0):
     meta["final_bound_pad_engagement"]=prepared_engagement(prepare_own_terminal_surfaces(robot),robot.fk(best[1]),hull.equations,supported_radii)
     return best[1],meta
 
+def table_clearance_residual(vertices, table_z):
+    """Worst physical clearance; extra clear mesh samples cannot dilute it."""
+    return np.atleast_1d(min(float(np.asarray(vertices)[:,2].min()-table_z-.001),0.)*5000)
+
+
 def solve_target_ik(robot, prior, targets, inward, normal_weight=2.5, seed_index=0):
     """The same bounded geometry search for every declared hand DOF."""
     if getattr(robot,'ik_surface_info',None) is not None:
@@ -1058,10 +1493,11 @@ def solve_target_ik(robot, prior, targets, inward, normal_weight=2.5, seed_index
             p,n,_,poses=robot.tips(q);verts=robot.vertices(poses)
             rotation=Rotation.from_euler('ZYX',q[3:6]).as_matrix()@Rotation.from_euler('ZYX',seed[3:6]).as_matrix().T
             clearance=(robot.ik_checker.optimization_clearance(poses)*3000 if collision else
-                np.atleast_1d(min(float(verts[:,2].min()-robot.ik_checker.table_z-.001),0.)*5000))
+                table_clearance_residual(verts,robot.ik_checker.table_z))
             position=(p-targets).ravel()*1500 if preferred else intent.residual(p)
             weight=12. if preferred else normal_weight
             return np.r_[position*np.sqrt(2/len(targets)),
+                intent.support.offsets(p+inward*.0003).ravel()*3000*np.sqrt(2/len(targets)),
                 (n-inward).ravel()*weight*np.sqrt(2/len(targets)),clearance,
                 Rotation.from_matrix(rotation).as_rotvec()*.25,
                 (q[robot.all_finger_indices]-seed[robot.all_finger_indices])*.08*finger_scale]
@@ -1119,7 +1555,7 @@ def solve_target_ik(robot, prior, targets, inward, normal_weight=2.5, seed_index
                 source='bounded close IK with actual joint limits, fixed palm attitude, support-radius-limited translation and full source-mesh check; no error tolerance change')
             if accepted:q,p,n,poses,errors,angles,source_clearance=trial,tp,tn,tposes,te,ta,tc
         clearance=float(robot.vertices(poses)[:,2].min()-robot.ik_checker.table_z)
-        contact_feasible=bool(errors.max()<.0008 and angles.max()<.5 and clearance>=.00065)
+        contact_feasible=bool(errors.max()<.0008 and angles.max()<.5 and clearance>=.00065 and intent.support.report(p+inward*.0003)["passed"])
         feasible=bool(contact_feasible and source_clearance['passed'] and robot.grasp_posture(q,poses)['passed'] and np.all(q>=robot.lo) and np.all(q<=robot.hi))
         meta=dict(seed=number,normal_weight=(12. if phase=="preferred_center" else normal_weight),contact_objective_phase=phase,preferred_center=preferred_center,finite_region_refined=finite_refined,seed_search=seed_search,contact_correction=correction,
             cost=float(fit.cost),nfev=geometry_nfev+(int(fit.nfev) if collision_refined else 0),solver_success=bool(fit.success),solver_termination=str(fit.message),solver_status=int(fit.status),error_m=float(errors.max()),
@@ -1156,6 +1592,87 @@ def stage3_approach(robot, q, points, inward, initial=None):
         return acts
     return _s3_retime_approach(acts, initial)
 
+
+
+def _s3_note(ctx, key, value):
+    ctx.note(json.dumps({key: value}, allow_nan=False))
+
+class _Stage3Mover:
+
+    def __init__(self, ctx, state):
+        self.ctx, self.state = (ctx, state)
+        self.robot, self.checker = (state['robot'], state['checker'])
+        self.obs = ctx.observe()
+        self.last = np.asarray(state['last'], dtype=float).copy()
+        self.wrist = self.last[3:6].copy()
+        self.actual_wrist_reference = np.asarray(self.obs['actual_q'])[3:6].copy()
+        self.max_actual_attitude_delta = 0.0
+        self.history = [(int(self.obs['step']), np.asarray(self.obs['actual_q']).copy())]
+
+    def settle_evidence(self):
+        span = self.history[-1][0] - self.history[0][0]
+        samples = np.asarray([q for _, q in self.history])
+        ranges = np.ptp(samples, axis=0)
+        qvel = abs(np.asarray(self.obs['actual_qvel']))
+        settled = bool(span >= 48 and ranges[:3].max() <= 0.0005 and (ranges[3:].max() <= 0.01) and (qvel[:3].max() <= 0.005) and (qvel[3:].max() <= 0.04))
+        return {'settled': settled, 'window_steps': span, 'sample_stride_steps': 6, 'actual_q_range': ranges.tolist(), 'actual_qvel': qvel.tolist(), 'translation_range_limit_m': 0.0005, 'joint_range_limit_rad': 0.01}
+
+    def audit(self, phase, started_step, initial_actual):
+        _s3_note(self.ctx, 'stage3_recovery_phase', {'phase': phase, 'started_step': started_step, 'step': int(self.obs['step']), 'actual_base_before': np.asarray(initial_actual)[:6].tolist(), 'actual_base_after': np.asarray(self.obs['actual_q'])[:6].tolist(), 'command_base_after': self.last[:6].tolist(), 'command_wrist_attitude_delta_rad': _s3_attitude_delta(self.wrist, self.last[3:6]), 'sampled_max_actual_wrist_attitude_delta_rad': self.max_actual_attitude_delta, 'actual_attitude_limit_rad': STAGE3_RECOVERY_ATTITUDE_LIMIT_RAD, 'sample_stride_steps': 6, 'object_contact_clearance_certified': False})
+
+    def move(self, target, minimum, phase, object_check=False):
+        target = np.asarray(target, dtype=float)
+        high_observation = bool(getattr(self,'released_observation_floor',None) is not None and phase.startswith('observe_'))
+        # The independent path already times/checks each native 6-step node.
+        n = int(minimum) if high_observation else _s3_steps(target - self.last, minimum)
+        if self.obs['step'] + n > STAGE3_TOTAL_STEPS - STAGE3_RESERVE_ATTEMPT_STEPS:
+            _s3_note(self.ctx, 'stage3_recovery_reject', {'phase': phase, 'reason': 'step_reserve'})
+            return False
+        if not high_observation and not np.allclose(target[3:6], self.wrist, rtol=0, atol=1e-10):
+            _s3_note(self.ctx, 'stage3_recovery_reject', {'phase': phase, 'reason': 'wrist_target_change_before_release_ticket'})
+            return False
+        started_step = int(self.obs['step'])
+        initial_actual = np.asarray(self.obs['actual_q']).copy()
+        path = smooth_segment(self.last, target, n, phase)
+        for q, count, _ in path:
+            q = np.asarray(q)
+            outside_search = not high_observation or float(self.robot.vertices(self.robot.fk(q))[:,2].min()) >= self.released_observation_floor
+            if not outside_search or np.any(q < self.robot.lo) or np.any(q > self.robot.hi) or (not self.checker.check(q, object_check=object_check)['passed']):
+                _s3_note(self.ctx, 'stage3_recovery_reject', {'phase': phase, 'reason': 'original_geometry_or_limits'})
+                return False
+        for q, count, name in path:
+            self.obs = self.ctx.step(np.asarray(q), steps=count, phase=name)
+            self.last = np.asarray(q).copy()
+            actual = np.asarray(self.obs['actual_q'])
+            if high_observation and float(self.robot.vertices(self.robot.fk(actual))[:,2].min()) < self.released_observation_floor-.0005:
+                _s3_note(self.ctx,'stage3_recovery_reject',dict(phase=phase,reason='measured_mesh_left_high_observation_domain'))
+                self.sync()
+                return False
+            self.history.append((int(self.obs['step']), actual.copy()))
+            self.history = self.history[-9:]
+            self.max_actual_attitude_delta = max(self.max_actual_attitude_delta, _s3_attitude_delta(self.actual_wrist_reference, actual[3:6]))
+            if not high_observation and self.max_actual_attitude_delta > STAGE3_RECOVERY_ATTITUDE_LIMIT_RAD:
+                self.audit(phase, started_step, initial_actual)
+                _s3_note(self.ctx, 'stage3_recovery_reject', {'phase': phase, 'reason': 'measured_wrist_attitude_drift'})
+                self.sync()
+                return False
+            v = abs(np.asarray(self.obs['actual_qvel']))
+            if v[:3].max() > 0.15 or v[3:].max() > 1.5:
+                self.audit(phase, started_step, initial_actual)
+                _s3_note(self.ctx, 'stage3_recovery_reject', {'phase': phase, 'reason': 'observed_native_speed'})
+                self.sync()
+                return False
+        self.audit(phase, started_step, initial_actual)
+        self.sync()
+        return True
+
+    def sync(self):
+        self.state.update(obs=self.obs, last=self.last.copy())
+
+def _s3_tip_frame(robot, q):
+    q = np.asarray(q)
+    rotation = Rotation.from_euler('ZYX', q[3:6]).as_matrix()
+    return (robot.tips(q)[0] - q[:3]) @ rotation
 
 def vector(node, key, default='0 0 0'):
     return np.fromstring(node.get(key, default), sep=' ')
@@ -1260,6 +1777,7 @@ class RobotVisibility:
         return result
 
 
+
 class _R13_CHECKER:
     """Reuse full-mesh BVHs and derive only structural assembly exclusions."""
 
@@ -1334,6 +1852,152 @@ def _S6_BASE_CHECK(self, q, object_check=True):
     clearance = float(np.min(bounds[:, 0, 2]) - self.table_z)
     return {'table_clearance_m': clearance, 'table_clearance_link': self.names[int(np.argmin(bounds[:, 0, 2]))], 'thresholds': {'table_clearance_m': 0.00065, 'self_overlap_m': 0.0, 'object_overlap_m': 0.0}, 'self_collisions': self_hits, 'object_collisions': object_hits, 'passed': bool(clearance >= 0.00065 and (not self_hits) and (not object_hits))}
 
+def _s2v_settings(static):
+    if isinstance(static, dict):
+        return dict(static)
+    return dict(calibration=static.calibration, color=static.info['color'])
+
+def _s2v_groups(robot, calibration, settings, count):
+    parents = {}
+    prismatic = set()
+    for joint in getattr(robot, 'joints', []):
+        if isinstance(joint, tuple) and len(joint) >= 6:
+            parent, child, _, _, kind, index = joint[:6]
+            parents[child] = (parent, index)
+            if index is not None and kind == 'prismatic':
+                prismatic.add(int(index))
+    chains = {}
+    for name, row in calibration.items():
+        indices, seen = (set(), set())
+        link = row.get('camera_link')
+        while link in parents and link not in seen:
+            seen.add(link)
+            link, index = parents[link]
+            if index is not None:
+                indices.add(int(index))
+        chains[name] = indices
+    nonempty = [indices for indices in chains.values() if indices]
+    common = set.intersection(*nonempty) if nonempty else set()
+    wrist = sorted(settings.get('wrist_joint_indices', common))
+    groups = {}
+    for name, row in calibration.items():
+        finger = str(row.get('finger_module', name))
+        groups.setdefault(finger, set()).update(chains[name] - set(wrist))
+    if 'finger_joint_indices' in settings:
+        groups = {name: set(indices) for name, indices in settings['finger_joint_indices'].items()}
+    groups = {name: sorted((index for index in indices if 0 <= index < count)) for name, indices in groups.items()}
+    return (groups, wrist, sorted(prismatic))
+
+def _s2v_read_rgb(record):
+    image = np.asarray(record['rgb']) if 'rgb' in record else np.load(record['rgb_path'], allow_pickle=False)
+    if image.ndim != 3 or image.shape[2] != 3 or image.dtype != np.uint8:
+        raise ValueError('FingerEye requires native uint8 RGB, not depth/RGBA')
+    if record.get('width', image.shape[1]) != image.shape[1] or record.get('height', image.shape[0]) != image.shape[0]:
+        raise ValueError('RGB dimensions disagree with the native record')
+    return image
+
+def _s2v_calibration(row):
+    result = dict(row)
+    if result.get('projection_type', 'fisheyePolynomial') == 'fisheyePolynomial':
+        radius = np.linspace(0, np.hypot(row['fisheye_nominal_width'], row['fisheye_nominal_height']), 2048)
+        angle = np.polynomial.polynomial.polyval(radius, row['fisheye_polynomial'])
+        increasing = np.r_[True, np.diff(angle) > 0]
+        angle, radius = (angle[increasing], radius[increasing])
+        if len(angle) < 2 or not np.isfinite(angle).all() or np.any(np.diff(angle) <= 0):
+            raise ValueError('Noninvertible fisheye calibration')
+        result['_angles'], result['_radii'] = (angle, radius)
+    elif result['projection_type'] != 'pinhole':
+        raise ValueError('Unsupported calibrated camera projection')
+    return result
+
+def _s2v_motor(before,after,command):
+    return interval_feedback(before,after,command)
+
+def _s2v_response(before, after, bounds):
+    source, target, detected = _s2v_tracks(before, after)
+    result = dict(track_count=len(source), detected_tracks=detected, registered=False, signed_response_px=[None, None], response_interval_px=None, confidence=0.0, motion_evidence=False)
+    if len(source) < 4:
+        result['uncertainty'] = 'insufficient_tracked_texture; silhouette motion is not object motion'
+        return result
+    rays = _s2v_rays(source, before['calibration'], before['size'])
+    distances = np.geomspace(*bounds, 33)
+    world = rays[:, None, :] * distances[None, :, None]
+    world = world @ before['camera'][:3, :3].T + before['camera'][:3, 3]
+    local = (world - after['camera'][:3, 3]) @ after['camera'][:3, :3]
+    predicted, valid = _s2v_project(local, after['calibration'], after['size'])
+    if not np.all(valid):
+        result['uncertainty'] = 'unknown-depth static projections leave calibrated FOV'
+        return result
+    residual = target[:, None, :] - predicted
+    sampling_pad = np.max(np.abs(np.diff(predicted, axis=1)), axis=(0, 1))
+    lower = np.median(residual.min(axis=1), axis=0) - 1.25 - sampling_pad
+    upper = np.median(residual.max(axis=1), axis=0) + 1.25 + sampling_pad
+    signed = np.where(lower > 0, lower, np.where(upper < 0, upper, 0.0))
+    spread = np.median(np.linalg.norm(target - source - np.median(target - source, axis=0), axis=1))
+    reliability = min(1.0, len(source) / 12.0) * min(1.0, len(source) / max(detected, 1))
+    reliability *= float(np.exp(-spread / 3.0))
+    amplitude = float(np.linalg.norm(signed))
+    result.update(registered=True, signed_response_px=signed.tolist(), observed_flow_px=np.median(target - source, axis=0).tolist(), response_interval_px=[lower.tolist(), upper.tolist()], camera_translation_m=float(np.linalg.norm(after['camera'][:3, 3] - before['camera'][:3, 3])), track_dispersion_px=float(spread), confidence=float(reliability * min(1.0, amplitude / 2.0)) if amplitude else float(0.5 * reliability), motion_evidence=bool(amplitude > 1.0 and reliability >= 0.35), uncertainty='conditional on color association, LK correspondences, calibration and stated depth bounds')
+    return result
+
+def _s3s_calibration(row):
+    result = dict(row)
+    if row.get('projection_type', 'fisheyePolynomial') == 'fisheyePolynomial':
+        radius = np.linspace(0.0, np.hypot(row['fisheye_nominal_width'], row['fisheye_nominal_height']), 4096)
+        angle = np.polynomial.polynomial.polyval(radius, row['fisheye_polynomial'])
+        increasing = np.r_[True, np.diff(angle) > 0]
+        angle, radius = (angle[increasing], radius[increasing])
+        if len(angle) < 2 or not np.isfinite(angle).all() or np.any(np.diff(angle) <= 0):
+            raise ValueError('Invalid fisheye calibration')
+        result['_angles'], result['_radii'] = (angle, radius)
+    elif row['projection_type'] != 'pinhole':
+        raise ValueError('Unsupported calibrated camera projection')
+    return result
+
+def _s3s_rotation(a, b):
+    return float(np.arccos(np.clip((np.trace(a.T @ b) - 1.0) / 2.0, -1.0, 1.0)))
+
+def _s3s_texture_rotation(a, b):
+    """Track foreground texture only; return None when rotation is unobservable."""
+    points = cv2.goodFeaturesToTrack(a['gray'], maxCorners=60, qualityLevel=0.025, minDistance=4, mask=cv2.erode(a['mask'], np.ones((3, 3), np.uint8)) * 255)
+    if points is None or len(points) < 6:
+        return (None, 0)
+    opts = dict(winSize=(15, 15), maxLevel=2, criteria=(cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 20, 0.02))
+    forward, ok, _ = cv2.calcOpticalFlowPyrLK(a['gray'], b['gray'], points, None, **opts)
+    if forward is None:
+        return (None, 0)
+    backward, back_ok, _ = cv2.calcOpticalFlowPyrLK(b['gray'], a['gray'], forward, None, **opts)
+    if backward is None:
+        return (None, 0)
+    p, q = (points[:, 0], forward[:, 0])
+    keep = ok[:, 0].astype(bool) & back_ok[:, 0].astype(bool)
+    keep &= np.linalg.norm(backward[:, 0] - p, axis=1) < 0.75
+    xy = np.rint(np.nan_to_num(q)).astype(int)
+    inside = (xy[:, 0] >= 0) & (xy[:, 0] < b['size'][0]) & (xy[:, 1] >= 0) & (xy[:, 1] < b['size'][1])
+    ids = np.flatnonzero(inside)
+    inside[ids] &= b['mask'][xy[ids, 1], xy[ids, 0]].astype(bool)
+    keep &= inside & np.isfinite(q).all(1)
+    if keep.sum() < 6 or np.linalg.norm(np.ptp(p[keep], axis=0)) < 8:
+        return (None, int(keep.sum()))
+    affine, inlier = cv2.estimateAffinePartial2D(p[keep], q[keep], method=cv2.RANSAC, ransacReprojThreshold=1.0, maxIters=200)
+    if affine is None or inlier.sum() < 6 or inlier.mean() < 0.7:
+        return (None, int(keep.sum()))
+    return (float(np.arctan2(affine[1, 0], affine[0, 0])), int(inlier.sum()))
+
+def _s3s_hypothesis(a, b, before_palm, after_palm, depths, hypothesis):
+    ray = _s3s_ray(a['centroid_px'], a['calibration'], a['size'])
+    world = ray[None] * depths[:, None] @ a['camera'][:3, :3].T + a['camera'][:3, 3]
+    if hypothesis == 'carried':
+        relative = (world - before_palm[:3, 3]) @ before_palm[:3, :3]
+        world = relative @ after_palm[:3, :3].T + after_palm[:3, 3]
+    local = (world - b['camera'][:3, 3]) @ b['camera'][:3, :3]
+    uv, valid = _s3s_project(local, b['calibration'], b['size'])
+    predicted = uv[valid] - a['centroid_px']
+    if not len(predicted):
+        return dict(possible=None, interval_px=None)
+    observed = b['centroid_px'] - a['centroid_px']
+    lo, hi = (predicted.min(0) - 2.0, predicted.max(0) + 2.0)
+    return dict(possible=bool(np.all((observed >= lo) & (observed <= hi))), interval_px=[lo.tolist(), hi.tolist()], valid_depth_fraction=float(valid.mean()), best_sample_error_px=float(np.linalg.norm(predicted - observed, axis=1).min()))
 
 def coupled_opening_curve(robot, q, points, inward, opening, rise):
     """Reverse a checked opening: fingers open while the palm rises."""
@@ -1369,13 +2033,13 @@ def clear_unused_digits(robot,q,*,object_check=True):
 
 def _S3_APPROACH(robot, q, points, inward, initial=None):
     try:
-        from joint_path import plan_finger_rrt_connect, compress_collinear_path
+        from joint_path import plan_finger_rrt_connect
     except ImportError:
-        from joint_path import plan_finger_rrt_connect, compress_collinear_path
+        from joint_path import plan_finger_rrt_connect
     initial = np.asarray(_ACTIVE_DESCRIPTION['initial_q']) if initial is None else np.array(initial)
     recovery = bool((STAGE3_RELEASE_TICKET or {}).get('ready'))
     class MotionChecker:
-        reserve=False
+        reserve=True
         def check(self,q,object_check=True):
             geometry=robot.ik_checker
             return geometry.motion_check(q,object_check) if self.reserve else geometry.check(q,object_check)
@@ -1388,13 +2052,19 @@ def _S3_APPROACH(robot, q, points, inward, initial=None):
     variants=[(opening,0.) for opening in (.006,.003,.0015)]
     variants += [(opening,height*fraction) for fraction in (.5,1.) for opening in (.003,.006,.0015)]
     for opening,rise in variants:
-        checker.reserve=False
+        checker.reserve=True
         opened=close_ik(robot,q,points-inward*opening)
         curve=coupled_opening_curve(robot,q,points,inward,opening,rise) if rise else None
         if curve is not None:opened=curve[0]
         opened=clear_unused_digits(robot,opened)
         if curve is not None:
-            for node in curve:node[robot.unused_finger_indices]=opened[robot.unused_finger_indices]
+            # A spare digit cleared at the raised opening is not necessarily
+            # clear at the final table height. Rejoin the already verified
+            # closed posture instead of replacing its idle joints forever.
+            ids=robot.unused_finger_indices
+            for index,node in enumerate(curve):
+                fraction=index/(len(curve)-1)
+                node[ids]=opened[ids]+fraction*(np.asarray(q)[ids]-opened[ids])
         high=opened.copy();high[2]=.35
         near=opened.copy();near[2]+=.045
         report=dict(opening_m=opening,palm_rise_m=rise,rise_source='fraction of current RGB envelope height' if rise else 'fixed palm',opened_endpoint=checker.check(opened))
@@ -1408,15 +2078,28 @@ def _S3_APPROACH(robot, q, points, inward, initial=None):
                 fallback.append([close_ik(robot,q,points+inward*amount).tolist(),24,'close'])
             fallback.append([fallback[-1][0],240,'probe_hold'])
         if not report['opened_endpoint']['passed']:continue
+        # The descent and contact approach do not depend on the high-palm
+        # finger route. Reject an impossible suffix before spending the RRT
+        # budget on it. Use exact geometry here; preferred route clearance is
+        # still checked later, as is the complete retimed command sequence.
+        suffix=[]
+        for a,b,n,label in ((high,near,360,'translate'),(near,opened,360,'descend')):
+            suffix+=smooth_segment(a,b,n,label)
+        if curve is not None:
+            for current,target in zip(curve,curve[1:]):
+                suffix+=smooth_segment(current,target,_s3_steps(target-current,24,.04,.65),'route_close')
+        suffix=_s3_retime_approach(suffix,high)
+        report['approach_suffix']=_s12_path_gate(robot,robot.ik_checker,high,suffix)
+        if not report['approach_suffix']['passed']:continue
         finger_goal=raised.copy();finger_goal[robot.all_finger_indices]=opened[robot.all_finger_indices]
         route,stats=plan_finger_rrt_connect(robot,checker,raised,finger_goal,
-            seed=17001,max_extensions=1000,max_collision_checks=5000,edge_resolution=.006,object_check=True)
+            seed=17001,max_extensions=1000,max_collision_checks=5000,object_check=True)
         if route is None:
             sequential,orders=observation_digit_route(robot,checker,raised,finger_goal,max_orders=120)
             if sequential is not None:
                 route=[raised[robot.all_finger_indices]]+[node[robot.all_finger_indices]for node in sequential]
                 stats=dict(method='checked_sequential_digits',orders=orders,rrt=stats)
-        if checker.reserve and route is None and stats.get('reason') in ('extension_budget_exhausted','collision_check_budget_exhausted','invalid_start','invalid_goal'):
+        if route is None and stats.get('reason') in ('extension_budget_exhausted','collision_check_budget_exhausted','invalid_start','invalid_goal'):
             # A preferred reserve can reject the measured start or goal too.
             # Retry exact geometry on those endpoint refusals; full path and
             # measured tracking guards remain unchanged.
@@ -1427,14 +2110,12 @@ def _S3_APPROACH(robot, q, points, inward, initial=None):
             report['preferred_clearance_search']=stats
             checker.reserve=False
             route,stats=plan_finger_rrt_connect(robot,checker,raised,finger_goal,
-                seed=17001,max_extensions=1000,max_collision_checks=5000,edge_resolution=.006,object_check=True)
+                seed=17001,max_extensions=1000,max_collision_checks=5000,object_check=True)
             report['clearance_policy']='exact_full_hand_after_preferred_reserve_exhausted'
         else:
-            report['clearance_policy']='strict_full_mesh_route; optional distance reserve does not replace original guards'
+            report['clearance_policy']='preferred_0.8mm_full_hand_route'
         report['joint_path']=stats
         if route is None:continue
-        dense_count=len(route);route=compress_collinear_path(route)
-        report['command_waypoint_compression']=dict(verified_sites=dense_count,polyline_knots=len(route),same_geometric_path=True)
         acts=smooth_segment(initial,raised,120,'raise');cur=raised.copy()
         for finger_q in route[1:]:
             nxt=cur.copy();nxt[robot.all_finger_indices]=finger_q
@@ -1458,6 +2139,88 @@ def _S3_APPROACH(robot, q, points, inward, initial=None):
             return timed_acts
     return fallback
 
+class _geometry_Stage3LiveVolume(_S3_VOLUME):
+    """Current six-view visual hull; initial RGB supplies COLOR only.
+
+    A finite outer hull is not a measured contact surface. Missing/robot-hidden
+    pixels stay unknown; a second camera on one digit is not an opposing view.
+    Never fuse masks across a moving release, or clip by the initial silhouette.
+    """
+
+    def __init__(self, robot, calibration, info, resolution=0.001):
+        super().__init__(robot, calibration, info, resolution)
+        center = np.asarray(info['center'])[:2]
+        radius = 0.045
+        table = float(info['table_z'])
+        self.axes = [np.arange(v - radius, v + radius + resolution / 2, resolution) for v in center]
+        self.axes += [np.arange(table + 0.0005, table + 0.0851, resolution)]
+        self.lower = np.array([a[0] for a in self.axes])
+        self.shape = tuple((len(a) for a in self.axes))
+        self.grid = np.stack(np.meshgrid(*self.axes, indexing='ij'), -1).reshape(-1, 3)
+
+def _s9_frames(self, obs):
+    obs=s9_exposure(obs)
+    poses = self.robot.fk(np.asarray(obs['actual_q'], dtype=float))
+    cameras, frames = ({}, {})
+    self.slot_report = {}
+    for name in CAMERAS:
+        slot = obs.get('fingereye', {}).get(name)
+        self.slot_report[name] = {'present': slot is not None, 'usable': False}
+        if slot is None or name not in self.calibration:
+            self.slot_report[name]['reason'] = 'missing_slot_or_static_calibration'
+            continue
+        capture_step = slot.get('capture_step')
+        self.slot_report[name].update(capture_step=capture_step, frame_id=slot.get('frame_id'), camera_link=self.calibration[name]['camera_link'], frame_age_steps=None if capture_step is None else int(obs['step'] - capture_step), capture_timestamp_available=capture_step is not None, pose_at_capture_measured=False, camera_pose_world_4x4=poses[self.calibration[name]['camera_link']].tolist())
+        if capture_step is not None and (capture_step > obs['step'] or obs['step'] - capture_step > 24):
+            self.slot_report[name]['reason'] = 'stale_or_future_frame'
+            continue
+        rgb = np.load(slot['rgb_path'], allow_pickle=False)
+        if rgb.dtype != np.uint8 or rgb.ndim != 3 or rgb.shape[2] != 3:
+            continue
+        rgb = cv2.resize(rgb, self.size, interpolation=cv2.INTER_AREA)
+        hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+        d = abs(hsv[:, :, 0].astype(float) - self.hue)
+        mask = color_foreground(rgb, self.hue).astype('uint8')
+        count, labels, stats, _ = cv2.connectedComponentsWithStats(mask)
+        ids = [i for i in range(1, count) if stats[i, 4] >= 5]
+        if not ids:
+            continue
+        mask = np.isin(labels, ids)
+        camera = poses[self.calibration[name]['camera_link']]
+        cameras[name] = (camera, self.rays[name])
+        frames[name] = {'mask': mask, 'reliable': color_reliability(rgb), 'sdf': distance_transform_edt(~mask) - distance_transform_edt(mask), 'camera': camera}
+        self.slot_report[name].update(usable=True, pixels=int(mask.sum()))
+    depths = self.visibility.depth(poses, cameras) if cameras else {}
+    for name, frame in frames.items():
+        frame['robot_depth'] = depths[name].reshape(self.size[::-1])
+    return (poses, frames)
+
+
+
+
+def _s2v_tracks(before, after):
+    mask = cv2.erode(before['mask'], np.ones((3, 3), np.uint8)) * 255
+    points = cv2.goodFeaturesToTrack(before['gray'], maxCorners=36, qualityLevel=0.025, minDistance=4, mask=mask, blockSize=3)
+    if points is None:
+        return (np.empty((0, 2)), np.empty((0, 2)), 0)
+    options = dict(winSize=(15, 15), maxLevel=2, criteria=(cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 20, 0.02))
+    forward, status, error = cv2.calcOpticalFlowPyrLK(before['gray'], after['gray'], points, None, **options)
+    if forward is None:
+        return (np.empty((0, 2)), np.empty((0, 2)), len(points))
+    backward, status_back, _ = cv2.calcOpticalFlowPyrLK(after['gray'], before['gray'], forward, None, **options)
+    if backward is None:
+        return (np.empty((0, 2)), np.empty((0, 2)), len(points))
+    source, target = (points.reshape(-1, 2), forward.reshape(-1, 2))
+    finite = np.isfinite(target).all(axis=1)
+    nearest = np.rint(np.where(finite[:, None], target, 0)).astype(int)
+    inside = finite & (nearest[:, 0] >= 0) & (nearest[:, 0] < after['size'][0])
+    inside &= (nearest[:, 1] >= 0) & (nearest[:, 1] < after['size'][1])
+    foreground = np.zeros(len(source), dtype=bool)
+    foreground[inside] = after['mask'][nearest[inside, 1], nearest[inside, 0]] > 0
+    valid = (status.ravel() > 0) & (status_back.ravel() > 0) & foreground
+    valid &= np.linalg.norm(backward.reshape(-1, 2) - source, axis=1) < 0.8
+    valid &= error.ravel() < 20
+    return (source[valid], target[valid], len(points))
 
 def _s2v_rays(uv, row, size):
     if row.get('projection_type', 'fisheyePolynomial') == 'pinhole':
@@ -1470,6 +2233,52 @@ def _s2v_rays(uv, row, size):
     rays[:, 1] *= -1
     return rays
 
+def _s2v_project(local, row, size):
+    distance = np.linalg.norm(local, axis=-1)
+    if row.get('projection_type', 'fisheyePolynomial') == 'pinhole':
+        depth = -local[..., 2]
+        uv = np.stack((row['cx'] + row['fx'] * local[..., 0] / np.maximum(depth, 1e-12), row['cy'] - row['fy'] * local[..., 1] / np.maximum(depth, 1e-12)), axis=-1)
+        valid = depth > 1e-08
+    else:
+        radius = np.linalg.norm(local[..., :2], axis=-1)
+        angle = np.arctan2(radius, -local[..., 2])
+        rho = np.interp(angle, row['_angles'], row['_radii'])
+        uv = local[..., :2] / np.maximum(radius[..., None], 1e-12) * rho[..., None]
+        uv[..., 1] *= -1
+        uv += [row['fisheye_optical_centre_x'], row['fisheye_optical_centre_y']]
+        uv *= [size[0] / row['fisheye_nominal_width'], size[1] / row['fisheye_nominal_height']]
+        uv -= 0.5
+        valid = angle < np.deg2rad(row['fisheye_max_fov'] / 2)
+    valid &= (distance > 1e-08) & np.isfinite(uv).all(axis=-1)
+    return (uv, valid)
+
+def _s3s_ray(uv, row, size):
+    if row.get('projection_type', 'fisheyePolynomial') == 'pinhole':
+        ray = np.array([(uv[0] - row['cx']) / row['fx'], -(uv[1] - row['cy']) / row['fy'], -1.0])
+        return ray / np.linalg.norm(ray)
+    xy = (uv + 0.5) * [row['fisheye_nominal_width'] / size[0], row['fisheye_nominal_height'] / size[1]] - [row['fisheye_optical_centre_x'], row['fisheye_optical_centre_y']]
+    radius = np.linalg.norm(xy)
+    angle = np.polynomial.polynomial.polyval(radius, row['fisheye_polynomial'])
+    ray = np.r_[np.sin(angle) * xy / max(radius, 1e-12), -np.cos(angle)]
+    ray[1] *= -1
+    return ray
+
+def _s3s_project(local, row, size):
+    if row.get('projection_type', 'fisheyePolynomial') == 'pinhole':
+        depth = -local[:, 2]
+        uv = np.c_[row['cx'] + row['fx'] * local[:, 0] / np.maximum(depth, 1e-12), row['cy'] - row['fy'] * local[:, 1] / np.maximum(depth, 1e-12)]
+        valid = depth > 1e-08
+    else:
+        radius = np.linalg.norm(local[:, :2], axis=1)
+        angle = np.arctan2(radius, -local[:, 2])
+        rho = np.interp(angle, row['_angles'], row['_radii'])
+        uv = local[:, :2] / np.maximum(radius[:, None], 1e-12) * rho[:, None]
+        uv[:, 1] *= -1
+        uv += [row['fisheye_optical_centre_x'], row['fisheye_optical_centre_y']]
+        uv *= [size[0] / row['fisheye_nominal_width'], size[1] / row['fisheye_nominal_height']]
+        uv -= 0.5
+        valid = angle < np.deg2rad(row['fisheye_max_fov'] / 2)
+    return (uv, valid & np.isfinite(uv).all(axis=1))
 
 class SelfAwareGeometry(_R13_CHECKER):
     """Reuse full-mesh BVHs and derive only structural assembly exclusions."""
@@ -1477,21 +2286,10 @@ class SelfAwareGeometry(_R13_CHECKER):
     def __init__(self, robot, info):
         super().__init__(robot, info)
         self.envelope_source = 'legacy_box'
+        self.object_planes=np.c_[np.r_[np.eye(3),-np.eye(3)],np.r_[-self.object_bounds[1],self.object_bounds[0]]]
         if 'collision_points' not in info:
             return
         import fcl, trimesh
-        if 'contact_surface' in info:
-            from observed_surface import model, voxel_boundary
-            points=info.get('occupied_points')
-            if points is not None:
-                mesh=voxel_boundary(np.asarray(points),info['contact_surface']['pitch_m'],erosion=.00065)
-            else:
-                mesh=model(info).mesh
-            b=fcl.BVHModel();b.beginModel(len(mesh.vertices),len(mesh.faces))
-            b.addSubModel(np.asarray(mesh.vertices),np.asarray(mesh.faces,dtype=np.int32));b.endModel()
-            self.object=fcl.CollisionObject(b);self.object_bounds=mesh.bounds
-            self.envelope_source='local_public_RGB_occupied_surface'
-            return
         points = np.asarray(info['collision_points'])
         h = ConvexHull(points)
         planes = np.unique(np.round(h.equations, 12), axis=0)
@@ -1507,6 +2305,7 @@ class SelfAwareGeometry(_R13_CHECKER):
         b.endModel()
         self.object = fcl.CollisionObject(b)
         self.object_bounds = mesh.bounds
+        self.object_planes=ConvexHull(mesh.vertices).equations
         self.envelope_source = 'RGB_convex_envelope'
 
     def optimization_clearance(self, poses, object_check=True):
@@ -1545,6 +2344,38 @@ class SelfAwareGeometry(_R13_CHECKER):
             near=np.all(upper>=self.object_bounds[0],axis=1)&np.all(lower<=self.object_bounds[1],axis=1)
             for i in np.flatnonzero(near):object_loss[i]=overlap(obj(i),self.object,np.minimum(upper[i]-self.object_bounds[0],self.object_bounds[1]-lower[i]))
         return np.r_[np.minimum(lower[:,2]-self.table_z-.001,0),pair_loss,object_loss]
+
+    def object_separated(self,q,margin=.003):
+        """Exact public-envelope separation for precontact RGB fusion only.
+
+        A low idle digit can be far beside an object. Height alone cannot
+        decide whether the hand could have disturbed it. Every source hand
+        collider must remain outside the current RGB hull with a 3 mm buffer.
+        """
+        key=(np.asarray(q,float).tobytes(),float(margin))
+        cache=self.__dict__.setdefault('_precontact_separation',{})
+        if key in cache:return cache[key]
+        poses=self.robot.fk(np.asarray(q,float))
+        separated=True
+        for name in self.names:
+            pose=poses[name]
+            vertices=self.hulls[name]@pose[:3,:3].T+pose[:3,3]
+            gap=np.maximum(0.,np.maximum(self.object_bounds[0]-vertices.max(0),
+                                        vertices.min(0)-self.object_bounds[1]))
+            if np.linalg.norm(gap)>margin+1e-9:continue
+            # BVH surface distance alone can be positive for nested solids.
+            # Reject hand vertices inside the convex public envelope, and
+            # conservatively refuse an envelope enclosed by a hand-link AABB.
+            if (np.any(np.all(vertices@self.object_planes[:,:3].T+self.object_planes[:,3]<=1e-9,axis=1))
+                    or (np.all(vertices.min(0)<=self.object_bounds[0]+1e-9)
+                        and np.all(vertices.max(0)>=self.object_bounds[1]-1e-9))):
+                separated=False;break
+            obj=self.fcl.CollisionObject(self.models[name],self.fcl.Transform(pose[:3,:3],pose[:3,3]))
+            distance=self.fcl.distance(obj,self.object,self.fcl.DistanceRequest(),self.fcl.DistanceResult())
+            if not np.isfinite(distance) or distance<=margin+1e-9:
+                separated=False;break
+        cache[key]=separated
+        return separated
 
     def motion_check(self,q,object_check=True):
         key=(np.asarray(q,float).tobytes(),bool(object_check))
@@ -1600,6 +2431,18 @@ class SelfAwareGeometry(_R13_CHECKER):
         report['first_failed_guard'] = next((item for item in witnesses if not item['passed']), None)
         return report
 
+class Stage3LiveVolume(_geometry_Stage3LiveVolume):
+
+    def carve(self, obs, fuse=False):
+        info, report = stage3_live_geometry(self, obs, self.info)
+        if info is None:
+            self.points = None
+            self.boundary = None
+            self.tree = None
+        return report
+
+    def frames(self, obs):
+        return _s9_frames(self, s9_exposure(obs))
 
 def _s12_geometry_detail(checker, q, check=None, object_check=True):
     check = checker.check(q, object_check=object_check) if check is None else check
@@ -1615,6 +2458,9 @@ def _s12_endpoint_gate(robot, q, meta, checker, initial, refinement=False):
 
     def gate(name, passed, detail):
         checks.append(dict(gate=name, passed=bool(passed), **detail))
+    support=meta.get('rgb_contact_support',meta.get('contact_intent',{}).get('rgb_contact_support'))
+    if support is not None:
+        gate('observed_RGB_contact_support',support['passed'],dict(report=support))
     gate('public_contact_patch_bounds', meta.get('region_patch_valid', True), dict(source='RGB convex-envelope surface hypothesis', regions=meta.get('contact_regions'), measurements=meta.get('region_patch_measurements')))
     fingers = list(robot.finger_names)
     errors = np.asarray(meta.get('per_finger_error_m', [meta['error_m']] * len(fingers)))
@@ -1626,6 +2472,10 @@ def _s12_endpoint_gate(robot, q, meta, checker, initial, refinement=False):
     if hasattr(robot,'grasp_posture'):
         posture=robot.grasp_posture(q);meta['task_posture']=posture
         gate('vertical_grasp_task',posture['passed'],dict(posture=posture))
+    if getattr(robot,'anatomical_task',False):
+        from anatomical_grasp import inter_finger_report
+        enclosure=inter_finger_report(robot,q,meta['targets']);meta['inter_finger_enclosure']=enclosure
+        gate('inter_finger_enclosure',enclosure['passed'],dict(report=enclosure))
     endpoint = checker.check(q)
     meta['endpoint'] = _s12_geometry_detail(checker, q, endpoint)
     gate('endpoint_clearance_collision', endpoint['passed'], dict(geometry=meta['endpoint']))
@@ -1676,12 +2526,63 @@ def _s12_path_gate(robot, checker, initial, acts, *, object_check=True, rate_gat
     audit_complete = len(checks) == total_nodes
     return dict(passed=not failures and audit_complete, audit_complete=audit_complete, total_nodes=total_nodes, checked_nodes=len(checks), first_rejection=failures[0] if failures else None, failed_path_nodes=[failure['node'] for failure in failures], min_table_clearance_m=min((check['table_clearance_m'] for check in checks), default=float('inf')), commanded_peak_translation_m_s=peak_translation, commanded_peak_joint_rad_s=peak_joint, native_rate_hz=120, object_guard_scope='original close/probe exemption retained')
 
-def _s12_complete_candidate(robot, checker, initial, q, inward, meta, retime):
+def shorter_equivalent_wrist(robot, q, reference):
+    """Closest legal ZYX representation of the same physical palm pose.
+
+    No angle is wrapped during execution. These are alternative endpoints;
+    the original complete command-path gates must validate their actual route.
+    """
+    import itertools
+    q=np.asarray(q,float);reference=np.asarray(reference,float)
+    b=np.asarray(getattr(robot,'base_indices',[]),int)
+    if len(b)!=6:return None
+    b=b[3:];angles=q[b];prior=reference[b]
+    alternatives=[]
+    for raw in (angles,np.array([angles[0]+np.pi,np.pi-angles[1],angles[2]+np.pi])):
+        offsets=[]
+        for k,value in enumerate(raw):
+            nearest=int(np.round((prior[k]-value)/(2*np.pi)))
+            offsets.append([value+2*np.pi*j for j in range(nearest-1,nearest+2)
+                if robot.lo[b[k]]<=value+2*np.pi*j<=robot.hi[b[k]]])
+        for values in itertools.product(*offsets):
+            if np.allclose(values,angles,rtol=0.,atol=1e-10):continue
+            if not np.allclose(Rotation.from_euler('ZYX',values).as_matrix(),
+                Rotation.from_euler('ZYX',angles).as_matrix(),rtol=0.,atol=1e-10):continue
+            alt=q.copy();alt[b]=values;alternatives.append(alt)
+    score=lambda cur:(float(np.max(abs(cur[b]-prior))),float(np.linalg.norm(cur[b]-prior)))
+    best=min(alternatives,key=score)if alternatives else None
+    return best if best is not None and score(best)[0]<score(q)[0]-1e-8 else None
+
+
+def _s12_complete_candidate(robot, checker, initial, q, inward, meta, retime, *, command_prefix=None):
+    # A supplied local prefix belongs to its original endpoint coordinates.
+    alternate=None if command_prefix is not None else shorter_equivalent_wrist(robot,q,initial)
+    if alternate is not None and checker.check(alternate)['passed']:
+        import copy
+        trial=copy.deepcopy(meta)
+        trial['wrist_coordinate_choice']=dict(original_q=np.asarray(q).tolist(),
+            execution_q=alternate.tolist(),source='equivalent ZYX endpoint within original joint limits; full path rechecked')
+        trial['q']=alternate.tolist()
+        if 's16_numerics'in trial:
+            trial['s16_numerics']['coordinate_scope']='original optimizer coordinates before equivalent execution branch selection'
+        candidate=_s12_complete_candidate_pose(robot,checker,initial,alternate,inward,trial,retime)
+        if candidate is not None:
+            meta.clear();meta.update(trial);candidate['meta']=meta
+            return candidate
+    return _s12_complete_candidate_pose(robot,checker,initial,q,inward,meta,retime,command_prefix=command_prefix)
+
+
+def _s12_complete_candidate_pose(robot, checker, initial, q, inward, meta, retime, *, command_prefix=None):
     points = robot.tips(q)[0]
-    prefix = stage3_approach(robot, q, points, inward, initial)
+    prefix = (stage3_approach(robot, q, points, inward, initial)
+              if command_prefix is None else command_prefix)
     if retime:
         prefix = _s3_retime_approach(prefix, initial)
     prefix = [node for node in prefix if node[2] not in ('close', 'probe_hold')]
+    if not prefix:
+        meta.update(stage3_reject='empty_approach', first_rejection='empty_approach',
+                    feasibility_passed=False)
+        return None
     path = _s12_path_gate(robot, checker, initial, prefix)
     meta['approach_search']=getattr(robot,'approach_search',[])
     meta.update(path_passed=path['passed'], path_audit=path, failed_path_nodes=path['failed_path_nodes'], commanded_peak_translation_m_s=path['commanded_peak_translation_m_s'], commanded_peak_joint_rad_s=path['commanded_peak_joint_rad_s'], first_wrist_change_phase=next((phase for target, _, phase in prefix if _s3_attitude_delta(np.asarray(initial)[3:6], np.asarray(target)[3:6]) > 0.02), None))
@@ -1691,7 +2592,9 @@ def _s12_complete_candidate(robot, checker, initial, q, inward, meta, retime):
     # Preview the closure that is actually dispatched, rather than four old
     # synthetic branches. Later RGB/encoder decisions can stop or squeeze
     # asymmetrically; their exact interpolated command is checked before send.
-    tail, audit = _s5_servo_preview(robot, checker, prefix[-1][0], q, points, inward)
+    cap=float(getattr(robot,'closure_preview_cap',S5_FIRST_CAP))
+    meta['closure_cap_m']=cap
+    tail, audit = _s5_servo_preview(robot, checker, prefix[-1][0], q, points, inward, cap=cap)
     meta['lift_tail_audits'] = {'servo': audit}
     if not audit['passed']:
         meta.update(stage3_reject='servo_close_lift', first_rejection='servo_close_lift',
@@ -1776,8 +2679,9 @@ def axis_contact_candidates(robot, info, prior, checker, initial, axes, heights,
     for variant in variants:
         goals,inward=variant[3:5]
         planes=ordered_surface_planes(goals,inward)
-        if planes in seen:continue
-        seen.add(planes);unique.append(variant)
+        identity=(planes,tuple(np.round(np.asarray(goals)[:,2]/.0015).astype(int)))
+        if identity in seen:continue
+        seen.add(identity);unique.append(variant)
     variants=interleave_surface_families(unique)
     if preferred is not None:
         planes=ordered_surface_planes(preferred[3],preferred[4])
@@ -1878,8 +2782,183 @@ def _s3_retime_approach(acts, initial):
         i = j + 1
     return out
 
+def stage3_recover_release(ctx, state, local_probe=None):
+    """Finite physical set-down/open/retreat; no stale overhead geometry reuse.
 
-def solve_close_ik(robot, q, targets, normal_weight=1.0, held_fingers=()):
+    Unknown object clearance is retained as uncertainty. The conservative
+    fallback lowers to4mm above the previous grasp, then opens in1mm increments.
+    This cannot certify clearance of an occluded rotated object; host judges it.
+    """
+    global STAGE3_RELEASE_TICKET
+    STAGE3_RELEASE_TICKET = None
+    if not all((k in state for k in ('robot', 'checker', 'last', 'c', 'volume', 'info'))):
+        _s3_note(ctx, 'stage3_recovery_stop', {'reason': 'no_executable_attempt_state'})
+        return None
+    mover = _Stage3Mover(ctx, state)
+    info = state['newinfo'] if state.get('refined') else state['info']
+    c = state['c']
+    _s3_note(ctx, 'stage3_recovery_begin', {'version': STAGE3_RECOVERY_VERSION, 'attempt': STAGE3_ATTEMPT, 'step': int(mover.obs['step']), 'actual_base': np.asarray(mover.obs['actual_q'])[:6].tolist(), 'command_base': mover.last[:6].tolist(), 'reorientation_permitted': False, 'current_object_pose_known': False})
+    base_z = float(c['q'][2])
+    target_z = min(float(mover.last[2]), base_z + 0.004)
+    while mover.last[2] > target_z + 1e-08:
+        lowered = mover.last.copy()
+        lowered[2] = max(target_z, lowered[2] - 0.002)
+        if not mover.move(lowered, 48, 's3_lower'):
+            return None
+    _s3_note(ctx, 'stage3_setdown', {'step': int(mover.obs['step']), 'height_above_previous_grasp_m': float(mover.last[2] - base_z), 'actual_setdown_certified': False, 'wrist_attitude_target_delta': 0.0})
+    actual = np.asarray(mover.obs['actual_q'])
+    tips = mover.robot.tips(actual)[0]
+    before_open_world = tips.copy()
+    outward_world = -np.asarray(c['inward'])
+    before_open_local = _s3_tip_frame(mover.robot, actual)
+    base_rotation = Rotation.from_euler('ZYX', actual[3:6]).as_matrix()
+    outward_local = outward_world @ base_rotation
+    for opening in (0.001, 0.002, 0.003, 0.004, 0.005, 0.006):
+        targets = tips - np.asarray(c['inward']) * opening
+        opened = close_ik(mover.robot, mover.last, targets)
+        # close_ik already fixes palm attitude while solving palm xyz and
+        # fingers together. Keep that solution for the original path guard.
+        if not mover.move(opened, 48, 's3_open'):
+            return None
+        if local_probe is not None and opening >= 0.002 and local_probe(mover, state):
+            return state
+    opened_actual = np.asarray(mover.obs['actual_q'])
+    opening = ((mover.robot.tips(opened_actual)[0] - before_open_world) * outward_world).sum(1)
+    legacy_local_opening = ((_s3_tip_frame(mover.robot, opened_actual) - before_open_local) * outward_local).sum(1)
+    opening_passed = bool(np.all(opening >= 0.003))
+    _s3_note(ctx, 'stage3_release', {'step': int(mover.obs['step']), 'finger_opening_target_m': 0.006, 'actual_opening_projected_m': opening.tolist(), 'opening_frame': 'world_at_before_open', 'legacy_palm_relative_opening_projected_m': legacy_local_opening.tolist(), 'actual_palm_translation_m': (opened_actual[mover.robot.base_indices[:3]] - actual[mover.robot.base_indices[:3]]).tolist(), 'minimum_measured_opening_m': 0.003, 'nominal_opening_passed': opening_passed, 'wrist_attitude_target_delta': 0.0, 'actual_object_separation_certified': False})
+    if not opening_passed:
+        _s3_note(ctx, 'stage3_recovery_stop', {'reason': 'insufficient_measured_finger_opening'})
+        return None
+    opened_step = int(mover.obs['step'])
+    opened_base_z = float(opened_actual[2])
+    live = Stage3LiveVolume(mover.robot, state['volume'].calibration, info)
+    current, report = stage3_live_geometry(live, mover.obs, info)
+    last_report = report
+    accepted_step = int(mover.obs['step']) if current is not None else None
+    retreat_start = mover.last.copy()
+    for dz in (0.004, 0.008, 0.012, 0.02, 0.03, 0.045):
+        target = retreat_start.copy()
+        target[2] += dz
+        if not mover.move(target, 48, 's3_retreat'):
+            return None
+        if not mover.move(mover.last.copy(), 48, 's3_settle'):
+            return None
+        settle = mover.settle_evidence()
+        if not settle['settled']:
+            continue
+        candidate, newreport = stage3_live_geometry(live, mover.obs, info)
+        last_report = newreport
+        if candidate is not None:
+            current, report, accepted_step = (candidate, newreport, int(mover.obs['step']))
+        if candidate is not None and local_probe is not None and local_probe(mover, state):
+            return state
+        if candidate is not None and dz >= 0.008:
+            break
+    accepted = current is not None and accepted_step == int(mover.obs['step'])
+    if not accepted:
+        for dx, dy in ((-0.006, 0.0), (0.006, 0.0), (0.0, -0.006), (0.0, 0.006), (0.0, 0.0)):
+            target = retreat_start.copy()
+            target[:3] += [dx, dy, 0.012]
+            if not mover.move(target, 48, 's14_release_view'):
+                return None
+            if not mover.move(mover.last.copy(), 48, 's3_settle'):
+                return None
+            settle = mover.settle_evidence()
+            if not settle['settled']:
+                continue
+            candidate, newreport = stage3_live_geometry(live, mover.obs, info)
+            last_report = newreport
+            _s3_note(ctx, 'stage14_release_view', dict(step=int(mover.obs['step']), actual_q=mover.obs['actual_q'], offset_m=[dx, dy, 0.012], accepted=candidate is not None, report=newreport))
+            if candidate is not None:
+                current, report, accepted_step = (candidate, newreport, int(mover.obs['step']))
+                accepted = True
+                break
+    if not accepted and int(mover.obs['step']) < 16000:
+        # Released fingers can still hide the object from all but one stereo
+        # pair. Acquire an independent view instead of repeating hidden views.
+        measured=np.asarray(mover.obs['actual_q'])
+        low=float(mover.robot.vertices(mover.robot.fk(measured))[:,2].min())
+        safe_z=float(live.axes[2][-1]+live.resolution/2)+.001
+        raised=mover.last.copy();raised[mover.robot.base_indices[2]]+=max(0.,safe_z-low)
+        if mover.move(raised,_s3_steps(raised-mover.last,minimum=48),'s106_release_view_raise',True):
+            proposal=independent_observation(mover.robot,live.calibration,info,
+                np.asarray(mover.obs['actual_q']),mover.checker,live,cpu_s=40)
+            _s3_note(ctx,'s106_release_observation_plan',{k:v for k,v in proposal.items() if k!='path'})
+            if proposal['passed']:
+                mover.released_observation_floor=safe_z-.00035
+                moved=True
+                for q,n,phase in proposal['path']:
+                    if not mover.move(q,n,phase,True):moved=False;break
+                if moved:
+                    _s3_note(ctx,'s106_released_high_reorientation',dict(step=int(mover.obs['step']),minimum_high_mesh_z_m=mover.released_observation_floor,actual_opening_projected_m=opening.tolist(),object_search_volume_excluded=True))
+                    mover.wrist=mover.last[3:6].copy()
+                    mover.actual_wrist_reference=np.asarray(mover.obs['actual_q'])[3:6].copy()
+                    mover.max_actual_attitude_delta=0.
+                if moved and mover.move(mover.last.copy(),48,'s3_settle'):
+                    candidate,newreport=stage3_live_geometry(live,mover.obs,info)
+                    last_report=newreport
+                    if candidate is not None:
+                        current,report,accepted_step=candidate,newreport,int(mover.obs['step'])
+                        accepted=True
+    _s3_note(ctx, 'stage3_relocalize', {'step': int(mover.obs['step']), 'accepted': bool(accepted), 'report': report if accepted else last_report, 'source': 'current_live_fingereye', 'initial_silhouette_used': False})
+    if not accepted:
+        _s3_note(ctx, 'stage3_recovery_stop', {'reason': 'no_fresh_released_geometry'})
+        return None
+    settle = mover.settle_evidence()
+    measured_retreat = float(np.asarray(mover.obs['actual_q'])[2] - opened_base_z)
+    ready = bool(opening_passed and measured_retreat >= 0.006 and settle['settled'] and (mover.max_actual_attitude_delta <= STAGE3_RECOVERY_ATTITUDE_LIMIT_RAD))
+    ticket = {'ready': ready, 'source_attempt': STAGE3_ATTEMPT, 'opened_step': opened_step, 'retreat_completed_step': int(mover.obs['step']), 'fresh_map_step': accepted_step, 'actual_retreat_m': measured_retreat, 'minimum_actual_retreat_m': 0.006, 'actual_opening_projected_m': opening.tolist(), 'sampled_max_actual_wrist_attitude_delta_rad': mover.max_actual_attitude_delta, 'settle': settle, 'object_separation_certified': False, 'reorientation_phase': 'released_high_pregrasp_only'}
+    _s3_note(ctx, 'stage3_release_retreat_ticket', ticket)
+    if not ready:
+        _s3_note(ctx, 'stage3_recovery_stop', {'reason': 'open_retreat_settle_gate_failed'})
+        return None
+    STAGE3_RELEASE_TICKET = ticket
+    state.update(info=current, newinfo=current, refined=False, volume=live, checker=SelfAwareGeometry(mover.robot, current), recovered=True)
+    return state
+
+def stage3_recover(ctx, state, local_probe=None):
+    global STAGE3_RELEASE_TICKET
+    recovered = stage3_recover_release(ctx, state, local_probe)
+    if recovered is None:
+        return None
+    if recovered.get('local_retry_ready'):
+        return recovered
+    old_ticket = dict(STAGE3_RELEASE_TICKET)
+    mover = _Stage3Mover(ctx, recovered)
+    start = mover.last.copy()
+    for extra in (0.0, 0.004, 0.008, 0.012, 0.016):
+        if extra:
+            target = start.copy()
+            target[2] += extra
+            if not mover.move(target, 48, 's7_release_clearance_retreat'):
+                return None
+            if not mover.move(mover.last.copy(), 48, 's7_release_clearance_settle'):
+                return None
+            info, report = stage3_live_geometry(recovered['volume'], mover.obs, recovered['info'])
+            if info is None:
+                s5_note(ctx, 's7_release_clearance', dict(step=mover.obs['step'], extra_retreat_m=extra, ready=False, reason='fresh_map_refused', report=report))
+                continue
+            checker = SelfAwareGeometry(mover.robot, info)
+        else:
+            info, checker = (recovered['info'], recovered['checker'])
+        measured = checker.check(np.asarray(mover.obs['actual_q']))
+        commanded = checker.check(mover.last)
+        settle = mover.settle_evidence()
+        ready = measured['passed'] and commanded['passed'] and (extra == 0.0 or settle['settled'])
+        s5_note(ctx, 's7_release_clearance', dict(step=mover.obs['step'], extra_retreat_m=extra, ready=bool(ready), measured=measured, commanded=commanded, reason='fresh_envelope_and_hand_clear' if ready else 'fresh_envelope_overlaps_released_hand'))
+        if ready:
+            recovered.update(info=info, newinfo=info, checker=checker, obs=mover.obs, last=mover.last.copy())
+            old_ticket.update(ready=True, fresh_map_step=int(mover.obs['step']), retreat_completed_step=int(mover.obs['step']), actual_retreat_m=old_ticket['actual_retreat_m'] + float(mover.obs['actual_q'][2] - start[2]), extra_clearance_retreat_m=extra)
+            STAGE3_RELEASE_TICKET = old_ticket
+            return recovered
+        STAGE3_RELEASE_TICKET = dict(old_ticket, ready=False)
+        if measured['self_collisions'] or commanded['self_collisions']:
+            break
+    s5_note(ctx, 'stage3_recovery_stop', dict(reason='released_hand_not_clear_of_fresh_envelope'))
+    return None
+
+def _solve_close_ik_bounded(robot, q, targets, normal_weight=1.0, translation_limit=None, seed=None, rotation_limit=0.):
     """Track pad targets with declared palm pose and selected finger joints.
 
     Preserve original target/normal/movement/clearance residual weights, solver
@@ -1889,23 +2968,17 @@ def solve_close_ik(robot, q, targets, normal_weight=1.0, held_fingers=()):
     """
     reference = np.asarray(q, float).copy()
     desired = robot.tips(reference)[1]
-    selected = np.r_[robot.base_indices[:3], robot.active_finger_indices]
-    if held_fingers:
-        # Preserve the legal preload command on a resisted digit and the palm;
-        # solve only the remaining digits. An infeasible increment is refused
-        # by the same exact closure path check, never by moving the held side.
-        groups={p.finger:[robot.description.index[n] for n in p.joint_names]
-                for p in robot.description.pads}
-        frozen=set(robot.base_indices)
-        frozen.update(j for finger in held_fingers for j in groups[finger])
-        selected=np.asarray([j for j in selected if j not in frozen],dtype=int)
-        if not len(selected):return reference
-    scale=np.asarray([.01 if j in robot.base_indices[:3] else .3 for j in selected])
+    selected = np.r_[robot.base_indices[:6 if rotation_limit > 0 else 3], robot.active_finger_indices]
     lower, upper = robot.lo + 1e-7, robot.hi - 1e-7
-    radius = min(patch['support_radius_m'] for patch in robot.selected_patches)
+    radius = (min(patch['support_radius_m'] for patch in robot.selected_patches)
+              if translation_limit is None else float(translation_limit))
     xyz = robot.base_indices[:3]
     lower[xyz] = np.maximum(lower[xyz], reference[xyz] - radius)
     upper[xyz] = np.minimum(upper[xyz], reference[xyz] + radius)
+    if rotation_limit > 0:
+        angles=robot.base_indices[3:]
+        lower[angles]=np.maximum(lower[angles],reference[angles]-rotation_limit)
+        upper[angles]=np.minimum(upper[angles],reference[angles]+rotation_limit)
     lower, upper = lower[selected], upper[selected]
 
     def decode(x):
@@ -1924,7 +2997,7 @@ def solve_close_ik(robot, q, targets, normal_weight=1.0, held_fingers=()):
         return np.concatenate(terms)
 
     fit = least_squares(residual,
-        np.clip(reference[selected], lower + 1e-7, upper - 1e-7),
+        np.clip(reference[selected] if seed is None else np.asarray(seed)[selected], lower + 1e-7, upper - 1e-7),
         bounds=(lower, upper), max_nfev=45)
     base = decode(fit.x)
     checker = getattr(robot, 'ik_checker', None)
@@ -1932,22 +3005,77 @@ def solve_close_ik(robot, q, targets, normal_weight=1.0, held_fingers=()):
         return base
     fit = least_squares(lambda x: residual(x, True), fit.x,
         bounds=(lower, upper),
-        x_scale=scale,
+        x_scale=np.r_[np.full(3, .01), np.full(len(selected)-3, .3)],
         diff_step=1e-4, max_nfev=45)
     coupled = decode(fit.x)
     if checker.check(coupled, object_check=False)['passed']:
         return coupled
     recovery=_recover_geometry_least_squares(lambda x:residual(x,True),base[selected],
-        bounds=(lower,upper),x_scale=scale,
+        bounds=(lower,upper),x_scale=np.r_[np.full(3,.01),np.full(len(selected)-3,.3)],
         max_nfev=45)
     recovered=decode(recovery.x)
     if checker.check(recovered,object_check=False)['passed']:return recovered
     return base
 
-def close_ik(robot, q, targets, normal_weight=1.0, held_fingers=()):
-    key = (id(robot), id(getattr(robot, 'ik_checker', None)), tuple(robot.contact_links), robot.contact_points.tobytes(), robot.contact_normals.tobytes(), np.asarray(q, dtype=float).tobytes(), np.asarray(targets, dtype=float).tobytes(), float(normal_weight), tuple(sorted(held_fingers)))
+def closure_translation_limit(robot, reference, targets):
+    """Bound redundant wrist translation by this request's physical travel.
+
+    Pad footprint bounds spatial contact sampling, not the palm's redundant
+    kinematic compensation. Keep the original footprint bound when larger.
+    This is always measured from the original closure reference, not summed
+    across rounds; complete geometry and measured-state path checks remain.
+    """
+    radius=min(patch['support_radius_m'] for patch in robot.selected_patches)
+    displacement=np.linalg.norm(np.asarray(targets)-robot.tips(reference)[0],axis=1)
+    return max(float(radius),float(displacement.max(initial=0.)))
+
+
+def closure_rotation_limit(robot, reference, targets):
+    """Small compensating palm rotation, scaled by requested motion/span.
+
+    The contact diameter is an intrinsic length of the current task. Scaling
+    the entire hand and target request together leaves this angular bound
+    unchanged. Coincident contacts provide no angular scale and get no retry.
+    """
+    points=robot.tips(reference)[0]
+    span=float(np.linalg.norm(points[:,None]-points[None,:],axis=2).max(initial=0.))
+    if span<=1e-8:return 0.
+    travel=float(np.linalg.norm(np.asarray(targets)-points,axis=1).max(initial=0.))
+    return float(np.arctan2(travel,span))
+
+
+def solve_close_ik(robot, q, targets, normal_weight=1.0):
+    base=_solve_close_ik_bounded(robot,q,targets,normal_weight)
+    error=lambda candidate:float(np.linalg.norm(robot.tips(candidate)[0]-targets,axis=1).max())
+    if error(base)<=.0001:return base
+    limit=closure_translation_limit(robot,q,targets)
+    radius=min(patch['support_radius_m'] for patch in robot.selected_patches)
+    checker=getattr(robot,'ik_checker',None)
+    trial=base
+    if limit>radius+1e-10:
+        trial=_solve_close_ik_bounded(robot,q,targets,normal_weight,translation_limit=limit,seed=base)
+        if error(trial)<=.0001 and (checker is None or checker.check(trial,object_check=False)['passed']):
+            return trial
+    if len(getattr(robot,'base_indices',()))<6:return base
+    angle=closure_rotation_limit(robot,q,targets)
+    if angle<=1e-10:return base
+    reference_palm=robot.tips(q)[3][robot.palm_link][:3,:3]
+    for seed in (trial,q):
+        coupled=_solve_close_ik_bounded(robot,q,targets,normal_weight,
+            translation_limit=limit,seed=seed,rotation_limit=angle)
+        palm=robot.tips(coupled)[3][robot.palm_link][:3,:3]
+        turn=float(Rotation.from_matrix(palm@reference_palm.T).magnitude())
+        if error(coupled)>.0001 or turn>angle+1e-8:continue
+        if hasattr(robot,'grasp_posture') and not robot.grasp_posture(coupled)['passed']:continue
+        if checker is not None and not checker.check(coupled,object_check=False)['passed']:continue
+        return coupled
+    return base
+
+
+def close_ik(robot, q, targets, normal_weight=1.0):
+    key = (id(robot), id(getattr(robot, 'ik_checker', None)), tuple(robot.contact_links), robot.contact_points.tobytes(), robot.contact_normals.tobytes(), np.asarray(q, dtype=float).tobytes(), np.asarray(targets, dtype=float).tobytes(), float(normal_weight))
     if key not in _S6_IK_CACHE:
-        _S6_IK_CACHE[key] = solve_close_ik(robot, q, targets, normal_weight, held_fingers)
+        _S6_IK_CACHE[key] = solve_close_ik(robot, q, targets, normal_weight)
     return _S6_IK_CACHE[key].copy()
 
 class S9FrameInbox:
@@ -1995,6 +3123,19 @@ def initialize_state(ctx):
     if not checker.check(initial)['passed']:
         raise RuntimeError('declared initial hand pose fails original geometry guard')
     before = np.asarray(obs['actual_q'])
+    declared = ctx.robot_description.get('initial_q')
+    if declared is not None:
+        declared = np.asarray(declared, dtype=float)
+        if declared.shape != before.shape or np.max(np.abs(before-declared)) > 1e-4:
+            raise RuntimeError('measured reset differs from declared initial hand posture')
+        axis = robot.fk(before)[robot.palm_link][:3,:3] @ robot.palm_forward_axis
+        if ctx.robot_description.get('initialization',{}).get('version') == 'urdf_open_down_v1':
+            if axis[2] > -np.cos(np.deg2rad(1.)):
+                raise RuntimeError('measured initial hand is not facing down')
+        s5_note(ctx, 'cross_hand_reset_verified', dict(
+            measured_max_joint_error=float(np.max(np.abs(before-declared))),
+            measured_forward_world=axis.tolist(),
+            initialization=ctx.robot_description.get('initialization',{})))
     obs = ctx.step(initial, steps=24, phase='hand_initialization')
     s5_note(ctx, 'cross_hand_initialization', dict(commanded_q=initial.tolist(), before_q=before.tolist(), actual_q=obs['actual_q'], actual_qvel=obs['actual_qvel'], step=obs['step'], check=checker.check(np.asarray(obs['actual_q'])), grasp_attempt=False))
     volume = _S3_VOLUME(robot, ctx.robot_description['fingereye_calibration'], info)
@@ -2002,6 +3143,8 @@ def initialize_state(ctx):
     hue = initial_hue(rgb)
     return dict(hand=robot.description, ctx=ctx, obs=obs, robot=robot, info=info, volume=volume, checker=checker, last=np.asarray(obs['actual_q']).copy(), hue=hue, attempt=1, squeeze=np.full(len(robot.contact_points), 0.0005), lift_reports=[], hold_reports=[], started=time.monotonic())
 
+def s5_static(s):
+    return dict(s['ctx'].robot_description, volume=s['volume'], info=s['info'], hue=s['hue'], calibration=s['volume'].calibration, color=s['info']['color'], finger_joint_indices=s['robot'].description.finger_joint_indices)
 
 def measured_speed_limits(robot):
     """Palm task rates and digit actuator rates have different meanings."""
@@ -2026,6 +3169,7 @@ def dispatch_checked_step(s, q, n, phase, object_check=False):
         raise RuntimeError('finite episode budget')
     q = np.asarray(q)
     robot = s['robot']
+    _s5_track_static_fusion_clearance(s, q)
     def measured_guard():
         actual = np.asarray(s['obs']['actual_q'], dtype=float)
         speed = np.asarray(s['obs']['actual_qvel'], dtype=float)
@@ -2034,6 +3178,7 @@ def dispatch_checked_step(s, q, n, phase, object_check=False):
         if not finite:
             s5_note(s['ctx'], 's5_measured_stop', dict(reason='nonfinite_or_invalid_measured_state', phase=phase, step=s['obs']['step']))
             raise RuntimeError('measured joint instability: invalid state')
+        _s5_track_static_fusion_clearance(s, actual)
         limits=measured_speed_limits(robot)
         excessive_speed=bool(np.any(abs(speed)>limits))
         if excessive_speed:
@@ -2064,16 +3209,6 @@ def dispatch_checked_step(s, q, n, phase, object_check=False):
         s['obs'] = s['ctx'].step(q, steps=count, phase=phase)
         n -= count
         measured_guard()
-        # Retain MOVING exposure-paired raw RGB before closure, rather than
-        # just isolated stationary end views with large optical-flow jumps.
-        if (phase.startswith('observe_') or phase in ('s5_descend','s5_translate')) and not s.get('actual_grasps',0):
-            exposure=s['obs'].get('image_state') or {}
-            last_capture=s.get('raw_motion_capture_step',-24)
-            if exposure.get('step',-1)>=last_capture+12 and not s['obs'].get('rgb_temporarily_invalid'):
-                from rgb_surface import retain_frames
-                _,raw_frames=s['volume'].frames(s['obs'])
-                retain_frames(s['volume'],raw_frames,exposure['step'])
-                s['raw_motion_capture_step']=exposure['step']
         # A missing image must not hide the just-returned encoder state. Keep
         # the checked target fixed and acquire a fresh exposure before the
         # policy may use vision or send the next motion command.
@@ -2128,6 +3263,11 @@ def _s5_initial_close_motion(robot, checker, initial, q, points, inward):
     for amount in [.0005 / 2**i for i in range(8)] + [0.]:
         goal = points + inward * amount
         target = close_ik(robot, q, goal)
+        reach=closure_target_report(robot,target,points,inward,amount)
+        if not reach['passed']:
+            audit=dict(passed=False,first_rejection=dict(gate='closure_target_unreachable',**reach))
+            refusals.append(dict(squeeze_m=amount,audit=audit))
+            continue
         count = max(1, int(np.ceil(np.max(np.linalg.norm(goal - start_points, axis=1)) / resolution)))
         nodes, previous = [], initial.copy()
         for index in range(1, count + 1):
@@ -2136,13 +3276,15 @@ def _s5_initial_close_motion(robot, checker, initial, q, points, inward):
                 start_points + (goal - start_points) * (index / count))
             nodes.extend(_s5_motion_path(previous, node, 24, 's5_close'))
             previous = node
-        audit = _s12_path_gate(robot, checker, initial, nodes, object_check=False)
+        idle_links = _s5_unused_links(robot)
+        audit = _s5_close_path_audit(robot, checker, initial, initial, nodes,
+                                     idle_links=idle_links)
         # The first approach-to-contact ramp needs the same whole-hand freedom
         # as later increments. An idle finger cannot forbid a feasible pinch
         # solely because the old preview held all unused joints fixed.
         if (not audit['passed'] and len(robot.unused_finger_indices)
-                and audit['first_rejection']['gate']=='clearance_collision'):
-            repaired=[];current=initial.copy();protected=set();repairs=[]
+                and audit['first_rejection']['gate'] in ('clearance_collision', 'unused_RGB_object_collision')):
+            repaired=[];current=initial.copy();protected=set(idle_links);repairs=[]
             deadline=min(540.,time.process_time()+12.)
             for index in range(1,count+1):
                 reference=_s5_close_reference(robot,q,current)
@@ -2222,6 +3364,31 @@ def _s5_close_path_audit(robot, checker, actual, last_command, nodes,
                 max_selected_pad_delta_m=max_point, max_selected_normal_delta=max_normal)
 
 
+def _s5_close_connection(robot, checker, actual, last_command, node,
+                         *, idle_links=()):
+    """Retain a closure endpoint while allowing measured tracking to catch up.
+
+    A route timed from commanded q can outrun the actual articulation. Retry
+    only a velocity refusal, in the existing 6-step control periods and 24-step
+    dispatch bound. Each retry must pass every original measured/path guard.
+    """
+    target, steps, phase = node
+    original = None
+    for count in range(int(steps), 25, 6):
+        audit = _s5_close_path_audit(robot, checker, actual, last_command,
+            [(target, count, phase)], idle_links=idle_links)
+        if original is None:
+            original = audit
+        if audit['passed']:
+            return (target, count, phase), dict(audit,
+                retimed=count != steps, original_steps=steps,
+                original_rejection=original.get('first_rejection'))
+        if audit.get('first_rejection', {}).get('gate') not in (
+                'commanded_velocity', 'dispatch_velocity'):
+            break
+    return node, audit
+
+
 def _s5_incremental_close_plan(robot, checker, start, last_command, target,
                                n=60, phase='s5_preload_adjust', cpu_deadline=None,
                                protected_idle_links=()):
@@ -2234,12 +3401,14 @@ def _s5_incremental_close_plan(robot, checker, start, last_command, target,
     started = time.process_time()
     deadline = min(540., cpu_deadline if cpu_deadline is not None else 540.)
     nominal = _s5_motion_path(last_command, target, n, phase)
-    original = (_s5_close_path_audit(robot, checker, start, last_command, nominal,
-                                    idle_links=protected_idle_links)
-                if protected_idle_links else
-                _s12_path_gate(robot, checker, last_command, nominal, object_check=False))
-    original.update(unused_repair=False, search_cpu_s=0.)
-    if protected_idle_links:original['idle_links']=sorted(protected_idle_links)
+    # Contacting digits may enter the uncertain RGB envelope during closure;
+    # idle digits never gain that exemption, including the first nominal path.
+    # Waiting until a repair has succeeded made the idle collision guard
+    # unreachable when the only violation was an idle finger hitting the object.
+    idle_links = _s5_unused_links(robot) | set(protected_idle_links)
+    original = _s5_close_path_audit(robot, checker, start, last_command, nominal,
+                                    idle_links=idle_links)
+    original.update(unused_repair=False, search_cpu_s=0., idle_links=sorted(idle_links))
     unused = np.asarray(robot.unused_finger_indices, int)
     if original['passed'] or not len(unused) or not nominal:
         return nominal, original
@@ -2247,7 +3416,6 @@ def _s5_incremental_close_plan(robot, checker, start, last_command, target,
         return nominal, original
     if time.process_time() >= deadline:
         return nominal, dict(original, repair_status='cpu_reserve')
-    idle_links = _s5_unused_links(robot)
     elapsed = np.cumsum([steps for _, steps, _ in nominal], dtype=float)
     t = elapsed / elapsed[-1]
     beta = 10*t**3 - 15*t**4 + 6*t**5
@@ -2318,7 +3486,15 @@ def _s5_close_reference(robot, nominal, current):
     return reference
 
 
-def _s5_servo_preview(robot, checker, initial, q, points, inward):
+def closure_probe_increment(support_radii, number):
+    """One physical increment schedule for preview and online closure."""
+    radii = np.asarray(support_radii, float)
+    if not np.isfinite(radii).all() or np.any(radii <= 0):
+        raise ValueError('Contact patches need finite positive support radii')
+    return np.minimum(.00025 if number == 0 else .00035, radii / 3.)
+
+
+def _s5_servo_preview(robot, checker, initial, q, points, inward, *, cap=S5_FIRST_CAP):
     """Preview the common servo ramp; stop before a forbidden squeeze.
 
     The cap and increments are inherited development assumptions. Geometry can
@@ -2326,23 +3502,32 @@ def _s5_servo_preview(robot, checker, initial, q, points, inward):
     may choose a different per-finger vector, checked separately before dispatch.
     """
     current=np.asarray(initial).copy();stop=None
+    radii=[patch['support_radius_m'] for patch in robot.selected_patches]
     tail,amount,first=_s5_initial_close_motion(robot,checker,current,q,points,inward)
     if not first['passed']:return [],first
-    checks=[first];current=np.asarray(tail[-1][0]);protected_idle_links=set()
-    for number in range(15):
-        if amount >= S5_CAP:break
-        previous_amount=amount
-        amount=min(S5_CAP,amount+(.00025 if number == 0 else .00035))
+    achieved_per_contact=closure_target_report(robot,tail[-1][0],points,inward,amount)['commanded_squeeze_m']
+    achieved=float(min(achieved_per_contact))
+    checks=[first];current=np.asarray(tail[-1][0]);protected_idle_links=set(first.get('idle_links', _s5_unused_links(robot)))
+    amount=np.full(len(points),amount)
+    for number in range(closure_round_budget(cap,float(amount.min()),radii,24000)):
+        if np.all(amount >= cap):break
+        proposed=np.minimum(cap,amount+closure_probe_increment(radii,number))
         reference=_s5_close_reference(robot,q,current)
-        target=close_ik(robot,reference,points+inward*amount)
+        target,amount,reach=solve_bounded_probe(robot,reference,points,inward,
+            amount,proposed,close_ik)
+        if not reach['passed']:
+            stop=dict(squeeze_m=amount.tolist(),audit=dict(passed=False,first_rejection=dict(gate='closure_target_unreachable',**reach)))
+            break
         deadline=min(540.,getattr(robot,'surface_search_start_cpu',time.process_time())+
             getattr(robot,'candidate_cpu_budget_s',25.))
         nodes,audit=_s5_incremental_close_plan(robot,checker,current,current,target,
             n=24,cpu_deadline=deadline,protected_idle_links=protected_idle_links)
         if not audit['passed']:
-            stop=dict(squeeze_m=amount,audit=audit)
+            stop=dict(squeeze_m=amount.tolist(),audit=audit)
             break
         checks.append(audit);tail+=nodes;current=np.asarray(nodes[-1][0])
+        achieved_per_contact=closure_target_report(robot,current,points,inward,amount)['commanded_squeeze_m']
+        achieved=float(min(achieved_per_contact))
         protected_idle_links.update(audit.get('idle_links',()))
     lift=_s5_height_target(robot, current, current, .03)
     nodes=_s5_motion_path(current,lift,300,'s5_lift')
@@ -2351,50 +3536,49 @@ def _s5_servo_preview(robot, checker, initial, q, points, inward):
     return tail,dict(passed=all(c['passed'] for c in checks),
         min_table_clearance_m=min(c['min_table_clearance_m'] for c in checks),
         first_rejection=next((c['first_rejection'] for c in checks if not c['passed']),None),
-        achievable_squeeze_m=float(amount if stop is None else previous_amount),
+        achievable_squeeze_m=max(0.,achieved), closure_cap_m=float(cap),
+        achievable_squeeze_per_contact_m=np.maximum(0.,achieved_per_contact).tolist(),
         squeeze_stop=stop,checked_nodes=sum(c['checked_nodes'] for c in checks),
         initial_close=first,
         source='same _s5_motion_path and close_ik as actual servo',
-        uncertainty='nominal equal squeeze; every live asymmetric proposal checked before send')
+        nominal_increment_source='same per-pad physical schedule as online closure',
+        uncertainty='feedback may hold individual digits; every live proposal checked before send')
 
 
-S12_RESERVE_STRESS_FRACTION = .70
-
-def _s12_post_contact_reserve(robot, candidate):
-    """URDF-only directional command reserve at a declared closure stress.
-
-    This ranks existing joint palm/contact solutions. It neither measures
-    contact nor changes the per-digit nominal target cap or live guard.
-    """
-    import digit_motion as feedback
-    checker=robot.ik_checker
-    inward=np.asarray(candidate['inward']);q=np.asarray(candidate['q'])
-    offset=S5_CAP*S12_RESERVE_STRESS_FRACTION
-    stress=close_ik(robot,q,robot.tips(q)[0]+inward*offset)
-    base=checker.check(stress,object_check=False)
-    rows=[]
-    for digit in range(len(inward)):
-        state=dict(robot=robot,checker=checker,c=candidate,last=stress.copy(),
-                   squeeze=np.full(len(inward),offset))
-        points=robot.tips(stress)[0];accepted=0.;reason=None
-        if base['passed']:
-            for _ in range(16):
-                target,report=feedback.correction(globals(),state,digit)
-                if target is None:reason=report;break
-                accepted+=report['desired_advance_m']
-                state['squeeze'][digit]+=report['desired_advance_m'];state['last']=target
-        advance=float((robot.tips(state['last'])[0][digit]-points[digit])@inward[digit])
-        rows.append(dict(digit=digit,legal_requested_feed_m=accepted,
-                         legal_FK_feed_m=advance,first_refusal=reason))
-    return dict(stress_offset_m=offset,stress_fraction=S12_RESERVE_STRESS_FRACTION,
-                base_geometry_passed=base['passed'],digits=rows,
-                minimum_legal_FK_feed_m=min(r['legal_FK_feed_m']for r in rows),
-                inputs='candidate palm/contact q, measured start used by existing IK, URDF collision meshes, online sidewall directions; no object truth',
-                scope='planning preference at 70 percent nominal-offset cap; no contact or force certificate')
+def s5_move(s, target, n, phase, object_check=False):
+    target = np.asarray(target)
+    if phase in ('s5_close_observe', 's5_preload_hold'):
+        total = 0
+        stable_count = 0
+        maximum = 120 if phase == 's5_close_observe' else 60
+        while total < maximum:
+            count = 6 if phase == 's5_preload_hold' or S9_EARLY_SETTLE else 24
+            s5_move_segment(s, target, count, phase, object_check)
+            total += count
+            settled, velocity = stable_joint_response(s['obs']['actual_qvel'], s['hand'])
+            stable_count = stable_count + 1 if settled else 0
+            if total >= 24 and settled and (phase == 's5_close_observe' or stable_count >= 2):
+                break
+        return
+    robot = s['robot']
+    path = _s5_motion_path(s['last'], target, n, phase)
+    if phase == 's5_close' and True:
+        start_check = time.perf_counter()
+        previous = s['last'].copy()
+        for index, (node, count, label) in enumerate(path):
+            node = np.asarray(node)
+            rate = abs(node - previous) / (count / 120)
+            check = s['checker'].check(node, object_check=object_check)
+            if not check['passed'] or np.any(node < robot.lo) or np.any(node > robot.hi) or (rate[:3].max() > 0.14) or (rate[3:].max() > 1.4):
+                s5_note(s['ctx'], 's11_close_refused', dict(node=index, check=check))
+                raise RuntimeError('closure preflight original guard')
+            previous = node
+        s5_note(s['ctx'], 's11_close_preflight', dict(nodes=len(path), compute_s=time.perf_counter() - start_check))
+    for q, count, label in path:
+        s5_step(s, q, count, label, object_check)
 
 def s11_contact_quality(robot, candidate, initial):
     meta = candidate['meta']
-    meta['post_contact_correction_reserve']=_s12_post_contact_reserve(robot,candidate)
     errors = np.asarray(meta.get('per_finger_error_m', [meta['error_m']] * len(candidate['points'])))
     normals = np.asarray(meta['normal_error_rad'])
     points = candidate['points']
@@ -2423,6 +3607,13 @@ def s12_task_quality(robot, candidate, info):
     limits = {joint.get('name'): float(joint.find('limit').get('effort', 'inf')) for joint in ET.parse(robot.urdf_path).getroot().findall('joint') if joint.find('limit') is not None}
     effort = np.array([limits.get(robot.names[i], np.inf) for i in indices])
     actual_points,actual_normals,_,_=robot.tips(q)
+    entry=ObservedContactSupport(info).ray_entries(actual_points,candidate['inward'])
+    preview=candidate['meta'].get('lift_tail_audits',{}).get('servo',{})
+    available=preview.get('achievable_squeeze_per_contact_m',preview.get('achievable_squeeze_m'))
+    regions=candidate['meta'].get('contact_regions',[])
+    if entry is not None and available is not None and len(regions)==count:
+        candidate['meta']['closure_coverage']=probe_coverage(available,entry,
+            [region['position_uncertainty_m'] for region in regions])
     intent=ContactIntent(robot,candidate['meta']['targets'],candidate['inward'],info)
     points=intent.goals(actual_points)
     parameters = dict(S11_CONFIG['task_wrench'])
@@ -2437,7 +3628,7 @@ def s12_task_quality(robot, candidate, info):
         ik_error_m=np.linalg.norm(actual_points-points,axis=1).tolist())
     if 'contact_supported_radius_m' in candidate['meta']:
         parameters['pad_radius_m']=np.minimum(parameters['pad_radius_m'],candidate['meta']['contact_supported_radius_m']).tolist()
-    common = dict(reference=np.asarray(info.get('center_of_mass_world_m', info['center'])), torque_map=jacobian.T, effort_limits=effort, **parameters)
+    common = dict(reference=np.asarray(info['center']), torque_map=jacobian.T, effort_limits=effort, **parameters)
     nominal = task_wrench_margin(points, np.asarray(intent.normals), **common)
     robust = task_wrench_margin(points, np.asarray(intent.normals), covariances=np.tile(np.eye(3) * sigma ** 2, (count, 1, 1)), **common)
     return dict(nominal=nominal, robust=robust, contact_models=models, position_sigma_m=sigma, classification='conditional_load_model_not_physical_certificate', measured_force_available=False)
@@ -2453,7 +3644,10 @@ def s12_select_contacts(s, candidate):
     s5_note(s['ctx'], 's12_candidate_command_binding', dict(attempt=s['attempt'], step=s['obs']['step'], frame_id=s9_frame(s['obs']), contact_count=count, candidate_id=candidate['meta'].get('candidate_id'), actual_q=s['obs']['actual_q'], planned_q=candidate['q'].tolist(), task_quality=candidate['meta'].get('task_quality'), selected_patches=s['robot'].selected_patches, approach_first_command=np.asarray(candidate['prefix'][0][0]).tolist() if candidate['prefix'] else None))
 
 def s12_order_candidates(candidates, tolerance=.1):
-    return sort_task_candidates(candidates,tolerance)
+    ordered=sort_task_candidates(candidates,tolerance)
+    if globals().get('_ACTIVE_DESCRIPTION',{}).get('task_frame',{}).get('version')=='flexion_side_v1':
+        ordered.sort(key=lambda candidate:len(candidate['points'])!=3)
+    return ordered
 
 
 def prioritize_replan_surface_schedule(schedule, group, previous):
@@ -2489,7 +3683,7 @@ def expanded_contact_candidates(s, robot, info, prior, checker, initial, axes, h
     robot.rank_progress=lambda:planning_progress(robot,'contact_region_ranking')
     mode=s['ctx'].robot_description.get('contact_mode',S11_CONFIG['fingers'])
     counts={'two':(2,),'three':(3,),'auto':(2,3)}[mode]
-    groups_by_count={n:[g for g in itertools.combinations(robot.catalog,n) if task_contact_group(g)] for n in counts}
+    groups_by_count={n:list(itertools.combinations(robot.catalog,n)) for n in counts}
     groups=[]
     for i in range(max(map(len,groups_by_count.values()),default=0)):
         for n in counts:
@@ -2522,7 +3716,11 @@ def expanded_contact_candidates(s, robot, info, prior, checker, initial, axes, h
             all_regions=itertools.product(*domains)
             regions=list(all_regions)
             regions.sort(key=lambda ids:-sum(float(robot.patch_options[i][k]['point']@robot.contact_distals[i]) for i,k in enumerate(ids)))
-            robot.region_rank_deadline=min(520.,planning_deadline,time.process_time()+(90. if preferred_static else min(8.,group_budget[len(group)]/2)))
+            # Ranking and IK share this group's allocation. The old static
+            # ranking allowance (90s) could consume a 9s group slice without
+            # admitting even one IK solve. Keep at least half for solving.
+            rank_budget=min(90. if preferred_static else 8.,group_budget[len(group)]/2)
+            robot.region_rank_deadline=min(520.,planning_deadline,group_start+rank_budget)
             regions,region_priority=rank_region_tuples(robot,prior,info,regions,axes,heights,task_wrench=S11_CONFIG['task_wrench'])
             if region_priority.get('region_scores'):
                 corrected,source_domain=source_domain_corrected_rank(robot,prior,info,
@@ -2611,6 +3809,39 @@ def expanded_contact_candidates(s, robot, info, prior, checker, initial, axes, h
     return accepted,rejected
 
 
+def _s12_precontact_opposition(info, axis, height, *, tangent_hint=None, height_world=None):
+    """Opposed approach poses outside the RGB envelope, before contact search.
+
+    Preserve the single-hand approach task for any selected pair. An envelope
+    facet normal is not an observed contact normal on a concave object. These
+    bounds and closing directions are alignment goals, not surface witnesses.
+    The complete path, protected closure, RGB feedback and load checks remain.
+    """
+    axis=np.asarray(axis,float).copy();axis[2]=0.
+    length=np.linalg.norm(axis)
+    if length<1e-10:return []
+    axis/=length;tangent=np.cross([0.,0.,1.],axis)
+    cloud=np.asarray(info['collision_points'],float)
+    projections=cloud@np.array([axis,tangent]).T
+    low,high=projections.min(0),projections.max(0)
+    z=(float(info['table_z'])+max(.004,float(height)*2*info['half'][2])
+       if height_world is None else float(height_world))
+    tangent_center=(low[1]+high[1])/2 if tangent_hint is None else float(tangent_hint)
+    tangent_position,corridor=observed_opposition_tangent(info,axis,z,
+        (low[0],high[0]),tangent_center,S5_FIRST_CAP)
+    if tangent_position is None:return []
+    center=axis*(low[0]+high[0])/2+tangent*tangent_position
+    goals=center+np.array([-axis,axis])*((high[0]-low[0])/2+.0003)
+    goals[:,2]=z
+    return [dict(finger=str(i),point_world_m=point.tolist(),outward_normal_world=normal.tolist(),
+        intent_type='precontact_opposition',position_uncertainty_m=.0015,normal_uncertainty_rad=.15,
+        observed_probe_corridor=corridor,
+        height_fraction=float(height),angular_offset_rad=0.,
+        visibility='RGB envelope bounds; physical contact and surface normal unobserved',
+        height_source='same public envelope height hypothesis as single-hand approach')
+        for i,(point,normal) in enumerate(zip(goals,(-axis,axis)))]
+
+
 def _s12_rgb_contact_regions(info, axis, height_fractions, tangent_angles):
     """Ray/facet intersections of the public RGB envelope, not object truth.
 
@@ -2618,9 +3849,8 @@ def _s12_rgb_contact_regions(info, axis, height_fractions, tangent_angles):
     warrants a visibility claim. Surface normals are piecewise hull normals.
     """
     cloud = np.asarray(info['collision_points'], dtype=float)
-    from observed_surface import model
-    surface=model(info)
-    planes=None if surface is not None else ConvexHull(cloud).equations
+    hull = ConvexHull(cloud)
+    planes = hull.equations
     center = np.asarray(info['center'], dtype=float).copy()
     axis = np.asarray(axis, dtype=float)
     tangent = np.cross([0.0, 0.0, 1.0], axis)
@@ -2633,17 +3863,6 @@ def _s12_rgb_contact_regions(info, axis, height_fractions, tangent_angles):
         direction = sign * np.cos(angle) * axis + np.sin(angle) * tangent
         origin = center.copy()
         origin[2] = table + max(0.004, h * (top - table))
-        if surface is not None:
-            from rgb_local import hit as local_rgb_hit
-            hit=local_rgb_hit(info,origin,direction)
-            if hit is None:hit=surface.hit(origin,direction)
-            if hit is None:return []
-            normal=hit['normal'];point=hit['point']+normal*S5_RGB_CONTACT_STANDOFF_M
-            regions.append(dict(finger=finger,point_world_m=point.tolist(),outward_normal_world=normal.tolist(),
-                surface_vertices_m=hit['vertices'].tolist(),visibility='local public RGB boundary; no global convexification',
-                position_uncertainty_m=float(info.get('position_uncertainty_m',.0015)),normal_uncertainty_rad=.15,
-                height_fraction=float(h),angular_offset_rad=float(angle),facet=hit['face'],height_source=info.get('height_source')))
-            continue
         denom = planes[:, :3] @ direction
         distance = -(planes[:, :3] @ origin + planes[:, 3]) / np.where(abs(denom) > 1e-12, denom, np.nan)
         eligible = np.flatnonzero((denom > 1e-08) & (distance >= 0))
@@ -2651,7 +3870,7 @@ def _s12_rgb_contact_regions(info, axis, height_fractions, tangent_angles):
             return []
         facet = int(eligible[np.argmin(distance[eligible])])
         normal = planes[facet, :3]
-        point = origin + direction * distance[facet] + normal * S5_RGB_CONTACT_STANDOFF_M
+        point = origin + direction * distance[facet] + normal * 0.0003
         regions.append(dict(finger=finger, point_world_m=point.tolist(), outward_normal_world=normal.tolist(), visibility='RGB envelope hypothesis; side visibility not certified', position_uncertainty_m=0.0015, normal_uncertainty_rad=0.15, height_fraction=float(h), angular_offset_rad=float(angle), facet=facet, height_source='public RGB envelope; initial overhead height may be footprint prior'))
     return regions
 
@@ -2660,6 +3879,19 @@ def _s12_pair_sufficient(meta):
     task=meta.get('task_quality',{})
     model=task.get('nominal',{})
     return bool(model.get('lift_feasible') and model.get('minimum_task_margin',0.)>=1.)
+
+
+def _s12_pair_can_balance(meta):
+    # Cheap conditional two-force cone overlap: a budget preference only.
+    # It prevents an uninformative zero task score from hiding a known broad
+    # opposing surface, while a top/side mismatch still expands source search.
+    task=meta.get('task_quality',{})
+    normals=np.asarray(task.get('nominal',{}).get('outward_normals',[]),dtype=float)
+    models=task.get('contact_models',[])
+    if normals.shape!=(2,3) or len(models)!=2:return False
+    angle=float(np.arccos(np.clip(-normals[0]@normals[1],-1.,1.)))
+    cone=sum(np.arctan(float(model['friction_coefficient'])) for model in models)
+    return angle<=cone+1e-10
 
 
 def _s12_load_repair_candidates(s,robot,info,initial,candidates,rejected,retime):
@@ -2749,7 +3981,6 @@ def _s12_load_repair_candidates(s,robot,info,initial,candidates,rejected,retime)
 
 
 def _s12_triad_extensions(s,robot,info,initial,candidates,rejected,retime):
-    if S11_CONFIG.get('required_digit_roles'):return candidates
     """Bounded third-contact comparison, retaining every executable pair.
 
     Rank by current FK and a real moment arm before spending IK/path budget.
@@ -2760,7 +3991,7 @@ def _s12_triad_extensions(s,robot,info,initial,candidates,rejected,retime):
     candidates=_s12_load_repair_candidates(s,robot,info,initial,candidates,rejected,retime)
     if not candidates or s['ctx'].robot_description.get('contact_mode',S11_CONFIG['fingers'])!='auto':return candidates
     pair=next((c for c in s12_order_candidates(candidates) if len(c['points'])==2),None)
-    if pair is None or _s12_pair_sufficient(pair['meta']):return candidates
+    if pair is None or (_s12_pair_sufficient(pair['meta']) and not getattr(robot,'anatomical_task',False)):return candidates
     deadline=min(515.,time.process_time()+42.)
     if deadline-time.process_time()<8.:return candidates
     saved=pair['meta'];group=tuple(saved['contact_fingers']);regions=tuple(saved['hand_contact_regions'])
@@ -2885,7 +4116,7 @@ def _rank_contact_candidates_search(s, robot, info, prior, checker, initial, axe
     robot.planning_note=lambda key,value:s5_note(s['ctx'],key,value)
     mode=s['ctx'].robot_description.get('contact_mode',S11_CONFIG['fingers'])
     counts={'two':(2,),'three':(3,),'auto':(2,3)}[mode]
-    groups=[tuple(s['c']['meta']['contact_fingers'])] if refinement else [g for n in counts for g in itertools.combinations(robot.catalog,n) if task_contact_group(g)]
+    groups=[tuple(s['c']['meta']['contact_fingers'])] if refinement else [g for n in counts for g in itertools.combinations(robot.catalog,n)]
     try:from kinematic_candidates import KinematicCandidateBank
     except ImportError:from kinematic_candidates import KinematicCandidateBank
     kinematic_bank=KinematicCandidateBank(robot,prior,checker)
@@ -2914,11 +4145,13 @@ def _rank_contact_candidates_search(s, robot, info, prior, checker, initial, axe
             for direction in directions:
                 for sign in (1.,-1.):
                     axis=np.asarray(direction)*sign
-                    for height in heights:
+                    families=('precontact_opposition','surface') if len(group)==2 else ('surface',)
+                    for family,height in ((f,h) for f in families for h in heights):
                         angles=(0.,0.) if len(group)==2 else (0.,-.45,.45)
-                        contact_key=(len(group),tuple(np.round(axis,10)),float(height))
+                        contact_key=(family,len(group),tuple(np.round(axis,10)),float(height))
                         if contact_key not in rgb_contacts:
-                            contacts=_s12_rgb_contact_regions(info,axis,[height]*len(group),angles)
+                            contacts=(_s12_precontact_opposition(info,axis,height) if family=='precontact_opposition'
+                                      else _s12_rgb_contact_regions(info,axis,[height]*len(group),angles))
                             rgb_contacts[contact_key]=(contacts,np.asarray([r['point_world_m']for r in contacts]),-np.asarray([r['outward_normal_world']for r in contacts]))
                         contacts,goals,inward=rgb_contacts[contact_key]
                         if not contacts:continue
@@ -2948,7 +4181,9 @@ def _rank_contact_candidates_search(s, robot, info, prior, checker, initial, axe
     # Prefer the observed occupied-volume centroid, reducing gravity lever
     # arms and dependence on unconstrained upper silhouette extrusion.
     centroid=np.asarray(info.get('rgb_centroid_world_m',info['center']))
-    proposals.sort(key=lambda row:(row[2]!=default_regions[row[1]],round(row[0],6),round(abs(float(np.mean(row[3][:,2]))-centroid[2]),6)))
+    proposals.sort(key=lambda row:(row[2]!=default_regions[row[1]],
+        row[5][0].get('intent_type')!='precontact_opposition',round(row[0],6),
+        round(abs(float(np.mean(row[3][:,2]))-centroid[2]),6)))
     # Interleave groups, retaining their best geometry first. An unsuccessful
     # seed cannot exhaust the whole hand's candidate budget.
     bank={}
@@ -2976,13 +4211,15 @@ def _rank_contact_candidates_search(s, robot, info, prior, checker, initial, axe
         # Fixed hand feature / finite observed object region first: fewer
         # variables, no facet logits. Source-region motion is a fallback.
         robot.ik_surface_info=None
+        opposition=contacts[0].get('intent_type')=='precontact_opposition'
+        robot.ik_contact_info=None if opposition else info
         seed=np.asarray(prior).copy();seed[robot.unused_finger_indices]=initial[robot.unused_finger_indices]
         robot.ik_seed_hints=None if regions==default_regions[group] else hints
-        robot.defer_finite_contact=False
+        robot.defer_finite_contact=True
         try:q,meta=optimize(robot,seed,goals,inward)
         finally:robot.ik_seed_hints=None;robot.defer_finite_contact=False
         q,meta=_s12_retry_near_contact(robot,seed,goals,inward,q,meta)
-        meta.update(contact_regions=contacts,height_fraction=height,geometry_source=geometry_source,hand_contact_regions=list(regions),contact_fingers=list(group),contact_count=len(group),candidate_id=f"{s['attempt']}-direct-{ordinal}",contact_target_method='fixed_exposed_hand_feature_finite_public_RGB_region')
+        meta.update(contact_regions=contacts,height_fraction=height,geometry_source=geometry_source,hand_contact_regions=list(regions),contact_fingers=list(group),contact_count=len(group),candidate_id=f"{s['attempt']}-direct-{ordinal}",contact_target_method='precontact_opposition' if opposition else 'fixed_exposed_hand_feature_finite_public_RGB_region')
         if not _s12_endpoint_gate(robot,q,meta,checker,initial,refinement):
             rejected.append(meta);continue
         preview=close_ik(robot,q,robot.tips(q)[0]+inward*.0005)
@@ -3006,17 +4243,21 @@ def _rank_contact_candidates_search(s, robot, info, prior, checker, initial, axe
         _remember_verified_candidate(robot,candidate)
         # Keep executable pairs, but a task-weak first solution must not hide
         # better contact geometry or every independent third-digit proposal.
-        if _s12_pair_sufficient(meta) or len(accepted)>=3:break
+        covered=any(c['meta'].get('closure_coverage',{}).get('all_budgeted',True) for c in accepted)
+        if covered and (_s12_pair_sufficient(meta) or len(accepted)>=3):break
     has_static=any(row.get('geometry_class')=='legacy_static_contact_surface' for row in robot.catalog.values())
+    robot.ik_contact_info=info
     # First try the small finite-surface load correction. An executable pair
     # must not lose its execution/recovery budget to Cartesian enumeration.
     if not refinement and has_static and accepted:
         accepted=_s12_load_repair_candidates(s,robot,info,initial,accepted,rejected,kwargs.get('retime',False))
-    if (not refinement and has_static and time.process_time()<min(490. if recovery else 375.,started+180.)
+    if (not refinement and has_static and accepted and time.process_time()<min(490. if recovery else 375.,started+180.)
             and not any(_s12_pair_sufficient(c['meta']) for c in accepted)):
         robot.ik_surface_info=info
         choices,failures=expanded_contact_candidates(s,robot,info,prior,checker,initial,axes,heights,shift,geometry_source,preferred_static=True,planning_deadline_cpu=min(search_ceiling,started+240.),**kwargs)
         accepted+=choices;rejected+=failures
+    # Failed default patches need the generic joint-region route before the
+    # expanded static schedule consumes its admission deadline.
     if not accepted and not refinement and time.process_time()<min(490. if recovery else 375.,started+180.):
         try:from kinematic_candidates import joint_region_proposals
         except ImportError:from kinematic_candidates import joint_region_proposals
@@ -3024,36 +4265,37 @@ def _rank_contact_candidates_search(s, robot, info, prior, checker, initial, axe
         pair_groups=[g for g in groups if len(g)==2]
         # Simultaneously select both physical source regions and articulation.
         # No calibrated/default region is required in this finite second pass.
-        for group in pair_groups:
-            robot.select_pair(group)
-            for direction in directions:
-                for sign in (1.,-1.):
-                    axis=np.asarray(direction)*sign
-                    for height in sorted(heights,key=lambda h:abs(float(h)-.5)):
-                        contacts,goals,inward=rgb_contacts[(2,tuple(np.round(axis,10)),float(height))]
-                        if not contacts:continue
-                        for row in joint_region_proposals(kinematic_bank,goals,inward,limit=2):
-                            row.update(group=group,goals=goals,inward=inward,contacts=contacts,height=height)
-                            balance=float(np.linalg.norm(inward.sum(0))/2)
-                            row['score']+=10.*balance
-                            joint.append(row)
-                        if time.process_time()-joint_started>55.:break
-                    if time.process_time()-joint_started>55.:break
-                if time.process_time()-joint_started>55.:break
+        height_order=sorted(heights,key=lambda h:
+            abs(info['table_z']+max(.004,2*info['half'][2]*h)-centroid[2]))
+        # Round robin across digits: more DOFs must not let the first pair
+        # consume the entire bounded source-region search slice.
+        for height,direction,sign,group,family in itertools.product(
+                height_order,directions,(1.,-1.),pair_groups,('precontact_opposition','surface')):
             if time.process_time()-joint_started>55.:break
+            robot.select_pair(group)
+            axis=np.asarray(direction)*sign
+            contacts,goals,inward=rgb_contacts[(family,2,tuple(np.round(axis,10)),float(height))]
+            if not contacts:continue
+            for row in joint_region_proposals(kinematic_bank,goals,inward,limit=2):
+                row.update(group=group,goals=goals,inward=inward,contacts=contacts,height=height,family=family)
+                balance=float(np.linalg.norm(inward.sum(0))/2)
+                row['score']+=10.*balance
+                joint.append(row)
         # Prioritize proximity to the observed occupied-volume centroid.
         # Upper silhouette extrusion is uncertain; height remains a ranking
         # preference, never a rejection of an otherwise legal contact.
-        joint.sort(key=lambda row:(round(abs(float(np.mean(row['goals'][:,2]))-float(centroid[2])),5),row['score']))
+        joint.sort(key=lambda row:(round(abs(float(np.mean(row['goals'][:,2]))-float(centroid[2])),5),row['family']!='precontact_opposition',row['score']))
         s5_note(s['ctx'],'joint_region_schedule',dict(proposals=len(joint),proposal_cpu_s=time.process_time()-joint_started,source='simultaneous source-region SVD across measured/limit/Sobol articulations; full exact gates unchanged'))
         for ordinal,row in enumerate(joint):
             if time.process_time()>(525. if recovery else 430.) or time.process_time()-joint_started>170.:break
             group=row['group'];regions=row['regions'];goals=row['goals'];inward=row['inward']
             robot.select_pair(group,regions);robot.ik_surface_info=None
+            opposition=row['family']=='precontact_opposition'
+            robot.ik_contact_info=None if opposition else info
             robot.ik_seed_hints=[row['q']]
             try:q,meta=optimize(robot,prior,goals,inward)
             finally:robot.ik_seed_hints=None
-            meta.update(contact_regions=row['contacts'],height_fraction=row['height'],geometry_source=geometry_source,hand_contact_regions=list(regions),contact_fingers=list(group),contact_count=len(group),candidate_id=f"{s['attempt']}-joint-regions-{ordinal}",contact_target_method='joint_rigid_source_regions',region_proposal={k:(v.tolist()if isinstance(v,np.ndarray)else v)for k,v in row.items()if k not in ('goals','inward','contacts')})
+            meta.update(contact_regions=row['contacts'],height_fraction=row['height'],geometry_source=geometry_source,hand_contact_regions=list(regions),contact_fingers=list(group),contact_count=len(group),candidate_id=f"{s['attempt']}-joint-regions-{ordinal}",contact_target_method='precontact_opposition' if opposition else 'joint_rigid_source_regions',region_proposal={k:(v.tolist()if isinstance(v,np.ndarray)else v)for k,v in row.items()if k not in ('goals','inward','contacts')})
             if not _s12_endpoint_gate(robot,q,meta,checker,initial):rejected.append(meta);continue
             candidate=_s12_complete_candidate(robot,checker,initial,q,inward,meta,kwargs.get('retime',False))
             if candidate is None:rejected.append(meta);continue
@@ -3093,6 +4335,7 @@ def rank_contact_candidates(s,robot,info,prior,checker,initial,axes,heights,shif
     already passed the full original IK, approach, closure and lift preview.
     An interrupted proposal is untested, never a geometry rejection.
     """
+    robot.closure_preview_cap=s5_closure_cap(s['attempt'])
     previous=getattr(robot,'_planning_comparison',None)
     guard=dict(active=True,choices={},first_verified_cpu_s=None,deadline_cpu_s=float('inf'),
                started_cpu_s=time.process_time(),rejected=[])
@@ -3107,7 +4350,7 @@ def rank_contact_candidates(s,robot,info,prior,checker,initial,axes,heights,shif
             apply_contact_geometry(robot,meta)
         s5_note(s['ctx'],'planning_comparison_budget',dict(
             process_cpu_s=time.process_time(),first_verified_cpu_s=guard['first_verified_cpu_s'],
-            deadline_cpu_s=guard['deadline_cpu_s'],comparison_slice_cpu_s=120.,
+            deadline_cpu_s=guard['deadline_cpu_s'],comparison_slice_cpu_s=guard.get('comparison_slice_cpu_s',120.),
             stopped_stage=guard.get('stopped_stage'),complete_plans=len(choices),
             candidate_ids=[c['meta'].get('candidate_id')for c in choices],
             unfinished_proposal_is_not_rejected=True,restored_only_fully_verified_snapshots=True,
@@ -3129,7 +4372,7 @@ def s5_plan(s, axis='short', height=None, shift=0.0):
         direction = np.cross([0.0, 0.0, 1.0], s['c']['inward'][0])
     if isinstance(axis, (list, tuple)):
         direction = np.asarray(axis)
-    heights = (0.85, 0.6, 0.4) if height is None else (float(height),)
+    heights = observed_height_fractions(info) if height is None else (float(height),)
     initial = s13_legal_start(s)
     if initial is None:
         return False
@@ -3139,7 +4382,7 @@ def s5_plan(s, axis='short', height=None, shift=0.0):
             s5_note(s['ctx'], 's5_orientation_refusal', dict(reason='no_completed_release_retreat_ticket'))
             return False
     candidates, rejected = s11_contact_candidates(s, robot, info, np.asarray(s['obs']['actual_q']), s['checker'], initial, [direction], heights, shift, 's5_current_rgb' if s['attempt'] > 1 else 's5_initial_rgb', retime=True)
-    s5_note(s['ctx'], 's5_plan', dict(attempt=s['attempt'], step=s['obs']['step'], axis_world=direction.tolist(), accepted=len(candidates), rejected=rejected, info={k: np.asarray(info[k]).tolist() for k in ('center', 'half', 'axes', 'table_z', 'top_z', 'collision_points')}, candidates=[dict(meta=c['meta'], q=c['q'].tolist(), points=c['points'].tolist(), inward=c['inward'].tolist()) for c in candidates]))
+    s5_note(s['ctx'], 's5_plan', dict(attempt=s['attempt'], step=s['obs']['step'], axis_world=direction.tolist(), accepted=len(candidates), rejected=rejected, info={k: np.asarray(info[k]).tolist() for k in ('center', 'half', 'axes', 'table_z', 'top_z', 'collision_points', 'rgb_occupied_points', 'rgb_voxel_m', 'rgb_pose_matrix') if k in info}, candidates=[dict(meta=c['meta'], q=c['q'].tolist(), points=c['points'].tolist(), inward=c['inward'].tolist()) for c in candidates]))
     if not candidates:
         return False
     s['candidate_pool'] = list(candidates)
@@ -3216,111 +4459,81 @@ def s99_refuse_candidate(s, reason, **details):
     s.pop('approach_blocked',None)
 
 
-def _s5_corridor_frames(s):
-    key=int(s['obs']['image_state']['step'])
-    cache=s.get('near_corridor_frames')
-    if cache is None or cache[0]!=key:
-        cache=(key,s['volume'].frames(s['obs'],include_empty=True)[1])
-        s['near_corridor_frames']=cache
-    return cache
+def s99_prepare_grasp(s):
+    """Candidate-local failures can exhaust finite search, not the closure budget."""
+    while int(s['obs']['step'])<24000 and time.monotonic()-s['started']<2300:
+        if not s.get('candidate_ready'):
+            if not s99_next_candidate(s):
+                # Keep the original 600s worker CPU ceiling; stop admitting
+                # expensive searches at 540s, reserving its last 10% for
+                # execution/terminal logs. Every round advances finite tuples.
+                rounds=s.get('search_rounds',0)
+                if time.process_time()>=540.:
+                    s13_log(s,'stopped',reason='planning_cpu_reserve',search_rounds=rounds,
+                        worker_cpu_limit_s=600,search_admission_limit_s=540)
+                    return False
+                before_progress={k:len(v) for k,v in s.get('contact_search_progress',{}).items()}
+                s['search_rounds']=rounds+1
+                axis=S5_AXIS if not s['actual_grasps'] else 'previous_orthogonal'
+                if not s5_plan(s,axis):
+                    s13_log(s,'candidate_search_continue',round=s['search_rounds'],
+                        reason='no_complete_candidate_in_current_search_slice')
+                    if before_progress=={k:len(v) for k,v in s.get('contact_search_progress',{}).items()}:
+                        s13_log(s,'stopped',reason='finite_contact_search_exhausted')
+                        return False
+                    continue
+        s.pop('candidate_ready',None)
+        # No RuntimeError is swallowed: measured instability, actual limits,
+        # malformed observations and episode budgets remain terminal.
+        if not s5_approach(s):
+            reason=s.get('approach_blocked','approach_refused')
+            s99_refuse_candidate(s,reason)
+            continue
+        while not s.get('refined'):
+            result=s5_refine(s)
+            if result['status']=='blocked':
+                s99_refuse_candidate(s,'final_map_refused',detail=result)
+                break
+            if result['status']!='replanned':return True
+            if not s5_approach(s):
+                s99_refuse_candidate(s,'replanned_approach_refused',detail=s.get('approach_blocked'))
+                break
+        else:return True
+    return False
 
 
-def _s5_pixel_votes(volume,frames,points):
-    """Unknown/robot occlusion is never a free-space vote."""
-    free=[];support=[];directions=[];names=[]
-    for name,frame in frames.items():
-        uv,distance,valid=volume.project(name,points,frame['camera'])
-        depth=map_coordinates(frame['robot_depth'],uv[:,::-1].T,order=0,mode='constant',cval=0.)
-        sdf=map_coordinates(frame['sdf'],uv[:,::-1].T,order=1,mode='constant',cval=100.)
-        visible=valid & (distance<depth-.0005) & color_projection_known(frame,uv)
-        free.append(visible & (sdf>1.))
-        support.append(visible & (sdf<=0.))
-        rays=points-frame['camera'][:3,3]
-        directions.append(rays/np.maximum(np.linalg.norm(rays,axis=1)[:,None],1e-12))
-        names.append(name)
-    # One reliable, unobstructed background ray already excludes occupancy.
-    # Foreground rays only bound the object; they do not contradict free space
-    # along another view. Requiring two background views kept visible gaps
-    # occupied whenever the second camera saw the base behind the same voxel.
-    certified=np.any(free,axis=0) if free else np.zeros(len(points),bool)
-    return certified,np.sum(support,axis=0) if support else np.zeros(len(points),int),names
 
-
-def _s5_partial_near_rgb(s):
-    """Carve ONLY visible free space around the selected contact corridors.
-
-    The prior is an outer search bound, not certified solid or a sidewall.
-    Unseen samples remain unknown. This does not require three whole-object
-    silhouettes and does not invent a normal from a single image edge.
-    """
-    if 'c' not in s:return None
-    info=s['info'];volume=s['volume']
-    source=info.get('occupied_points',volume.points)
-    if source is None or len(source)<25:return None
-    step,frames=_s5_corridor_frames(s)
-    if s.get('near_partial_step')==step:return None
-    s['near_partial_step']=step
-    points=np.asarray(source);targets=np.asarray(s['c']['meta']['targets'])
-    inward=np.asarray(s['c']['inward']);local=np.zeros(len(points),bool);side_ids=[]
-    span=float(np.max(np.linalg.norm(targets-targets.mean(0),axis=1)))
-    for target,direction,patch in zip(targets,inward,s['robot'].selected_patches):
-        delta=points-target;along=delta@direction
-        transverse=delta-along[:,None]*direction
-        radius=patch['support_radius_m']+volume.resolution
-        ids=(along>=-radius)&(along<=span)&(np.linalg.norm(transverse,axis=1)<=radius)
-        side_ids.append(ids);local|=ids
-    ids=np.flatnonzero(local)
-    if not len(ids):return None
-    free,support,names=_s5_pixel_votes(volume,frames,points[ids])
-    removed=ids[free]
-    side_reports=[dict(confirmed_free_voxels=int(np.sum(mask[removed])),
-        observed_surface=None,normal=None,support_radius_m=None,
-        unobserved='unknown; the retained outer bound is not a surface measurement')for mask in side_ids]
-    report=dict(valid=bool(len(removed)>0),method='fresh_selected_corridor_free_space',
-        step=step,exposure_q=s['obs']['image_state']['actual_q'],usable_views=len(frames),
-        tested_voxels=len(ids),removed_voxels=len(removed),sides=side_reports,
-        scope='same observed prior, fresh reliable background, a reliable unobstructed background ray excludes occupancy; untouched geometry remains an outer bound')
-    s5_note(s['ctx'],'near_corridor_geometry',report)
-    if not report['valid']:return None
-    keep=np.ones(len(points),bool);keep[removed]=False
-    if keep.sum()<25:return None
-    from observed_surface import bind_occupancy
-    refined=bind_occupancy(info,points[keep],volume.resolution)
-    refined.update(occupied_points=points[keep],local_rgb_evidence=report)
-    refined.pop('rgb_incremental_rotation',None)
-    refined.pop('rgb_incremental_translation',None)
-    # Keep the whole-object avoidance envelope conservative. ContactIntent
-    # reads the newly unconvexified finite local faces, not that envelope.
-    return refined,report
-
-
-def _s5_live_corridor(s):
-    if 'c' not in s:return None
-    step,frames=_s5_corridor_frames(s)
-    cache=s.get('near_live_report')
-    if cache is not None and cache['exposure_step']==step:return cache
-    robot=s['robot'];volume=s['volume'];exposure=s9_exposure(s['obs'])
-    points=robot.tips(np.asarray(exposure['actual_q']))[0]
-    rows=[]
-    for point,direction,patch in zip(points,s['c']['inward'],robot.selected_patches):
-        # This only changes the size of an already bounded protected probe.
-        # A contour cone supplies an outer bound; it never proves contact.
-        ts=np.arange(0.,.00036,.00005)
-        query=point+ts[:,None]*direction
-        free,support,names=_s5_pixel_votes(volume,frames,query)
-        prefix=0
-        while prefix<len(free) and free[prefix]:prefix+=1
-        gap=float(ts[prefix-1]) if prefix>=2 else None
-        rows.append(dict(free_prefix_m=gap,free_samples=free.tolist(),
-            possible_occupancy_samples=(support>=2).tolist(),sample_distances_m=ts.tolist(),
-            sidewall='unknown',normal=None,support_radius_m=None,
-            contact_confirmed=False))
-    result=dict(exposure_step=step,consumed_step=int(s['obs']['step']),
-        exposure_q=exposure['actual_q'],fingers=rows,
-        scope='fresh local RGB bounds, no object asset, truth, or cached pose')
-    s['near_live_report']=result
-    s5_note(s['ctx'],'near_closure_observation',result)
+def s5_vision_block(s, reason, **details):
+    s['approach_blocked'] = reason
+    result = dict(status='blocked', reason=reason, **details)
+    s5_note(s['ctx'], 's5_rgb_prefix_blocked', dict(step=s['obs']['step'], **result))
     return result
+
+
+def _s5_track_static_fusion_clearance(s, q):
+    """Once any hand collider could disturb the object, fusion stays shut."""
+    if not s.get('rgb_static_fusion_open', False):return
+    if s.get('actual_grasps',0):
+        s['rgb_static_fusion_open']=False;return
+    robot=s['robot'];q=np.asarray(q)
+    # The original floor is initial hull top + 1 mm. Use 3 mm here,
+    # consistent with the exact lateral-clearance check below.
+    checker=s.get('checker')
+    top=s['rgb_static_fusion_floor']-.001
+    if hasattr(checker,'object_bounds'):top=max(top,float(checker.object_bounds[1,2]))
+    if float(robot.vertices(robot.fk(q))[:,2].min())>top+.003:return
+    check=getattr(checker,'object_separated',None)
+    if check is None or not check(q,margin=.003):
+        s['rgb_static_fusion_open']=False
+
+
+def _s5_static_rgb_fusion_allowed(s, phase, exposure):
+    if (phase not in ('s5_early_rgb_settle','s5_near_rgb_settle')
+            or not s.get('rgb_static_fusion_open', False)
+            or s.get('actual_grasps', 0) or s.get('initial_rgb_geometry_applied')):
+        return False
+    _s5_track_static_fusion_clearance(s, exposure['actual_q'])
+    return s['rgb_static_fusion_open']
 
 
 def s5_stationary_rgb(s, phase, max_wait_steps=240):
@@ -3337,6 +4550,10 @@ def s5_stationary_rgb(s, phase, max_wait_steps=240):
     angular = np.setdiff1d(np.arange(len(robot.lo)), translations)
     report = None
     detail = {}
+    repeat_key = None
+    repeat_count = 0
+    repeat_q = None
+    repeat_exposure = None
     for waited in range(0, max_wait_steps + 1, 6):
         actual = np.asarray(s['obs']['actual_q'], dtype=float)
         velocity = np.asarray(s['obs']['actual_qvel'], dtype=float)
@@ -3366,18 +4583,16 @@ def s5_stationary_rgb(s, phase, max_wait_steps=240):
                                     and exposure_base[:3].max() < .005
                                     and exposure_base[3:].max() < .05)
             if fresh:
-                if s.get('initial_observation_complete'):
+                if (current_settled and exposure_settled
+                        and _s5_static_rgb_fusion_allowed(s, phase, exposure)):
+                    # Additional views of a still-untouched object refine its
+                    # visual hull. A first silhouette envelope is not exact shape.
+                    s.pop('pending_registered_info', None)
+                    report = s['volume'].carve(s['obs'], fuse=True)
+                    report['static_fusion_clearance_floor_m'] = s['rgb_static_fusion_floor']
+                    report['static_fusion_clearance_policy'] = 'whole source hand continuously separated from public hull by 3mm before closure'
+                elif s.get('initial_observation_complete'):
                     refined,report=register_rgb_rigid(s['volume'],s['obs'],s['info'])
-                    if (refined is None and waited==0
-                            and phase in ('s5_early_rgb_settle','s5_near_rgb_settle')):
-                        partial=_s5_partial_near_rgb(s)
-                        if partial is not None:
-                            local_info,local_report=partial
-                            update=_s5_selected_surface_change(s,local_info,0.)
-                            # A few irrelevant free voxels do not certify the
-                            # old whole-object pose or cancel its observation
-                            # wait. Only changed selected intent enters repair.
-                            if update['material']:refined,report=local_info,local_report
                     if refined is not None:s['pending_registered_info']=refined
                 else:
                     report = s['volume'].carve(s['obs'], fuse=True)
@@ -3398,7 +4613,32 @@ def s5_stationary_rgb(s, phase, max_wait_steps=240):
                       current_settled=current_settled, exposure_settled=exposure_settled,
                       finger_velocity_rad_s=finger_velocity, image_error=image_error,
                       map=report, valid=False)
-        if waited == max_wait_steps:
+        # Repeated settled exposures with unchanged public segmentation and
+        # camera pose cannot repair a deterministic registration mismatch.
+        # Return the same invalid outcome; the caller retains all epoch/path
+        # guards for any occluded-model fallback. Never declare a valid pose.
+        key = (report or {}).get('evidence_signature')
+        stable_repeat = bool(fresh and current_settled and exposure_settled
+            and key and (report or {}).get('reason') ==
+                'fresh_pixels_not_explained_by_bounded_rigid_registration')
+        if stable_repeat:
+            q = np.asarray(exposure['actual_q'], dtype=float)
+            image_step = int(exposure['step'])
+            unchanged_pose = (repeat_q is not None
+                and np.max(abs(q[translations]-repeat_q[translations])) <= .0001
+                and np.max(abs(q[angular]-repeat_q[angular])) <= .001)
+            if key == repeat_key and unchanged_pose and image_step != repeat_exposure:
+                repeat_count += 1
+            elif image_step != repeat_exposure or key != repeat_key:
+                repeat_count = 1
+                repeat_q = q.copy()
+            repeat_key, repeat_exposure = key, image_step
+        else:
+            repeat_key = repeat_q = repeat_exposure = None
+            repeat_count = 0
+        if waited == max_wait_steps or repeat_count >= 3:
+            detail.update(repeated_settled_exposures=repeat_count,
+                retry_stop='unchanged_settled_evidence' if repeat_count >= 3 else 'step_budget')
             s['stationary_rgb_state']=detail
             s5_note(s['ctx'], 's5_stationary_rgb', detail)
             return None
@@ -3446,6 +4686,17 @@ def _rgb_envelope_ray_distances(volume,name,frame,world,pixels):
     return distance
 
 
+def _rgb_evidence_signature(frames):
+    """Only public segmentation evidence; no simulator state or object model."""
+    import hashlib
+    digest = hashlib.sha256()
+    for name, frame in sorted(frames.items()):
+        digest.update(name.encode())
+        digest.update(np.asarray(frame['mask'], dtype=np.uint8).tobytes())
+        digest.update(np.asarray(frame['reliable'], dtype=np.uint8).tobytes())
+    return digest.hexdigest()
+
+
 def register_rgb_rigid(volume, obs, previous):
     """Move an observed outer envelope only when fresh pixels contradict it.
 
@@ -3459,15 +4710,14 @@ def register_rgb_rigid(volume, obs, previous):
         return None,dict(valid=False,reason='insufficient_current_pose_views',usable_views=len(frames))
     cloud=np.asarray(previous['collision_points']);hull=ConvexHull(cloud)
     points=cloud[hull.vertices]
-    # Deterministic triangle samples cover the old silhouette as well as its interior.
-    # Raw RGB reliability and measured-q hand depth exclude occluded/unknown pixels.
-    samples=[]
-    for face in hull.simplices:
-        tri=cloud[face]
-        for i in range(7):
-            for j in range(7-i):
-                samples.append(tri[0]*(i/6)+tri[1]*(j/6)+tri[2]*(1-(i+j)/6))
-    samples=np.unique(np.round(samples,9),axis=0)
+    # Collision planning keeps its conservative convex envelope. Background
+    # evidence must come from RGB-supported occupied samples: convex-hull
+    # triangles bridge real holes and notches and are not observed surfaces.
+    occupied = np.asarray(previous.get('rgb_occupied_points',
+        getattr(volume, 'points', None) if getattr(volume, 'points', None) is not None else cloud))
+    boundary = np.asarray(previous.get('rgb_boundary_points',
+        getattr(volume, 'boundary', None) if getattr(volume, 'boundary', None) is not None else occupied))
+    samples = boundary
     if len(samples)>900:samples=samples[np.linspace(0,len(samples)-1,900,dtype=int)]
     center=np.asarray(previous['center']);pixels={}
     for name,f in frames.items():
@@ -3530,22 +4780,22 @@ def register_rgb_rigid(volume, obs, previous):
         step=int(obs['image_state']['step']),usable_views=len(frames),truth_inputs=False,
         current_pose_from_fresh_RGB=True,shape_preserved=True,pose_ambiguous_within_envelope=consistent,
         parameters=x.tolist(),views_before=before,views=after,termination=termination,
-        background_used=True,occlusion_from_measured_q=True,pixel_uncertainty=2.,minimum_explained_fraction=minimum_explained,
+        background_used=True,background_geometry='RGB_occupied_boundary',
+        evidence_signature=_rgb_evidence_signature(frames),
+        occlusion_from_measured_q=True,pixel_uncertainty=2.,minimum_explained_fraction=minimum_explained,
         reason=None if passed else 'fresh_pixels_not_explained_by_bounded_rigid_registration')
     if not passed:return None,report
     rot=Rotation.from_euler('z',x[2]).as_matrix();newcloud=cloud if not np.any(x) else transform(x,cloud)
     delta=np.eye(4);delta[:3,:3]=rot;delta[:3,3]=center-rot@center+np.r_[x[:2],0.]
     pose=delta@np.asarray(previous.get('rgb_pose_matrix',np.eye(4)))
     refined=dict(previous,center=center+np.r_[x[:2],0.],axes=rot[:2,:2]@previous['axes'],
-        collision_points=newcloud,rgb_pose_matrix=pose,rgb_incremental_rotation=rot,rgb_incremental_translation=np.r_[x[:2],0.],
+        collision_points=newcloud,rgb_occupied_points=transform(x,occupied),
+        rgb_boundary_points=transform(x,boundary),
+        rgb_pose_matrix=pose,rgb_incremental_rotation=rot,rgb_incremental_translation=np.r_[x[:2],0.],
         rgb_previous_center=center.copy(),rgb_registration=report,
         height_source='observed rigid RGB envelope; current exposure masks constrain pose, not shape')
-    if 'contact_surface' in previous:
-        surface=previous['contact_surface']
-        refined['contact_surface']=dict(surface,vertices=transform(x,np.asarray(surface['vertices'])).tolist())
-        if 'occupied_points' in previous:refined['occupied_points']=transform(x,np.asarray(previous['occupied_points']))
-    volume.points=transform(x,points);volume.boundary=volume.points
-    volume.tree=cKDTree(volume.points);volume.center=refined['center'];volume.last_frames=frames;volume.last_report=report
+    volume.points=refined['rgb_occupied_points'];volume.boundary=refined['rgb_boundary_points']
+    volume.tree=cKDTree(volume.boundary);volume.center=refined['center'];volume.last_frames=frames;volume.last_report=report
     return refined,report
 
 
@@ -3570,21 +4820,47 @@ def s5_rgb_envelope(s, report):
         half=np.r_[(hi - lo) / 2, (top - table) / 2], top_z=top,
         collision_points=np.concatenate([points + np.array([a, b, c])
             for a in [-0.0005, 0.0005] for b in [-0.0005, 0.0005] for c in [-0.0005, 0.0005]]),
+        rgb_occupied_points=points.copy(),rgb_boundary_points=np.asarray(s['volume'].boundary).copy(),
+        rgb_voxel_m=float(s['volume'].resolution),
         height_source='current public multiview RGB hull; finite visibility and search domain',
         rgb_centroid_world_m=report.get('center_world_m',np.mean(points,axis=0).tolist()))
-    from observed_surface import bind_occupancy
-    refined=bind_occupancy(refined,points,s['volume'].resolution)
-    refined['rgb_local_patches']=getattr(s['volume'],'local_rgb_patches',[])
-    refined['occupied_points']=points
     change = max(float(np.linalg.norm(refined['center'] - info['center'])),
                  float(np.max(abs(refined['half'] - info['half']))))
     return refined, change
+
+
+def s5_occluded_preclose_prior(s, phase):
+    """An occluded view does not erase this attempt's observed static model.
+
+    A physical closure invalidates the model epoch. Recovery must observe the
+    changed object before this permission can be obtained again. Every actual
+    state, bridge and remaining approach is still checked against that model;
+    the existing bounded encoder probe supplies contact feedback at closure.
+    """
+    epoch=int(s.get('actual_grasps',0))
+    state=s.get('stationary_rgb_state',{})
+    # Visible contradictory pixels are not occlusion. In particular a moved
+    # or tipped object must not retain a stale pre-contact pose for closure.
+    if (state.get('map') or {}).get('reason') == 'fresh_pixels_not_explained_by_bounded_rigid_registration':
+        return None
+    if s.get('valid_rgb_model_epoch')!=epoch or not state.get('fresh') or not state.get('current_settled'):
+        return None
+    robot=s['robot'];actual=np.asarray(s['obs']['actual_q'])
+    check=s['checker'].check(actual)
+    if not check['passed'] or np.any(actual<robot.lo-1e-6) or np.any(actual>robot.hi+1e-6):return None
+    result=dict(status='unchanged',change_m=0.,visibility='unknown_occluded',
+        observed_model_step=s['valid_rgb_model_step'],actual_closures=epoch,
+        geometry=check,phase=phase,
+        scope='same-attempt public RGB model retained; occlusion supplies no free-space or contact evidence; strict remaining-path and original bounded closure checks remain')
+    s5_note(s['ctx'],'occluded_preclose_model',dict(step=s['obs']['step'],**result))
+    return result
 
 
 def _s5_selected_surface_change(s,refined,extent_change):
     robot=s['robot'];meta=s['c']['meta']
     robot.select_pair(meta['contact_fingers'],meta['hand_contact_regions']);apply_contact_geometry(robot,meta)
     targets=np.asarray(meta['targets']);inward=np.asarray(s['c']['inward'])
+    corridor_available=True
     if 'rgb_incremental_rotation' in refined:
         pose=np.asarray(refined.get('rgb_pose_matrix',np.eye(4)))
         reference=np.asarray(meta.get('rgb_contact_pose',np.eye(4)))
@@ -3592,12 +4868,26 @@ def _s5_selected_surface_change(s,refined,extent_change):
         updated=targets@rot.T+delta[:3,3]
         normals=(-inward)@rot.T
     else:
-        intent=ContactIntent(robot,targets,inward,refined)
-        updated=intent.goals(targets);normals=np.asarray(intent.normals)
+        if meta.get('contact_target_method')=='precontact_opposition':
+            # Revalidate the selected world-space task before searching a new
+            # chord. A better-ranked parallel line is not evidence that the
+            # selected surface moved; a shrinking upper hull must not rescale
+            # an already selected contact height.
+            axis=inward[0].copy();axis[2]=0.;axis/=np.linalg.norm(axis)
+            tangent=np.cross([0.,0.,1.],axis)
+            contacts=_s12_precontact_opposition(refined,axis,meta['height_fraction'],
+                tangent_hint=float(targets.mean(0)@tangent),
+                height_world=float(targets[:,2].mean()))
+            corridor_available=bool(contacts)
+            updated=np.asarray([c['point_world_m']for c in contacts]) if contacts else targets.copy()
+            normals=np.asarray([c['outward_normal_world']for c in contacts]) if contacts else -inward
+        else:
+            intent=ContactIntent(robot,targets,inward,refined)
+            updated=intent.goals(targets);normals=np.asarray(intent.normals)
     normal_change=np.arccos(np.clip(np.sum(normals*(-inward),axis=1),-1.,1.))
     shifts=np.linalg.norm(updated-targets,axis=1)
-    material=bool(extent_change>=S6_UPDATE_MM or shifts.max()>=S6_UPDATE_MM or normal_change.max()>=.15)
-    report=dict(material=material,extent_change_m=extent_change,
+    material=bool(not corridor_available or extent_change>=S6_UPDATE_MM or shifts.max()>=S6_UPDATE_MM or normal_change.max()>=.15)
+    report=dict(material=material,extent_change_m=extent_change,observed_contact_corridor_available=corridor_available,
         visual_target_change_m=shifts.tolist(),visual_normal_change_rad=normal_change.tolist(),
         previous_targets_m=targets.tolist(),updated_targets_m=updated.tolist(),
         previous_normals=(-inward).tolist(),updated_normals=normals.tolist(),
@@ -3607,6 +4897,205 @@ def _s5_selected_surface_change(s,refined,extent_change):
         source='fresh public RGB selected facets; independent of whole-object center displacement')
     s5_note(s['ctx'],'selected_surface_update',report)
     return report
+
+
+def _s5_local_approach_prefix(robot, actual, q, points, inward, opening, rise):
+    """Keep the admitted opening/closing geometry without a high-palm route."""
+    curve=coupled_opening_curve(robot,q,points,inward,opening,rise) if rise else None
+    opened=curve[0] if curve is not None else close_ik(robot,q,points-inward*opening)
+    opened=clear_unused_digits(robot,opened)
+    local=_s5_motion_path(actual,opened,_s3_steps(opened-actual,minimum=48),'descend')
+    if curve is not None:
+        ids=robot.unused_finger_indices
+        for index,node in enumerate(curve):
+            fraction=index/(len(curve)-1)
+            node[ids]=opened[ids]+fraction*(np.asarray(q)[ids]-opened[ids])
+        for current,target in zip(curve,curve[1:]):
+            local+=smooth_segment(current,target,_s3_steps(target-current,24,.04,.65),'route_close')
+    return local
+
+
+def _s5_local_rgb_repair(s,update):
+    """Repair from measured geometry with a legal, fully checked command bridge.
+
+    Encoder drift is feedback, never an out-of-bounds command waypoint.
+    The measured-to-legal connection, last command to legal start, corrected
+    preclose, whole-hand clearance, protected close and lift are all checked.
+    """
+    if not update.get('observed_contact_corridor_available',True):
+        s5_note(s['ctx'],'local_rgb_repair',dict(passed=False,
+            first_rejection='fresh_RGB_lost_bounded_opposition_support',fallback='guarded replanning'))
+        return False
+    robot=s['robot'];old=s['c'];actual=np.asarray(s['obs']['actual_q'])
+    import hashlib
+    key=(hashlib.sha256(np.asarray(s['info']['collision_points']).tobytes()).hexdigest(),
+        old['meta'].get('planner_candidate_id'),tuple(np.round(actual,7)))
+    seen=s.setdefault('local_rgb_repairs',set())
+    if key in seen:return False
+    seen.add(key)
+    legal=s13_legal_start(s)
+    if legal is None:
+        s5_note(s['ctx'],'local_rgb_repair',dict(passed=False,
+            first_rejection='measured_to_legal_start',fallback='guarded replanning'))
+        return False
+    robot.select_pair(old['meta']['contact_fingers'],old['meta']['hand_contact_regions']);apply_contact_geometry(robot,old['meta'])
+    opposition=old['meta'].get('contact_target_method')=='precontact_opposition'
+    robot.ik_checker=s['checker'];robot.ik_contact_info=None if opposition else s['info'];robot.ik_surface_info=None
+    robot.ik_seed_hints=[np.asarray(old['q'])];robot.surface_search_start_cpu=time.process_time();robot.candidate_cpu_budget_s=12.
+    inward=-np.asarray(update['updated_normals']);targets=np.asarray(update['updated_targets_m'])
+    started=time.process_time()
+    try:q,meta=solve_target_ik(robot,actual,targets,inward)
+    finally:robot.ik_seed_hints=None
+    for name in ('contact_fingers','hand_contact_regions','hand_contact_points_local_m','hand_contact_cells_local_m','contact_regions','contact_target_method','height_fraction'):
+        if name in old['meta']:meta[name]=old['meta'][name]
+    meta.update(candidate_id=str(old['meta'].get('candidate_id'))+'-local-rgb',
+        local_repair_of=old['meta'].get('planner_candidate_id'),visual_update=update)
+    passed=_s12_endpoint_gate(robot,q,meta,s['checker'],actual,True)
+    candidate=None
+    if passed:
+        # A local correction used to plan a complete raised RRT route and
+        # immediately discard it. Check the command we will actually execute:
+        # last command -> legal command start -> corrected opening, then the same
+        # guarded closure/lift preview used for every candidate.
+        points=robot.tips(q)[0]
+        sync=_s5_motion_path(np.asarray(s['last']),legal,24,'s5_local_rgb_sync')
+        trials=[];base_meta=meta
+        # Retain the previous approach's stand-off and coupled descent. A
+        # zero-opening shortcut can enter the contact buffer before the near
+        # RGB checkpoint, freezing an uncertain hull before its final view.
+        selected=next((row for row in old['meta'].get('approach_search',[])
+                       if row.get('selected')), {})
+        rise=float(old['meta'].get('local_palm_rise_m',selected.get('palm_rise_m',0.)))
+        preferred=float(old['meta'].get('local_opening_m',selected.get('opening_m',.006)))
+        openings=list(dict.fromkeys([preferred,.006,.003,.0015]))
+        original_q=q.copy()
+        alternate=shorter_equivalent_wrist(robot,q,legal)
+        endpoints=([alternate,q] if alternate is not None else [q])
+        for endpoint in endpoints:
+            equivalent=not np.array_equal(endpoint,original_q)
+            for opening in openings:
+                # Choose coordinates BEFORE rebuilding this local prefix.
+                # The candidate wrapper must not change an explicit prefix's
+                # endpoint behind its caller's back.
+                local=_s5_local_approach_prefix(robot,legal,endpoint,
+                    robot.tips(endpoint)[0],inward,opening,rise)
+                trial_meta=copy.deepcopy(base_meta)
+                trial_meta.update(local_opening_m=opening,local_palm_rise_m=rise,
+                                  q=endpoint.tolist())
+                if equivalent:
+                    trial_meta['wrist_coordinate_choice']=dict(
+                        original_q=original_q.tolist(),execution_q=endpoint.tolist(),
+                        source='equivalent local ZYX endpoint; prefix rebuilt and full gates rechecked')
+                robot.approach_search=[]
+                candidate=_s12_complete_candidate(robot,s['checker'],np.asarray(s['last']),
+                    endpoint,inward,trial_meta,True,command_prefix=sync+local)
+                trials.append(dict(opening_m=opening,palm_rise_m=rise,
+                    equivalent_wrist_coordinates=equivalent,passed=candidate is not None,
+                    first_rejection=trial_meta.get('first_rejection')))
+                meta=trial_meta
+                if candidate is not None:
+                    q=endpoint
+                    break
+            if candidate is not None:
+                break
+        meta['local_route_trials']=trials
+    if candidate is not None:
+        connection=meta['path_audit'];meta['local_connection']=connection
+        _s12_candidate_identity(candidate)
+        s['c']=candidate;s['candidate_pool']=[];s12_select_contacts(s,candidate)
+        s['refined']=True;s.pop('approach_blocked',None)
+        old_points=robot.tips(np.asarray(old['q']))[0]
+        intent=ContactIntent(robot,targets,inward,None if opposition else s['info'])
+        s['pending_rgb_command_comparison']=dict(update=update,
+            previous_solution_q=np.asarray(old['q']).tolist(),new_solution_q=q.tolist(),
+            old_solution_error_on_new_surface_m=intent.errors(old_points).tolist(),
+            new_solution_error_m=meta['per_finger_error_m'],
+            previous_next_command_q=s.get('rgb_previous_next_command'))
+        s5_note(s['ctx'],'local_rgb_repair',dict(passed=True,cpu_s=time.process_time()-started,
+            ik_target_error_m=meta['per_finger_error_m'],visual_update=update,
+            command_actual_joint_error=(np.asarray(s['last'])-actual).tolist(),
+            path=connection,measured_start_q=actual.tolist(),legal_command_start_q=legal.tolist(),
+            measured_projection_max=float(np.max(abs(legal-actual))),previous_solution_seed=old['q'].tolist(),
+            local_route_trials=meta['local_route_trials']))
+        return True
+    s5_note(s['ctx'],'local_rgb_repair',dict(passed=False,cpu_s=time.process_time()-started,
+        first_rejection=meta.get('first_rejection'),ik_target_error_m=meta.get('per_finger_error_m'),
+        path=meta.get('path_audit'),local_route_trials=meta.get('local_route_trials',[]),
+        fallback='full approach from measured state'))
+    robot.select_pair(old['meta']['contact_fingers'],old['meta']['hand_contact_regions']);apply_contact_geometry(robot,old['meta'])
+    return False
+
+
+def s5_early_rgb_checkpoint(s):
+    """Stop at the first descent boundary; stale geometry cannot authorize it."""
+    entry = int(s['obs']['step'])
+    report = s5_stationary_rgb(s, 's5_early_rgb_settle')
+    if report is None:
+        retained=s5_occluded_preclose_prior(s,'early')
+        if retained is not None:return retained
+        return s5_vision_block(s, 'early_rgb_not_fresh_settled_valid',
+            observation_timeout_steps=240)
+    refined, change = s5_rgb_envelope(s, report)
+    if refined is None:
+        return s5_vision_block(s, 'early_rgb_invalid', map=report)
+    robot = s['robot']
+    actual = np.asarray(s['obs']['actual_q'])
+    mesh_min_z = float(robot.vertices(robot.fk(actual))[:, 2].min())
+    hull_top = float(np.asarray(refined['collision_points'])[:, 2].max())
+    surface_update=_s5_selected_surface_change(s,refined,change)
+    material = surface_update['material']
+    old_id = s['c']['meta'].get('candidate_id')
+    s5_note(s['ctx'], 's5_early_rgb_checkpoint', dict(step=s['obs']['step'],
+        entry_step=entry, frame_id=s9_frame(s['obs']), exposure_step=s['obs']['image_state']['step'],
+        exposure_q=s['obs']['image_state']['actual_q'], map=report, change_m=change,
+        material=material, hand_mesh_min_z_m=mesh_min_z, rgb_hull_top_m=hull_top,
+        clearance_m=.00065, previous_candidate_id=old_id))
+    # Invalidate first, before any possible refusal or subsequent planning.
+    if material:
+        s['approach_blocked'] = 'material_rgb_change_pending_full_replan'
+        s['candidate_pool'] = []
+        s['contact_search_progress'] = {}
+    s['info'] = refined
+    s['checker'] = SelfAwareGeometry(robot, refined)
+    # A hand may safely straddle a surface below its global maximum height.
+    # The measured state, command bridge and remaining 3D path are checked
+    # against the full current geometry below and in s5_approach.
+    legal = s13_legal_start(s)
+    if legal is None:
+        return s5_vision_block(s, 'early_measured_start_or_fresh_geometry_invalid')
+    # The motor target and settled actual q may differ. Check the complete
+    # bridge against the newly installed envelope before synchronizing.
+    sync = _s5_motion_path(s['last'], legal, 24, 's5_early_rgb_sync')
+    bridge = _s12_path_gate(robot, s['checker'], s['last'], sync)
+    if not bridge['passed']:
+        return s5_vision_block(s, 'early_command_actual_bridge_invalid', bridge=bridge)
+    for q, n, phase in sync:
+        s5_step(s, q, n, phase, object_check=True)
+    if not material:
+        return dict(status='unchanged', change_m=change)
+    if _s5_local_rgb_repair(s,surface_update):
+        return dict(status='replanned',candidate_id=s['c']['meta'].get('candidate_id'),local=True)
+    if s.get('early_rgb_restarts', 0) >= 1:
+        return s5_vision_block(s, 'early_rgb_restart_limit')
+    s['early_rgb_restarts'] = s.get('early_rgb_restarts', 0) + 1
+    legal = s13_legal_start(s)
+    if legal is None:
+        return s5_vision_block(s, 'early_sync_measured_start_invalid')
+    direction = np.asarray(s.get('axis', s['c']['inward'][0]))
+    choices, rejected = s11_contact_candidates(s, robot, refined,
+        np.asarray(s['obs']['actual_q']), s['checker'], legal, [direction],
+        (.85, .6, .4), 0., 'early_rgb_checkpoint', retime=True, replanning=True)
+    s5_note(s['ctx'], 's5_early_rgb_replan', dict(step=s['obs']['step'],
+        previous_candidate_id=old_id, accepted=len(choices), rejected=rejected,
+        refinement=False, full_approach_required=True, restart=s['early_rgb_restarts']))
+    if not choices:
+        return s5_vision_block(s, 'material_rgb_change_without_full_path')
+    s['c'] = choices[0]
+    s['candidate_pool'] = list(choices[1:])
+    s12_select_contacts(s, s['c'])
+    s['refined'] = False
+    s.pop('approach_blocked', None)
+    return dict(status='replanned', candidate_id=s['c']['meta'].get('candidate_id'))
 
 
 def s5_approach_edge(s, q, n, phase):
@@ -3663,12 +5152,196 @@ def s5_approach_edge(s, q, n, phase):
     return audit
 
 
+def s5_approach(s):
+    prefix = s['c']['prefix']
+    early_checked = False
+    while True:
+        total = sum(n for _, n, phase in prefix if phase == 'descend')
+        descended, checked = 0, 0
+        replaced = False
+        for index, (q, n, phase) in enumerate(prefix):
+            if phase in ('close', 'probe_hold'):
+                break
+            if phase == 'descend' and not early_checked:
+                early_checked = True
+                s['rgb_previous_next_command']=np.asarray(q).tolist()
+                result = s5_early_rgb_checkpoint(s)
+                if result['status'] == 'blocked':
+                    return False
+                if result['status'] == 'replanned':
+                    # Execute the entire new checked prefix, including raise
+                    # and orientation. Never connect straight to its endpoint.
+                    prefix = s['c']['prefix']
+                    replaced = True
+                    break
+                remaining = _s12_path_gate(s['robot'], s['checker'], s['last'], prefix[index:])
+                if not remaining['passed']:
+                    s5_vision_block(s, 'unchanged_rgb_remaining_path_invalid', path=remaining)
+                    return False
+            current_path = s5_approach_edge(s, q, n, phase)
+            if not current_path['passed']:
+                s5_vision_block(s,'approach_current_state_path_refused',path=current_path)
+                return False
+            s5_step(s, q, n, 's5_' + phase, object_check=True)
+            if phase == 'descend':
+                descended += n
+                if checked < 1 and descended >= .9 * total:
+                    before = int(s['obs']['step'])
+                    checked += 1
+                    s['rgb_previous_next_command']=np.asarray(prefix[index+1][0]if index+1<len(prefix)else q).tolist()
+                    result = s5_refine(s)
+                    s5_note(s['ctx'], 's5_approach_observation', dict(step=s['obs']['step'],
+                        observation_step=before, descent_steps_completed=descended,
+                        descent_steps_planned=total, remaining_prefix_replaced=result['status'] == 'refined',
+                        map_status=result))
+                    if result['status'] == 'blocked':
+                        return False
+                    if result['status'] == 'replanned':
+                        prefix = s['c']['prefix']
+                        early_checked = False
+                        replaced = True
+                        break
+                    if result['status'] == 'refined':
+                        break
+        if not replaced:
+            break
+    if s.get('approach_blocked'):
+        return False
+    s5_note(s['ctx'], 's5_arrived', dict(step=s['obs']['step'], actual_q=s['obs']['actual_q'], actual_pad_m=s['robot'].tips(np.asarray(s['obs']['actual_q']))[0].tolist(), planned_points_m=s['c']['points'].tolist()))
+    return True
+
+def s5_full_rgb_replan(s):
+    """Plan a complete alternative approach from the actual current state.
+
+    The common approach search owns any raise/open/orient motion. A separate
+    global height prerequisite cannot reject an otherwise checked 3D route.
+    No new command is sent until its full path has passed.
+    """
+    robot = s['robot']
+    s['candidate_pool'] = []
+    legal = s13_legal_start(s)
+    if legal is None:
+        return s5_vision_block(s, 'near_rgb_measured_start_invalid')
+    sync = _s5_motion_path(s['last'], legal, 24, 's5_rgb_replan_sync')
+    bridge = _s12_path_gate(robot, s['checker'], s['last'], sync)
+    if not bridge['passed']:
+        return s5_vision_block(s, 'near_rgb_command_actual_bridge_invalid', bridge=bridge)
+    for q, n, phase in sync:
+        s5_step(s, q, n, phase, object_check=True)
+    legal = s13_legal_start(s)
+    if legal is None:
+        return s5_vision_block(s, 'near_rgb_sync_measured_start_invalid')
+    s['early_rgb_restarts'] = s.get('early_rgb_restarts', 0) + 1
+    choices, rejected = s11_contact_candidates(s, robot, s['info'],
+        np.asarray(s['obs']['actual_q']), s['checker'], legal,
+        [np.asarray(s['c']['inward'][0])], observed_height_fractions(s['info']), 0.,
+        'near_rgb_actual_full_replan', retime=True, replanning=True)
+    s5_note(s['ctx'], 's5_rgb_full_restart', dict(step=s['obs']['step'],
+        accepted=len(choices), rejected=rejected, actual_closures=s.get('actual_grasps', 0),
+        planning_start_actual_q=np.asarray(s['obs']['actual_q']).tolist(),
+        full_approach_required=True, restart=s['early_rgb_restarts']))
+    if not choices:
+        return s5_vision_block(s, 'near_rgb_no_full_approach_from_actual')
+    s['c'] = choices[0]
+    s['candidate_pool'] = list(choices[1:])
+    s12_select_contacts(s, s['c'])
+    s['refined'] = False
+    s.pop('approach_blocked', None)
+    return dict(status='replanned', candidate_id=s['c']['meta'].get('candidate_id'))
+
+def s5_refine(s):
+    report = s5_stationary_rgb(s, 's5_near_rgb_settle')
+    s5_note(s['ctx'], 's5_near_map', report)
+    if report is None:
+        retained=s5_occluded_preclose_prior(s,'near')
+        if retained is not None:return retained
+        return s5_vision_block(s, 'near_rgb_invalid', observation_timeout_steps=240)
+    refined, change = s5_rgb_envelope(s, report)
+    if refined is None:return s5_vision_block(s,'near_rgb_registration_invalid',map=report)
+    update=_s5_selected_surface_change(s,refined,change)
+    s5_note(s['ctx'],'s6_target_change',update)
+    if not update['material']:
+        s['info']=refined;s['checker']=SelfAwareGeometry(s['robot'],refined)
+        # Preserve the verified remaining approach when RGB did not change
+        # its contact intent. A synthetic direct line to the contact endpoint
+        # can cross fingers even when the planned coupled route is clear.
+        # s5_approach_edge checks each actual-to-next-command connection;
+        # closure checks its complete protected route again before dispatch.
+        return dict(status='unchanged',change_m=change)
+    s['approach_blocked'] = 'material_near_rgb_change_pending_replan'
+    s['candidate_pool'] = []
+    s['contact_search_progress'] = {}
+    s['info'] = refined
+    checker = SelfAwareGeometry(s['robot'], refined)
+    s['checker'] = checker
+    if _s5_local_rgb_repair(s,update):
+        return dict(status='replanned',local=True,candidate_id=s['c']['meta'].get('candidate_id'))
+    return s5_full_rgb_replan(s)
+
+def s11_motor_snapshot(s):
+    hand = s['hand']
+    groups = {p.finger: [hand.index[n] for n in p.joint_names] for p in hand.pads}
+    return dict(step=s['obs']['step'],actual_q=np.asarray(s['obs']['actual_q']), actual_qvel=np.asarray(s['obs']['actual_qvel']), groups=groups,prismatic_indices=[i for i,k in enumerate(hand.joint_types)if k=='prismatic'])
+
+def _s5_closure_motion_veto(evidence):
+    return bool(evidence.get('object_observation', {}).get('registered_motion_veto', False)
+                or (evidence.get('moving_fingers') and evidence.get('confidence', 0.0) >= 0.5))
+
+
+def _s5_task_motor(robot, evidence, before, after, old_command, new_command,
+                   hold_samples=None):
+    task=pad_interval_feedback(robot,before,after,old_command,new_command,
+        hold_samples=hold_samples)
+    evidence['joint_motor_diagnostic']=copy.deepcopy(evidence['motor'])
+    for name, row in task['fingers'].items():
+        evidence['motor']['fingers'][name].update(row)
+    evidence['pad_motor']=task
+    return evidence
+
+
+def _s5_stationary_closure_evidence(s, evidence):
+    """Reobserve a moved camera at its CURRENT command; do not reinterpret motion.
+
+    This consumes one existing-size 24-step observation interval inside the same
+    bounded servo loop and episode budget. Every association/motor/motion test
+    below still comes from compare_preload, with its unchanged thresholds.
+    """
+    if not evidence or evidence.get('wrist_fixed', False) or _s5_closure_motion_veto(evidence):
+        return evidence, False
+    if evidence.get('lost_fingers'):
+        return evidence, False
+    visible = [row for row in evidence.get('views', {}).values()
+               if row.get('status') == 'ok' and row.get('visible_before', False)
+               and row.get('visible_after', False)]
+    if len(visible) < 2:
+        return evidence, False
+    before = capture_preload_snapshot(s['obs'], s['robot'], s5_static(s))
+    # Direct checked step: s5_move's settle-special-case ignores its n argument.
+    # This is an observation phase, not another actual-closure ticket.
+    s5_step(s, s['last'].copy(), 24, 's5_preload_hold')
+    after = capture_preload_snapshot(s['obs'], s['robot'], s5_static(s))
+    fresh = compare_preload(before, after, commanded_delta=np.zeros_like(s['last']))
+    _s5_task_motor(s['robot'],fresh,before,after,s['last'],s['last'],
+        s.get('servo_samples'))
+    s5_note(s['ctx'], 's5_stationary_closure_reobserve', dict(
+        moving_evidence=evidence, stationary_evidence=fresh,
+        target_q=s['last'].tolist(), actual_q=s['obs']['actual_q'],
+        observation_steps=24, force_known=False))
+    return fresh, True
+
+
 def _s5_record_closure_reference(s):
     # Replace once per completed closure, never at proof or middle/full lift.
     s['closure_reference'] = dict(command_q=s['last'].tolist(),
         actual_q=list(s['obs']['actual_q']), step=int(s['obs']['step']),
         actual_grasps=s.get('actual_grasps', 0))
     s5_note(s['ctx'], 's5_closure_reference', s['closure_reference'])
+
+
+def _s5_closure_reference_q(s):
+    if 'closure_reference' not in s:
+        raise RuntimeError('lift requires a completed-closure command reference')
+    return np.asarray(s['closure_reference']['command_q'], dtype=float)
 
 
 def _s5_height_target(robot, closure_q, current_q, height):
@@ -3682,8 +5355,450 @@ def _s5_height_target(robot, closure_q, current_q, height):
 
 # Same angular command-tracking band as the existing protected preload probe.
 # Raw velocity still gates resistance inference, not every small motion command.
+S5_FINGER_TRACKING_ERROR_RAD = .03
 
 
+def _s5_finger_command_error(s, motor):
+    indices=np.asarray(motor.get('joint_indices',[]),dtype=int)
+    actual=np.asarray(s['obs']['actual_q'],dtype=float)
+    target=np.asarray(s['last'],dtype=float)
+    if not len(indices) or np.any(indices<0) or np.any(indices>=len(actual)):
+        return None
+    # This inherited angular calibration is not applied to prismatic digits.
+    description=getattr(s['robot'],'description',None)
+    kinds={row[5]:row[4] for row in getattr(description,'joints',[]) if row[5] is not None}
+    if any(kinds.get(int(i),'revolute') not in ('revolute','continuous') for i in indices):
+        return None
+    return float(np.max(abs((target-actual)[indices])))
+
+
+def closure_round_budget(cap, initial_squeeze, support_radii, remaining_steps):
+    """Convert the physical travel budget to probes using this hand's resolution.
+
+    A tiny source patch must not silently reduce a 5.5 mm search to 2 mm merely
+    because it requires smaller probes. Keep a conservative step reserve for
+    proof/recovery, the existing minimum round allowance and global step limit.
+    """
+    increment=np.minimum(.00025,np.asarray(support_radii,float)/3.)
+    if not np.isfinite(increment).all() or np.any(increment<=0):
+        raise ValueError('Contact patches need finite positive support radii')
+    needed=max(S5_CONTACT_ROUNDS,int(np.ceil(np.max(np.maximum(0.,cap-initial_squeeze)/increment)))+2)
+    available=max(0,(int(remaining_steps)-2400)//120)
+    return min(needed,available)
+
+
+def _s5_correct_tangential_tracking(s, evidence, protected_idle_links):
+    """Bounded encoder correction before proof, with original whole-path gates."""
+    robot, candidate = s['robot'], s['c']
+    regions = candidate['meta'].get('contact_regions', [])
+    if len(regions) != len(candidate['points']):
+        return evidence
+    previous_error = None
+    for number in range(4):
+        remaining_wall = 2300-(time.monotonic()-s['started'])
+        if STAGE3_TOTAL_STEPS-int(s['obs']['step']) < 2400+500 or remaining_wall < 600:
+            break
+        if evidence and _s5_closure_motion_veto(evidence):
+            break
+        command = s['last'].copy()
+        window = pad_hold_stability(robot, s.get('servo_samples'), command, s['obs'])
+        if not window.get('available'):
+            break
+        commanded, _, _, command_poses = robot.tips(command)
+        measured, _, _, actual_poses = robot.tips(np.asarray(s['obs']['actual_q']))
+        cp, ap = command_poses[robot.palm_link], actual_poses[robot.palm_link]
+        measured = (measured-ap[:3, 3]) @ ap[:3, :3] @ cp[:3, :3].T+cp[:3, 3]
+        proposed, task = tangent_tracking_proposal(candidate['points'], commanded,
+            measured, candidate['inward'],
+            [p['support_radius_m'] for p in robot.selected_patches],
+            [r['position_uncertainty_m'] for r in regions], window['stable'])
+        magnitude = np.linalg.norm(task['tangential_error_m'], axis=1)
+        if previous_error is not None and np.any(magnitude > previous_error+.00005):
+            s5_note(s['ctx'], 's5_tangent_correction_stop', dict(
+                step=s['obs']['step'], reason='measured_tangential_error_increased',
+                previous_error_m=previous_error.tolist(), current_error_m=magnitude.tolist()))
+            break
+        if not any(task['active']):
+            break
+        reference = _s5_close_reference(robot, candidate['q'], command)
+        target, reach = solve_bounded_task_correction(robot, reference, commanded,
+                                                     proposed, close_ik)
+        if target is None:
+            s5_note(s['ctx'], 's5_tangent_correction_refused', dict(
+                step=s['obs']['step'], task=task, reach=reach, command_sent=False))
+            break
+        nodes, audit = _s5_incremental_close_plan(robot, s['checker'],
+            np.asarray(s['obs']['actual_q']), command, target, n=60,
+            cpu_deadline=min(180., remaining_wall-600), protected_idle_links=protected_idle_links)
+        s5_note(s['ctx'], 's5_tangent_correction_proposal', dict(step=s['obs']['step'],
+            round=number, task=task, stability=window, reach=reach, path=audit,
+            target_q=target.tolist(), command_sent=False))
+        if not audit['passed']:
+            break
+        worst_steps = sum(max(count, 24) for _, count, _ in nodes)+60
+        if worst_steps > STAGE3_TOTAL_STEPS-int(s['obs']['step'])-2400:
+            break
+        before = capture_preload_snapshot(s['obs'], robot, s5_static(s))
+        for node, count, phase in nodes:
+            (node, count, phase), connection = _s5_close_connection(robot, s['checker'],
+                np.asarray(s['obs']['actual_q']), s['last'], (node, count, phase),
+                idle_links=protected_idle_links)
+            if not connection['passed']:
+                s5_note(s['ctx'], 's5_tangent_correction_stop', dict(
+                    step=s['obs']['step'], reason='fresh_connection_refused', audit=connection))
+                return None
+            s5_step(s, node, count, phase)
+        protected_idle_links.update(audit.get('idle_links', ()))
+        s5_move(s, s['last'], 60, 's5_preload_hold')
+        after = capture_preload_snapshot(s['obs'], robot, s5_static(s))
+        evidence = compare_preload(before, after, commanded_delta=s['last']-command)
+        _s5_task_motor(robot, evidence, before, after, command, s['last'],
+                       s.get('servo_samples'))
+        s5_note(s['ctx'], 's5_tangent_correction_response', dict(
+            step=s['obs']['step'], round=number, features=evidence))
+        previous_error = magnitude
+    return evidence
+
+
+def s5_close(s, mode='fixed', cap=0.0025):
+    if s.get('approach_blocked'):
+        raise RuntimeError('RGB invalidated grasp prefix: ' + s['approach_blocked'])
+    s['volume'].reset_fusion()
+    c = s['c']
+    robot = s['robot']
+    apply_contact_geometry(robot,c['meta'])
+    if not np.allclose(robot.tips(c['q'])[0],c['points'],rtol=0.,atol=1e-8):
+        raise RuntimeError('Selected hand contact geometry changed before closure')
+    ctx = s['ctx']
+    fast = True
+    s5_note(ctx, 's11_close_begin', dict(step=s['obs']['step'], fast=fast, frame_id=s9_frame(s['obs']), capture_step=s['obs']['image_state']['step'], actual_q=s['obs']['actual_q'], last_command=s['last'].tolist(), points=c['points'].tolist()))
+    for target,steps,_ in c.get('close_route',[]):
+        # This inward motion belongs to the actual closure and consumes its
+        # first dispatched grasp ticket; every node retains the object guard.
+        s5_step(s,target,steps,'s5_close',object_check=True)
+    nodes,initial_squeeze,initial_audit=_s5_initial_close_motion(robot,s['checker'],s['last'],c['q'],c['points'],c['inward'])
+    s5_note(ctx,'s5_initial_close_path',initial_audit)
+    if not initial_audit['passed']:
+        raise RuntimeError('no guarded initial closure from current command')
+    for target,steps,phase in nodes:
+        s5_step(s,target,steps,phase)
+    s5_move(s, s['last'], 120, 's5_close_observe')
+    squeeze = np.full(len(c['points']), initial_squeeze)
+    evidence = None
+    contact_at = np.full(len(c['points']), np.nan)
+    last_increment = np.full(len(c['points']), 0.00025)
+    protected_idle_links=set(initial_audit.get('idle_links', _s5_unused_links(robot)))
+    blocked_streak=np.zeros(len(c['points']),dtype=int)
+    coupled_tracking_hold=False
+    unsettled_probe_limit=np.full(len(c['points']),np.inf)
+    unchanged_command_rounds=0
+    rounds=closure_round_budget(cap,initial_squeeze,
+        [p['support_radius_m']for p in robot.selected_patches],
+        STAGE3_TOTAL_STEPS-int(s['obs']['step'])) if mode=='servo' else 6
+    s5_note(ctx,'s5_closure_round_budget',dict(rounds=rounds,cap_m=cap,
+        initial_squeeze_m=initial_squeeze,remaining_steps=STAGE3_TOTAL_STEPS-int(s['obs']['step']),
+        source='URDF patch resolution; bounded by remaining episode steps'))
+    for i in range(rounds):
+        refreshed = False
+        if mode in ('adaptive', 'servo'):
+            evidence, refreshed = _s5_stationary_closure_evidence(s, evidence)
+        previous_visual = evidence
+        visual_round = refreshed or not fast or i % 2 == 0 or evidence is None or bool(evidence.get('moving_fingers')) or (not all((m.get('settled') for m in evidence.get('motor', {}).get('fingers', {}).values())))
+        before = capture_preload_snapshot(s['obs'], robot, s5_static(s)) if visual_round else s11_motor_snapshot(s)
+        before['command_q']=s['last'].copy()
+        description=robot.description
+        before['prismatic_indices']=[j for _,_,_,_,kind,j in description.joints if j is not None and kind=='prismatic']
+        before['joint_lower']=robot.lo.tolist();before['joint_upper']=robot.hi.tolist()
+        delta = closure_probe_increment([p['support_radius_m'] for p in robot.selected_patches],i)
+        reason = 'fixed_schedule'
+        waiting_for_settle = False
+        unsettled_tracking=[]
+        if mode in ('adaptive', 'servo') and evidence is None:
+            visible_views = [row for row in before.get('views', {}).values()
+                             if row.get('status') == 'ok' and row.get('visible', False)]
+            if len(visible_views) < 2:
+                # Occlusion does not imply contact or justify stopping the
+                # bounded approach to contact. Encoders still cap resistance.
+                reason = 'bounded_encoder_probe_with_occluded_object'
+        if mode == 'feedback' and evidence is not None:
+            delta, reason = stage2_response_action(evidence, i, 'preload')
+        if mode in ('adaptive', 'servo') and evidence is not None:
+            motors = evidence['motor']['fingers']
+            object_observation = evidence.get('object_observation', {})
+            object_associated = object_observation.get('associated', False)
+            delta = closure_probe_increment([p['support_radius_m'] for p in robot.selected_patches],i)
+            reason = ('bounded_motor_probe_with_whole_object_association' if object_associated
+                      else 'bounded_encoder_probe_with_occluded_object')
+            for k, finger in enumerate(robot.finger_names):
+                motor = motors.get(finger, {})
+                if not motor.get('settled', False):
+                    error=motor.get('pad_tracking_error_m')
+                    tracked=error is not None and error<=.0003
+                    unsettled_tracking.append(dict(finger=finger,pad_tracking_error_m=error,
+                        tracking_band_m=.0003,
+                        action='bounded_probe' if tracked else 'hold',
+                        raw_motor_settled=False,contact_or_force_inferred=False))
+                    if tracked:
+                        allowance=min(.00035,robot.selected_patches[k]['support_radius_m']/3)
+                        unsettled_probe_limit[k]=squeeze[k]+allowance
+                        # A fresh, physically tracked pad may take another small
+                        # probe. Renew only this interval's allowance, never
+                        # infer resistance from an unsettled measurement.
+                        delta[k]=min(delta[k],.00025)
+                        reason='bounded_probe_with_tracked_unsettled_motor'
+                    else:
+                        waiting_for_settle = True
+                        delta[k] = 0.0
+                        reason = 'object_association_or_motor_settle_hold'
+                # A transient velocity excursion does not permanently consume
+                # the search range after the pad has settled and tracked again.
+                if motor.get('settled') and motor.get('pad_tracking_error_m',np.inf)<=.0003:
+                    unsettled_probe_limit[k]=np.inf
+                deficit = motor.get('drive_deficit')
+                resistant=(motor.get('evidence_state')=='settled_resistance_proxy'
+                    and motor.get('commanded_pad_increment_m',0.)>=.00005)
+                blocked_streak[k]=(blocked_streak[k]+1 if resistant
+                    and (last_increment[k]>0. or np.isfinite(contact_at[k])) else 0)
+                if resistant and np.isnan(contact_at[k]):
+                    contact_at[k] = squeeze[k]
+                # Extra preload requires resistance on every selected digit;
+                # one obstructed digit alone gets only a small probe.
+                bilateral = bool(np.isfinite(contact_at).all())
+                # Surface radius sets spatial sampling, not actuator/contact
+                # compliance. Keep the same shared 1.05 mm bilateral travel
+                # bound for every hand; every increment retains feedback, IK,
+                # source-mesh and whole-path checks.
+                allowance = (0.00105 if bilateral else
+                             min(0.00035, robot.selected_patches[k]['support_radius_m']/3))
+                if not np.isnan(contact_at[k]):
+                    delta[k] = min(delta[k], max(0.0, contact_at[k] + allowance - squeeze[k]))
+            # Hold an already resistant digit while the others seek contact.
+            # When every digit resists, retain the existing finite bilateral
+            # allowance; encoder residual is never re-labelled as force.
+            if not np.isfinite(contact_at).all():
+                delta[blocked_streak>=2]=0.
+                if np.any(blocked_streak>=2):reason='persistent_settled_digit_hold_others_probe'
+            if _s5_closure_motion_veto(evidence):
+                delta[:] = 0.0
+                reason = 'registered_object_motion_hold'
+                waiting_for_settle = False
+        # Each fresh tracked interval earns at most one small probe. Loss of
+        # tracking holds that digit; the shared cap and round count bound total
+        # travel. An earlier velocity excursion is not a permanent contact stop.
+        surface_step=np.asarray([patch['support_radius_m']/3 for patch in robot.selected_patches])
+        delta=np.minimum(delta,surface_step)
+        delta=np.minimum(delta,np.maximum(0.,unsettled_probe_limit-squeeze))
+        if np.any(np.isfinite(unsettled_probe_limit) & (delta<1e-7)):
+            waiting_for_settle=True
+        if mode in ('adaptive','servo') and evidence is not None:
+            coupling=held_pad_coupling_guard(evidence['motor']['fingers'],
+                robot.finger_names,delta,np.isfinite(contact_at))
+            if coupling['hold_all']:
+                coupled_tracking_hold=True
+                s5_note(ctx,'s5_coupled_tracking_hold',dict(step=s['obs']['step'],
+                    round=i,**coupling))
+            if coupled_tracking_hold:
+                # Repeated stationary intervals cannot authorize another push
+                # after it displaced a held digit. The normal proof/lift stage
+                # evaluates the current grasp without claiming force/contact.
+                delta[:]=0.;reason='coupled_tracking_loss_hold'
+        finger_decisions=[]
+        for k,finger in enumerate(robot.finger_names):
+            maximum=min(cap,unsettled_probe_limit[k])
+            why=('cumulative_probe_allowance_exhausted' if squeeze[k]>=maximum-1e-7 else
+                 'persistent_settled_resistance' if blocked_streak[k]>=2 and delta[k]<1e-7 else
+                 'tracking_or_object_motion_hold' if delta[k]<1e-7 else
+                 'bounded_following_probe')
+            finger_decisions.append(dict(finger=finger,action='hold'if delta[k]<1e-7 else 'probe',
+                reason=why,requested_increment_m=float(delta[k]),current_squeeze_m=float(squeeze[k]),
+                cumulative_limit_m=float(maximum),contact_confirmed=False))
+        s5_note(ctx,'s5_finger_control_decisions',dict(step=s['obs']['step'],round=i,fingers=finger_decisions))
+        proposed = np.clip(squeeze + delta, initial_squeeze, cap)
+        unchanged_command_rounds=(unchanged_command_rounds+1 if np.all(proposed-squeeze<1e-7) else 0)
+        if unchanged_command_rounds>=2:
+            s5_note(ctx,'s5_probe_budget_complete',dict(step=s['obs']['step'],round=i,
+                reason='two stationary intervals without a new safe command; proceed to RGB proof',
+                squeeze_m=squeeze.tolist(),unsettled_probe_limit_m=[float(x)if np.isfinite(x)else None for x in unsettled_probe_limit],
+                force_known=False,contact_confirmed=False))
+            break
+        reference = _s5_close_reference(robot,c['q'],s['last'])
+        target,proposed,reach=solve_bounded_probe(robot,reference,c['points'],
+            c['inward'],squeeze,proposed,close_ik)
+        if not reach['passed']:
+            s5_note(ctx,'s5_closure_kinematic_stop',dict(step=s['obs']['step'],round=i,
+                report=reach,last_verified_squeeze_m=squeeze.tolist(),command_sent=False))
+            break
+        if reach['probe_fraction'] < 1.:
+            s5_note(ctx,'s5_closure_increment_backtracked',dict(step=s['obs']['step'],
+                round=i,report=reach,command_sent=False))
+        # Validate the WHOLE proposal before any of its nodes reaches physics.
+        # A geometric squeeze limit holds the last safe command, then the
+        # existing RGB proof/lift/recovery state machine can continue.
+        proposal,audit=_s5_incremental_close_plan(robot,s['checker'],
+            np.asarray(s['obs']['actual_q']),s['last'],target,n=60,cpu_deadline=540.,
+            protected_idle_links=protected_idle_links)
+        if not audit['passed']:
+            s5_note(ctx,'s5_closure_geometry_stop',dict(step=s['obs']['step'],round=i,
+                proposed_squeeze_m=proposed.tolist(),last_safe_squeeze_m=squeeze.tolist(),
+                rejected_target_q=target.tolist(),audit=audit,command_sent=False))
+            break
+        s5_note(ctx,'s5_incremental_close_path',dict(step=s['obs']['step'],round=i,
+            audit=audit,nodes=[[np.asarray(node).tolist(),steps,phase] for node,steps,phase in proposal]))
+        target=np.asarray(proposal[-1][0])
+        protected_idle_links.update(audit.get('idle_links',()))
+        s5_note(ctx, 's5_closure_action', dict(step=s['obs']['step'], round=i, mode=mode, reason=reason, response_used=evidence if mode in ('feedback', 'adaptive', 'servo') else None, contact_proxy_at_m=[float(x) if np.isfinite(x) else None for x in contact_at], settled_blocked_streak=blocked_streak.tolist(), unsettled_tracking=unsettled_tracking, unsettled_probe_limit_m=[float(x) if np.isfinite(x) else None for x in unsettled_probe_limit], squeeze_m=proposed.tolist(), target_q=target.tolist()))
+        interrupted=False
+        for node,steps,phase in proposal:
+            (node,steps,phase),connection=_s5_close_connection(robot,s['checker'],
+                np.asarray(s['obs']['actual_q']),s['last'],(node,steps,phase),
+                idle_links=protected_idle_links)
+            if not connection['passed']:
+                s5_note(ctx,'s5_closure_geometry_stop',dict(step=s['obs']['step'],round=i,
+                    audit=connection,reason='fresh_measured_path_connection',command_sent=False))
+                interrupted=True
+                break
+            if connection.get('retimed'):
+                s5_note(ctx,'s5_close_connection_retimed',dict(step=s['obs']['step'],
+                    round=i,steps=steps,audit=connection))
+            s5_step(s,node,steps,phase)
+        if interrupted:break
+        s5_move(s, target, 60, 's5_preload_hold')
+        after = capture_preload_snapshot(s['obs'], robot, s5_static(s)) if visual_round else s11_motor_snapshot(s)
+        if visual_round:
+            evidence = compare_preload(before, after, commanded_delta=target - before['command_q'])
+        else:
+            evidence = dict(previous_visual, motor=_s2v_motor(before, after, target - before['command_q']))
+            evidence.update(confidence=0.0, moving_fingers=[], visual_evidence_reused_for_state_only=True)
+        _s5_task_motor(robot,evidence,before,after,before['command_q'],target,
+            s.get('servo_samples'))
+        for finger,motor in evidence.get('motor',{}).get('fingers',{}).items():
+            ids=np.asarray(motor['joint_indices'],dtype=int)
+            measured=np.asarray(s['obs']['actual_q']);command=target-before['command_q']
+            motor.update(command_q=target[ids].tolist(),actual_q=measured[ids].tolist(),
+                absolute_tracking_error=(target-measured)[ids].tolist(),
+                lower_limit_distance=(measured-robot.lo)[ids].tolist(),
+                upper_limit_distance=(robot.hi-measured)[ids].tolist(),
+                commanded_limit_clamp=bool(np.any(target[ids]<=robot.lo[ids]+1e-6)or np.any(target[ids]>=robot.hi[ids]-1e-6)),
+                interval_command_delta=command[ids].tolist(),raw_qvel=np.asarray(s['obs']['actual_qvel'])[ids].tolist(),
+                persistent_resistance_rounds=int(blocked_streak[list(robot.finger_names).index(finger)]),
+                drive_saturation_observed=False,drive_saturation_available=False,
+                action_reason=reason,geometry_checked=True,contact_confirmed=False)
+        s5_note(ctx, 's11_probe_tracking', dict(step=s['obs']['step'], frame_id=s9_frame(s['obs']), visual_processed=visual_round, target_q=target.tolist(), actual_q=s['obs']['actual_q'], actual_qvel=s['obs']['actual_qvel'], tracking_error=(target - np.asarray(s['obs']['actual_q'])).tolist(), measured_tip_m=robot.tips(np.asarray(s['obs']['actual_q']))[0].tolist(), cap_m=cap, force_known=False))
+        s5_note(ctx, 's5_closure_response', dict(step=s['obs']['step'], round=i, features=evidence))
+        last_increment = proposed - squeeze
+        squeeze = proposed
+        # A temporary motor-settle hold needs another feedback decision,
+        # even when this action requested no additional squeeze. The existing
+        # finite round budget, motion veto and geometry stops still apply.
+        if mode == 'servo' and np.all(last_increment < 1e-07) and not waiting_for_settle:
+            break
+    if mode == 'servo':
+        evidence = _s5_correct_tangential_tracking(s, evidence, protected_idle_links)
+    _s5_record_closure_reference(s)
+    s['squeeze'] = squeeze
+    s['closure_evidence'] = evidence or {}
+    s['closure_evidence_step'] = (evidence or {}).get('step_after')
+    s['last_closure_cap'] = cap
+    if fast:
+        s5_note(ctx, 's11_servo_audit', dict(attempt=s['attempt'], samples=s.pop('servo_samples', []), rules=SENSOR_RULES, position_preload_cap_m=cap, force_estimate_available=False))
+
+def lift_and_hold(s, height=0.03, hold=360, _full=False):
+    if S9_EARLY_SETTLE and height <= 0.0031 and (not _full):
+        return early_proof(s, height, hold)
+    ctx = s['ctx']
+    before = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+    target = _s5_height_target(s['robot'], _s5_closure_reference_q(s), s['last'], height)
+    n = 240 if height <= 0.0031 else 300
+    recent = []
+    previous = before
+    s['lift_veto'] = False
+    for q, count, label in smooth_segment(s['last'].copy(), target, n, 's5_proof' if height <= 0.0031 else 's5_lift'):
+        s5_step(s, q, count, label)
+        if abs(float(s['obs']['actual_q'][2]) - float(previous['actual_q'][2])) < 0.0022:
+            continue
+        snap = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+        response = stage3_support_pair(previous, snap, 'lift')
+        previous = snap
+        recent.append(response)
+        s5_note(ctx, 's5_lift_in_progress', response)
+        if len(recent) >= 2 and all((x['state'] == 'grounded_evidence' for x in recent[-2:])):
+            s['lift_veto'] = True
+            s5_note(ctx, 's5_lift_veto', dict(step=s['obs']['step'], reason='two_current_RGB_intervals_grounded', commanded_height_m=height))
+            break
+    after = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+    r = stage3_support_pair(before, after, 'lift')
+    s['lift_reports'].append(r)
+    s5_note(ctx, 's5_lift_response', dict(step=s['obs']['step'], height_m=height, report=r))
+    for _ in range(0 if s['lift_veto'] else hold // 24):
+        s5_step(s, s['last'], 24, 's5_hold')
+        snap = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+        r = stage3_support_pair(after, snap, 'hold')
+        s['hold_reports'].append(r)
+        after = snap
+    if hold and (not s['lift_veto']):
+        s5_note(ctx, 's5_hold_response', dict(step=s['obs']['step'], reports=s['hold_reports'][-hold // 24:]))
+    return r
+
+def s5_decide(s, phase, reobservations=0):
+    result = stage3_support_decision(s['lift_reports'], s['hold_reports'], attempt=s['attempt'], max_attempts=S5_ATTEMPTS, phase=phase, reobservations=reobservations, remaining_steps=24000 - int(s['obs']['step']), remaining_wall_s=2300 - (time.monotonic() - s['started']))
+    if s.get('lift_veto'):
+        result['in_progress_grounded_RGB_veto'] = True
+        # A motion veto cannot bypass current positive empty evidence, the
+        # physical attempt cap or the original recovery reserve.
+        if result['action'] == 'retry' and result['confirmed_empty']:
+            result['reason'] = 'confirmed_empty_after_in_progress_grounded_RGB_veto'
+    s5_note(s['ctx'], 's5_' + phase + '_decision', result)
+    s['s8_previous_decision'] = dict(result)
+    return result
+
+def s5_reobserve(s):
+    previous = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+    for _ in range(10):
+        s5_step(s, s['last'], 24, 's5_reobserve')
+        snap = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+        s['hold_reports'].append(stage3_support_pair(previous, snap, 'hold'))
+        previous = snap
+    s5_note(s['ctx'], 's5_reobservation_completed', dict(step=s['obs']['step'], reports=s['hold_reports'][-10:]))
+SENSOR_RULES = {'coarse': 'initial ordinary overhead RGB', 'approach': 'new exposure-paired RGB at descent checkpoint or changed geometry', 'close': 'encoder feedback every command; new RGB at entry and anomaly', 'preload': 'new RGB on even probes/anomaly; encoders on every probe', 'lift': 'new exposure-paired RGB for every independent support interval', 'recover': 'new RGB after each bounded opening/retreat before local planning'}
+
+def early_proof(s, height=0.03, hold=360):
+    if not S9_EARLY_SETTLE or height > 0.0031:
+        return _S9_LIFT(s, height, hold)
+    before = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+    start = int(s['obs']['step'])
+    target = _s5_height_target(s['robot'], _s5_closure_reference_q(s), s['last'], height)
+    for q, count, label in smooth_segment(s['last'].copy(), target, 240, 's5_proof'):
+        s5_step(s, q, count, label)
+        c = s['obs']['image_state']
+        if float(c['actual_q'][2]) - float(before['actual_q'][2]) < 0.0022:
+            continue
+        snap = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+        r = stage3_support_pair(before, snap, 'lift')
+        if r['state'] == 'grounded_evidence':
+            decision = stage3_support_decision(s['lift_reports'] + [r], s['hold_reports'], attempt=s['attempt'], max_attempts=S5_ATTEMPTS, phase='proof')
+            if decision['action'] in ('retry', 'stop_limit'):
+                s['lift_reports'].append(r)
+                s['lift_veto'] = False
+                event = dict(stage='s5_proof', attempt=s['attempt'], trigger_frame=s9_frame(s['obs']), trigger_step=s['obs']['step'], capture_step=c['step'], legacy_decision_step=start + 240 + hold, saved_s=(start + 240 + hold - int(s['obs']['step'])) / 120, predicate='existing V7 grounded evidence and proof decision', report=r, decision=decision)
+                _S9_IO['early'].append(event)
+                s5_note(s['ctx'], 's9_early_proof', event)
+                return r
+    after = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+    r = stage3_support_pair(before, after, 'lift')
+    s['lift_reports'].append(r)
+    s['lift_veto'] = False
+    s5_note(s['ctx'], 's5_lift_response', dict(step=s['obs']['step'], height_m=height, report=r))
+    for _ in range(hold // 24):
+        s5_step(s, s['last'], 24, 's5_hold')
+        snap = stage3_support_snapshot(s['obs'], s['robot'], s5_static(s))
+        s['hold_reports'].append(stage3_support_pair(after, snap, 'hold'))
+        after = snap
+    return r
+
+def s5_move_segment(s, target, n, phase, object_check=False):
+    n = max(n, _s3_steps(target - s['last'], minimum=n, translation=0.06, joint=0.8))
+    for q, count, label in smooth_segment(s['last'].copy(), target, n, phase):
+        s5_step(s, q, count, label, object_check)
 _S13_ORIGINAL_STEP = dispatch_checked_step
 
 def s13_log(s, event, **fields):
@@ -3715,15 +5830,7 @@ def s5_step(s, q, n, phase, object_check=False):
         raise RuntimeError('actual grasp budget')
     before = int(s['obs']['step'])
     try:
-        result=_S13_ORIGINAL_STEP(s, q, n, phase, object_check)
-        if phase in ('s5_close','s5_close_observe','s5_preload_adjust','s5_preload_hold') and 'closure_travel' in s:
-            s['closure_travel'].record(s['last'])
-        # Consume fresh, measured-exposure local RGB through the micro-lift.
-        # Unknown corridors do not authorize motion or overwrite a sidewall;
-        # the existing independent visual support test decides lift/recovery.
-        if phase in ('s5_proof','s5_lift','s5_hold') and 'c' in s:
-            _s5_live_corridor(s)
-        return result
+        return _S13_ORIGINAL_STEP(s, q, n, phase, object_check)
     finally:
         # A real command still consumes its ticket when a post-step measured
         # guard stops execution. A refusal before physics consumes none.
@@ -3733,8 +5840,142 @@ def s5_step(s, q, n, phase, object_check=False):
             s.pop('s13_pending_grasp', None)
             s13_log(s, 'grasp_dispatched', branch=pending['branch'], started_step=before, target_q=np.asarray(q).tolist(), actual_q=s['obs']['actual_q'], contact_count=len(s['c']['points']), points=s['c']['points'].tolist(), command_plan_sha256=s['c']['meta'].get('command_plan_sha256'), planned_q=s['c']['q'].tolist(), recovery_id=pending.get('recovery_id'))
 
+def s13_preflight(s, path, checker=None, object_check=False):
+    checker = checker or s['checker']
+    previous = s['last'].copy()
+    robot = s['robot']
+    for i, (node, count, label) in enumerate(path):
+        node = np.asarray(node)
+        check = checker.check(node, object_check=object_check)
+        rate = abs(node - previous) / (count / 120)
+        if not check['passed'] or np.any(node < robot.lo) or np.any(node > robot.hi) or (rate[:3].max() > 0.14) or (rate[3:].max() > 1.4):
+            return dict(passed=False, node=i, phase=label, check=check, rate=rate.tolist())
+        previous = node
+    return dict(passed=True, nodes=len(path))
 
+def s13_local_fit(robot, actual, goals, inward):
+    indices = np.r_[np.arange(3), robot.active_finger_indices]
+    start = np.asarray(actual).copy()
+    lower = robot.lo[indices] + 1e-07
+    upper = robot.hi[indices] - 1e-07
+    lower[:3] = np.maximum(lower[:3], start[:3] - [0.002, 0.002, 0.008])
+    upper[:3] = np.minimum(upper[:3], start[:3] + [0.002, 0.002, 0.002])
+
+    def residual(x):
+        q = start.copy()
+        q[indices] = x
+        points, normals, _, _ = robot.tips(q)
+        return np.r_[(points - goals).ravel() * 1500, (normals - inward).ravel() * 4, (q[:3] - start[:3]) * 2, (q[robot.active_finger_indices] - start[robot.active_finger_indices]) * 0.03]
+    fit = least_squares(residual, np.clip(start[indices], lower + 1e-09, upper - 1e-09), bounds=(lower, upper), max_nfev=45)
+    q = start.copy()
+    q[indices] = fit.x
+    return q
+
+def local_pose_probe(mover, state):
+    """Called after actual opening; new map and all active pads required."""
+    mover.sync()
+    state.update(obs=mover.obs, last=mover.last.copy(), ctx=mover.ctx)
+    if state.get('s13_local_calls', 0) >= 2:
+        return False
+    state['s13_local_calls'] = state.get('s13_local_calls', 0) + 1
+    rid = state.setdefault('recovery_serial', 0) + 1
+    state['recovery_serial'] = rid
+    s13_log(state, 'selected', branch='local_pose', recovery_id=rid, opening_already_executed=True)
+    volume = Stage3LiveVolume(mover.robot, state['volume'].calibration, state['info'])
+    info, report = stage3_live_geometry(volume, mover.obs, state['info'])
+    if info is None:
+        s13_log(state, 'guard_refused', branch='local_pose', recovery_id=rid, reason='fresh_RGB_map', report=report)
+        return False
+    checker = SelfAwareGeometry(mover.robot, info)
+    legal = s13_legal_start(state, checker)
+    if legal is None:
+        return False
+    if not checker.check(mover.last)['passed']:
+        s13_log(state, 'guard_refused', branch='local_pose', reason='commanded_start_clearance')
+        return False
+    previous = state['c']
+    old = np.asarray(previous['points'])
+    inward = np.asarray(previous['inward'])
+    pts = volume.points
+    tangent = np.cross([0.0, 0.0, 1.0], inward[0])
+    rejected = []
+    for dz, shift in ((0.002, 0.0), (-0.002, 0.0), (0.0, 0.0015), (0.0, -0.0015)):
+        guessed = old + np.array([0.0, 0.0, dz]) + tangent * shift
+        goals = []
+        for goal, normal in zip(guessed, inward):
+            near = pts[(abs(pts[:, 2] - goal[2]) < 0.0016) & (np.linalg.norm((pts - goal) @ np.array([tangent, [0.0, 0.0, 1.0]]).T, axis=1) < 0.0025)]
+            if len(near) < 12:
+                break
+            projection = near @ normal
+            surface = near[projection <= projection.min() + 0.0005]
+            goals.append(surface[np.argmin(np.linalg.norm(surface - goal, axis=1))])
+        if len(goals) != len(old):
+            rejected.append(dict(reason='unresolved_all_pad_RGB_patch', dz=dz, shift=shift))
+            continue
+        goals = np.asarray(goals)
+        if np.any(goals[:, 2] < info['table_z'] + 0.003) or np.any(goals[:, 2] > info['top_z'] - 0.001):
+            continue
+        q = s13_local_fit(mover.robot, legal, goals, inward)
+        q[3:6] = mover.last[3:6]
+        points, normals, _, _ = mover.robot.tips(q)
+        error = np.linalg.norm(points - goals, axis=1)
+        angle = np.arccos(np.clip(np.sum(normals * inward, axis=1), -1, 1))
+        novelty = float(np.mean(np.linalg.norm(points - old, axis=1)))
+        if error.max() > 0.0008 or angle.max() > 0.5 or (not 0.001 <= novelty <= 0.004):
+            rejected.append(dict(reason='IK_or_bounded_novelty', error_m=error.tolist(), normal_rad=angle.tolist(), novelty_m=novelty))
+            continue
+        opened = close_ik(mover.robot, q, goals - inward * 0.006)
+        opened[3:6] = mover.last[3:6]
+        path = smooth_segment(mover.last, opened, _s3_steps(opened - mover.last, 48, 0.045, 0.7), 's13_local_reposition')
+        audit = s13_preflight(state, path, checker, True)
+        closed = close_ik(mover.robot, q, points + inward * 0.0005)
+        close_path = smooth_segment(opened, closed, _s3_steps(closed - opened, 24, 0.06, 0.8), 's5_close')
+        close_audit = s13_preflight(dict(state, last=opened), close_path, checker, False)
+        if not audit['passed'] or not close_audit['passed']:
+            rejected.append(dict(reason='local_or_close_path', path=audit, close=close_audit))
+            continue
+        s13_log(state, 'guard', branch='local_pose', recovery_id=rid, audit=audit, close_audit=close_audit, new_RGB=report)
+        mover.checker = checker
+        if not mover.move(opened, sum((n for _, n, _ in path)), 's13_local_reposition', True):
+            s13_log(state, 'guard_refused', branch='local_pose', reason='runtime_guard')
+            return False
+        meta = dict(previous['meta'], targets=goals.tolist(), error_m=float(error.max()), per_finger_error_m=error.tolist(), normal_error_rad=angle.tolist(), local_novelty_m=novelty, local_dz_m=dz, local_shift_m=shift, local_close_path_nodes=len(close_path))
+        candidate = dict(previous, q=q, points=points, prefix=path, meta=meta)
+        meta['task_quality'] = s12_task_quality(mover.robot, candidate, info)
+        _s12_candidate_identity(candidate)
+        state.update(info=info, newinfo=info, volume=volume, checker=checker, c=candidate, local_retry_ready=True, refined=True, s13_recovery_branch='local_pose', s13_recovery_id=rid)
+        mover.sync()
+        s13_log(state, 'executed', branch='local_pose', recovery_id=rid, novelty_m=novelty, dz_m=dz, shift_m=shift)
+        return True
+    s13_log(state, 'guard_refused', branch='local_pose', recovery_id=rid, reason='bounded_candidates_exhausted', rejected=rejected)
+    return False
+
+def release_and_resample(s):
+    global STAGE3_ATTEMPT
+    STAGE3_ATTEMPT = s['actual_grasps']
+    state = dict(s, newinfo=s['info'], refined=False)
+    s13_log(s, 'considered', branch='local_pose', reason='fresh_RGB_and_local_path_required', contact_count=len(s['c']['points']))
+    s13_log(s, 'selected', branch='release_resample', recovery_id=s.get('recovery_serial', 0) + 1, conditional_fallback=True)
+    recovered = stage3_recover(s['ctx'], state, s13_local_probe)
+    s.update({k: state[k] for k in ('obs', 'last', 'recovery_serial', 's13_local_calls') if k in state})
+    if recovered is None:
+        s13_log(s, 'guard_refused', branch='release_resample', reason='original_release_retreat_or_fresh_map_gate')
+        return False
+    for key in ('obs', 'last', 'info', 'volume', 'checker', 'c', 'refined', 'local_retry_ready', 's13_recovery_branch', 's13_recovery_id'):
+        if key in recovered:
+            s[key] = recovered[key]
+    s['attempt'] = s['actual_grasps'] + 1
+    apply_contact_geometry(s['robot'],s['c']['meta'])
+    s['hand']=s['robot'].description
+    s['squeeze'] = np.full(len(s['c']['points']), 0.0005)
+    if recovered.get('local_retry_ready'):
+        s['next_branch'] = 'local_pose'
+        return True
+    s['next_branch'] = 'release_resample'
+    s13_log(s, 'executed', branch='release_resample', ticket=STAGE3_RELEASE_TICKET)
+    return True
 _S9_IO = {'cycles': [], 'consumers': [], 'early': [], 'duplicate_cache_hits': 0, 'invalid_frames': 0}
+_S9_CACHE = {}
 
 def s9_frame(obs):
     c = obs['image_state']
@@ -3750,6 +5991,27 @@ def s9_exposure(obs):
     c = obs['image_state']
     return dict(obs, step=c['step'], time_s=c['time_s'], actual_q=c['actual_q'], actual_qvel=c['actual_qvel'])
 
+def s9_visual(name, fn):
+
+    def wrapped(obs, *a, **kw):
+        fid = s9_frame(obs)
+        key = (name, fid, id(a[0]) if a else None)
+        if key in _S9_CACHE:
+            _S9_IO['duplicate_cache_hits'] += 1
+            return _S9_CACHE[key]
+        start = time.perf_counter()
+        c = obs['image_state']
+        result = fn(s9_exposure(obs), *a, **kw)
+        _S9_IO['consumers'].append(dict(function=name, control_step=obs['step'], frame_id=fid, capture_step=c['step'], capture_q=c['actual_q'], current_q=obs['actual_q'], consume_wall_s=start, capture_to_use_wall_s=start - c['capture_done_wall_s'], frame_age_s=obs['time_s'] - c['time_s'], compute_s=time.perf_counter() - start))
+        _S9_CACHE[key] = result
+        if len(_S9_CACHE) > 30:
+            for k in list(_S9_CACHE):
+                if k[1] < fid - 2:
+                    del _S9_CACHE[k]
+        return result
+    return wrapped
+capture_preload_snapshot = s9_visual('capture_preload_snapshot', capture_preload_snapshot)
+stage3_support_snapshot = s9_visual('stage3_support_snapshot', stage3_support_snapshot)
 
 class _S9Context:
 
@@ -3816,31 +6078,22 @@ def s9_timed(category, fn):
     return call
 optimize = s9_timed('ik', solve_target_ik)
 close_ik = s9_timed('ik', close_ik)
+capture_preload_snapshot = s9_timed('vision', capture_preload_snapshot)
+stage3_support_snapshot = s9_timed('vision', stage3_support_snapshot)
+stage3_support_pair = s9_timed('vision', stage3_support_pair)
+compare_preload = s9_timed('vision', compare_visual_response)
 _S3_ESTIMATE = s9_timed('vision', _S3_ESTIMATE)
+s5_decide = s9_timed('fsm', s5_decide)
 SelfAwareGeometry.check = s9_timed('path_checks', SelfAwareGeometry.check)
 
 def main(ctx):
     global _ACTIVE_DESCRIPTION, CAMERAS, STAGE3_SUPPORT_CAMERAS
-    supplied=ctx.robot_description['fingereye_calibration']
-    roles=S11_CONFIG['required_digit_roles']
-    modules=list(dict.fromkeys(c['finger_module'] for c in supplied.values()))
-    if not all(any(role in module.lower() for module in modules) for role in roles):
-        # URDFs without anatomical names use their first two camera-bearing
-        # digit chains; the same shared planner and six-stream cap apply.
-        roles=modules[:2]
-        S11_CONFIG['required_digit_roles']=roles
-    allowed=[name for name,c in supplied.items()
-             if any(role.lower() in c['finger_module'].lower() for role in roles)][:6]
-    ctx.set_camera_input(allowed)
-    s5_note(ctx,'policy_camera_inputs',dict(names=allowed,count=len(allowed),
-        allowed_digit_roles=roles,blocked_before_policy_observation=True))
     _ACTIVE_DESCRIPTION=ctx.robot_description
     CAMERAS=tuple(_ACTIVE_DESCRIPTION['fingereye_calibration'])
     STAGE3_SUPPORT_CAMERAS=CAMERAS
     start = time.perf_counter()
     try:
-        from two_stage import run
-        return run(globals(), _S9Context(ctx))
+        return policy_main(_S9Context(ctx))
     finally:
         _S9_IO['component_samples_s'] = _S9_SAMPLES
         _S9_IO.update(total_wall_s=time.perf_counter() - start, early_settle=S9_EARLY_SETTLE, physics_hz=120, control_hz=20, camera_fps=30)
@@ -3853,6 +6106,13 @@ def s5_init(ctx):
     return initialize_state(ctx)
 
 
+def stage3_live_geometry(volume, obs, previous_info):
+    """Recovery registers the already-observed rigid envelope, without rescaling."""
+    info, report = register_rgb_rigid(volume, obs, previous_info)
+    if info is not None:
+        volume.info = info
+    return info, report
+
 def _s3_candidates_on_axes(robot, info, prior, checker, initial, axes, heights, shift, geometry_source, retime=False, refinement=False, surface_hint=None):
     # First grasp and continuous regrasp share all surface families and checks.
     return axis_contact_candidates(robot, info, prior, checker, initial, axes, heights,
@@ -3862,6 +6122,224 @@ def _s3_candidates_on_axes(robot, info, prior, checker, initial, axes, heights, 
 def s11_contact_candidates(s, *args, **kwargs):
     return rank_contact_candidates(s, *args, **kwargs)
 
+
+def closure_object_observation(evidence):
+    views = evidence.get('views', {})
+    associated = sorted(name for name, row in views.items()
+                        if row.get('object_identity_association', False))
+    moving = sorted(name for name, row in views.items()
+                    if row.get('registered', False)
+                    and row.get('motion_evidence', False)
+                    and row.get('confidence', 0.0) >= 0.5)
+    return dict(
+        associated=bool(evidence.get('wrist_fixed', False) and len(associated) >= 2),
+        associated_views=associated,
+        registered_motion_veto=bool(moving),
+        motion_views=moving,
+        scope='whole-object color association across named calibrated views; no contact-face or camera-owner requirement',
+        contact_observable=False,
+    )
+
+_S15_COMPARE_PRELOAD = compare_preload
+
+def compare_preload(before, after, commanded_delta=None):
+    result = _S15_COMPARE_PRELOAD(before, after, commanded_delta)
+    result['exposure_steps'] = [before.get('step'), after.get('step')]
+    result['bounded_probe_association'] = {}
+    for name, row in result['views'].items():
+        first, last = (before['views'].get(name), after['views'].get(name))
+        if not first or not last or first['status'] != 'ok' or (last['status'] != 'ok'):
+            continue
+        if not first['visible'] or not last['visible'] or first['size'] != last['size']:
+            continue
+        camera_translation = float(np.linalg.norm(last['camera'][:3, 3] - first['camera'][:3, 3]))
+        camera_rotation = _s3s_rotation(first['camera'][:3, :3], last['camera'][:3, :3])
+        intersection = int(np.logical_and(first['mask'], last['mask']).sum())
+        union = int(np.logical_or(first['mask'], last['mask']).sum())
+        iou = intersection / max(1, union)
+        shift = float(np.linalg.norm(np.asarray(last['centroid_px']) - first['centroid_px']))
+        # Silhouette identity does not assert a stationary camera or object.
+        # Exposure FK and the calibrated response above still decide motion.
+        identity = bool(min(first['area_px'], last['area_px']) >= 24 and iou >= 0.8 and shift <= 1.0)
+        associated = bool(identity and camera_translation <= 0.0001 and camera_rotation <= 0.002)
+        row.update(association_iou=iou, centroid_displacement_px=shift, exposure_camera_translation_m=camera_translation, exposure_camera_rotation_rad=camera_rotation, bounded_probe_association=associated, object_identity_association=identity)
+        if associated:
+            result['bounded_probe_association'].setdefault(row['finger'], []).append(name)
+    result['probe_association_thresholds'] = dict(min_area_px=24, min_mask_iou=0.8, max_centroid_displacement_px=1.0, max_camera_translation_m=0.0001, max_camera_rotation_rad=0.002, evidence_scope='same-color silhouette association; not contact')
+    result['object_observation'] = closure_object_observation(result)
+    return result
+
+def s13_preload_proposal(s, evidence):
+    names = s['robot'].finger_names
+    q = np.asarray(s['obs']['actual_q'], dtype=float)
+    qvel = np.asarray(s['obs']['actual_qvel'], dtype=float)
+    error = np.asarray(s['last']) - q
+    groups = s5_static(s)['finger_joint_indices']
+    errors = {name: float(np.max(abs(error[list(groups[name])]))) for name in names}
+    speeds = {name: float(np.max(abs(qvel[list(groups[name])]))) for name in names}
+    fresh = bool(evidence.get('step_after') == s.get('closure_evidence_step') and 0 <= int(s['obs']['step']) - int(evidence.get('step_after', -1000)) <= 12 and evidence.get('wrist_fixed') and (not evidence.get('visual_evidence_reused_for_state_only')))
+    associated = all((evidence.get('bounded_probe_association', {}).get(name) for name in names))
+    settled = all((speeds[name] < 0.06 for name in names))
+    tracking = all((errors[name] <= 0.03 for name in names))
+    grounded = bool(s.get('s8_previous_decision', {}).get('grounded_evidence'))
+    squeeze = np.asarray(s['squeeze'])
+    cap = float(s.get('last_closure_cap', S5_CAP))
+    reason = dict(eligible=False, fresh=fresh, bilateral_association=associated, settled=settled, absolute_tracking_valid=tracking, grounded_evidence=grounded, max_abs_tracking_error_rad=errors, max_abs_qvel_rad_s=speeds, squeeze_m=squeeze.tolist(), cap_m=cap, thresholds=dict(max_q_error_rad=0.03, max_qvel_rad_s=0.06, probe_increment_m=0.00025, max_evidence_age_steps=12), force_observable=False)
+    return (None, dict(reason, reason='preload_disabled_for_paired_control'))
+
+def s13_preload(s):
+    before = capture_preload_snapshot(s['obs'], s['robot'], s5_static(s))
+    s5_move(s, s['last'], 24, 's13_recovery_observe')
+    after = capture_preload_snapshot(s['obs'], s['robot'], s5_static(s))
+    evidence = compare_preload(before, after, commanded_delta=np.zeros_like(s['last']))
+    s['closure_evidence_step'] = evidence.get('step_after')
+    proposal, reason = s13_preload_proposal(s, evidence)
+    s13_log(s, 'fresh_preload_evidence', evidence=evidence)
+    s13_log(s, 'considered', branch='preload', **reason)
+    return False
+_S15_LIFT = lift_and_hold
+
+def s5_lift(s, height=0.03, hold=360, _full=False):
+    if height <= 0.0031 and s.pop('s15_pending_reproof', False):
+        height = max(height, float(s['obs']['actual_q'][s['robot'].base_indices[2]] - _s5_closure_reference_q(s)[s['robot'].base_indices[2]]) + 0.003)
+        s['s15_preload_height_floor'] = height
+        s13_log(s, 'preload_reproof', target_height_from_closure_m=height, additional_wrist_lift_m=0.003, force_known=False)
+    if 's15_preload_height_floor' in s:
+        height = max(height, s['s15_preload_height_floor'])
+    return _S15_LIFT(s, height, hold, _full)
+_S15_LOCAL_PROBE = local_pose_probe
+
+def s13_local_probe(mover, state):
+    if state.get('s15_local_retry_executed', False):
+        s13_log(state, 'guard_refused', branch='local_pose', reason='failed_local_retry_requires_full_release_resample')
+        return False
+    accepted = _S15_LOCAL_PROBE(mover, state)
+    if accepted:
+        state['s15_local_retry_executed'] = True
+    return accepted
+_S15_RELEASE_RECOVER = release_and_resample
+
+def s13_release_recover(s):
+    recovered = _S15_RELEASE_RECOVER(s)
+    if recovered and s.get('next_branch') == 'local_pose':
+        s['s15_local_retry_executed'] = True
+    return recovered
+
+def temporal_grounded_support(reports):
+    """Two noncollinear measured camera baselines must both exclude carry."""
+    if any(r['classification']=='carrying_evidence' for report in reports for r in report['views']):return []
+    evidence=[]
+    for i,first in enumerate(reports):
+        for second in reports[i+1:]:
+            if first['before_step']!=second['before_step']:continue
+            a=np.asarray(first['measured_offset_m'])[:2];b=np.asarray(second['measured_offset_m'])[:2]
+            if abs(float(a[0]*b[1]-a[1]*b[0]))<.00004:continue
+            cameras={r['camera']for r in first['views']if r['classification']=='grounded_evidence'}&{r['camera']for r in second['views']if r['classification']=='grounded_evidence'}
+            evidence.extend(dict(camera=n,steps=[first['step'],second['step']],baseline_area_m2=abs(float(a[0]*b[1]-a[1]*b[0])))for n in sorted(cameras))
+    return evidence
+
+
+def s106_active_support(s):
+    """Closed-hand translations chosen to reveal border-clipped silhouettes.
+
+    Calibrated rays rank views only. Two actual untruncated RGB/q pairs must
+    exclude rigid carry before release; an absent object mask stays unknown.
+    """
+    robot=s['robot'];base=s['last'].copy()
+    initial=stage3_support_snapshot(s['obs'],robot,s5_static(s))
+    floor=float(s['info']['table_z']);z=floor+float(s['info']['half'][2])
+    proposals=[]
+    for dx in (-.024,-.016,0.,.016,.024):
+        for dy in (-.024,-.016,0.,.016,.024):
+            if dx==dy==0:continue
+            offset=np.array([dx,dy,0.]);margins=[]
+            for view in initial['views'].values():
+                if not view.get('visible') or view.get('ambiguous'):continue
+                ray=_s3s_ray(view['centroid_px'],view['calibration'],view['size'])@view['camera'][:3,:3].T
+                if abs(ray[2])<1e-5:continue
+                distance=(z-view['camera'][2,3])/ray[2]
+                if distance<=0:continue
+                local=(distance*ray-offset)@view['camera'][:3,:3]
+                uv,valid=_s3s_project(local[None],view['calibration'],view['size'])
+                if not valid[0]:continue
+                width,height=view['size'];x,y=uv[0]
+                margins.append(float(min(x,width-1-x,y,height-1-y)))
+            proposals.append((sum(v>7. for v in margins),sum(np.clip(margins,-20.,20.)),offset))
+    proposals.sort(key=lambda row:row[:2],reverse=True)
+    offsets=[]
+    for _,_,offset in proposals:
+        if all(np.linalg.norm(offset-old)>=.0079 for old in offsets):offsets.append(offset)
+        if len(offsets)>=6:break
+    snapshots=[initial];reports=[];evidence_history=[]
+    for offset in offsets:
+        target=base.copy();target[robot.base_indices[:3]]+=offset
+        duration=_s3_steps(target-s['last'],minimum=120,translation=.025,joint=.3)
+        path=smooth_segment(s['last'],target,duration,'s106_support_translate')
+        audit=_s12_path_gate(robot,s['checker'],s['last'],path,object_check=False)
+        if not audit['passed']:continue
+        for q,n,phase in path:s5_step(s,q,n,phase)
+        s5_move(s,s['last'],48,'s106_support_settle')
+        after=stage3_support_snapshot(s['obs'],robot,s5_static(s));report=None
+        for before in reversed(snapshots):
+            rows=[]
+            for name in STAGE3_SUPPORT_CAMERAS:
+                a,b=before['views'][name],after['views'][name]
+                if not(a.get('visible') and b.get('visible')) or a.get('ambiguous') or b.get('ambiguous') or a.get('border') or b.get('border'):continue
+                relative_a=np.linalg.solve(before['palm'],a['camera']);relative_b=np.linalg.solve(after['palm'],b['camera'])
+                if np.linalg.norm(relative_a[:3,3]-relative_b[:3,3])>.0002 or _s3s_rotation(relative_a[:3,:3],relative_b[:3,:3])>.003:continue
+                depths=np.geomspace(.002,.35,256)
+                carried=_s3s_hypothesis(a,b,before['palm'],after['palm'],depths,'carried')
+                grounded=_s3s_hypothesis(a,b,before['palm'],after['palm'],depths,'grounded')
+                label='unknown'
+                if grounded['possible'] and not carried['possible'] and carried.get('best_sample_error_px',0)>3.:label='grounded_evidence'
+                elif carried['possible'] and not grounded['possible']:label='carrying_evidence'
+                rows.append(dict(camera=name,classification=label,carried=carried,grounded=grounded,shift_px=float(np.linalg.norm(b['centroid_px']-a['centroid_px']))))
+            labels=[r['classification']for r in rows];state='unknown'
+            if labels.count('carrying_evidence')>=2 and 'grounded_evidence'not in labels:state='carrying_evidence'
+            if labels.count('grounded_evidence')>=2 and 'carrying_evidence'not in labels:state='grounded_evidence'
+            report=dict(mode='lift',state=state,before_step=before['step'],step=after['step'],step_delta=after['step']-before['step'],views=rows,offset_m=offset.tolist(),measured_offset_m=(after['palm'][:3,3]-before['palm'][:3,3]).tolist(),source='bounded closed-hand lateral RGB/q test',private_success_certified=False)
+            evidence_history.append(report)
+            if state!='unknown':break
+        temporal=temporal_grounded_support(evidence_history)
+        if report['state']=='unknown' and temporal:
+            report.update(state='grounded_evidence',temporal_grounded_evidence=temporal)
+        reports.append(report);s5_note(s['ctx'],'s106_active_support',report);snapshots.append(after)
+        if report['state']!='unknown':break
+    s5_move(s,base,_s3_steps(base-s['last'],minimum=120,translation=.025),'s106_support_return')
+    previous=stage3_support_snapshot(s['obs'],robot,s5_static(s))
+    for _ in range(10):
+        s5_move(s,s['last'],24,'s5_hold')
+        after=stage3_support_snapshot(s['obs'],robot,s5_static(s))
+        s['hold_reports'].append(stage3_support_pair(previous,after,'hold'))
+        previous=after
+    if reports and reports[-1]['state']!='unknown':s['lift_reports'].append(reports[-1])
+    return reports
+
+
+def s13_evaluate(s):
+    for phase, height, hold in (('proof', 0.003, 48), ('middle', 0.0165, 0), ('final', 0.03, 360)):
+        s5_lift(s, height, hold)
+        decision = s5_decide(s, phase)
+        if decision['action'] == 'reobserve':
+            s5_reobserve(s)
+            decision = s5_decide(s, phase, reobservations=1)
+        if phase == 'final' and decision['action'] == 'stop_unknown':
+            s106_active_support(s)
+            decision=s5_decide(s,phase,reobservations=1)
+        if phase == 'final' and decision['action'] in ('stop_unknown','stop_supported'):
+            # The final bounded load verification has the same displacement
+            # whether RGB already supports carrying or remains inconclusive.
+            # Better visibility must not remove a verification motion that the
+            # established policy performs for an unknown carried grasp.
+            target = max(0.03, float(s['obs']['actual_q'][s['robot'].base_indices[2]] - _s5_closure_reference_q(s)[s['robot'].base_indices[2]])) + 0.002
+            if target <= 0.035 and (not s.get('s15_final_excitation_used', False)):
+                s['s15_final_excitation_used'] = True
+                s13_log(s, 'final_lift_verification', hypothesis='public_RGB_support_or_unresolved_possible_carried_grasp', trigger=decision, additional_commanded_lift_m=0.002, target_height_from_closure_m=target, outcome='requires_independent_trajectory_verification')
+                s5_lift(s, target, 360)
+                decision = s5_decide(s, phase, reobservations=1)
+        if decision['action'] != 'continue_lift':
+            return decision
+    return decision
 
 def observation_digit_route(robot,checker,start,target,*,max_orders=24):
  """Generic finite sequential digit orders; every edge <=.04rad is checked.
@@ -3885,7 +6363,36 @@ def observation_digit_route(robot,checker,start,target,*,max_orders=24):
   if passed:return waypoints,trials
  return None,trials
 
-def independent_observation(robot,calibration,info,initial,checker,volume,*,cpu_s=55):
+def observation_path_clearance(robot, nodes, minimum_world_z):
+    """Use the same roundoff allowance for initial and additional views.
+
+    The 1 pm comparison allowance only absorbs FK/rotation roundoff. It does
+    not replace the 0.65 mm physical clearance above the observation volume.
+    """
+    lowest = float(np.min([robot.vertices(robot.fk(np.asarray(node[0])))[:, 2].min()
+                           for node in nodes]))
+    return dict(passed=bool(np.isfinite(lowest) and lowest >= minimum_world_z-1e-12),
+                minimum_path_world_z_m=lowest, required_world_z_m=minimum_world_z,
+                comparison_tolerance_m=1e-12)
+
+
+def observation_direction_information(camera_centers, point):
+    """Smallest eigenvalue of the normalized multi-ray triangulation matrix.
+
+    Repeated parallel cameras cannot constrain distance along their rays.
+    A new azimuth improves this score without depending on hand or camera IDs.
+    """
+    centers=np.asarray(camera_centers,float).reshape(-1,3)
+    delta=np.asarray(point,float)-centers
+    lengths=np.linalg.norm(delta,axis=1)
+    valid=np.isfinite(delta).all(axis=1)&(lengths>1e-9)
+    if not valid.any():return 0.
+    rays=delta[valid]/lengths[valid,None]
+    information=np.eye(3)-rays.T@rays/len(rays)
+    return float(max(0.,np.linalg.eigvalsh(information)[0]))
+
+
+def independent_observation(robot,calibration,info,initial,checker,volume,*,cpu_s=55,previous_camera_centers=()):
  """Shared finite candidate search. Returns a path, not a grasp score.
  Derive all-finger candidates from measured q, neutral q and legal fractions;
  align the palm forward axis down using Robot.upright_reference. Place the
@@ -3912,7 +6419,7 @@ def independent_observation(robot,calibration,info,initial,checker,volume,*,cpu_
    camera=poses[c['camera_link']];uv,dist,valid=volume.project(name,points,camera)
    delta=points-camera[:3,3];length=np.linalg.norm(delta,axis=1)
    rays[name]=(camera,(delta/length[:,None])@camera[:3,:3])
-   views[name]=dict(center_valid=bool(valid[0]),all_domain_valid=bool(valid.all()),valid_fraction=float(valid.mean()),uv=uv.tolist(),distance_m=dist.tolist(),valid=valid.tolist())
+   views[name]=dict(center_valid=bool(valid[0]),all_domain_valid=bool(valid.all()),valid_fraction=float(valid.mean()),uv=uv.tolist(),distance_m=dist.tolist(),valid=valid.tolist(),camera_center_world_m=camera[:3,3].tolist())
   if occlusion:
    depths=visibility.depth(poses,rays)
    for name,v in views.items():
@@ -3946,6 +6453,12 @@ def independent_observation(robot,calibration,info,initial,checker,volume,*,cpu_
      if score[1]>=3:candidates.append((score,label,yaw,lift,qq,views))
   if time.process_time()-started>cpu_s*.5:break
  candidates.sort(key=lambda x:x[0],reverse=True)
+ def information(views,occlusion=False):
+  field='center_unoccluded' if occlusion else 'center_valid'
+  centers=list(previous_camera_centers)+[v['camera_center_world_m'] for v in views.values() if v[field]]
+  return observation_direction_information(centers,center)
+ if len(previous_camera_centers):
+  candidates.sort(key=lambda x:(x[0][0]>=3,information(x[5]),x[0]),reverse=True)
  summary=dict(seed_labels=[x[0] for x in seeds],safe_minimum_world_z_m=safe_z,search_grid_top_world_z_m=top,domain_points=points.tolist(),candidate_count=len(candidates),rows=[])
  # Check distinct strong poses; rank on unoccluded domain first.
  ranked=[];seen=[]
@@ -3958,13 +6471,16 @@ def independent_observation(robot,calibration,info,initial,checker,volume,*,cpu_
   score2,views=metric(q,True)
   unoccluded=sum(v['center_unoccluded'] for v in views.values());full=sum(v['all_domain_unoccluded'] for v in views.values())
   coverage=np.sum([np.asarray(v['valid']) & (np.asarray(v['distance_m'])<np.asarray(v['robot_depth_m'])-.0005) for v in views.values()],axis=0)
-  row=dict(seed=label,yaw_rad=yaw,lift_m=lift,q=q.tolist(),static_score=list(score),unoccluded_center_cameras=unoccluded,unoccluded_domain_cameras=full,minimum_domain_camera_coverage=int(coverage.min()),views=views,endpoint=endpoint)
+  row=dict(seed=label,yaw_rad=yaw,lift_m=lift,q=q.tolist(),static_score=list(score),unoccluded_center_cameras=unoccluded,unoccluded_domain_cameras=full,minimum_domain_camera_coverage=int(coverage.min()),views=views,endpoint=endpoint,triangulation_information=information(views,True))
   ranked.append((full,unoccluded,sum(v['unoccluded_fraction'] for v in views.values()),row))
  # Preserve the original four-pose priority when it works. If those poses
  # are occluded, consider the remaining finite seeds rather than stopping.
  # Different domain points may be seen by different camera triples.
  ranked=(sorted(ranked[:4],key=lambda x:x[:3],reverse=True)+
          sorted(ranked[4:],key=lambda x:(x[3]['minimum_domain_camera_coverage'],*x[:3]),reverse=True))
+ if len(previous_camera_centers):
+  ranked.sort(key=lambda x:(x[3]['minimum_domain_camera_coverage']>=3,
+                           x[3]['triangulation_information'],*x[:3]),reverse=True)
  for _,_,_,row in ranked:
   if time.process_time()-started>cpu_s:break
   if row['unoccluded_center_cameras']<3:summary['rows'].append(row);continue
@@ -3986,8 +6502,8 @@ def independent_observation(robot,calibration,info,initial,checker,volume,*,cpu_
   path=_s12_path_gate(robot,checker,actual,nodes)
   row['path_audit']=path;row['path_steps']=sum(n[1] for n in nodes);row['full_path_nodes']=len(nodes)
   # Dedicated high-volume exclusion at every temporal node, including retreat.
-  lowest=min(float(robot.vertices(robot.fk(np.asarray(n[0])))[:,2].min()) for n in nodes)
-  row['minimum_path_world_z_m']=lowest;row['search_volume_exclusion_passed']=lowest>=safe_z-1e-12
+  clearance=observation_path_clearance(robot,nodes,safe_z)
+  row['minimum_path_world_z_m']=clearance['minimum_path_world_z_m'];row['search_volume_exclusion_passed']=clearance['passed']
   summary['rows'].append(row)
   if path['passed'] and row['search_volume_exclusion_passed'] and row['minimum_domain_camera_coverage']>=3:
    summary.update(passed=True,selected=row,path=nodes,planning_cpu_s=time.process_time()-started);return summary
@@ -4005,6 +6521,8 @@ def install_initial_rgb_geometry(s, live_info):
     geometry=payload['geometry']
     common=dict(live_info,**{k:np.asarray(v).copy() if isinstance(v,list) else v for k,v in geometry.items()},
         height_source='initial archived public RGB shape; current pose updated with fresh measured-exposure RGB')
+    common['rgb_occupied_points']=np.asarray(common['collision_points']).copy()
+    common['rgb_boundary_points']=common['rgb_occupied_points'].copy()
     s['initial_rgb_geometry_applied']=declaration['sha256']
     live={k:np.asarray(live_info[k]).tolist() for k in GEOMETRY_KEYS}
     s5_note(s['ctx'],'initial_rgb_geometry_installed',dict(
@@ -4017,116 +6535,9 @@ def install_initial_rgb_geometry(s, live_info):
     return common
 
 
-S5_OBSERVATION_CPU_CEILING_S = 150.
-S5_OBSERVATION_REFINEMENT_STEPS = 2400
-
-
-def resolve_small_rgb_surfaces(s,report):
-    """Resolve sub-pad features with a checked closer, azimuth-separated view.
-
-    The whole hand stays above the current observed occupied volume. No object
-    asset or exact pose enters the view selection. Stop after two refinements.
-    """
-    robot=s['robot'];volume=s['volume'];b=robot.base_indices
-    needs_side=False
-    entry_step=int(s['obs']['step'])
-    def observation_admitted(action):
-        admitted=(time.process_time()<S5_OBSERVATION_CPU_CEILING_S and
-                  int(s['obs']['step'])-entry_step<S5_OBSERVATION_REFINEMENT_STEPS)
-        s5_note(s['ctx'],'observation_budget',dict(action=action,admitted=admitted,
-            step=int(s['obs']['step']),process_cpu_s=time.process_time(),
-            cpu_ceiling_s=S5_OBSERVATION_CPU_CEILING_S,
-            refinement_steps=int(s['obs']['step'])-entry_step,
-            refinement_step_limit=S5_OBSERVATION_REFINEMENT_STEPS,
-            reason='reserve original episode budget for IK, execution and recovery'))
-        return admitted
-    for round_number in range(2):
-        if not (report or {}).get('valid'):break
-        if not observation_admitted('closer_resolution'):break
-        poses,frames=volume.frames(s['obs']);center=np.asarray(report['center_world_m'])
-        feature=2*min(p['support_radius_m']for p in robot.selected_patches)
-        sizes={}
-        for name,frame in frames.items():
-            uv,_,valid=volume.project(name,np.r_[center[None],center[None]+np.eye(3)*feature],frame['camera'])
-            if valid.all():sizes[name]=float(np.linalg.svd((uv[1:]-uv[0]).T,compute_uv=False)[-1])
-        # Three pixels across a nominal footprint separates a contour from its
-        # one-pixel segmentation allowance. This is a sensing trigger only.
-        by_digit={}
-        for name,size in sizes.items():
-            digit=volume.calibration[name]['finger_module'];by_digit[digit]=max(by_digit.get(digit,0.),size)
-        if sum(size>=3. for size in by_digit.values())>=2:
-            needs_side=False;break
-        needs_side=True
-        low=float(robot.vertices(robot.fk(np.asarray(s['obs']['actual_q'])))[:,2].min())
-        floor=float(report['bounds_world_m'][1][2])+3*volume.resolution
-        current=np.asarray(s['last']).copy();target=current.copy();target[b[2]]+=min(0.,floor-low)
-        if abs(target[b[2]]-current[b[2]])<volume.resolution:break
-        nodes=smooth_segment(current,target,_s3_steps(target-current,minimum=60),'observe_resolve')
-        audit=_s12_path_gate(robot,s['checker'],current,nodes)
-        if not audit['passed']:break
-        for q,n,phase in nodes:s5_step(s,q,n,phase,object_check=True)
-        updated=s5_stationary_rgb(s,'observe_resolve_settle',max_wait_steps=48)
-        if updated is not None:report=updated
-        s5_note(s['ctx'],'local_surface_view',dict(round=round_number,step=s['obs']['step'],pixel_footprint=sizes,
-            minimum_hand_world_z_m=floor,map=report,action='closer_full_hand_above_observed_volume'))
-        refined,_=s5_rgb_envelope(s,report)
-        if refined is not None:s['info']=refined;s['checker']=SelfAwareGeometry(robot,refined);robot.ik_checker=s['checker']
-        # Rotate the camera assembly around the observed center at safe height.
-        # Rigid yaw preserves self distances; the complete interpolated route
-        # is still checked, including object and table.
-        if not observation_admitted('azimuth_resolution'):break
-        current=np.asarray(s['last']).copy();target=current.copy();rotation=Rotation.from_euler('z',np.pi/2).as_matrix()
-        target[b[:2]]=center[:2]+rotation[:2,:2]@(current[b[:2]]-center[:2])
-        target[b[3:]]=Rotation.from_matrix(rotation@Rotation.from_euler('ZYX',current[b[3:]]).as_matrix()).as_euler('ZYX')
-        nodes=smooth_segment(current,target,_s3_steps(target-current,minimum=120),'observe_azimuth')
-        audit=_s12_path_gate(robot,s['checker'],current,nodes)
-        safe=min(float(robot.vertices(robot.fk(np.asarray(node[0])))[:,2].min())for node in nodes)>=float(report['bounds_world_m'][1][2])+.00065
-        if audit['passed'] and safe:
-            for q,n,phase in nodes:s5_step(s,q,n,phase,object_check=True)
-            updated=s5_stationary_rgb(s,'observe_azimuth_settle',max_wait_steps=48)
-            if updated is not None:report=updated
-            s5_note(s['ctx'],'local_surface_view',dict(round=round_number,step=s['obs']['step'],map=report,action='azimuth_separated_exposure'))
-    if needs_side and (report or {}).get('valid') and observation_admitted('low_angle_resolution'):
-        from surface_observation import propose
-        refined,_=s5_rgb_envelope(s,report)
-        if refined is not None:s['info']=refined;s['checker']=SelfAwareGeometry(robot,refined);robot.ik_checker=s['checker']
-        initial=s13_legal_start(s)
-        proposal=propose(__import__('types').SimpleNamespace(**globals()),robot,volume,s['info'],s['checker'],initial)
-        s5_note(s['ctx'],'side_surface_observation_plan',{k:v for k,v in proposal.items()if k!='path'})
-        if proposal['passed']:
-            for q,n,phase in proposal['path']:s5_step(s,q,n,phase,object_check=True)
-            updated=s5_stationary_rgb(s,'observe_side_settle',max_wait_steps=48)
-            if updated is not None:report=updated
-            s5_note(s['ctx'],'local_surface_view',dict(step=s['obs']['step'],action='low_angle_side',map=report))
-            refined,_=s5_rgb_envelope(s,report)
-            if refined is not None:s['info']=refined;s['checker']=SelfAwareGeometry(robot,refined);robot.ik_checker=s['checker']
-            # Opposite azimuth tests the other half of the local cross section.
-            if not observation_admitted('opposite_low_angle_resolution'):return report
-            current=s13_legal_start(s);target=np.asarray(s['last']).copy();center=np.asarray(s['info']['center'])
-            rotation=Rotation.from_euler('z',np.pi).as_matrix()
-            target[b[:2]]=center[:2]+rotation[:2,:2]@(target[b[:2]]-center[:2])
-            target[b[3:]]=Rotation.from_matrix(rotation@Rotation.from_euler('ZYX',target[b[3:]]).as_matrix()).as_euler('ZYX')
-            high=current.copy();high[b[2]]=.45;oriented=target.copy();oriented[b[:3]]=high[b[:3]]
-            across=target.copy();across[b[2]]=.45;acts=[];cur=current.copy()
-            for end,phase in [(high,'observe_side_raise'),(oriented,'observe_side_orient'),(across,'observe_side_translate'),(target,'observe_side_down')]:
-                acts+=smooth_segment(cur,end,_s3_steps(end-cur,minimum=48),phase);cur=end
-            audit=_s12_path_gate(robot,s['checker'],current,acts)
-            s5_note(s['ctx'],'opposite_surface_observation_path',audit)
-            if audit['passed']:
-                for q,n,phase in acts:s5_step(s,q,n,phase,object_check=True)
-                updated=s5_stationary_rgb(s,'observe_opposite_settle',max_wait_steps=48)
-                if updated is not None:report=updated
-                s5_note(s['ctx'],'local_surface_view',dict(step=s['obs']['step'],action='opposite_low_angle_side',map=report))
-    return report
-
-
-def s5_observe_initial(s):
-    """Acquire live RGB before any grasp search; sensing never spends a closure."""
-    robot=s['robot'];initial=s13_legal_start(s)
-    if initial is None:return False
-    proposal=independent_observation(robot,s['volume'].calibration,s['info'],initial,s['checker'],s['volume'])
-    s5_note(s['ctx'],'initial_rgb_observation_plan',{k:v for k,v in proposal.items() if k!='path'})
-    if not proposal['passed']:return False
+def _s5_collect_initial_rgb(s,proposal):
+    """Acquire one checked observation pose and its four lateral baselines."""
+    robot=s['robot']
     for q,n,phase in proposal['path']:
         s5_step(s,q,n,phase,object_check=True)
     entry=int(s['obs']['step']);report=None
@@ -4138,27 +6549,55 @@ def s5_observe_initial(s):
             report=s['volume'].carve(s['obs'],fuse=True)
             if report.get('valid'):break
         if wait<10:s5_step(s,s['last'],6,'observe_settle',object_check=True)
-    # Several lenses at one hand pose need not resolve a narrow raised feature.
-    # Fuse one checked translational baseline before treating a valid hull as
-    # contact geometry; retain the existing whole-hand altitude/collision guard.
-    if not (report or {}).get('valid'):
-        # Repeated stationary images add no parallax. Keep the complete hand
-        # above the search domain and use bounded lateral views before closure.
+    # Cameras on one articulation can share a weak viewing direction. Even
+    # a nonempty valid hull needs independent lateral poses before choosing
+    # contact heights. Reuse the checked high-altitude observation routes.
+    if report is not None:
+        independent_views = 0
         home=np.asarray(s['last']).copy()
         baseline=float(np.clip(1.5*max(s['info']['half'][:2]),.012,.035))
-        for axis,sign in ((0,1),(0,-1),(1,1),(1,-1)):
+        for axis,sign in ((0,1),(1,1),(0,-1),(1,-1)):
             current=np.asarray(s['last']).copy();target=home.copy()
             target[robot.base_indices[axis]]+=sign*baseline
             nodes=smooth_segment(current,target,_s3_steps(target-current,minimum=24),'observe_parallax')
             audit=_s12_path_gate(robot,s['checker'],current,nodes)
-            safe=min(float(robot.vertices(robot.fk(np.asarray(node[0])))[:,2].min()) for node in nodes)>=proposal['safe_minimum_world_z_m']
-            if not audit['passed'] or not safe:continue
+            clearance=observation_path_clearance(robot,nodes,proposal['safe_minimum_world_z_m'])
+            if not audit['passed'] or not clearance['passed']:
+                s5_note(s['ctx'],'initial_rgb_active_view_refused',dict(
+                    step=s['obs']['step'],axis=axis,sign=sign,path_audit=audit,clearance=clearance))
+                continue
             for q,n,phase in nodes:s5_step(s,q,n,phase,object_check=True)
             updated=s5_stationary_rgb(s,'observe_parallax_settle',max_wait_steps=24)
             report=updated or getattr(s['volume'],'last_report',report)
             s5_note(s['ctx'],'initial_rgb_active_view',dict(step=s['obs']['step'],axis=axis,sign=sign,baseline_m=baseline,map=report,actual_closures=0))
-            if updated is not None:break
-    report=resolve_small_rgb_surfaces(s,report)
+            if updated is not None:
+                independent_views += 1
+                if independent_views >= 4:break
+    return report
+
+
+def s5_observe_initial(s):
+    """Acquire a bounded live RGB hull before any grasp or closure search."""
+    robot=s['robot'];previous_centers=[];report=None
+    for observation_round in range(3):
+        initial=s13_legal_start(s)
+        if initial is None:return False
+        proposal=independent_observation(robot,s['volume'].calibration,s['info'],
+            initial,s['checker'],s['volume'],previous_camera_centers=previous_centers)
+        s5_note(s['ctx'],'initial_rgb_observation_plan',dict(
+            {k:v for k,v in proposal.items() if k!='path'},observation_round=observation_round))
+        if not proposal['passed']:return False
+        report=_s5_collect_initial_rgb(s,proposal)
+        if report is not None and report.get('valid'):break
+        # Every route remains above the full search volume, so accumulated
+        # untouched-object evidence is still usable from a different azimuth.
+        frames=getattr(s['volume'],'last_frames',None) or {}
+        previous_centers.extend(frame['camera'][:3,3].tolist() for frame in frames.values())
+        s5_note(s['ctx'],'initial_rgb_view_retry',dict(
+            observation_round=observation_round,step=s['obs']['step'],map=report,
+            previous_camera_centers=previous_centers,actual_closures=0,
+            reason='seek_independent_ray_directions_for_unresolved_visual_hull'))
+        if not previous_centers:break
     refined,change=s5_rgb_envelope(s,report or {})
     s5_note(s['ctx'],'initial_rgb_observation_result',dict(step=s['obs']['step'],exposure_step=s['obs']['image_state']['step'],exposure_q=s['obs']['image_state']['actual_q'],map=report,change_m=change,actual_closures=s.get('actual_grasps',0)))
     if refined is None:return False
@@ -4167,9 +6606,61 @@ def s5_observe_initial(s):
     s['info']=refined;s['checker']=SelfAwareGeometry(robot,refined)
     robot.ik_checker=s['checker']
     s['initial_observation_complete']=True
+    s['rgb_static_fusion_floor']=float(np.asarray(refined['collision_points'])[:,2].max())+.001
+    s['rgb_static_fusion_open']=not bool(s.get('initial_rgb_geometry_applied'))
+    _s5_track_static_fusion_clearance(s, s['obs']['actual_q'])
     return s13_legal_start(s) is not None
 
-S11_CONFIG = {'required_digit_roles': ['thumb','index'], 'fast_close': True, 'local_retry': False, 'profile': 'fast', 'fingers': 'auto', 'task_ranking': True, 'evidence_recovery': True, 'task_wrench': {'mass_range_kg': [0.005, 0.015], 'friction': 0.3, 'normal_uncertainty': 0.15, 'max_normal_force': 1.0, 'lateral_force_n': 0.02, 'torque_nm': 0.0001, 'position_sigma_m': 0.0015, 'margin_tolerance': 0.1, 'pad_radius_m': 0.0012}}
+def policy_main(ctx):
+    s = s5_init(ctx)
+    s['actual_grasps'] = 0
+    s['next_branch'] = 'initial'
+    if not s5_observe_initial(s):
+        s13_log(s,'stopped',reason='initial_rgb_observation_unavailable')
+        return
+    while s['actual_grasps'] < S5_ATTEMPTS or s.get('preload_ready', False):
+        if not s.pop('preload_ready', False):
+            local = s.pop('local_retry_ready', False)
+            if not local:
+                if not s99_prepare_grasp(s):return
+            # A final dynamic refusal before dispatch is still candidate-local.
+            # Never catch execution errors after physics has started closing.
+            close_route=s['c'].get('close_route',[])
+            route_audit=_s12_path_gate(s['robot'],s['checker'],s['last'],close_route)
+            if not route_audit['passed']:
+                s99_refuse_candidate(s,'current_coupled_close_route',detail=route_audit)
+                continue
+            close_start=np.asarray(close_route[-1][0]) if close_route else s['last']
+            nodes,amount,audit=_s5_initial_close_motion(s['robot'],s['checker'],
+                close_start,s['c']['q'],s['c']['points'],s['c']['inward'])
+            if not audit['passed']:
+                s99_refuse_candidate(s,'current_initial_close_path',detail=audit)
+                continue
+            s.setdefault('tried_contacts', []).append(dict(points=s['c']['points'].tolist(),fingers=list(s['robot'].finger_names),regions=list(s['robot'].contact_region_indices),local=s['robot'].contact_points.tolist()))
+            s['s13_pending_grasp'] = dict(branch=s['next_branch'], recovery_id=s.get('s13_recovery_id'))
+            s5_close(s, S5_CLOSURE, s5_closure_cap(s['attempt']))
+        decision = s13_evaluate(s)
+        s13_log(s, 'failure_decision', decision=decision)
+        if decision['action'] != 'retry' or s['actual_grasps'] >= S5_ATTEMPTS:
+            return
+        if not decision.get('confirmed_empty',False):
+            s13_log(s,'stopped',reason='release_requires_positive_empty_evidence',decision=decision)
+            return
+        if not s.get('s15_preload_used', False) and s13_preload(s):
+            s['s15_preload_used'] = True
+            s['preload_ready'] = True
+            continue
+        if s.get('s15_preload_used', False):
+            s13_log(s, 'guard_refused', branch='preload', reason='one_bounded_probe_per_episode')
+        s.pop('s15_preload_height_floor', None)
+        if not s13_release_recover(s):
+            return
+        s['candidate_pool']=[]
+        s['contact_search_progress']={}
+        s['search_rounds']=0
+        s.pop('s15_final_excitation_used',None)
+S11_CONFIG = {'fast_close': True, 'local_retry': False, 'profile': 'fast', 'fingers': 'auto', 'task_ranking': True, 'evidence_recovery': True, 'task_wrench': {'mass_range_kg': [0.005, 0.015], 'friction': 0.3, 'normal_uncertainty': 0.15, 'max_normal_force': 1.0, 'lateral_force_n': 0.02, 'torque_nm': 0.0001, 'position_sigma_m': 0.0015, 'margin_tolerance': 0.1, 'pad_radius_m': 0.0012}}
+S15_PRELOAD = False
 
 def s16_ik_terms(robot, q, prior, targets, inward, normal_weight):
     q = np.asarray(q)
@@ -4184,7 +6675,7 @@ def s16_ik_terms(robot, q, prior, targets, inward, normal_weight):
     angles = np.arccos(np.clip(np.sum(n * inward, axis=1), -1, 1))
     position = (p - targets) * 1500 * scale
     normal = (n - inward) * normal_weight * scale
-    table = np.minimum(vertices[:,2]-robot.ik_checker.table_z-.001,0.)*5000/np.sqrt(len(vertices))
+    table = table_clearance_residual(vertices,robot.ik_checker.table_z)
     wrist = Rotation.from_matrix(Rotation.from_euler('ZYX',q[3:6]).as_matrix() @ Rotation.from_euler('ZYX',prior[3:6]).as_matrix().T).as_rotvec() * .25
     fingers = (q[robot.all_finger_indices] - prior[robot.all_finger_indices]) * .08 * np.sqrt(6/len(robot.all_finger_indices))
     components = dict(position=float(np.sum(position ** 2)), normal=float(np.sum(normal ** 2)), table=float(np.sum(table ** 2)), wrist_regularizer=float(np.sum(wrist ** 2)), finger_regularizer=float(np.sum(fingers ** 2)))
@@ -4216,6 +6707,9 @@ def optimize(robot, prior, targets, inward, normal_weight=2.5, seed_index=0):
         terms['reconstructed_scipy_cost']=.5*sum(contributions.values())
     meta['s16_numerics'].update(objective_phase=meta.get('objective_phase'),requested_normal_weight=requested, used_normal_weight=used, nfev=meta['nfev'], max_nfev=120, solver_success=meta['solver_success'], termination_detail_available=False, search_scope='final fixed-target IK only; region IK is a distinct preceding solver')
     return (q, meta)
+S17_COLOR_MODE = 'hs'
+
+
 
 
 def _slice_least_squares(robot,fun,x0,**kwargs):
@@ -4268,8 +6762,3 @@ def _recover_geometry_least_squares(fun,x0,**kwargs):
                 columns.append((fun(trial)-value)/h)
         return np.column_stack(columns)
     return least_squares(fun,x0,jac=geometry_jacobian,**kwargs)
-
-
-def task_contact_group(group):
-    roles=S11_CONFIG.get("required_digit_roles")
-    return roles is None or len(group)==len(roles) and all(any(role in name.lower() for name in group) for role in roles)

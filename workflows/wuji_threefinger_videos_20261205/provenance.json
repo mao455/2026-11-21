@@ -1,0 +1,28 @@
+{
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v33",
+  "recording_source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/source_v33_recording",
+  "changed_files": [
+    "recording.py",
+    "sim_backend.py",
+    "run_grasp.py"
+  ],
+  "changes": "Attach existing private external RGB recorder at existing 30 Hz capture hook; set 45-degree presentation camera. Strategy, physics and evaluator are byte-identical.",
+  "strategy_sha256": "7a3a774abd44c0b7e295a33b305a6d9f4df2af42b40fcfcaac7065089ce863e0",
+  "evaluator_sha256": "31ddc54031124d2f561a512edb96e0adce2da94c1cae174692e982034a93b22b",
+  "camera": {
+    "elevation_deg": 45,
+    "resolution": [
+      960,
+      720
+    ],
+    "fps": 30,
+    "framing": "smoothly track hand and object bounds at fixed 45-degree elevation"
+  },
+  "contact_preference": {
+    "mode": "three",
+    "scope": "future recording launches only; already running wuji_abc_15836 remains auto",
+    "reason": "user prioritizes real three-finger joint lifts on either hand",
+    "changed_unix": 1796438631.0657372,
+    "algorithm_changed": false
+  }
+}

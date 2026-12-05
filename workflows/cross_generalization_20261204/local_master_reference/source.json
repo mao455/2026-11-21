@@ -1,0 +1,17 @@
+{
+  "commit": "3cbb5062452e15335d99ce7fa0ffc386bb6244e3",
+  "files": [
+    {
+      "path": "FingerEyeLab/scripts/run_dataset_grasp_pipeline_6dof_synthesis.py",
+      "sha256": "05324ca558c0168c9810aa2fbb9ce306ad669d727dca8b014c9c3874cee9894a"
+    },
+    {
+      "path": "FingerEyeLab/scripts/synthesize_final_grasp_6dof_obj_pose.py",
+      "sha256": "7fb09a038e4e6abe69778688675627396de99fe54ccefe76eebd10e1d5b4aa3c"
+    },
+    {
+      "path": "FingerEyeLab/scripts/plan_synth_grasp_motion.py",
+      "sha256": "6ddf4510ba4ffa5632ca425427f4461aa00cd4d26fb6c80425adf9267bd8ee92"
+    }
+  ]
+}

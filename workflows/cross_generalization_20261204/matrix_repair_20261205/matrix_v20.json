@@ -1,0 +1,166 @@
+{
+  "version": "v20",
+  "expected": 12,
+  "completed": 2,
+  "successful": 0,
+  "all_targets_successful": false,
+  "cases": [
+    {
+      "hand": "xhand",
+      "object": "cylinder",
+      "label": "v20_xhand_cylinder",
+      "status": "queued",
+      "success": null
+    },
+    {
+      "hand": "xhand",
+      "object": "box",
+      "label": "v20_xhand_box",
+      "status": "queued",
+      "success": null
+    },
+    {
+      "hand": "xhand",
+      "object": "56856",
+      "label": "v20_xhand_56856",
+      "status": "queued",
+      "success": null
+    },
+    {
+      "hand": "xhand",
+      "object": "15836",
+      "label": "v20_xhand_15836",
+      "status": "running",
+      "success": null,
+      "runtime_modules_checked": [
+        "hand_description.py",
+        "initial_rgb_geometry.py",
+        "contact_regions.py",
+        "kinematic_candidates.py",
+        "contact_intent.py",
+        "grasp_mechanics.py",
+        "motor_feedback.py",
+        "worker.py",
+        "joint_path.py",
+        "strategy.py",
+        "surface_repair.py"
+      ],
+      "runtime_source_matches": true,
+      "runtime_source_mismatches": []
+    },
+    {
+      "hand": "wuji",
+      "object": "cylinder",
+      "label": "v20_wuji_cylinder",
+      "status": "queued",
+      "success": null
+    },
+    {
+      "hand": "wuji",
+      "object": "box",
+      "label": "v20_wuji_box",
+      "status": "queued",
+      "success": null
+    },
+    {
+      "hand": "wuji",
+      "object": "56856",
+      "label": "v20_wuji_56856",
+      "status": "queued",
+      "success": null
+    },
+    {
+      "hand": "wuji",
+      "object": "15836",
+      "label": "v20_wuji_15836",
+      "status": "completed",
+      "success": false,
+      "controller_completed": true,
+      "error": null,
+      "geometry_passed": true,
+      "hold_min_lift_m": -0.00010000069596571848,
+      "commanded_lift_m": 0.03214770555496216,
+      "failure": "actual_lift",
+      "steps": 12732,
+      "runtime_modules_checked": [
+        "hand_description.py",
+        "initial_rgb_geometry.py",
+        "contact_regions.py",
+        "kinematic_candidates.py",
+        "contact_intent.py",
+        "grasp_mechanics.py",
+        "motor_feedback.py",
+        "worker.py",
+        "joint_path.py",
+        "strategy.py",
+        "surface_repair.py"
+      ],
+      "runtime_source_matches": true,
+      "runtime_source_mismatches": [],
+      "receipt": {
+        "label": "wuji_15836",
+        "version": "v20",
+        "return_code": 0,
+        "elapsed_s": 836.2451958656311,
+        "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v20_wuji_15836"
+      }
+    },
+    {
+      "hand": "threefinger",
+      "object": "cylinder",
+      "label": "v20_threefinger_cylinder",
+      "status": "queued",
+      "success": null
+    },
+    {
+      "hand": "threefinger",
+      "object": "box",
+      "label": "v20_threefinger_box",
+      "status": "queued",
+      "success": null
+    },
+    {
+      "hand": "threefinger",
+      "object": "56856",
+      "label": "v20_threefinger_56856",
+      "status": "queued",
+      "success": null
+    },
+    {
+      "hand": "threefinger",
+      "object": "15836",
+      "label": "v20_threefinger_15836",
+      "status": "completed",
+      "success": false,
+      "controller_completed": true,
+      "error": null,
+      "geometry_passed": true,
+      "hold_min_lift_m": -0.00010000069596571848,
+      "commanded_lift_m": 0.023779094219207764,
+      "failure": "actual_lift",
+      "steps": 4176,
+      "runtime_modules_checked": [
+        "hand_description.py",
+        "initial_rgb_geometry.py",
+        "contact_regions.py",
+        "kinematic_candidates.py",
+        "contact_intent.py",
+        "grasp_mechanics.py",
+        "motor_feedback.py",
+        "worker.py",
+        "joint_path.py",
+        "strategy.py",
+        "surface_repair.py"
+      ],
+      "runtime_source_matches": true,
+      "runtime_source_mismatches": [],
+      "receipt": {
+        "label": "threefinger_15836",
+        "version": "v20",
+        "return_code": 0,
+        "elapsed_s": 1386.5918147563934,
+        "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v20_threefinger_15836"
+      }
+    }
+  ]
+}

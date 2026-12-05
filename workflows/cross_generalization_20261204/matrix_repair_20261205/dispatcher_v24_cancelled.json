@@ -1,0 +1,7 @@
+{
+  "pid": 160516,
+  "command": "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python run_matrix.py v24 wuji_15836 threefinger_15836 xhand_15836 xhand_56856 wuji_56856 threefinger_56856 xhand_cylinder wuji_cylinder threefinger_cylinder xhand_box wuji_box threefinger_box xhand_128816 wuji_128816 threefinger_128816 xhand_124373 wuji_124373 threefinger_124373 ",
+  "reason": "Entirely queued; superseded by same closure correction plus preview/dispatch cap consistency",
+  "no_physical_trials_launched": true,
+  "time_unix": 1796412591.438417
+}

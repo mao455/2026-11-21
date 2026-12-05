@@ -1,0 +1,21 @@
+{
+  "pid": 227115,
+  "command": [
+    "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+    "run_matrix.py",
+    "v31",
+    "wuji_15836",
+    "threefinger_cylinder",
+    "xhand_15836",
+    "wuji_cylinder",
+    "xhand_cylinder",
+    "threefinger_15836",
+    "threefinger_56856",
+    "xhand_56856",
+    "wuji_56856",
+    "xhand_box",
+    "wuji_box",
+    "threefinger_box"
+  ],
+  "start_unix": 1796436690.75783
+}

@@ -1,0 +1,1137 @@
+{
+  "scope": "unchanged single-hand closure function vs shared closure function on IDENTICAL public URDF FK, contact points, q reference and requested pad targets; not a full-policy or physical reference run",
+  "reference_commit": "c559413a0e0",
+  "reference_sha256": "20016ea28e2d164bddbf957c5ce49d4a6a6b08785f5d6849aa345e5df81a8edd",
+  "cases": {
+    "v27_xhand_cylinder": [
+      {
+        "step": 8634,
+        "squeeze_m": [
+          0.00075,
+          0.00075
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00075,
+            0.00075
+          ],
+          "commanded_squeeze_m": [
+            0.0007184996789706419,
+            0.002257889651595167
+          ],
+          "target_error_m": [
+            0.00015250074590912816,
+            0.005898567854099264
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00075,
+            0.00075
+          ],
+          "commanded_squeeze_m": [
+            0.0007499751224295974,
+            0.0007499751224290216
+          ],
+          "target_error_m": [
+            2.48861777203757e-08,
+            2.48861785414964e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.00015249563699299237,
+          0.005898574845925944
+        ]
+      },
+      {
+        "step": 8682,
+        "squeeze_m": [
+          0.0011,
+          0.0011
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0011,
+            0.0011
+          ],
+          "commanded_squeeze_m": [
+            0.0010528317810940843,
+            0.0025696932128327237
+          ],
+          "target_error_m": [
+            0.00022524319349293,
+            0.005809553958792883
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0011,
+            0.0011
+          ],
+          "commanded_squeeze_m": [
+            0.0010999634764185765,
+            0.0010999634764316181
+          ],
+          "target_error_m": [
+            3.653616230323599e-08,
+            3.6536149339675956e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.00022523560214117926,
+          0.0058095641260079494
+        ]
+      },
+      {
+        "step": 8730,
+        "squeeze_m": [
+          0.0014500000000000001,
+          0.0014500000000000001
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0014500000000000001,
+            0.0014500000000000001
+          ],
+          "commanded_squeeze_m": [
+            0.0013865388079647085,
+            0.0028809717333660952
+          ],
+          "target_error_m": [
+            0.00029898328148646647,
+            0.005721507300339339
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0014500000000000001,
+            0.0014500000000000001
+          ],
+          "commanded_squeeze_m": [
+            0.001449951807154324,
+            0.0014499518071563466
+          ],
+          "target_error_m": [
+            4.820937700714101e-08,
+            4.820937564899414e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.000298973144148275,
+          0.0057215205759882015
+        ]
+      },
+      {
+        "step": 8778,
+        "squeeze_m": [
+          0.0018000000000000002,
+          0.0018000000000000002
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0018000000000000002,
+            0.0018000000000000002
+          ],
+          "commanded_squeeze_m": [
+            0.0017196135870283904,
+            0.0031917190286483103
+          ],
+          "target_error_m": [
+            0.00037371915037408396,
+            0.005634506023949469
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0018000000000000002,
+            0.0018000000000000002
+          ],
+          "commanded_squeeze_m": [
+            0.0017999401142264424,
+            0.001799940114231317
+          ],
+          "target_error_m": [
+            5.990623334906504e-08,
+            5.990622927066083e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.00037370640267737757,
+          0.005634522332036275
+        ]
+      },
+      {
+        "step": 8826,
+        "squeeze_m": [
+          0.00215,
+          0.00215
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00215,
+            0.00215
+          ],
+          "commanded_squeeze_m": [
+            0.0020520496017550328,
+            0.003501929092899621
+          ],
+          "target_error_m": [
+            0.0004494489199842897,
+            0.005548632994352171
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00215,
+            0.00215
+          ],
+          "commanded_squeeze_m": [
+            0.0021499283972360047,
+            0.0021499283972444875
+          ],
+          "target_error_m": [
+            7.162713116966784e-08,
+            7.162712369570619e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0004494334968411965,
+          0.0055486522492251165
+        ]
+      },
+      {
+        "step": 8874,
+        "squeeze_m": [
+          0.0025,
+          0.0025
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0025,
+            0.0025
+          ],
+          "commanded_squeeze_m": [
+            0.002383840562295842,
+            0.0038115969789756766
+          ],
+          "target_error_m": [
+            0.0005261706896778111,
+            0.005463976002612265
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0025,
+            0.0025
+          ],
+          "commanded_squeeze_m": [
+            0.002499916655773598,
+            0.0024999166557945606
+          ],
+          "target_error_m": [
+            8.33724797635931e-08,
+            8.3372460509041e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0005261525253671659,
+          0.005463998108202103
+        ]
+      },
+      {
+        "step": 8922,
+        "squeeze_m": [
+          0.00285,
+          0.00285
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00285,
+            0.00285
+          ],
+          "commanded_squeeze_m": [
+            0.0027149787522121795,
+            0.004120715456528897
+          ],
+          "target_error_m": [
+            0.0006038825390762897,
+            0.005380627964462076
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00285,
+            0.00285
+          ],
+          "commanded_squeeze_m": [
+            0.0028499048895081302,
+            0.0028499048895113707
+          ],
+          "target_error_m": [
+            9.514261134541654e-08,
+            9.514260973748058e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0006038615675142183,
+          0.005380652813458998
+        ]
+      },
+      {
+        "step": 8970,
+        "squeeze_m": [
+          0.0032,
+          0.0032
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0032,
+            0.0032
+          ],
+          "commanded_squeeze_m": [
+            0.0030454579639534046,
+            0.004429279183385941
+          ],
+          "target_error_m": [
+            0.0006825825275674322,
+            0.005298687102817368
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0032,
+            0.0032
+          ],
+          "commanded_squeeze_m": [
+            0.0031998930979397614,
+            0.0031998930979475434
+          ],
+          "target_error_m": [
+            1.069380231839717e-07,
+            1.0693801744011011e-07
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0006825586816693218,
+          0.005298714575843499
+        ]
+      },
+      {
+        "step": 9018,
+        "squeeze_m": [
+          0.00355,
+          0.00355
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00355,
+            0.00355
+          ],
+          "commanded_squeeze_m": [
+            0.003375271658925524,
+            0.004737282371934839
+          ],
+          "target_error_m": [
+            0.000762268694945573,
+            0.005218257112151022
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00355,
+            0.00355
+          ],
+          "commanded_squeeze_m": [
+            0.0035498812806870565,
+            0.0035498812806907445
+          ],
+          "target_error_m": [
+            1.1875909653456243e-07,
+            1.1875909505339682e-07
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0007622419071865787,
+          0.00521828707693953
+        ]
+      },
+      {
+        "step": 9066,
+        "squeeze_m": [
+          0.0039000000000000003,
+          0.0039000000000000003
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0039000000000000003,
+            0.0039000000000000003
+          ],
+          "commanded_squeeze_m": [
+            0.00370441332817924,
+            0.00504471938027268
+          ],
+          "target_error_m": [
+            0.0008429390615597224,
+            0.005139447295487746
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0039000000000000003,
+            0.0039000000000000003
+          ],
+          "commanded_squeeze_m": [
+            0.00389986943731426,
+            0.003899869437331604
+          ],
+          "target_error_m": [
+            1.3060626575531668e-07,
+            1.3060625069918115e-07
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0008429092638546527,
+          0.005139479605965675
+        ]
+      },
+      {
+        "step": 9114,
+        "squeeze_m": [
+          0.00425,
+          0.00425
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00425,
+            0.00425
+          ],
+          "commanded_squeeze_m": [
+            0.004032876641960108,
+            0.005351584514484914
+          ],
+          "target_error_m": [
+            0.0009245916285237315,
+            0.00506237266713176
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00425,
+            0.00425
+          ],
+          "commanded_squeeze_m": [
+            0.004249857567446103,
+            0.004249857567470622
+          ],
+          "target_error_m": [
+            1.4247990461833345e-07,
+            1.4247988177273673e-07
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.000924558752540914,
+          0.0050624071625212045
+        ]
+      },
+      {
+        "step": 9162,
+        "squeeze_m": [
+          0.0046,
+          0.0046
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0046,
+            0.0046
+          ],
+          "commanded_squeeze_m": [
+            0.004360655190644988,
+            0.005657872187844175
+          ],
+          "target_error_m": [
+            0.0010072243779776296,
+            0.004987154012082836
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0046,
+            0.0046
+          ],
+          "commanded_squeeze_m": [
+            0.004599845670617912,
+            0.004599845670634746
+          ],
+          "target_error_m": [
+            1.543804754780224e-07,
+            1.5438046690417096e-07
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0010071883547595065,
+          0.004987190516341907
+        ]
+      },
+      {
+        "step": 9246,
+        "squeeze_m": [
+          0.0049499999999999995,
+          0.0046
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0049499999999999995,
+            0.0046
+          ],
+          "commanded_squeeze_m": [
+            0.004687742783876996,
+            0.005657872155937676
+          ],
+          "target_error_m": [
+            0.001090835273279471,
+            0.004987154012083783
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0049499999999999995,
+            0.0046
+          ],
+          "commanded_squeeze_m": [
+            0.004949839711963366,
+            0.004599839712043982
+          ],
+          "target_error_m": [
+            1.6034099036941315e-07,
+            1.6034091511950507e-07
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0010907974264615886,
+          0.004987191917683738
+        ]
+      },
+      {
+        "step": 9294,
+        "squeeze_m": [
+          0.0049499999999999995,
+          0.0046
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0049499999999999995,
+            0.0046
+          ],
+          "commanded_squeeze_m": [
+            0.004687742783876996,
+            0.005657872155937676
+          ],
+          "target_error_m": [
+            0.001090835273279471,
+            0.004987154012083783
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0049499999999999995,
+            0.0046
+          ],
+          "commanded_squeeze_m": [
+            0.004949839711963366,
+            0.004599839712043982
+          ],
+          "target_error_m": [
+            1.6034099036941315e-07,
+            1.6034091511950507e-07
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0010907974264615886,
+          0.004987191917683738
+        ]
+      }
+    ],
+    "v27_xhand_15836": [
+      {
+        "step": 8760,
+        "squeeze_m": [
+          0.00075,
+          0.00075
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00075,
+            0.00075
+          ],
+          "commanded_squeeze_m": [
+            0.0007303841841286268,
+            0.0026302186429342784
+          ],
+          "target_error_m": [
+            0.00012005276980145137,
+            0.0073119171602951906
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00075,
+            0.00075
+          ],
+          "commanded_squeeze_m": [
+            0.0007499755313777095,
+            0.0007499755313776817
+          ],
+          "target_error_m": [
+            2.4505448966629053e-08,
+            2.450545178850878e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.00012004973696610127,
+          0.007311924436177372
+        ]
+      },
+      {
+        "step": 8808,
+        "squeeze_m": [
+          0.0011,
+          0.0011
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0011,
+            0.0011
+          ],
+          "commanded_squeeze_m": [
+            0.0010704520181378228,
+            0.002946565922358095
+          ],
+          "target_error_m": [
+            0.00017768136060877923,
+            0.007222169114342129
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0011,
+            0.0011
+          ],
+          "commanded_squeeze_m": [
+            0.0010999640837577056,
+            0.0010999640837560229
+          ],
+          "target_error_m": [
+            3.5969357998522554e-08,
+            3.596936283925546e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0001776767825816726,
+          0.007222179728042588
+        ]
+      },
+      {
+        "step": 8856,
+        "squeeze_m": [
+          0.0014500000000000001,
+          0.0014500000000000001
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0014500000000000001,
+            0.0014500000000000001
+          ],
+          "commanded_squeeze_m": [
+            0.0014100143917507447,
+            0.003262482285876563
+          ],
+          "target_error_m": [
+            0.0002363262403103936,
+            0.007132953196245913
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0014500000000000001,
+            0.0014500000000000001
+          ],
+          "commanded_squeeze_m": [
+            0.0014499526177181514,
+            0.001449952617725701
+          ],
+          "target_error_m": [
+            4.745115490813901e-08,
+            4.745115209147903e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.00023632003508481652,
+          0.007132967105309383
+        ]
+      },
+      {
+        "step": 8904,
+        "squeeze_m": [
+          0.0018000000000000002,
+          0.0018000000000000002
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0018000000000000002,
+            0.0018000000000000002
+          ],
+          "commanded_squeeze_m": [
+            0.0017490631318393117,
+            0.0035779611173621527
+          ],
+          "target_error_m": [
+            0.00029598592330384144,
+            0.007044311196621486
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0018000000000000002,
+            0.0018000000000000002
+          ],
+          "commanded_squeeze_m": [
+            0.001799941132901666,
+            0.0017999411328988315
+          ],
+          "target_error_m": [
+            5.895121703484143e-08,
+            5.895122499511302e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0002959780089998125,
+          0.007044328354060345
+        ]
+      },
+      {
+        "step": 8952,
+        "squeeze_m": [
+          0.00215,
+          0.00215
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00215,
+            0.00215
+          ],
+          "commanded_squeeze_m": [
+            0.002087590615323033,
+            0.0038929958113832833
+          ],
+          "target_error_m": [
+            0.0003566588854286587,
+            0.006956287235597186
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00215,
+            0.00215
+          ],
+          "commanded_squeeze_m": [
+            0.0021499296289604303,
+            0.0021499296289571967
+          ],
+          "target_error_m": [
+            7.046991833446316e-08,
+            7.046992766606864e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.00035664918058783153,
+          0.006956307589532891
+        ]
+      },
+      {
+        "step": 9000,
+        "squeeze_m": [
+          0.0025,
+          0.0025
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0025,
+            0.0025
+          ],
+          "commanded_squeeze_m": [
+            0.0024255893610468674,
+            0.004207579966350379
+          ],
+          "target_error_m": [
+            0.0004183435760958208,
+            0.006868927872649456
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0025,
+            0.0025
+          ],
+          "commanded_squeeze_m": [
+            0.002499918105533906,
+            0.0024999181055347874
+          ],
+          "target_error_m": [
+            8.200764022271843e-08,
+            8.200764670167006e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.00041833199956739,
+          0.0068689513659377505
+        ]
+      },
+      {
+        "step": 9048,
+        "squeeze_m": [
+          0.00285,
+          0.00285
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00285,
+            0.00285
+          ],
+          "commanded_squeeze_m": [
+            0.0027630515269348897,
+            0.004521706922199996
+          ],
+          "target_error_m": [
+            0.0004810384339314764,
+            0.006782282217904099
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00285,
+            0.00285
+          ],
+          "commanded_squeeze_m": [
+            0.0028499065622556575,
+            0.002849906562251529
+          ],
+          "target_error_m": [
+            9.356476663761898e-08,
+            9.356477879641085e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.00048102490470051576,
+          0.006782308787744672
+        ]
+      },
+      {
+        "step": 9096,
+        "squeeze_m": [
+          0.0032,
+          0.00285
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0032,
+            0.00285
+          ],
+          "commanded_squeeze_m": [
+            0.0030999694670405587,
+            0.004521706855967178
+          ],
+          "target_error_m": [
+            0.0005447418654697161,
+            0.006782282217993165
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0032,
+            0.00285
+          ],
+          "commanded_squeeze_m": [
+            0.003199900783023786,
+            0.0028499007830889767
+          ],
+          "target_error_m": [
+            9.93507555564635e-08,
+            9.935069894372053e-08
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0005447271854586497,
+          0.006782310426702982
+        ]
+      },
+      {
+        "step": 9144,
+        "squeeze_m": [
+          0.00355,
+          0.0032
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00355,
+            0.0032
+          ],
+          "commanded_squeeze_m": [
+            0.0034363359755465346,
+            0.00483537005549859
+          ],
+          "target_error_m": [
+            0.000609452259309886,
+            0.0066964020455084275
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.00355,
+            0.0032
+          ],
+          "commanded_squeeze_m": [
+            0.003549889209288484,
+            0.0031998892093533385
+          ],
+          "target_error_m": [
+            1.1093770913951486e-07,
+            1.1093765381979936e-07
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0006094354892552929,
+          0.006696433249050263
+        ]
+      },
+      {
+        "step": 9192,
+        "squeeze_m": [
+          0.0039000000000000003,
+          0.00355
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0039000000000000003,
+            0.00355
+          ],
+          "commanded_squeeze_m": [
+            0.00377214334081241,
+            0.005148563086041442
+          ],
+          "target_error_m": [
+            0.0006751679807338296,
+            0.006611341907225129
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0039000000000000003,
+            0.00355
+          ],
+          "commanded_squeeze_m": [
+            0.0038998776147875537,
+            0.0035498776148516244
+          ],
+          "target_error_m": [
+            1.2254502993678042e-07,
+            1.2254497632536818e-07
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0006751490403435928,
+          0.006611376029268617
+        ]
+      },
+      {
+        "step": 9240,
+        "squeeze_m": [
+          0.0039000000000000003,
+          0.00355
+        ],
+        "single": {
+          "passed": false,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0039000000000000003,
+            0.00355
+          ],
+          "commanded_squeeze_m": [
+            0.00377214334081241,
+            0.005148563086041442
+          ],
+          "target_error_m": [
+            0.0006751679807338296,
+            0.006611341907225129
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "cross": {
+          "passed": true,
+          "threshold_m": 0.0001,
+          "requested_squeeze_m": [
+            0.0039000000000000003,
+            0.00355
+          ],
+          "commanded_squeeze_m": [
+            0.0038998776147875537,
+            0.0035498776148516244
+          ],
+          "target_error_m": [
+            1.2254502993678042e-07,
+            1.2254497632536818e-07
+          ],
+          "source": "actual commanded FK; not physical contact"
+        },
+        "pad_difference_m": [
+          0.0006751490403435928,
+          0.006611376029268617
+        ]
+      }
+    ]
+  },
+  "interpretation_warning": "Cross-planned inputs may violate the unchanged single solver named index-spread lower bound. This is not matched-domain preservation evidence; see reference_domains_v30.json. Do not infer legacy performance from these residuals."
+}

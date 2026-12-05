@@ -1,0 +1,94 @@
+{
+  "scope": "archived public encoder evidence only; offline guard replay does not prove physical success",
+  "cases": [
+    {
+      "case": "v35init_wuji_cylinder",
+      "holds": [
+        {
+          "step": 9660,
+          "hold_all": true,
+          "witnesses": [
+            {
+              "finger": "left_finger2_joint1",
+              "commanded_pad_increment_m": 9.189081580839582e-08,
+              "measured_pad_increment_m": 0.0001198442362203872,
+              "pad_tracking_error_m": 0.0010474743401095036
+            }
+          ],
+          "frame": "palm local",
+          "contact_confirmed": false,
+          "force_observable": false,
+          "reason": "other_digit_probe_displaced_previously_held_pad"
+        },
+        {
+          "step": 9828,
+          "hold_all": true,
+          "witnesses": [
+            {
+              "finger": "left_finger2_joint1",
+              "commanded_pad_increment_m": 3.460005692094082e-05,
+              "measured_pad_increment_m": 0.00010314559142929234,
+              "pad_tracking_error_m": 0.001215095673025868
+            }
+          ],
+          "frame": "palm local",
+          "contact_confirmed": false,
+          "force_observable": false,
+          "reason": "other_digit_probe_displaced_previously_held_pad"
+        },
+        {
+          "step": 9996,
+          "hold_all": true,
+          "witnesses": [
+            {
+              "finger": "left_finger2_joint1",
+              "commanded_pad_increment_m": 1.4148932173902829e-05,
+              "measured_pad_increment_m": 0.0001918830233015101,
+              "pad_tracking_error_m": 0.0016115570611720364
+            }
+          ],
+          "frame": "palm local",
+          "contact_confirmed": false,
+          "force_observable": false,
+          "reason": "other_digit_probe_displaced_previously_held_pad"
+        },
+        {
+          "step": 10080,
+          "hold_all": true,
+          "witnesses": [
+            {
+              "finger": "left_finger2_joint1",
+              "commanded_pad_increment_m": 9.305719994706038e-06,
+              "measured_pad_increment_m": 0.00015515133475921727,
+              "pad_tracking_error_m": 0.0017593512456629556
+            }
+          ],
+          "frame": "palm local",
+          "contact_confirmed": false,
+          "force_observable": false,
+          "reason": "other_digit_probe_displaced_previously_held_pad"
+        }
+      ]
+    },
+    {
+      "case": "v35init_xhand_cylinder",
+      "holds": []
+    },
+    {
+      "case": "v35init_xhand_15836",
+      "holds": []
+    },
+    {
+      "case": "v35init_parallel_xhand_56856",
+      "holds": []
+    },
+    {
+      "case": "v35init_parallel_xhand_box",
+      "holds": []
+    },
+    {
+      "case": "v35init_threefinger_15836",
+      "holds": []
+    }
+  ]
+}

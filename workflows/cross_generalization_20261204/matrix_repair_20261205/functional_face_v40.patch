@@ -1,0 +1,178 @@
+--- a/hand_runtime.py
++++ b/hand_runtime.py
+@@ -745,6 +745,8 @@
+         lateral/=np.linalg.norm(lateral)
+         basis=np.stack([distal,lateral,np.cross(distal,lateral)])
+         terminal_basis=basis.copy();terminal_origin=mesh.center_mass.copy()
++        if chain['finger'] in calibrated:
++            next(r for r in rows if r['finger']==chain['finger'])['assembly_centroid_local_m']=terminal_origin.tolist()
+         canonical=np.eye(4);canonical[:3,:3]=basis;canonical[:3,3]=-basis@terminal_origin
+         mesh.apply_transform(canonical)
+         # 0.1nm canonical rounding removes arithmetic chart noise before the
+@@ -946,7 +948,14 @@
+         poses=hand.fk(np.clip(np.zeros(len(hand.joint_names)),hand.lower,hand.upper))
+         center=np.mean([poses[r['link']][:3,3] for r in rows],axis=0)
+         for row in rows:
+-            if row['finger'] in calibrated:continue
++            from contact_affordance import distal_closing_direction, preferred_closing_region
++            direction=distal_closing_direction(hand,next(c for c in chains if c['finger']==row['finger']),np.asarray(row['assembly_centroid_local_m']))
++            # A static point remains a candidate, but a sidecar label alone
++            # cannot make a dorsal/hinge face the preferred closing surface.
++            # Keep established defaults when they match the URDF closing side.
++            if row['finger'] in calibrated and (direction is None or np.dot(row['outward_normal'],direction)>=.5):
++                if direction is not None:row['closing_direction_local']=direction.tolist()
++                continue
+             pose=poses[row['link']]
+             def inward_score(region):
+                 point=pose[:3,:3]@region['point']+pose[:3,3]
+@@ -956,7 +965,14 @@
+                 return float((pose[:3,:3]@region['normal'])@toward/max(np.linalg.norm(toward),1e-9))
+             world_points=np.asarray([r['point']for r in row['regions']])
+             length=max(float(np.ptp(world_points@np.asarray(row['distal_direction']))),1e-6)
+-            best=max(row['regions'],key=lambda r:inward_score(r)+.2*float(np.asarray(r['point'])@row['distal_direction'])/length)
++            if direction is None:
++                best=max(row['regions'],key=lambda r:inward_score(r)+.2*float(np.asarray(r['point'])@row['distal_direction'])/length)
++                row['selection_source']='static FK: mesh-supported patch facing the other finger chains; distal closing direction ambiguous'
++            else:
++                best=row['regions'][preferred_closing_region(row['regions'],direction,row['distal_direction'])]
++                row['closing_direction_local']=direction.tolist()
++                row['selection_source']='URDF distal flexion reducing root-to-tip reach; prefer the exposed face advanced by closing'
++                for region in row['regions']:
++                    region['distal_closing_alignment']=float(np.dot(region['normal'],direction))
+             row['point_m']=best['point'];row['outward_normal']=best['normal'];row['support_radius_m']=best['radius_m'];row['contact_model']['support_radius_m']=best['radius_m']
+-            row['selection_source']='static FK: mesh-supported patch facing the other finger chains'
+     return rows
+--- a/contact_affordance.py
++++ b/contact_affordance.py
+@@ -0,0 +1,61 @@
++"""URDF articulation defines a preferred closing face, not material properties."""
++import numpy as np
++
++
++def distal_closing_direction(hand, chain, centroid_local):
++    """Find the terminal hinge branch which curls the digit toward its root.
++
++    Joint signs, mesh charts and hand names are irrelevant. Probe legal joint
++    travel and compare root-to-terminal reach, then express its instantaneous
++    velocity in the terminal frame. Ambiguous geometry returns no preference.
++    """
++    q = np.clip(np.zeros(len(hand.joint_names)), hand.lower, hand.upper)
++    poses = hand.fk(q)
++    joints = [j for j in hand.joints if j[5] is not None
++              and hand.joint_names[j[5]] in chain['joint_names']]
++    if not joints:
++        return None
++    parent, child, origin, axis, kind, index = joints[-1]
++    if kind != 'revolute' or not np.isfinite([hand.lower[index], hand.upper[index]]).all():
++        return None
++    terminal = chain['terminal_link']
++    T = poses[terminal]
++    point = T[:3, :3] @ centroid_local + T[:3, 3]
++    root = poses[joints[0][1]][:3, 3]
++    reach = np.linalg.norm(point-root)
++    choices = []
++    for bound in (hand.lower[index], hand.upper[index]):
++        delta = bound-q[index]
++        if abs(delta) < 1e-8:
++            continue
++        for fraction in (.25, .5, .75):
++            trial = q.copy(); trial[index] += delta*fraction
++            moved = hand.fk(trial)[terminal]
++            distance = np.linalg.norm(moved[:3, :3] @ centroid_local + moved[:3, 3]-root)
++            choices.append((distance, np.sign(delta)))
++    if not choices:
++        return None
++    distance, sign = min(choices)
++    if reach-distance < 1e-6:
++        return None
++    hinge = poses[parent] @ origin
++    velocity = sign*np.cross(hinge[:3, :3] @ axis, point-hinge[:3, 3])
++    speed = np.linalg.norm(velocity)
++    if speed < 1e-8:
++        return None
++    return T[:3, :3].T @ (velocity/speed)
++
++
++def preferred_closing_region(regions, direction, distal):
++    """Prefer the face which distal flexion advances into an object.
++
++    This only ranks exposed patches; it does not certify contact or discard
++    alternate surface regions. A 0.2 distal preference cannot favour a dorsal
++    patch over a face aligned with closing motion.
++    """
++    points = np.asarray([r['point'] for r in regions])
++    distal = np.asarray(distal)
++    span = max(float(np.ptp(points @ distal)), 1e-6)
++    return max(range(len(regions)), key=lambda i:
++        float(np.dot(regions[i]['normal'], direction))
++        + .2*float((points[i]-points.mean(0)) @ distal)/span)
+--- a/test_contact_affordance.py
++++ b/test_contact_affordance.py
+@@ -0,0 +1,44 @@
++import tempfile
++import unittest
++from pathlib import Path
++import numpy as np
++from scipy.spatial.transform import Rotation
++from hand_description import HandDescription
++from contact_affordance import distal_closing_direction, preferred_closing_region
++
++
++class ClosingFaceTests(unittest.TestCase):
++    def hand(self, sign=1, chart=None):
++        rotation = np.eye(3) if chart is None else chart
++        rpy = ' '.join(map(str, Rotation.from_matrix(rotation).as_euler('xyz')))
++        urdf = f'''<robot name="test"><link name="root"/><link name="knuckle"/>
++        <link name="tip"/><link name="surface"/>
++        <joint name="root_hinge" type="revolute"><parent link="root"/><child link="knuckle"/>
++        <axis xyz="0 1 0"/><limit lower="0" upper="1"/></joint>
++        <joint name="terminal_hinge" type="revolute"><parent link="knuckle"/><child link="tip"/>
++        <origin xyz="1 0 0"/><axis xyz="0 0 {sign}"/><limit lower="{0 if sign==1 else -1.5}" upper="{1.5 if sign==1 else 0}"/></joint>
++        <joint name="chart" type="fixed"><parent link="tip"/><child link="surface"/><origin rpy="{rpy}"/></joint></robot>'''
++        tmp = tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup)
++        path = Path(tmp.name)/'hand.urdf';path.write_text(urdf)
++        return HandDescription(path), dict(joint_names=['root_hinge','terminal_hinge'],terminal_link='surface'), rotation.T@np.array([1.,0,0])
++
++    def test_flexion_facing_surface_is_advanced_by_closing(self):
++        hand,chain,center=self.hand()
++        np.testing.assert_allclose(distal_closing_direction(hand,chain,center),[0,1,0],atol=1e-12)
++
++    def test_negative_joint_convention_preserves_the_physical_face(self):
++        a,c,p=self.hand();b,d,q=self.hand(sign=-1)
++        np.testing.assert_allclose(distal_closing_direction(a,c,p),distal_closing_direction(b,d,q),atol=1e-12)
++
++    def test_terminal_frame_rotation_does_not_change_the_physical_face(self):
++        rotation=Rotation.from_rotvec([.3,-.8,.6]).as_matrix()
++        a,c,p=self.hand();b,d,q=self.hand(chart=rotation)
++        np.testing.assert_allclose(distal_closing_direction(a,c,p),rotation@distal_closing_direction(b,d,q),atol=1e-12)
++
++    def test_dorsal_and_lateral_faces_cannot_win_by_being_distal(self):
++        regions=[dict(point=[1,0,0],normal=[0,-1,0]),dict(point=[1,0,0],normal=[0,0,1]),dict(point=[.7,0,0],normal=[0,1,0])]
++        self.assertEqual(preferred_closing_region(regions,[0,1,0],[1,0,0]),2)
++
++    def test_no_fabricated_direction_for_zero_terminal_lever(self):
++        hand,chain,_=self.hand()
++        self.assertIsNone(distal_closing_direction(hand,chain,np.zeros(3)))
+--- a/strategy.py
++++ b/strategy.py
+@@ -6357,8 +6357,8 @@
+     The 1 pm comparison allowance only absorbs FK/rotation roundoff. It does
+     not replace the 0.65 mm physical clearance above the observation volume.
+     """
+-    lowest = min(float(robot.vertices(robot.fk(np.asarray(node[0])))[:, 2].min())
+-                 for node in nodes)
++    lowest = float(np.min([robot.vertices(robot.fk(np.asarray(node[0])))[:, 2].min()
++                           for node in nodes]))
+     return dict(passed=bool(np.isfinite(lowest) and lowest >= minimum_world_z-1e-12),
+                 minimum_path_world_z_m=lowest, required_world_z_m=minimum_world_z,
+                 comparison_tolerance_m=1e-12)
+--- a/test_observation_clearance.py
++++ b/test_observation_clearance.py
+@@ -23,6 +23,7 @@
+ 
+     def test_nonfinite_height_fails_closed(self):
+         self.assertFalse(self.check([np.nan])['passed'])
++        self.assertFalse(self.check([.06, np.nan, .06])['passed'])
+ 
+ 
+ class ObservationDirectionTests(unittest.TestCase):

@@ -1,0 +1,9 @@
+{
+  "state": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/camera_collection_state.json",
+  "pid_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/camera_collection.pid",
+  "log": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/camera_collection.log",
+  "export": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/exports/cross_embodiment_success20_20261204",
+  "target_per_hand": 10,
+  "workers": 2,
+  "reason": "Re-record occluded Wuji clips from the verified side view; require object visibility in every output frame."
+}

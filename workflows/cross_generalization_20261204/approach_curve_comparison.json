@@ -1,0 +1,2019 @@
+[
+  {
+    "opening": 0.003,
+    "rise": 0.0225,
+    "mode": "constant_idle",
+    "elapsed": 16.587309179998556,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 42,
+      "first_rejection": {
+        "node": 41,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.017791979858090945,
+          0.1383744106377541,
+          0.11464585016402304,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0859381214850177,
+          0.4107191381154923,
+          0.09239370987105949,
+          -0.1550413792635839,
+          1.1953727909178298,
+          0.0029291553395406284,
+          0.6153688049220946,
+          0.26464057990141654,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.0004231681944952999,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": 0.0004231681944952999,
+              "threshold_m": 0.00065,
+              "passed": false,
+              "measurement": "transformed full collision-mesh minimum z"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "table",
+            "links": [
+              "left_hand_middle_link2",
+              "table"
+            ],
+            "clearance_m": 0.0004231681944952999,
+            "threshold_m": 0.00065,
+            "passed": false,
+            "measurement": "transformed full collision-mesh minimum z"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        41
+      ],
+      "min_table_clearance_m": 0.0004231681944952999,
+      "commanded_peak_translation_m_s": 0.016779652616760177,
+      "commanded_peak_joint_rad_s": 0.11572811926341534,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.003,
+    "rise": 0.0225,
+    "mode": "interpolated_idle",
+    "elapsed": 16.627386110998486,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 23,
+      "first_rejection": {
+        "node": 22,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.019226526848458842,
+          0.1380851819312632,
+          0.12398695707543125,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0826581512073887,
+          0.42127445371927,
+          0.0811141107938031,
+          -0.1558355589951442,
+          1.144577665463729,
+          0.05497602283871174,
+          0.6519246854357518,
+          0.2737441453942548,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.011328529363460599,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ]
+          ],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": 0.011328529363460599,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -1.5972419591642195e-05,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 13,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -1.5972419591642195e-05,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 13,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        22
+      ],
+      "min_table_clearance_m": 0.011328529363460599,
+      "commanded_peak_translation_m_s": 0.014994441886119203,
+      "commanded_peak_joint_rad_s": 0.04916093901472518,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.003,
+    "rise": 0.0225,
+    "mode": "original_idle",
+    "elapsed": 16.629908299999443,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 1,
+      "first_rejection": {
+        "node": 0,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.019259037163554045,
+          0.13786380453024938,
+          0.1348494496638128,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0821976895930312,
+          0.3973486616982533,
+          0.10390248616113819,
+          -0.15626086766803002,
+          1.1168625592311068,
+          0.08364265388498635,
+          0.689764078150286,
+          0.28316734584643094,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.021950476343370676,
+          "table_clearance_link": "left_hand_index_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [
+            [
+              "left_hand_index_link1",
+              "left_hand_middle_camera_component1_link"
+            ],
+            [
+              "left_hand_index_link1",
+              "left_hand_middle_link2"
+            ],
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_link2"
+            ]
+          ],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_index_link2",
+                "table"
+              ],
+              "clearance_m": 0.021950476343370676,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link1",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -0.0008201564143553025,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 20,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link1",
+                "left_hand_middle_link2"
+              ],
+              "clearance_m": -0.00021576363192080117,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -0.01648565068486192,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_link2"
+              ],
+              "clearance_m": -0.005837439374533258,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link1",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -0.0008201564143553025,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 20,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        0
+      ],
+      "min_table_clearance_m": 0.021950476343370676,
+      "commanded_peak_translation_m_s": 0.003875794621400197,
+      "commanded_peak_joint_rad_s": 0.010010314153909294,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.006,
+    "rise": 0.0225,
+    "mode": "constant_idle",
+    "elapsed": 14.40576658200007,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 38,
+      "first_rejection": {
+        "node": 37,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.018761386053446984,
+          0.13817442282946857,
+          0.11699693832461755,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.083749453968925,
+          0.41649272211406385,
+          0.08574477301397285,
+          -0.1557127642658232,
+          1.1590681016658977,
+          0.04034509753511634,
+          0.5886487695386164,
+          0.18485953497493668,
+          0.2222617037768386,
+          0.15480038903465884,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.0006246486526125493,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": 0.0006246486526125493,
+              "threshold_m": 0.00065,
+              "passed": false,
+              "measurement": "transformed full collision-mesh minimum z"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "table",
+            "links": [
+              "left_hand_middle_link2",
+              "table"
+            ],
+            "clearance_m": 0.0006246486526125493,
+            "threshold_m": 0.00065,
+            "passed": false,
+            "measurement": "transformed full collision-mesh minimum z"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        37
+      ],
+      "min_table_clearance_m": 0.0006246486526125493,
+      "commanded_peak_translation_m_s": 0.018544026204450614,
+      "commanded_peak_joint_rad_s": 0.222931245870443,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.006,
+    "rise": 0.0225,
+    "mode": "interpolated_idle",
+    "elapsed": 14.445907572000579,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 23,
+      "first_rejection": {
+        "node": 22,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.019259037163554045,
+          0.13785087259547413,
+          0.12398670359712863,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0821728806503415,
+          0.396028195861319,
+          0.10516412521338613,
+          -0.15628022655722096,
+          1.1154107438737988,
+          0.08514368512194731,
+          0.6383341726471176,
+          0.2331654075369551,
+          0.2296082903124714,
+          0.15977341672455123,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.010162918263502501,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ]
+          ],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": 0.010162918263502501,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -6.331093158126223e-05,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 28,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -6.331093158126223e-05,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 28,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        22
+      ],
+      "min_table_clearance_m": 0.010162918263502501,
+      "commanded_peak_translation_m_s": 0.01482008794562395,
+      "commanded_peak_joint_rad_s": 0.07664326507203612,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.006,
+    "rise": 0.0225,
+    "mode": "original_idle",
+    "elapsed": 14.448575839000114,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 1,
+      "first_rejection": {
+        "node": 0,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.01925903735908252,
+          0.13729286420249753,
+          0.13480827799317335,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0810139130595982,
+          0.34655944405343336,
+          0.1526742743436452,
+          -0.15683854251042909,
+          1.061186448198235,
+          0.1410584413636743,
+          0.689764078150286,
+          0.28316734584643094,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.020602295595333775,
+          "table_clearance_link": "left_hand_index_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [
+            [
+              "left_hand_index_link1",
+              "left_hand_middle_camera_component1_link"
+            ],
+            [
+              "left_hand_index_link1",
+              "left_hand_middle_link2"
+            ],
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_link2"
+            ]
+          ],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_index_link2",
+                "table"
+              ],
+              "clearance_m": 0.020602295595333775,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link1",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -0.0009909005216098832,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link1",
+                "left_hand_middle_link2"
+              ],
+              "clearance_m": -0.0011067664749076951,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -0.013725657777606624,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_link2"
+              ],
+              "clearance_m": -0.001644559815048817,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link1",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -0.0009909005216098832,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 32,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        0
+      ],
+      "min_table_clearance_m": 0.020602295595333775,
+      "commanded_peak_translation_m_s": 0.003865468471763722,
+      "commanded_peak_joint_rad_s": 0.019961293094775123,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.0015,
+    "rise": 0.0225,
+    "mode": "constant_idle",
+    "elapsed": 11.377181859999837,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 34,
+      "first_rejection": {
+        "node": 33,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.017749798278640025,
+          0.13837196502041835,
+          0.1183729257585002,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0860280033734768,
+          0.408872134399272,
+          0.09407864171051564,
+          -0.15508967340449742,
+          1.1950174067095383,
+          0.003377631875848256,
+          0.6326221952909107,
+          0.28980196637915473,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.005211156590354617,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [
+            "left_hand_index_camera_component3_link"
+          ],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": 0.005211156590354617,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "object_collision",
+              "links": [
+                "left_hand_index_camera_component3_link",
+                "RGB_envelope"
+              ],
+              "clearance_m": -0.00034412617428263015,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 8,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "object_collision",
+            "links": [
+              "left_hand_index_camera_component3_link",
+              "RGB_envelope"
+            ],
+            "clearance_m": -0.00034412617428263015,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 8,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        33
+      ],
+      "min_table_clearance_m": 0.005211156590354617,
+      "commanded_peak_translation_m_s": 0.015980191017345435,
+      "commanded_peak_joint_rad_s": 0.0939252620556232,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.0015,
+    "rise": 0.0225,
+    "mode": "interpolated_idle",
+    "elapsed": 11.432571139001084,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 34,
+      "first_rejection": {
+        "node": 33,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.017749798278640025,
+          0.13837196502041835,
+          0.1183729257585002,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0860280033734768,
+          0.408872134399272,
+          0.09407864171051564,
+          -0.15508967340449742,
+          1.1950174067095383,
+          0.003377631875848256,
+          0.6730976956496348,
+          0.2851024435018087,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.006747585147412236,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [
+            "left_hand_index_camera_component3_link"
+          ],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": 0.006747585147412236,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "object_collision",
+              "links": [
+                "left_hand_index_camera_component3_link",
+                "RGB_envelope"
+              ],
+              "clearance_m": -0.00034412617428263015,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 8,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "object_collision",
+            "links": [
+              "left_hand_index_camera_component3_link",
+              "RGB_envelope"
+            ],
+            "clearance_m": -0.00034412617428263015,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 8,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        33
+      ],
+      "min_table_clearance_m": 0.006747585147412236,
+      "commanded_peak_translation_m_s": 0.015980191017345435,
+      "commanded_peak_joint_rad_s": 0.0939252620556232,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.0015,
+    "rise": 0.0225,
+    "mode": "original_idle",
+    "elapsed": 11.435130267000204,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 1,
+      "first_rejection": {
+        "node": 0,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.019201150501370112,
+          0.13809367237327763,
+          0.1348362251252379,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0827248669835579,
+          0.4214246826081837,
+          0.08096698070397611,
+          -0.1558238525331773,
+          1.1458063501969917,
+          0.053730413990554705,
+          0.689764078150286,
+          0.28316734584643094,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.02262383738891291,
+          "table_clearance_link": "left_hand_index_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_link2"
+            ]
+          ],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_index_link2",
+                "table"
+              ],
+              "clearance_m": 0.02262383738891291,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -0.0038022681484315493,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_link2"
+              ],
+              "clearance_m": -0.001300620607005443,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -0.0038022681484315493,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 32,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        0
+      ],
+      "min_table_clearance_m": 0.02262383738891291,
+      "commanded_peak_translation_m_s": 0.004099833979412382,
+      "commanded_peak_joint_rad_s": 0.013428641052973533,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.003,
+    "rise": 0.045,
+    "mode": "constant_idle",
+    "elapsed": 12.671038750999287,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 42,
+      "first_rejection": {
+        "node": 41,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.017791979858090945,
+          0.1383744106377541,
+          0.11745835016402303,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0859381214850177,
+          0.4107191381154923,
+          0.09239370987105949,
+          -0.1550413792635839,
+          1.1953727909178298,
+          0.0029291553395406284,
+          0.6153688049222436,
+          0.26464057990081785,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.00323566819449176,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [
+            "left_hand_index_camera_component3_link"
+          ],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": 0.00323566819449176,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "object_collision",
+              "links": [
+                "left_hand_index_camera_component3_link",
+                "RGB_envelope"
+              ],
+              "clearance_m": -0.00022932542215300944,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 8,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "object_collision",
+            "links": [
+              "left_hand_index_camera_component3_link",
+              "RGB_envelope"
+            ],
+            "clearance_m": -0.00022932542215300944,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 8,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        41
+      ],
+      "min_table_clearance_m": 0.00323566819449176,
+      "commanded_peak_translation_m_s": 0.03164781667925998,
+      "commanded_peak_joint_rad_s": 0.11572811926341534,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.003,
+    "rise": 0.045,
+    "mode": "interpolated_idle",
+    "elapsed": 12.709382466999159,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 23,
+      "first_rejection": {
+        "node": 22,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.019226526848458842,
+          0.1380851819312632,
+          0.13543104887230625,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0826581512073887,
+          0.42127445371927,
+          0.0811141107938031,
+          -0.1558355589951442,
+          1.144577665463729,
+          0.05497602283871174,
+          0.6519246854358275,
+          0.2737441453939503,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.02277262116033371,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ]
+          ],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": 0.02277262116033371,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -1.597241959167342e-05,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 13,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -1.597241959167342e-05,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 13,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        22
+      ],
+      "min_table_clearance_m": 0.02277262116033371,
+      "commanded_peak_translation_m_s": 0.02986260594861956,
+      "commanded_peak_joint_rad_s": 0.04916093901462526,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.003,
+    "rise": 0.045,
+    "mode": "original_idle",
+    "elapsed": 12.711890082999162,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 1,
+      "first_rejection": {
+        "node": 0,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.019259037163554045,
+          0.13786380453024938,
+          0.1571553578669378,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0821976895930312,
+          0.3973486616982533,
+          0.10390248616113819,
+          -0.15626086766803002,
+          1.1168625592311068,
+          0.08364265388498635,
+          0.689764078150286,
+          0.28316734584643094,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.04425638454649568,
+          "table_clearance_link": "left_hand_index_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [
+            [
+              "left_hand_index_link1",
+              "left_hand_middle_camera_component1_link"
+            ],
+            [
+              "left_hand_index_link1",
+              "left_hand_middle_link2"
+            ],
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_link2"
+            ]
+          ],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_index_link2",
+                "table"
+              ],
+              "clearance_m": 0.04425638454649568,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link1",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -0.0008201564143553025,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 20,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link1",
+                "left_hand_middle_link2"
+              ],
+              "clearance_m": -0.00021576363192080117,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -0.01648565068486192,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_link2"
+              ],
+              "clearance_m": -0.005837439374533258,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link1",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -0.0008201564143553025,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 20,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        0
+      ],
+      "min_table_clearance_m": 0.04425638454649568,
+      "commanded_peak_translation_m_s": 0.007757630558899997,
+      "commanded_peak_joint_rad_s": 0.010010314153909294,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.006,
+    "rise": 0.045,
+    "mode": "constant_idle",
+    "elapsed": 11.603280140001516,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 43,
+      "first_rejection": {
+        "node": 42,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.017803372582038523,
+          0.1383551148453936,
+          0.11597315102680401,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0859116478457655,
+          0.4081959112179163,
+          0.09452331394927202,
+          -0.15519290002790886,
+          1.1917137619085536,
+          0.006869623025131506,
+          0.5886487695387888,
+          0.18485953497419758,
+          0.2222617037768377,
+          0.1548003890348767,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": -0.0003991386452049453,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": -0.0003991386452049453,
+              "threshold_m": 0.00065,
+              "passed": false,
+              "measurement": "transformed full collision-mesh minimum z"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "table",
+            "links": [
+              "left_hand_middle_link2",
+              "table"
+            ],
+            "clearance_m": -0.0003991386452049453,
+            "threshold_m": 0.00065,
+            "passed": false,
+            "measurement": "transformed full collision-mesh minimum z"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        42
+      ],
+      "min_table_clearance_m": -0.0003991386452049453,
+      "commanded_peak_translation_m_s": 0.033412190266950414,
+      "commanded_peak_joint_rad_s": 0.222931245870443,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.006,
+    "rise": 0.045,
+    "mode": "interpolated_idle",
+    "elapsed": 11.644601507001425,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 23,
+      "first_rejection": {
+        "node": 22,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.019259037163554045,
+          0.13785087259547413,
+          0.13543079539400363,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0821728806503415,
+          0.396028195861319,
+          0.10516412521338613,
+          -0.15628022655722096,
+          1.1154107438737988,
+          0.08514368512194731,
+          0.6383341726472052,
+          0.23316540753657916,
+          0.22960829031247096,
+          0.15977341672466203,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.021607010060375145,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ]
+          ],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": 0.021607010060375145,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -6.331093158112693e-05,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 28,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -6.331093158112693e-05,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 28,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        22
+      ],
+      "min_table_clearance_m": 0.021607010060375145,
+      "commanded_peak_translation_m_s": 0.029688252008124305,
+      "commanded_peak_joint_rad_s": 0.07664326507203612,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.006,
+    "rise": 0.045,
+    "mode": "original_idle",
+    "elapsed": 11.647452160001194,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 1,
+      "first_rejection": {
+        "node": 0,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.01925903735908252,
+          0.13729286420249753,
+          0.15711418619629833,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0810139130595982,
+          0.34655944405343336,
+          0.1526742743436452,
+          -0.15683854251042909,
+          1.061186448198235,
+          0.1410584413636743,
+          0.689764078150286,
+          0.28316734584643094,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.04290820379845875,
+          "table_clearance_link": "left_hand_index_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [
+            [
+              "left_hand_index_link1",
+              "left_hand_middle_camera_component1_link"
+            ],
+            [
+              "left_hand_index_link1",
+              "left_hand_middle_link2"
+            ],
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_link2"
+            ]
+          ],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_index_link2",
+                "table"
+              ],
+              "clearance_m": 0.04290820379845875,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link1",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -0.0009909005216098832,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link1",
+                "left_hand_middle_link2"
+              ],
+              "clearance_m": -0.0011067664749076951,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -0.013725657777606624,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_link2"
+              ],
+              "clearance_m": -0.001644559815048817,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link1",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -0.0009909005216098832,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 32,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        0
+      ],
+      "min_table_clearance_m": 0.04290820379845875,
+      "commanded_peak_translation_m_s": 0.0077473044092640775,
+      "commanded_peak_joint_rad_s": 0.019961293094775123,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.0015,
+    "rise": 0.045,
+    "mode": "constant_idle",
+    "elapsed": 10.059255591999317,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 39,
+      "first_rejection": {
+        "node": 38,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.017829198914224614,
+          0.13838217174646367,
+          0.11974319372493088,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0858578702727402,
+          0.41322384665916917,
+          0.09017402000032992,
+          -0.15494666357517772,
+          1.1967974632505072,
+          0.0013237857194837294,
+          0.6326221952906309,
+          0.28980196637895783,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.006581424556771201,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [
+            "left_hand_index_camera_component3_link"
+          ],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": 0.006581424556771201,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "object_collision",
+              "links": [
+                "left_hand_index_camera_component3_link",
+                "RGB_envelope"
+              ],
+              "clearance_m": -0.0003940766198032089,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 24,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "object_collision",
+            "links": [
+              "left_hand_index_camera_component3_link",
+              "RGB_envelope"
+            ],
+            "clearance_m": -0.0003940766198032089,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 24,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        38
+      ],
+      "min_table_clearance_m": 0.006581424556771201,
+      "commanded_peak_translation_m_s": 0.030848355079845513,
+      "commanded_peak_joint_rad_s": 0.0939252620556232,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.0015,
+    "rise": 0.045,
+    "mode": "interpolated_idle",
+    "elapsed": 10.12294802299948,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 39,
+      "first_rejection": {
+        "node": 38,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.017829198914224614,
+          0.13838217174646367,
+          0.11974319372493088,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0858578702727402,
+          0.41322384665916917,
+          0.09017402000032992,
+          -0.15494666357517772,
+          1.1967974632505072,
+          0.0013237857194837294,
+          0.6797475078638523,
+          0.2843303481761073,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.008375400434100011,
+          "table_clearance_link": "left_hand_middle_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [
+            "left_hand_index_camera_component3_link"
+          ],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_middle_link2",
+                "table"
+              ],
+              "clearance_m": 0.008375400434100011,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "object_collision",
+              "links": [
+                "left_hand_index_camera_component3_link",
+                "RGB_envelope"
+              ],
+              "clearance_m": -0.0003940766198032089,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 24,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "object_collision",
+            "links": [
+              "left_hand_index_camera_component3_link",
+              "RGB_envelope"
+            ],
+            "clearance_m": -0.0003940766198032089,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 24,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        38
+      ],
+      "min_table_clearance_m": 0.008375400434100011,
+      "commanded_peak_translation_m_s": 0.030848355079845513,
+      "commanded_peak_joint_rad_s": 0.0939252620556232,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  },
+  {
+    "opening": 0.0015,
+    "rise": 0.045,
+    "mode": "original_idle",
+    "elapsed": 10.125512053999046,
+    "audit": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 48,
+      "checked_nodes": 1,
+      "first_rejection": {
+        "node": 0,
+        "phase": "route_close",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.019201150501370112,
+          0.13809367237327763,
+          0.15714213332836288,
+          -1.3133606232696187,
+          0.0071236604674089765,
+          2.1916096970691026,
+          1.0827248669835579,
+          0.4214246826081837,
+          0.08096698070397611,
+          -0.1558238525331773,
+          1.1458063501969917,
+          0.053730413990554705,
+          0.689764078150286,
+          0.28316734584643094,
+          0.23721282258271073,
+          0.1649210522101139,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "gate": "clearance_collision",
+        "geometry": {
+          "table_clearance_m": 0.044929745592037884,
+          "table_clearance_link": "left_hand_index_link2",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            [
+              "left_hand_index_link2",
+              "left_hand_middle_link2"
+            ]
+          ],
+          "object_collisions": [],
+          "passed": false,
+          "clearance_witnesses": [
+            {
+              "kind": "table",
+              "links": [
+                "left_hand_index_link2",
+                "table"
+              ],
+              "clearance_m": 0.044929745592037884,
+              "threshold_m": 0.00065,
+              "passed": true,
+              "measurement": "transformed full collision-mesh minimum z"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_camera_component1_link"
+              ],
+              "clearance_m": -0.0038022681484315493,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            },
+            {
+              "kind": "self_collision",
+              "links": [
+                "left_hand_index_link2",
+                "left_hand_middle_link2"
+              ],
+              "clearance_m": -0.001300620607005443,
+              "threshold_m": 0.0,
+              "passed": false,
+              "exact_mesh_overlap": true,
+              "contacts_returned": 32,
+              "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+            }
+          ],
+          "first_failed_guard": {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -0.0038022681484315493,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 32,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        }
+      },
+      "failed_path_nodes": [
+        0
+      ],
+      "min_table_clearance_m": 0.044929745592037884,
+      "commanded_peak_translation_m_s": 0.007981669916912737,
+      "commanded_peak_joint_rad_s": 0.013428641052973533,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    }
+  }
+]

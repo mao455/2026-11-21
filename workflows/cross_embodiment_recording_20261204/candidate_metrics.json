@@ -1,0 +1,4146 @@
+[
+  {
+    "id": "abc_253893_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_253893_native.obj",
+    "extents_m": [
+      0.041987557,
+      0.0519999992,
+      0.0160000008
+    ],
+    "faces": 8704,
+    "euler": -8,
+    "hull_fill": 0.21444597003080385,
+    "box_fill": 0.1614797626820055,
+    "area_ratio": 1.7571704154888197
+  },
+  {
+    "id": "abc_678113_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_678113_native.obj",
+    "extents_m": [
+      0.0800100006,
+      0.0609600004,
+      0.0266699987
+    ],
+    "faces": 284,
+    "euler": -2,
+    "hull_fill": 0.16288766842696206,
+    "box_fill": 0.14448380383708379,
+    "area_ratio": 1.5619587005595952
+  },
+  {
+    "id": "abc_917706_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_917706_native.obj",
+    "extents_m": [
+      0.0209199992,
+      0.0209134984,
+      0.0305000003
+    ],
+    "faces": 1072,
+    "euler": 0,
+    "hull_fill": 0.1735290454562496,
+    "box_fill": 0.13627510687117797,
+    "area_ratio": 1.4613475164057335
+  },
+  {
+    "id": "abc_958983_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_958983_native.obj",
+    "extents_m": [
+      0.0738002844,
+      0.0493840724,
+      0.0493994281
+    ],
+    "faces": 2016,
+    "euler": 0,
+    "hull_fill": 0.18371250026943045,
+    "box_fill": 0.14387961160932536,
+    "area_ratio": 1.4603513128321535
+  },
+  {
+    "id": "abc_899222_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_899222_native.obj",
+    "extents_m": [
+      0.0309999994,
+      0.0328675136,
+      0.0294658374
+    ],
+    "faces": 4886,
+    "euler": 0,
+    "hull_fill": 0.2254974028868246,
+    "box_fill": 0.1686084508523493,
+    "area_ratio": 1.52867200120572
+  },
+  {
+    "id": "abc_312782_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_312782_native.obj",
+    "extents_m": [
+      0.0392772406,
+      0.0507999994,
+      0.0330200009
+    ],
+    "faces": 1556,
+    "euler": -2,
+    "hull_fill": 0.23374019968467122,
+    "box_fill": 0.19430186727384485,
+    "area_ratio": 1.5188744681084159
+  },
+  {
+    "id": "abc_931048_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_931048_native.obj",
+    "extents_m": [
+      0.0500000008,
+      0.0499844588,
+      0.0450000018
+    ],
+    "faces": 1008,
+    "euler": 0,
+    "hull_fill": 0.15359998392423177,
+    "box_fill": 0.12062464287204704,
+    "area_ratio": 1.2892689434943894
+  },
+  {
+    "id": "abc_712698_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_712698_native.obj",
+    "extents_m": [
+      0.0316745024,
+      0.0318186656,
+      0.0309199989
+    ],
+    "faces": 6538,
+    "euler": -18,
+    "hull_fill": 0.4150708793764375,
+    "box_fill": 0.23199618762881222,
+    "area_ratio": 1.8510874943716675
+  },
+  {
+    "id": "abc_800773_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_800773_native.obj",
+    "extents_m": [
+      0.0184000004,
+      0.01809999998,
+      0.0109999999
+    ],
+    "faces": 144,
+    "euler": 0,
+    "hull_fill": 0.3500173262498197,
+    "box_fill": 0.343373953546314,
+    "area_ratio": 1.6311198119086496
+  },
+  {
+    "id": "abc_932320_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_932320_native.obj",
+    "extents_m": [
+      0.0489898138,
+      0.077822717,
+      0.0289999992
+    ],
+    "faces": 2392,
+    "euler": -4,
+    "hull_fill": 0.215840024018078,
+    "box_fill": 0.12490003773162904,
+    "area_ratio": 1.3444866637183646
+  },
+  {
+    "id": "abc_654832_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_654832_native.obj",
+    "extents_m": [
+      0.0799999982,
+      0.0799751356,
+      0.0299999993
+    ],
+    "faces": 2016,
+    "euler": 0,
+    "hull_fill": 0.23707446374580274,
+    "box_fill": 0.12963554870472116,
+    "area_ratio": 1.3385983102653394
+  },
+  {
+    "id": "abc_151730_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_151730_native.obj",
+    "extents_m": [
+      0.04445,
+      0.0444361828,
+      0.0137794996
+    ],
+    "faces": 7576,
+    "euler": -16,
+    "hull_fill": 0.39977622691707926,
+    "box_fill": 0.31395404408572886,
+    "area_ratio": 1.683320255730285
+  },
+  {
+    "id": "abc_76353_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_76353_native.obj",
+    "extents_m": [
+      0.0762000046,
+      0.0762000046,
+      0.0317499992
+    ],
+    "faces": 6740,
+    "euler": -22,
+    "hull_fill": 0.2897622676460307,
+    "box_fill": 0.2274876548158984,
+    "area_ratio": 1.4131427596811414
+  },
+  {
+    "id": "abc_300071_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_300071_native.obj",
+    "extents_m": [
+      0.028500326,
+      0.0397388796,
+      0.0253999997
+    ],
+    "faces": 4528,
+    "euler": -6,
+    "hull_fill": 0.3988555169232252,
+    "box_fill": 0.29175425563736185,
+    "area_ratio": 1.6652269360435903
+  },
+  {
+    "id": "abc_300857_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_300857_native.obj",
+    "extents_m": [
+      0.01899999938,
+      0.0289999992,
+      0.0189940948
+    ],
+    "faces": 3648,
+    "euler": 0,
+    "hull_fill": 0.57236846759403,
+    "box_fill": 0.4453805126172101,
+    "area_ratio": 2.337894872798831
+  },
+  {
+    "id": "abc_45457_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_45457_native.obj",
+    "extents_m": [
+      0.01904809288,
+      0.0210819998,
+      0.0233402606
+    ],
+    "faces": 10638,
+    "euler": 0,
+    "hull_fill": 0.23697155146657953,
+    "box_fill": 0.16685668269524218,
+    "area_ratio": 1.310221224913031
+  },
+  {
+    "id": "abc_706504_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_706504_native.obj",
+    "extents_m": [
+      0.0450000018,
+      0.0319999996,
+      0.0141000003
+    ],
+    "faces": 8968,
+    "euler": -4,
+    "hull_fill": 0.5300451516055316,
+    "box_fill": 0.5253401368084142,
+    "area_ratio": 2.0983761956308435
+  },
+  {
+    "id": "abc_480016_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_480016_native.obj",
+    "extents_m": [
+      0.0196999996,
+      0.0322773904,
+      0.0322824083
+    ],
+    "faces": 3828,
+    "euler": 0,
+    "hull_fill": 0.39051116463072844,
+    "box_fill": 0.22937541070317427,
+    "area_ratio": 1.5929900709149913
+  },
+  {
+    "id": "abc_384833_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_384833_native.obj",
+    "extents_m": [
+      0.01879999972,
+      0.01879415662,
+      0.0299999993
+    ],
+    "faces": 1512,
+    "euler": 0,
+    "hull_fill": 0.319848630752282,
+    "box_fill": 0.21776276082893997,
+    "area_ratio": 1.4227317560556532
+  },
+  {
+    "id": "abc_24205_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_24205_native.obj",
+    "extents_m": [
+      0.0447039996,
+      0.0447039996,
+      0.0203200001
+    ],
+    "faces": 4384,
+    "euler": 0,
+    "hull_fill": 0.3903005936347948,
+    "box_fill": 0.2302490844820022,
+    "area_ratio": 1.5205191602994892
+  },
+  {
+    "id": "abc_237551_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_237551_native.obj",
+    "extents_m": [
+      0.08636,
+      0.0863331556,
+      0.0279399995
+    ],
+    "faces": 6832,
+    "euler": 0,
+    "hull_fill": 0.15696132383550213,
+    "box_fill": 0.10272523126726503,
+    "area_ratio": 1.0986727224330215
+  },
+  {
+    "id": "abc_252028_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_252028_native.obj",
+    "extents_m": [
+      0.0799773112,
+      0.0887482912,
+      0.0370000005
+    ],
+    "faces": 3142,
+    "euler": 0,
+    "hull_fill": 0.360722258059932,
+    "box_fill": 0.19336336207686813,
+    "area_ratio": 1.426321469599989
+  },
+  {
+    "id": "abc_945283_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_945283_native.obj",
+    "extents_m": [
+      0.0341779348,
+      0.0480000004,
+      0.0282063736
+    ],
+    "faces": 2678,
+    "euler": -4,
+    "hull_fill": 0.34882807997643556,
+    "box_fill": 0.2526865395351499,
+    "area_ratio": 1.391605311616458
+  },
+  {
+    "id": "abc_27959_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_27959_native.obj",
+    "extents_m": [
+      0.0359999994,
+      0.0280391052,
+      0.0349999983
+    ],
+    "faces": 3106,
+    "euler": -4,
+    "hull_fill": 0.22417857489550672,
+    "box_fill": 0.12188300382174326,
+    "area_ratio": 1.1624173665510562
+  },
+  {
+    "id": "abc_372649_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_372649_native.obj",
+    "extents_m": [
+      0.029099999,
+      0.0299999994,
+      0.0425499994
+    ],
+    "faces": 6284,
+    "euler": -10,
+    "hull_fill": 0.43287772212303477,
+    "box_fill": 0.4066005851702481,
+    "area_ratio": 1.5668760824833774
+  },
+  {
+    "id": "abc_674730_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_674730_native.obj",
+    "extents_m": [
+      0.01960000024,
+      0.01959390752,
+      0.0250000004
+    ],
+    "faces": 9072,
+    "euler": 0,
+    "hull_fill": 0.36542603463969303,
+    "box_fill": 0.2864832094621071,
+    "area_ratio": 1.3984737745250448
+  },
+  {
+    "id": "abc_974684_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_974684_native.obj",
+    "extents_m": [
+      0.0380881578,
+      0.063500002,
+      0.0381000005
+    ],
+    "faces": 2016,
+    "euler": 0,
+    "hull_fill": 0.3544444626009965,
+    "box_fill": 0.2783511804848604,
+    "area_ratio": 1.3625969753121745
+  },
+  {
+    "id": "abc_580740_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_580740_native.obj",
+    "extents_m": [
+      0.027275417,
+      0.0241212026,
+      0.00800000038
+    ],
+    "faces": 3408,
+    "euler": 0,
+    "hull_fill": 0.41324768459753275,
+    "box_fill": 0.2793159487059821,
+    "area_ratio": 1.4908100551398005
+  },
+  {
+    "id": "abc_921942_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_921942_native.obj",
+    "extents_m": [
+      0.0217799992,
+      0.0217732302,
+      0.0150799993
+    ],
+    "faces": 4068,
+    "euler": -8,
+    "hull_fill": 0.3613436695415087,
+    "box_fill": 0.18985465014183842,
+    "area_ratio": 1.3528166149619718
+  },
+  {
+    "id": "abc_354691_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_354691_native.obj",
+    "extents_m": [
+      0.0225551724,
+      0.0287108114,
+      0.0287108114
+    ],
+    "faces": 11928,
+    "euler": 0,
+    "hull_fill": 0.4128264070171865,
+    "box_fill": 0.2239985361027652,
+    "area_ratio": 1.4611017236204598
+  },
+  {
+    "id": "abc_302686_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_302686_native.obj",
+    "extents_m": [
+      0.031990055,
+      0.0320000016,
+      0.0140000004
+    ],
+    "faces": 2520,
+    "euler": 0,
+    "hull_fill": 0.3232956488305946,
+    "box_fill": 0.2538894804561071,
+    "area_ratio": 1.2259666451828264
+  },
+  {
+    "id": "abc_228638_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_228638_native.obj",
+    "extents_m": [
+      0.0337820016,
+      0.050035039,
+      0.0274320003
+    ],
+    "faces": 11598,
+    "euler": -12,
+    "hull_fill": 0.34373521850683614,
+    "box_fill": 0.2525940610626477,
+    "area_ratio": 1.2517160551386781
+  },
+  {
+    "id": "abc_88399_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_88399_native.obj",
+    "extents_m": [
+      0.0662499964,
+      0.0485000014,
+      0.027149999
+    ],
+    "faces": 5112,
+    "euler": -4,
+    "hull_fill": 0.19682788467143095,
+    "box_fill": 0.11882457066443793,
+    "area_ratio": 1.017948502214225
+  },
+  {
+    "id": "abc_922011_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_922011_native.obj",
+    "extents_m": [
+      0.0299968906,
+      0.0409998772,
+      0.0284460131
+    ],
+    "faces": 2224,
+    "euler": 0,
+    "hull_fill": 0.23286271727715632,
+    "box_fill": 0.11040493657335754,
+    "area_ratio": 1.048813681442585
+  },
+  {
+    "id": "abc_257439_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_257439_native.obj",
+    "extents_m": [
+      0.0158750005,
+      0.01587006636,
+      0.018875001
+    ],
+    "faces": 9576,
+    "euler": 0,
+    "hull_fill": 0.3994814177840462,
+    "box_fill": 0.264466184644074,
+    "area_ratio": 1.3397982702548985
+  },
+  {
+    "id": "abc_580228_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_580228_native.obj",
+    "extents_m": [
+      0.0867612846,
+      0.0835604816,
+      0.0341757461
+    ],
+    "faces": 4540,
+    "euler": 0,
+    "hull_fill": 0.18441221343977585,
+    "box_fill": 0.14220898249665115,
+    "area_ratio": 0.9761737551572685
+  },
+  {
+    "id": "abc_385718_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_385718_native.obj",
+    "extents_m": [
+      0.0209999998,
+      0.020993473,
+      0.0149999997
+    ],
+    "faces": 9072,
+    "euler": 0,
+    "hull_fill": 0.34291613484761296,
+    "box_fill": 0.2685785068130835,
+    "area_ratio": 1.2100518571530423
+  },
+  {
+    "id": "abc_628373_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_628373_native.obj",
+    "extents_m": [
+      0.0285749994,
+      0.0285661184,
+      0.0126999998
+    ],
+    "faces": 1008,
+    "euler": 0,
+    "hull_fill": 0.20987654078026757,
+    "box_fill": 0.1648195745721002,
+    "area_ratio": 1.0001300295364495
+  },
+  {
+    "id": "abc_584620_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_584620_native.obj",
+    "extents_m": [
+      0.0299999994,
+      0.0482,
+      0.0199999996
+    ],
+    "faces": 3168,
+    "euler": -4,
+    "hull_fill": 0.21647394535760964,
+    "box_fill": 0.17052441067092125,
+    "area_ratio": 1.0038276627086158
+  },
+  {
+    "id": "abc_669112_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_669112_native.obj",
+    "extents_m": [
+      0.0299999994,
+      0.0482,
+      0.0199999996
+    ],
+    "faces": 3168,
+    "euler": -4,
+    "hull_fill": 0.21647394535760964,
+    "box_fill": 0.17052441067092125,
+    "area_ratio": 1.0038276627086158
+  },
+  {
+    "id": "abc_183243_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_183243_native.obj",
+    "extents_m": [
+      0.0772004276,
+      0.0771764294,
+      0.031750001
+    ],
+    "faces": 1044,
+    "euler": 0,
+    "hull_fill": 0.4127147681485934,
+    "box_fill": 0.32373972644159027,
+    "area_ratio": 1.3330645565329429
+  },
+  {
+    "id": "abc_158642_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_158642_native.obj",
+    "extents_m": [
+      0.01999999956,
+      0.01999999956,
+      0.0199999996
+    ],
+    "faces": 9208,
+    "euler": -26,
+    "hull_fill": 0.45410912656026564,
+    "box_fill": 0.45410912656026564,
+    "area_ratio": 1.4318477935154608
+  },
+  {
+    "id": "abc_953543_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_953543_native.obj",
+    "extents_m": [
+      0.01999999956,
+      0.01999999956,
+      0.0199999996
+    ],
+    "faces": 9208,
+    "euler": -26,
+    "hull_fill": 0.45410912656026564,
+    "box_fill": 0.45410912656026564,
+    "area_ratio": 1.4318477935154608
+  },
+  {
+    "id": "abc_741824_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_741824_native.obj",
+    "extents_m": [
+      0.0539273228,
+      0.0600788388,
+      0.0350000001
+    ],
+    "faces": 9924,
+    "euler": -20,
+    "hull_fill": 0.33097236751442843,
+    "box_fill": 0.14868616978527738,
+    "area_ratio": 1.1500856275477698
+  },
+  {
+    "id": "abc_701655_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_701655_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0150000006,
+      0.0214982908
+    ],
+    "faces": 2134,
+    "euler": 0,
+    "hull_fill": 0.3913208289175838,
+    "box_fill": 0.31508920223258763,
+    "area_ratio": 1.2528925031797062
+  },
+  {
+    "id": "abc_597478_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_597478_native.obj",
+    "extents_m": [
+      0.0270000008,
+      0.0315000006,
+      0.0315000005
+    ],
+    "faces": 5870,
+    "euler": -18,
+    "hull_fill": 0.20461015693281046,
+    "box_fill": 0.09646985105223696,
+    "area_ratio": 0.9408532476700697
+  },
+  {
+    "id": "abc_345498_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_345498_native.obj",
+    "extents_m": [
+      0.0318394526,
+      0.01905000024,
+      0.0280000009
+    ],
+    "faces": 2856,
+    "euler": 0,
+    "hull_fill": 0.368597095316368,
+    "box_fill": 0.27861920533324014,
+    "area_ratio": 1.183781962853865
+  },
+  {
+    "id": "abc_246238_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_246238_native.obj",
+    "extents_m": [
+      0.0459196958,
+      0.040550001,
+      0.0300000003
+    ],
+    "faces": 4954,
+    "euler": -4,
+    "hull_fill": 0.42053400664474816,
+    "box_fill": 0.2696089000704493,
+    "area_ratio": 1.281059458314711
+  },
+  {
+    "id": "abc_960932_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_960932_native.obj",
+    "extents_m": [
+      0.0220190584,
+      0.0220259056,
+      0.0152500002
+    ],
+    "faces": 4568,
+    "euler": -8,
+    "hull_fill": 0.43950658242882973,
+    "box_fill": 0.23045569391099574,
+    "area_ratio": 1.3172783968115271
+  },
+  {
+    "id": "abc_757568_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_757568_native.obj",
+    "extents_m": [
+      0.0370000004,
+      0.0399999992,
+      0.0460000001
+    ],
+    "faces": 1612,
+    "euler": -2,
+    "hull_fill": 0.5050687732034516,
+    "box_fill": 0.5050687732034514,
+    "area_ratio": 1.4732168981182983
+  },
+  {
+    "id": "abc_994822_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_994822_native.obj",
+    "extents_m": [
+      0.01999999956,
+      0.01999999956,
+      0.00999999978
+    ],
+    "faces": 1240,
+    "euler": 0,
+    "hull_fill": 0.4563273844589454,
+    "box_fill": 0.45534666112678834,
+    "area_ratio": 1.3294713559700622
+  },
+  {
+    "id": "abc_88655_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_88655_native.obj",
+    "extents_m": [
+      0.0239449292,
+      0.0143500003,
+      0.0239449292
+    ],
+    "faces": 5444,
+    "euler": -8,
+    "hull_fill": 0.5585943879337493,
+    "box_fill": 0.3186369415221954,
+    "area_ratio": 1.6194307761634053
+  },
+  {
+    "id": "abc_181768_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_181768_native.obj",
+    "extents_m": [
+      0.0309999994,
+      0.030990364,
+      0.00949999969
+    ],
+    "faces": 1512,
+    "euler": 0,
+    "hull_fill": 0.27427569417959174,
+    "box_fill": 0.21539331635687234,
+    "area_ratio": 0.9820380921486047
+  },
+  {
+    "id": "abc_161250_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_161250_native.obj",
+    "extents_m": [
+      0.0309113394,
+      0.030901732,
+      0.017500001
+    ],
+    "faces": 9640,
+    "euler": 0,
+    "hull_fill": 0.4956795152144182,
+    "box_fill": 0.33344337070380176,
+    "area_ratio": 1.4059444829040704
+  },
+  {
+    "id": "abc_540825_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_540825_native.obj",
+    "extents_m": [
+      0.0320000016,
+      0.0440000016,
+      0.0320000006
+    ],
+    "faces": 4054,
+    "euler": -4,
+    "hull_fill": 0.3703425602757992,
+    "box_fill": 0.17359886145473716,
+    "area_ratio": 1.124968255191374
+  },
+  {
+    "id": "abc_621897_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_621897_native.obj",
+    "extents_m": [
+      0.0482,
+      0.03749853,
+      0.0199999996
+    ],
+    "faces": 2730,
+    "euler": -2,
+    "hull_fill": 0.27784381501160094,
+    "box_fill": 0.21205226970439184,
+    "area_ratio": 0.9788558635917946
+  },
+  {
+    "id": "abc_696102_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_696102_native.obj",
+    "extents_m": [
+      0.0482,
+      0.03749853,
+      0.0199999996
+    ],
+    "faces": 2730,
+    "euler": -2,
+    "hull_fill": 0.27784381501160094,
+    "box_fill": 0.21205226970439184,
+    "area_ratio": 0.9788558635917946
+  },
+  {
+    "id": "abc_874143_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_874143_native.obj",
+    "extents_m": [
+      0.0482,
+      0.03749853,
+      0.0199999996
+    ],
+    "faces": 2730,
+    "euler": -2,
+    "hull_fill": 0.27784381501160094,
+    "box_fill": 0.21205226970439184,
+    "area_ratio": 0.9788558635917946
+  },
+  {
+    "id": "abc_931725_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_931725_native.obj",
+    "extents_m": [
+      0.0482,
+      0.03749853,
+      0.0199999996
+    ],
+    "faces": 2730,
+    "euler": -2,
+    "hull_fill": 0.27784381501160094,
+    "box_fill": 0.21205226970439184,
+    "area_ratio": 0.9788558635917946
+  },
+  {
+    "id": "abc_532923_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_532923_native.obj",
+    "extents_m": [
+      0.0482,
+      0.0375000014,
+      0.0199999991
+    ],
+    "faces": 2100,
+    "euler": -2,
+    "hull_fill": 0.27584753654659067,
+    "box_fill": 0.21289462574526344,
+    "area_ratio": 0.9721512882224846
+  },
+  {
+    "id": "abc_447839_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_447839_native.obj",
+    "extents_m": [
+      0.0507999984,
+      0.0381000004,
+      0.0381000014
+    ],
+    "faces": 2636,
+    "euler": -6,
+    "hull_fill": 0.3113441537951077,
+    "box_fill": 0.17292861810424187,
+    "area_ratio": 1.0088836691893694
+  },
+  {
+    "id": "abc_882554_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_882554_native.obj",
+    "extents_m": [
+      0.0914260596,
+      0.0611783788,
+      0.0381000005
+    ],
+    "faces": 1082,
+    "euler": -4,
+    "hull_fill": 0.32454481403682656,
+    "box_fill": 0.32454481403682656,
+    "area_ratio": 1.0261735813005382
+  },
+  {
+    "id": "abc_843670_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_843670_native.obj",
+    "extents_m": [
+      0.076200001,
+      0.0507999994,
+      0.0317500005
+    ],
+    "faces": 3532,
+    "euler": -6,
+    "hull_fill": 0.3636940378208717,
+    "box_fill": 0.352854848709383,
+    "area_ratio": 1.0866191402238077
+  },
+  {
+    "id": "abc_428118_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_428118_native.obj",
+    "extents_m": [
+      0.0500000008,
+      0.0320000016,
+      0.0189999994
+    ],
+    "faces": 2128,
+    "euler": 0,
+    "hull_fill": 0.34997433570611264,
+    "box_fill": 0.3032842499338365,
+    "area_ratio": 1.0544650449408053
+  },
+  {
+    "id": "abc_176707_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_176707_native.obj",
+    "extents_m": [
+      0.0439953394,
+      0.0299999994,
+      0.0189999994
+    ],
+    "faces": 8292,
+    "euler": -2,
+    "hull_fill": 0.4941328134001176,
+    "box_fill": 0.38519421543616816,
+    "area_ratio": 1.3504047547528524
+  },
+  {
+    "id": "abc_723399_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_723399_native.obj",
+    "extents_m": [
+      0.0539924838,
+      0.053999953,
+      0.0250000004
+    ],
+    "faces": 9092,
+    "euler": 0,
+    "hull_fill": 0.4279883600059479,
+    "box_fill": 0.18558804273314092,
+    "area_ratio": 1.1843828054461623
+  },
+  {
+    "id": "abc_764444_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_764444_native.obj",
+    "extents_m": [
+      0.0329999998,
+      0.032989744,
+      0.023
+    ],
+    "faces": 10748,
+    "euler": 0,
+    "hull_fill": 0.4488988865169636,
+    "box_fill": 0.20623433974941052,
+    "area_ratio": 1.2184263653205896
+  },
+  {
+    "id": "abc_369628_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_369628_native.obj",
+    "extents_m": [
+      0.0482,
+      0.032498531,
+      0.0199999996
+    ],
+    "faces": 2738,
+    "euler": -6,
+    "hull_fill": 0.2681787260062927,
+    "box_fill": 0.1958395142942479,
+    "area_ratio": 0.9173138869290237
+  },
+  {
+    "id": "abc_261744_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_261744_native.obj",
+    "extents_m": [
+      0.0339762802,
+      0.0319999996,
+      0.0314539876
+    ],
+    "faces": 6804,
+    "euler": 0,
+    "hull_fill": 0.16065337595288656,
+    "box_fill": 0.05776365630754523,
+    "area_ratio": 0.7980147342359458
+  },
+  {
+    "id": "abc_114479_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_114479_native.obj",
+    "extents_m": [
+      0.0323316156,
+      0.0280000008,
+      0.0460000001
+    ],
+    "faces": 3780,
+    "euler": 0,
+    "hull_fill": 0.5009606546634661,
+    "box_fill": 0.3226224152193228,
+    "area_ratio": 1.3397364113525507
+  },
+  {
+    "id": "abc_502262_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_502262_native.obj",
+    "extents_m": [
+      0.0482,
+      0.0324999978,
+      0.0199999996
+    ],
+    "faces": 2108,
+    "euler": -6,
+    "hull_fill": 0.2658242773709348,
+    "box_fill": 0.1968122108573652,
+    "area_ratio": 0.9099324393957334
+  },
+  {
+    "id": "abc_592508_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_592508_native.obj",
+    "extents_m": [
+      0.01905000024,
+      0.01905000024,
+      0.0193545632
+    ],
+    "faces": 1562,
+    "euler": -4,
+    "hull_fill": 0.39881715713176275,
+    "box_fill": 0.39881715713176275,
+    "area_ratio": 1.1083298494156404
+  },
+  {
+    "id": "abc_859985_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_859985_native.obj",
+    "extents_m": [
+      0.0209999992,
+      0.0209999992,
+      0.0170000009
+    ],
+    "faces": 1124,
+    "euler": -2,
+    "hull_fill": 0.4709804957469714,
+    "box_fill": 0.2976845580862347,
+    "area_ratio": 1.2424068013312959
+  },
+  {
+    "id": "abc_207210_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_207210_native.obj",
+    "extents_m": [
+      0.0209999992,
+      0.0209999992,
+      0.0170000009
+    ],
+    "faces": 1124,
+    "euler": -2,
+    "hull_fill": 0.4709804957469714,
+    "box_fill": 0.2976845580862346,
+    "area_ratio": 1.2424068013312954
+  },
+  {
+    "id": "abc_223319_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_223319_native.obj",
+    "extents_m": [
+      0.0384999998,
+      0.0384999998,
+      0.0379999988
+    ],
+    "faces": 140,
+    "euler": -2,
+    "hull_fill": 0.4605685059907638,
+    "box_fill": 0.2908878511625699,
+    "area_ratio": 1.212312073222449
+  },
+  {
+    "id": "abc_403060_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_403060_native.obj",
+    "extents_m": [
+      0.0624499992,
+      0.0558000002,
+      0.0270000007
+    ],
+    "faces": 5156,
+    "euler": -16,
+    "hull_fill": 0.17401277600088555,
+    "box_fill": 0.06336086916285474,
+    "area_ratio": 0.789473932132375
+  },
+  {
+    "id": "abc_340147_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_340147_native.obj",
+    "extents_m": [
+      0.0376807916,
+      0.0249999986,
+      0.0235034972
+    ],
+    "faces": 96,
+    "euler": 0,
+    "hull_fill": 0.2572680389333803,
+    "box_fill": 0.17064580948644884,
+    "area_ratio": 0.857376311643214
+  },
+  {
+    "id": "abc_286535_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_286535_native.obj",
+    "extents_m": [
+      0.0500000008,
+      0.0495271552,
+      0.0474915458
+    ],
+    "faces": 1480,
+    "euler": 0,
+    "hull_fill": 0.4231177433634433,
+    "box_fill": 0.0972170284073313,
+    "area_ratio": 1.0999943395504979
+  },
+  {
+    "id": "abc_40795_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_40795_native.obj",
+    "extents_m": [
+      0.015467803,
+      0.01948948578,
+      0.01143
+    ],
+    "faces": 1912,
+    "euler": -2,
+    "hull_fill": 0.5211707713098612,
+    "box_fill": 0.40598049821954146,
+    "area_ratio": 1.3145379979092124
+  },
+  {
+    "id": "abc_459626_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_459626_native.obj",
+    "extents_m": [
+      0.040405687,
+      0.0285,
+      0.0399999991
+    ],
+    "faces": 2802,
+    "euler": -4,
+    "hull_fill": 0.5512854290368717,
+    "box_fill": 0.4615009241985629,
+    "area_ratio": 1.4012869527122565
+  },
+  {
+    "id": "abc_364463_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_364463_native.obj",
+    "extents_m": [
+      0.0599999986,
+      0.039987579,
+      0.0499953385
+    ],
+    "faces": 2792,
+    "euler": -4,
+    "hull_fill": 0.38499513110167005,
+    "box_fill": 0.29331787368583845,
+    "area_ratio": 1.0205791697423034
+  },
+  {
+    "id": "abc_809467_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_809467_native.obj",
+    "extents_m": [
+      0.0399999992,
+      0.0480000004,
+      0.0360000003
+    ],
+    "faces": 4716,
+    "euler": -12,
+    "hull_fill": 0.5315759064516762,
+    "box_fill": 0.34696776834426957,
+    "area_ratio": 1.3251892359276056
+  },
+  {
+    "id": "abc_822241_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_822241_native.obj",
+    "extents_m": [
+      0.0399999992,
+      0.0480000004,
+      0.0360000003
+    ],
+    "faces": 4716,
+    "euler": -12,
+    "hull_fill": 0.5315759064516762,
+    "box_fill": 0.34696776834426957,
+    "area_ratio": 1.3251892359276056
+  },
+  {
+    "id": "abc_648094_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_648094_native.obj",
+    "extents_m": [
+      0.01999999956,
+      0.028,
+      0.0279999999
+    ],
+    "faces": 1084,
+    "euler": -2,
+    "hull_fill": 0.45397225955209863,
+    "box_fill": 0.31384306821857455,
+    "area_ratio": 1.134007666048012
+  },
+  {
+    "id": "abc_860121_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_860121_native.obj",
+    "extents_m": [
+      0.01700000092,
+      0.0169947166,
+      0.0175000001
+    ],
+    "faces": 5860,
+    "euler": -2,
+    "hull_fill": 0.5673758436291563,
+    "box_fill": 0.41078754461752104,
+    "area_ratio": 1.4154132987754562
+  },
+  {
+    "id": "abc_223070_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_223070_native.obj",
+    "extents_m": [
+      0.0322999992,
+      0.0257499982,
+      0.0117000006
+    ],
+    "faces": 2752,
+    "euler": -4,
+    "hull_fill": 0.4669967575466383,
+    "box_fill": 0.33173435571515275,
+    "area_ratio": 1.135123463722452
+  },
+  {
+    "id": "abc_218463_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_218463_native.obj",
+    "extents_m": [
+      0.0268998686,
+      0.0236,
+      0.026893599
+    ],
+    "faces": 5812,
+    "euler": 0,
+    "hull_fill": 0.5846175115718238,
+    "box_fill": 0.3468499886040054,
+    "area_ratio": 1.4356153570653511
+  },
+  {
+    "id": "abc_167378_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_167378_native.obj",
+    "extents_m": [
+      0.033020001,
+      0.0295910006,
+      0.0133349998
+    ],
+    "faces": 4224,
+    "euler": -10,
+    "hull_fill": 0.4371202820325618,
+    "box_fill": 0.2265741746716057,
+    "area_ratio": 1.056991256513454
+  },
+  {
+    "id": "abc_90034_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_90034_native.obj",
+    "extents_m": [
+      0.0423529408,
+      0.0423397758,
+      0.0369999995
+    ],
+    "faces": 1764,
+    "euler": 0,
+    "hull_fill": 0.510881144431932,
+    "box_fill": 0.29122347552668876,
+    "area_ratio": 1.196538160358087
+  },
+  {
+    "id": "abc_958659_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_958659_native.obj",
+    "extents_m": [
+      0.0309999994,
+      0.0359999984,
+      0.0140000004
+    ],
+    "faces": 2208,
+    "euler": -4,
+    "hull_fill": 0.4128378164615793,
+    "box_fill": 0.26969535165964054,
+    "area_ratio": 0.9863532040796525
+  },
+  {
+    "id": "abc_83998_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_83998_native.obj",
+    "extents_m": [
+      0.0226246602,
+      0.0226246602,
+      0.0120000001
+    ],
+    "faces": 1992,
+    "euler": 0,
+    "hull_fill": 0.65261872580895,
+    "box_fill": 0.4684446650091577,
+    "area_ratio": 1.652065576177504
+  },
+  {
+    "id": "abc_610279_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_610279_native.obj",
+    "extents_m": [
+      0.0269466722,
+      0.0247455956,
+      0.0199999991
+    ],
+    "faces": 7456,
+    "euler": 0,
+    "hull_fill": 0.6521742365837266,
+    "box_fill": 0.3251007567046338,
+    "area_ratio": 1.6286246766635715
+  },
+  {
+    "id": "abc_39826_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_39826_native.obj",
+    "extents_m": [
+      0.0285749994,
+      0.0285661184,
+      0.0247649997
+    ],
+    "faces": 5040,
+    "euler": 0,
+    "hull_fill": 0.5952290907586885,
+    "box_fill": 0.38810070437627014,
+    "area_ratio": 1.3937658184861104
+  },
+  {
+    "id": "abc_704289_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_704289_native.obj",
+    "extents_m": [
+      0.0300000012,
+      0.0369504168,
+      0.0320000015
+    ],
+    "faces": 4568,
+    "euler": 0,
+    "hull_fill": 0.5355549858969287,
+    "box_fill": 0.2681851349641222,
+    "area_ratio": 1.2103432382796626
+  },
+  {
+    "id": "abc_785881_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_785881_native.obj",
+    "extents_m": [
+      0.064000003,
+      0.072999999,
+      0.0209999997
+    ],
+    "faces": 1656,
+    "euler": 0,
+    "hull_fill": 0.5505333703001241,
+    "box_fill": 0.5439946643276161,
+    "area_ratio": 1.2492492122027092
+  },
+  {
+    "id": "abc_922587_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_922587_native.obj",
+    "extents_m": [
+      0.029000001,
+      0.0300000002,
+      0.0170000005
+    ],
+    "faces": 6462,
+    "euler": -10,
+    "hull_fill": 0.5117023296941238,
+    "box_fill": 0.357582559211139,
+    "area_ratio": 1.148312517748911
+  },
+  {
+    "id": "abc_387021_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_387021_native.obj",
+    "extents_m": [
+      0.0519964788,
+      0.0399999992,
+      0.0319995135
+    ],
+    "faces": 1552,
+    "euler": 0,
+    "hull_fill": 0.47854803606132557,
+    "box_fill": 0.4454732512208499,
+    "area_ratio": 1.0678043064519618
+  },
+  {
+    "id": "abc_963957_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_963957_native.obj",
+    "extents_m": [
+      0.0200000004,
+      0.02,
+      0.0199999996
+    ],
+    "faces": 2064,
+    "euler": -6,
+    "hull_fill": 0.4273044957031835,
+    "box_fill": 0.2708042193233519,
+    "area_ratio": 0.9715334426951805
+  },
+  {
+    "id": "abc_968711_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_968711_native.obj",
+    "extents_m": [
+      0.0660419986,
+      0.05417292,
+      0.0330444612
+    ],
+    "faces": 3994,
+    "euler": -2,
+    "hull_fill": 0.4799498920081565,
+    "box_fill": 0.18971311099910873,
+    "area_ratio": 1.0663210424880818
+  },
+  {
+    "id": "abc_495971_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_495971_native.obj",
+    "extents_m": [
+      0.0500000026,
+      0.0500000026,
+      0.0149999997
+    ],
+    "faces": 4068,
+    "euler": -6,
+    "hull_fill": 0.27840718240592094,
+    "box_fill": 0.16565227172744446,
+    "area_ratio": 0.7560831694247951
+  },
+  {
+    "id": "abc_171301_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_171301_native.obj",
+    "extents_m": [
+      0.029000001,
+      0.0350000002,
+      0.0170000009
+    ],
+    "faces": 6416,
+    "euler": -10,
+    "hull_fill": 0.5113616920301246,
+    "box_fill": 0.3486354894021025,
+    "area_ratio": 1.1046230063426
+  },
+  {
+    "id": "abc_368317_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_368317_native.obj",
+    "extents_m": [
+      0.029000001,
+      0.0350000002,
+      0.0170000009
+    ],
+    "faces": 6416,
+    "euler": -10,
+    "hull_fill": 0.5113616920301246,
+    "box_fill": 0.3486354894021025,
+    "area_ratio": 1.1046230063426
+  },
+  {
+    "id": "abc_88005_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_88005_native.obj",
+    "extents_m": [
+      0.029000001,
+      0.0350000002,
+      0.0170000009
+    ],
+    "faces": 6416,
+    "euler": -10,
+    "hull_fill": 0.5113616920301246,
+    "box_fill": 0.3486354894021025,
+    "area_ratio": 1.1046230063426
+  },
+  {
+    "id": "abc_583920_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_583920_native.obj",
+    "extents_m": [
+      0.0253999996,
+      0.0253999996,
+      0.0253999997
+    ],
+    "faces": 132,
+    "euler": -10,
+    "hull_fill": 0.6010239370015129,
+    "box_fill": 0.6010239370015129,
+    "area_ratio": 1.3487788172185609
+  },
+  {
+    "id": "abc_489449_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_489449_native.obj",
+    "extents_m": [
+      0.023861019,
+      0.0253999996,
+      0.0232358556
+    ],
+    "faces": 160,
+    "euler": -4,
+    "hull_fill": 0.6734758965657601,
+    "box_fill": 0.6383084723801629,
+    "area_ratio": 1.6402169691626591
+  },
+  {
+    "id": "abc_998824_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_998824_native.obj",
+    "extents_m": [
+      0.01999999956,
+      0.01999999956,
+      0.0450000018
+    ],
+    "faces": 11740,
+    "euler": -4,
+    "hull_fill": 0.5597680258429453,
+    "box_fill": 0.5177689633549363,
+    "area_ratio": 1.2132007476319084
+  },
+  {
+    "id": "abc_282464_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_282464_native.obj",
+    "extents_m": [
+      0.095248647,
+      0.0952421054,
+      0.0411479995
+    ],
+    "faces": 2382,
+    "euler": -4,
+    "hull_fill": 0.5449254820310193,
+    "box_fill": 0.28996897737823285,
+    "area_ratio": 1.1701402094036264
+  },
+  {
+    "id": "abc_841495_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_841495_native.obj",
+    "extents_m": [
+      0.01905000024,
+      0.01269999984,
+      0.0177800003
+    ],
+    "faces": 1314,
+    "euler": -2,
+    "hull_fill": 0.6139866003906113,
+    "box_fill": 0.5370486223439475,
+    "area_ratio": 1.3673722840022742
+  },
+  {
+    "id": "abc_980798_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_980798_native.obj",
+    "extents_m": [
+      0.01905000024,
+      0.01904407888,
+      0.00793750025
+    ],
+    "faces": 528,
+    "euler": 0,
+    "hull_fill": 0.5077636365330802,
+    "box_fill": 0.39875529960939765,
+    "area_ratio": 1.0664438656019795
+  },
+  {
+    "id": "abc_864165_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_864165_native.obj",
+    "extents_m": [
+      0.0579999984,
+      0.0376987308,
+      0.0447878651
+    ],
+    "faces": 2252,
+    "euler": -6,
+    "hull_fill": 0.4669091083994699,
+    "box_fill": 0.22987173050974533,
+    "area_ratio": 0.9840428564582363
+  },
+  {
+    "id": "abc_981535_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_981535_native.obj",
+    "extents_m": [
+      0.0620789118,
+      0.0405947286,
+      0.0319999997
+    ],
+    "faces": 3132,
+    "euler": 0,
+    "hull_fill": 0.23815787697990953,
+    "box_fill": 0.07683106741305805,
+    "area_ratio": 0.6867518188549558
+  },
+  {
+    "id": "abc_233132_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_233132_native.obj",
+    "extents_m": [
+      0.01647234894,
+      0.01600000076,
+      0.0159975132
+    ],
+    "faces": 8684,
+    "euler": -4,
+    "hull_fill": 0.6333262413751269,
+    "box_fill": 0.4959114002106873,
+    "area_ratio": 1.4027003092776622
+  },
+  {
+    "id": "abc_859021_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_859021_native.obj",
+    "extents_m": [
+      0.044449999,
+      0.04445,
+      0.0444499999
+    ],
+    "faces": 1298,
+    "euler": -2,
+    "hull_fill": 0.47760184966011365,
+    "box_fill": 0.3132698433637896,
+    "area_ratio": 0.9719639245036226
+  },
+  {
+    "id": "abc_495972_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_495972_native.obj",
+    "extents_m": [
+      0.0399999992,
+      0.0399999982,
+      0.0250000004
+    ],
+    "faces": 3790,
+    "euler": -8,
+    "hull_fill": 0.5529798805438607,
+    "box_fill": 0.34922647908591203,
+    "area_ratio": 1.1156118373621997
+  },
+  {
+    "id": "abc_199365_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_199365_native.obj",
+    "extents_m": [
+      0.01750000008,
+      0.0214933176,
+      0.0215000007
+    ],
+    "faces": 6120,
+    "euler": -4,
+    "hull_fill": 0.6184377788439162,
+    "box_fill": 0.41979290622075915,
+    "area_ratio": 1.3053191391571077
+  },
+  {
+    "id": "abc_869284_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_869284_native.obj",
+    "extents_m": [
+      0.026000001,
+      0.0399999992,
+      0.0480000004
+    ],
+    "faces": 2128,
+    "euler": -6,
+    "hull_fill": 0.5310444815097013,
+    "box_fill": 0.3863688935009917,
+    "area_ratio": 1.0612513593400679
+  },
+  {
+    "id": "abc_114481_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_114481_native.obj",
+    "extents_m": [
+      0.0350000002,
+      0.0349894352,
+      0.0450000018
+    ],
+    "faces": 10976,
+    "euler": 0,
+    "hull_fill": 0.6283252987475175,
+    "box_fill": 0.44826596965792814,
+    "area_ratio": 1.3374966246981692
+  },
+  {
+    "id": "abc_760635_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_760635_native.obj",
+    "extents_m": [
+      0.0270000008,
+      0.01779999956,
+      0.0270000007
+    ],
+    "faces": 6316,
+    "euler": 0,
+    "hull_fill": 0.669283531998566,
+    "box_fill": 0.5184442202960649,
+    "area_ratio": 1.4935422321065448
+  },
+  {
+    "id": "abc_507378_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_507378_native.obj",
+    "extents_m": [
+      0.023,
+      0.0229928512,
+      0.00800000038
+    ],
+    "faces": 5608,
+    "euler": -10,
+    "hull_fill": 0.6427770164771063,
+    "box_fill": 0.42702751339302364,
+    "area_ratio": 1.3739228405297894
+  },
+  {
+    "id": "abc_924588_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_924588_native.obj",
+    "extents_m": [
+      0.01600000076,
+      0.0159950275,
+      0.0160000012
+    ],
+    "faces": 2908,
+    "euler": -2,
+    "hull_fill": 0.6270076077580702,
+    "box_fill": 0.49241056515361903,
+    "area_ratio": 1.3083914311695066
+  },
+  {
+    "id": "abc_311413_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_311413_native.obj",
+    "extents_m": [
+      0.0285749994,
+      0.0329955668,
+      0.0168910008
+    ],
+    "faces": 4248,
+    "euler": 0,
+    "hull_fill": 0.5717245800395959,
+    "box_fill": 0.4260184192993885,
+    "area_ratio": 1.1285324830101635
+  },
+  {
+    "id": "abc_402506_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_402506_native.obj",
+    "extents_m": [
+      0.0189970471,
+      0.0289999992,
+      0.0189999994
+    ],
+    "faces": 3048,
+    "euler": 0,
+    "hull_fill": 0.6914700532965985,
+    "box_fill": 0.542940008825168,
+    "area_ratio": 1.5399789270999855
+  },
+  {
+    "id": "abc_871155_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_871155_native.obj",
+    "extents_m": [
+      0.0293292776,
+      0.0387157816,
+      0.0142240003
+    ],
+    "faces": 2012,
+    "euler": 0,
+    "hull_fill": 0.6183872102541463,
+    "box_fill": 0.2802370020630293,
+    "area_ratio": 1.2291480144164257
+  },
+  {
+    "id": "abc_79331_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_79331_native.obj",
+    "extents_m": [
+      0.0480000004,
+      0.0335000004,
+      0.0399942361
+    ],
+    "faces": 1638,
+    "euler": -2,
+    "hull_fill": 0.46916798960089207,
+    "box_fill": 0.19443806314193654,
+    "area_ratio": 0.878989935010691
+  },
+  {
+    "id": "abc_901401_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_901401_native.obj",
+    "extents_m": [
+      0.01399564836,
+      0.0160000003,
+      0.0140000004
+    ],
+    "faces": 7184,
+    "euler": 0,
+    "hull_fill": 0.6505995634025858,
+    "box_fill": 0.5103633066458018,
+    "area_ratio": 1.3343191706013926
+  },
+  {
+    "id": "abc_268468_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_268468_native.obj",
+    "extents_m": [
+      0.0329117626,
+      0.029990675,
+      0.00999999978
+    ],
+    "faces": 2296,
+    "euler": 0,
+    "hull_fill": 0.5793662650620518,
+    "box_fill": 0.4743521730325849,
+    "area_ratio": 1.1052705815684296
+  },
+  {
+    "id": "abc_218918_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_218918_native.obj",
+    "extents_m": [
+      0.0350000002,
+      0.0250000004,
+      0.0350000001
+    ],
+    "faces": 2092,
+    "euler": -6,
+    "hull_fill": 0.5937835512343816,
+    "box_fill": 0.40971872933597847,
+    "area_ratio": 1.1390385936739233
+  },
+  {
+    "id": "abc_202415_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_202415_native.obj",
+    "extents_m": [
+      0.022225,
+      0.0253999996,
+      0.0253999978
+    ],
+    "faces": 3474,
+    "euler": -6,
+    "hull_fill": 0.6305418261350176,
+    "box_fill": 0.42145297151264705,
+    "area_ratio": 1.2440336043155458
+  },
+  {
+    "id": "abc_202654_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_202654_native.obj",
+    "extents_m": [
+      0.0579999984,
+      0.0359999984,
+      0.0179999992
+    ],
+    "faces": 824,
+    "euler": 0,
+    "hull_fill": 0.5868489504715325,
+    "box_fill": 0.39136797497413567,
+    "area_ratio": 1.1036566924265367
+  },
+  {
+    "id": "abc_754898_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_754898_native.obj",
+    "extents_m": [
+      0.0239975472,
+      0.01599911042,
+      0.00999999978
+    ],
+    "faces": 2042,
+    "euler": -2,
+    "hull_fill": 0.6291245838029377,
+    "box_fill": 0.4859456058514063,
+    "area_ratio": 1.2292977776662883
+  },
+  {
+    "id": "abc_145104_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_145104_native.obj",
+    "extents_m": [
+      0.033052558,
+      0.0469956472,
+      0.0140000004
+    ],
+    "faces": 2832,
+    "euler": -8,
+    "hull_fill": 0.6457633356136473,
+    "box_fill": 0.3850967469179509,
+    "area_ratio": 1.2334747750022907
+  },
+  {
+    "id": "abc_185418_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_185418_native.obj",
+    "extents_m": [
+      0.0649953372,
+      0.093899995,
+      0.0299999993
+    ],
+    "faces": 2568,
+    "euler": 0,
+    "hull_fill": 0.6791603478270949,
+    "box_fill": 0.5156048225691688,
+    "area_ratio": 1.3605770298925381
+  },
+  {
+    "id": "abc_101654_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_101654_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999996,
+      0.0254000006
+    ],
+    "faces": 1056,
+    "euler": -2,
+    "hull_fill": 0.5755724769607242,
+    "box_fill": 0.3817164644969217,
+    "area_ratio": 1.025438998757144
+  },
+  {
+    "id": "abc_206984_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_206984_native.obj",
+    "extents_m": [
+      0.0200799996,
+      0.0200799992,
+      0.0126999998
+    ],
+    "faces": 2052,
+    "euler": -4,
+    "hull_fill": 0.5651430142599844,
+    "box_fill": 0.40293917095840687,
+    "area_ratio": 0.999015931923455
+  },
+  {
+    "id": "abc_78416_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_78416_native.obj",
+    "extents_m": [
+      0.0340000018,
+      0.0340000018,
+      0.00999999978
+    ],
+    "faces": 76,
+    "euler": -2,
+    "hull_fill": 0.6682048278164234,
+    "box_fill": 0.6682048278164234,
+    "area_ratio": 1.2890119786844665
+  },
+  {
+    "id": "abc_413152_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_413152_native.obj",
+    "extents_m": [
+      0.01799999922,
+      0.0179944057,
+      0.0140000004
+    ],
+    "faces": 2016,
+    "euler": 0,
+    "hull_fill": 0.6601234515971475,
+    "box_fill": 0.5184060364040729,
+    "area_ratio": 1.2497826183371954
+  },
+  {
+    "id": "abc_452109_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_452109_native.obj",
+    "extents_m": [
+      0.01799999922,
+      0.0179944057,
+      0.0140000004
+    ],
+    "faces": 2016,
+    "euler": 0,
+    "hull_fill": 0.6601234515971475,
+    "box_fill": 0.5184060364040729,
+    "area_ratio": 1.2497826183371954
+  },
+  {
+    "id": "abc_830186_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_830186_native.obj",
+    "extents_m": [
+      0.01757940278,
+      0.01757940278,
+      0.0120000001
+    ],
+    "faces": 6926,
+    "euler": -2,
+    "hull_fill": 0.7179701513491042,
+    "box_fill": 0.570426146010408,
+    "area_ratio": 1.4898030500160773
+  },
+  {
+    "id": "abc_308482_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_308482_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999996,
+      0.0254000006
+    ],
+    "faces": 550,
+    "euler": 0,
+    "hull_fill": 0.5745078438283854,
+    "box_fill": 0.3251554771332342,
+    "area_ratio": 0.9786968949424506
+  },
+  {
+    "id": "abc_159198_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_159198_native.obj",
+    "extents_m": [
+      0.01778000034,
+      0.0177772371,
+      0.0126999998
+    ],
+    "faces": 2406,
+    "euler": -2,
+    "hull_fill": 0.6658867387984072,
+    "box_fill": 0.5228670504264963,
+    "area_ratio": 1.2329492075099853
+  },
+  {
+    "id": "abc_658634_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_658634_native.obj",
+    "extents_m": [
+      0.01999999956,
+      0.01999999956,
+      0.0199895259
+    ],
+    "faces": 1744,
+    "euler": 0,
+    "hull_fill": 0.6453733624800249,
+    "box_fill": 0.458913576831832,
+    "area_ratio": 1.1394810817682972
+  },
+  {
+    "id": "abc_34658_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_34658_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0219931622,
+      0.00959999999
+    ],
+    "faces": 5100,
+    "euler": -10,
+    "hull_fill": 0.703729246930074,
+    "box_fill": 0.4718440437397602,
+    "area_ratio": 1.3423410296202931
+  },
+  {
+    "id": "abc_262163_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_262163_native.obj",
+    "extents_m": [
+      0.01499999966,
+      0.01499999966,
+      0.0199999996
+    ],
+    "faces": 4416,
+    "euler": -4,
+    "hull_fill": 0.6878505558628144,
+    "box_fill": 0.5366025119870601,
+    "area_ratio": 1.272375291330516
+  },
+  {
+    "id": "abc_929053_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_929053_native.obj",
+    "extents_m": [
+      0.01499999966,
+      0.01499999966,
+      0.0199999996
+    ],
+    "faces": 4416,
+    "euler": -4,
+    "hull_fill": 0.6878505558628144,
+    "box_fill": 0.5366025119870601,
+    "area_ratio": 1.272375291330516
+  },
+  {
+    "id": "abc_430714_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_430714_native.obj",
+    "extents_m": [
+      0.01494455524,
+      0.0152358329,
+      0.0126999998
+    ],
+    "faces": 984,
+    "euler": 0,
+    "hull_fill": 0.6964235036016212,
+    "box_fill": 0.5488470745125751,
+    "area_ratio": 1.3030647344570812
+  },
+  {
+    "id": "abc_817668_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_817668_native.obj",
+    "extents_m": [
+      0.01700000092,
+      0.01499533746,
+      0.0149999997
+    ],
+    "faces": 3024,
+    "euler": 0,
+    "hull_fill": 0.703758954112423,
+    "box_fill": 0.5526737418725169,
+    "area_ratio": 1.3346538064051763
+  },
+  {
+    "id": "abc_260864_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_260864_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0219999998,
+      0.00949999993
+    ],
+    "faces": 8042,
+    "euler": -10,
+    "hull_fill": 0.7028193707753584,
+    "box_fill": 0.46964000412538337,
+    "area_ratio": 1.3255617165023033
+  },
+  {
+    "id": "abc_261332_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_261332_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0219999998,
+      0.00949999993
+    ],
+    "faces": 8042,
+    "euler": -10,
+    "hull_fill": 0.7028193707753584,
+    "box_fill": 0.46964000412538337,
+    "area_ratio": 1.3255617165023033
+  },
+  {
+    "id": "abc_85255_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_85255_native.obj",
+    "extents_m": [
+      0.0246236864,
+      0.0320000016,
+      0.0189942322
+    ],
+    "faces": 4024,
+    "euler": -6,
+    "hull_fill": 0.6331543432305566,
+    "box_fill": 0.42536222245648303,
+    "area_ratio": 1.0487138430874334
+  },
+  {
+    "id": "abc_772867_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_772867_native.obj",
+    "extents_m": [
+      0.0419999994,
+      0.0250000004,
+      0.0304962704
+    ],
+    "faces": 4316,
+    "euler": -12,
+    "hull_fill": 0.7122532373417004,
+    "box_fill": 0.5121939522974955,
+    "area_ratio": 1.3325846066883351
+  },
+  {
+    "id": "abc_716879_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_716879_native.obj",
+    "extents_m": [
+      0.0299999994,
+      0.0259807612,
+      0.0199999996
+    ],
+    "faces": 10016,
+    "euler": 0,
+    "hull_fill": 0.7496730205928901,
+    "box_fill": 0.5507824452399175,
+    "area_ratio": 1.5316439107183946
+  },
+  {
+    "id": "abc_172984_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_172984_native.obj",
+    "extents_m": [
+      0.0653363838,
+      0.0669041556,
+      0.0199999996
+    ],
+    "faces": 840,
+    "euler": 0,
+    "hull_fill": 0.6171773947064219,
+    "box_fill": 0.4632699261864412,
+    "area_ratio": 1.0000728393138825
+  },
+  {
+    "id": "abc_220451_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_220451_native.obj",
+    "extents_m": [
+      0.01905000024,
+      0.01905000024,
+      0.0190500002
+    ],
+    "faces": 1764,
+    "euler": -4,
+    "hull_fill": 0.6907305183677622,
+    "box_fill": 0.6907305183677621,
+    "area_ratio": 1.2260724275148924
+  },
+  {
+    "id": "abc_282250_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_282250_native.obj",
+    "extents_m": [
+      0.0349249988,
+      0.0253999996,
+      0.0253999997
+    ],
+    "faces": 1304,
+    "euler": 0,
+    "hull_fill": 0.7032322414553069,
+    "box_fill": 0.5754072824884942,
+    "area_ratio": 1.276593874983423
+  },
+  {
+    "id": "abc_303487_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_303487_native.obj",
+    "extents_m": [
+      0.0120000001,
+      0.01999999956,
+      0.00801229756
+    ],
+    "faces": 3068,
+    "euler": -2,
+    "hull_fill": 0.7072718232083629,
+    "box_fill": 0.6754189513422469,
+    "area_ratio": 1.2881254287658546
+  },
+  {
+    "id": "abc_189214_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_189214_native.obj",
+    "extents_m": [
+      0.0399999992,
+      0.0399999992,
+      0.0399999982
+    ],
+    "faces": 686,
+    "euler": 0,
+    "hull_fill": 0.6692961555992077,
+    "box_fill": 0.49218861798879504,
+    "area_ratio": 1.120715622994953
+  },
+  {
+    "id": "abc_659406_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_659406_native.obj",
+    "extents_m": [
+      0.0250000004,
+      0.0250000004,
+      0.0250000004
+    ],
+    "faces": 3308,
+    "euler": -4,
+    "hull_fill": 0.7216182913707333,
+    "box_fill": 0.7216182913707333,
+    "area_ratio": 1.289635497471178
+  },
+  {
+    "id": "abc_268989_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_268989_native.obj",
+    "extents_m": [
+      0.0359999984,
+      0.0215000008,
+      0.041569218
+    ],
+    "faces": 2288,
+    "euler": 0,
+    "hull_fill": 0.685582075841112,
+    "box_fill": 0.5120185653714843,
+    "area_ratio": 1.1315964640501124
+  },
+  {
+    "id": "abc_101446_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_101446_native.obj",
+    "extents_m": [
+      0.0380960516,
+      0.0254000006,
+      0.0253999997
+    ],
+    "faces": 796,
+    "euler": 0,
+    "hull_fill": 0.6667267168911245,
+    "box_fill": 0.5238101696349392,
+    "area_ratio": 1.0598636910973491
+  },
+  {
+    "id": "abc_306240_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_306240_native.obj",
+    "extents_m": [
+      0.0299999994,
+      0.01999999956,
+      0.0199999996
+    ],
+    "faces": 1020,
+    "euler": 0,
+    "hull_fill": 0.7149034139555821,
+    "box_fill": 0.6013736474182713,
+    "area_ratio": 1.2370162134386542
+  },
+  {
+    "id": "abc_302429_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_302429_native.obj",
+    "extents_m": [
+      0.0299999994,
+      0.01999999956,
+      0.0199999996
+    ],
+    "faces": 1020,
+    "euler": 0,
+    "hull_fill": 0.7149034139555822,
+    "box_fill": 0.6013736474182713,
+    "area_ratio": 1.2370162134386542
+  },
+  {
+    "id": "abc_672989_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_672989_native.obj",
+    "extents_m": [
+      0.0483118538,
+      0.0421000012,
+      0.0256999992
+    ],
+    "faces": 4798,
+    "euler": 0,
+    "hull_fill": 0.6812110702808742,
+    "box_fill": 0.5151690382870837,
+    "area_ratio": 1.1059121271398344
+  },
+  {
+    "id": "abc_260871_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_260871_native.obj",
+    "extents_m": [
+      0.0220999998,
+      0.0220999998,
+      0.00949999993
+    ],
+    "faces": 8108,
+    "euler": -10,
+    "hull_fill": 0.7346203981407394,
+    "box_fill": 0.4907427259686864,
+    "area_ratio": 1.322105081407007
+  },
+  {
+    "id": "abc_515972_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_515972_native.obj",
+    "extents_m": [
+      0.01905000024,
+      0.02159,
+      0.0190440789
+    ],
+    "faces": 1008,
+    "euler": 0,
+    "hull_fill": 0.7432888877410074,
+    "box_fill": 0.5837172293605322,
+    "area_ratio": 1.273029997243219
+  },
+  {
+    "id": "abc_102962_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_102962_native.obj",
+    "extents_m": [
+      0.0184999993,
+      0.0129999998,
+      0.0250000004
+    ],
+    "faces": 880,
+    "euler": 0,
+    "hull_fill": 0.7264970609953774,
+    "box_fill": 0.5983195553808037,
+    "area_ratio": 1.1507204245445437
+  },
+  {
+    "id": "abc_720701_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_720701_native.obj",
+    "extents_m": [
+      0.01362467464,
+      0.01339375554,
+      0.0285
+    ],
+    "faces": 4642,
+    "euler": -4,
+    "hull_fill": 0.6506496444262431,
+    "box_fill": 0.37025431866416847,
+    "area_ratio": 0.8929055431248335
+  },
+  {
+    "id": "abc_524304_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_524304_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0219931622,
+      0.0149999997
+    ],
+    "faces": 3024,
+    "euler": 0,
+    "hull_fill": 0.7718801861022212,
+    "box_fill": 0.6061704827603493,
+    "area_ratio": 1.3624684226493085
+  },
+  {
+    "id": "abc_751372_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_751372_native.obj",
+    "extents_m": [
+      0.01699999906,
+      0.01449999958,
+      0.0289999992
+    ],
+    "faces": 2184,
+    "euler": -2,
+    "hull_fill": 0.757448908650515,
+    "box_fill": 0.745110222105295,
+    "area_ratio": 1.2616855114995238
+  },
+  {
+    "id": "abc_987248_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_987248_native.obj",
+    "extents_m": [
+      0.0149999992,
+      0.01999999956,
+      0.0219999999
+    ],
+    "faces": 3868,
+    "euler": -4,
+    "hull_fill": 0.7669673020649376,
+    "box_fill": 0.6244167312044311,
+    "area_ratio": 1.3028366678389627
+  },
+  {
+    "id": "abc_455305_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_455305_native.obj",
+    "extents_m": [
+      0.0229595472,
+      0.0229595472,
+      0.00999999978
+    ],
+    "faces": 3704,
+    "euler": 0,
+    "hull_fill": 0.778576348176352,
+    "box_fill": 0.6068330412074384,
+    "area_ratio": 1.3244783267618443
+  },
+  {
+    "id": "abc_357748_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_357748_native.obj",
+    "extents_m": [
+      0.01781893242,
+      0.01269999984,
+      0.0282330681
+    ],
+    "faces": 2380,
+    "euler": -6,
+    "hull_fill": 0.7824412144976636,
+    "box_fill": 0.6637028680489488,
+    "area_ratio": 1.2914591868005456
+  },
+  {
+    "id": "abc_29282_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_29282_native.obj",
+    "extents_m": [
+      0.0519930496,
+      0.0449967514,
+      0.0149999992
+    ],
+    "faces": 1744,
+    "euler": 0,
+    "hull_fill": 0.7123907043352148,
+    "box_fill": 0.43294024350542215,
+    "area_ratio": 0.9658906383294301
+  },
+  {
+    "id": "abc_661208_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_661208_native.obj",
+    "extents_m": [
+      0.0203200002,
+      0.0203199982,
+      0.0449417681
+    ],
+    "faces": 1972,
+    "euler": 0,
+    "hull_fill": 0.766947373049964,
+    "box_fill": 0.5819845247957257,
+    "area_ratio": 1.164424078944343
+  },
+  {
+    "id": "abc_151610_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_151610_native.obj",
+    "extents_m": [
+      0.00952500012,
+      0.00952203944,
+      0.0190500002
+    ],
+    "faces": 1008,
+    "euler": 0,
+    "hull_fill": 0.795695998275153,
+    "box_fill": 0.6248734125331188,
+    "area_ratio": 1.320771843543084
+  },
+  {
+    "id": "abc_516350_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_516350_native.obj",
+    "extents_m": [
+      0.032197876,
+      0.0359320138,
+      0.0285
+    ],
+    "faces": 1058,
+    "euler": 0,
+    "hull_fill": 0.7955703910838084,
+    "box_fill": 0.4199420683425745,
+    "area_ratio": 1.1856146986478753
+  },
+  {
+    "id": "abc_377449_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_377449_native.obj",
+    "extents_m": [
+      0.01700000092,
+      0.0169947166,
+      0.00600000005
+    ],
+    "faces": 3528,
+    "euler": 0,
+    "hull_fill": 0.8072593074427754,
+    "box_fill": 0.6278608664804024,
+    "area_ratio": 1.173538471351124
+  },
+  {
+    "id": "abc_571502_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_571502_native.obj",
+    "extents_m": [
+      0.0507999994,
+      0.063500002,
+      0.0253999997
+    ],
+    "faces": 1548,
+    "euler": -2,
+    "hull_fill": 0.824245983608118,
+    "box_fill": 0.7181037206409713,
+    "area_ratio": 1.13555962975769
+  },
+  {
+    "id": "abc_189173_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_189173_native.obj",
+    "extents_m": [
+      0.0314995376,
+      0.0203200002,
+      0.0106403222
+    ],
+    "faces": 1308,
+    "euler": -2,
+    "hull_fill": 0.808669640054629,
+    "box_fill": 0.6438119491504222,
+    "area_ratio": 1.0395638196954031
+  },
+  {
+    "id": "abc_607085_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_607085_native.obj",
+    "extents_m": [
+      0.0299999994,
+      0.029990675,
+      0.0199999996
+    ],
+    "faces": 2016,
+    "euler": 0,
+    "hull_fill": 0.8469688775333413,
+    "box_fill": 0.6651389023972748,
+    "area_ratio": 1.1241744753086023
+  },
+  {
+    "id": "abc_584677_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_584677_native.obj",
+    "extents_m": [
+      0.02286,
+      0.022852894,
+      0.0101600001
+    ],
+    "faces": 1512,
+    "euler": 0,
+    "hull_fill": 0.8487990195571314,
+    "box_fill": 0.44802053236255585,
+    "area_ratio": 1.1106815935333645
+  },
+  {
+    "id": "abc_700788_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_700788_native.obj",
+    "extents_m": [
+      0.0408824906,
+      0.0310544428,
+      0.0250000004
+    ],
+    "faces": 1128,
+    "euler": 0,
+    "hull_fill": 0.8534302175517163,
+    "box_fill": 0.5606894109591838,
+    "area_ratio": 1.1272545658750106
+  },
+  {
+    "id": "abc_183755_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_183755_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0219931622,
+      0.00700000022
+    ],
+    "faces": 1512,
+    "euler": 0,
+    "hull_fill": 0.8669175178269903,
+    "box_fill": 0.6764510667532273,
+    "area_ratio": 1.0627166134575725
+  },
+  {
+    "id": "abc_697274_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_697274_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0219931622,
+      0.00700000022
+    ],
+    "faces": 1008,
+    "euler": 0,
+    "hull_fill": 0.8677685971441398,
+    "box_fill": 0.6814732635013812,
+    "area_ratio": 1.0606426985654613
+  },
+  {
+    "id": "abc_289817_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_289817_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0219931622,
+      0.00700000022
+    ],
+    "faces": 1008,
+    "euler": 0,
+    "hull_fill": 0.8677685971441398,
+    "box_fill": 0.6814732635013813,
+    "area_ratio": 1.0606426985654611
+  },
+  {
+    "id": "abc_32324_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_32324_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0219931622,
+      0.00700000022
+    ],
+    "faces": 1008,
+    "euler": 0,
+    "hull_fill": 0.8677685971441398,
+    "box_fill": 0.6814732635013813,
+    "area_ratio": 1.0606426985654611
+  },
+  {
+    "id": "abc_893353_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_893353_native.obj",
+    "extents_m": [
+      0.0500000008,
+      0.0499922298,
+      0.0179999992
+    ],
+    "faces": 876,
+    "euler": 0,
+    "hull_fill": 0.917151478740656,
+    "box_fill": 0.7200161349894983,
+    "area_ratio": 1.1130613851724407
+  },
+  {
+    "id": "abc_60562_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_60562_native.obj",
+    "extents_m": [
+      0.0518085882,
+      0.0381000004,
+      0.0457199998
+    ],
+    "faces": 1034,
+    "euler": 0,
+    "hull_fill": 0.9299257571265171,
+    "box_fill": 0.7094136833186772,
+    "area_ratio": 1.1323614056432272
+  },
+  {
+    "id": "abc_863233_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_863233_native.obj",
+    "extents_m": [
+      0.0330000008,
+      0.0329999998,
+      0.0199999996
+    ],
+    "faces": 1192,
+    "euler": -4,
+    "hull_fill": 0.9345444582948541,
+    "box_fill": 0.7687344420485739,
+    "area_ratio": 1.1162434345892547
+  },
+  {
+    "id": "abc_72371_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_72371_native.obj",
+    "extents_m": [
+      0.0253999996,
+      0.0253921058,
+      0.0203200001
+    ],
+    "faces": 1024,
+    "euler": 0,
+    "hull_fill": 0.9412554530157518,
+    "box_fill": 0.7391837078187916,
+    "area_ratio": 1.13839927044083
+  },
+  {
+    "id": "abc_551672_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_551672_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0219931622,
+      0.00700000022
+    ],
+    "faces": 1008,
+    "euler": 0,
+    "hull_fill": 0.9483471083299312,
+    "box_fill": 0.7447529225793679,
+    "area_ratio": 1.0568387903619645
+  },
+  {
+    "id": "abc_841951_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_841951_native.obj",
+    "extents_m": [
+      0.01639181468,
+      0.00999999978,
+      0.0216568951
+    ],
+    "faces": 1084,
+    "euler": 0,
+    "hull_fill": 0.972945260492207,
+    "box_fill": 0.7406458397193358,
+    "area_ratio": 1.0703297844423008
+  },
+  {
+    "id": "abc_482500_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_482500_native.obj",
+    "extents_m": [
+      0.0247649998,
+      0.0247573032,
+      0.0126999998
+    ],
+    "faces": 1008,
+    "euler": 0,
+    "hull_fill": 0.9886550524042286,
+    "box_fill": 0.7764074022148659,
+    "area_ratio": 1.0482572554327028
+  },
+  {
+    "id": "abc_276187_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_276187_native.obj",
+    "extents_m": [
+      0.0710000024,
+      0.0579999984,
+      0.0264999988
+    ],
+    "faces": 3636,
+    "euler": 2,
+    "hull_fill": 0.16957052176702866,
+    "box_fill": 0.16925192750364784,
+    "area_ratio": 1.4220802166038957
+  },
+  {
+    "id": "abc_175467_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_175467_native.obj",
+    "extents_m": [
+      0.0599999986,
+      0.0600000024,
+      0.0250000004
+    ],
+    "faces": 2300,
+    "euler": 2,
+    "hull_fill": 0.2609737085919286,
+    "box_fill": 0.2573756323823046,
+    "area_ratio": 1.5250517317142323
+  },
+  {
+    "id": "abc_48235_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_48235_native.obj",
+    "extents_m": [
+      0.0319999996,
+      0.0349999982,
+      0.0319971051
+    ],
+    "faces": 5404,
+    "euler": 2,
+    "hull_fill": 0.2288458879381376,
+    "box_fill": 0.17945217394445043,
+    "area_ratio": 1.355122666692916
+  },
+  {
+    "id": "abc_78010_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_78010_native.obj",
+    "extents_m": [
+      0.0334939864,
+      0.0210256166,
+      0.0120000001
+    ],
+    "faces": 2194,
+    "euler": 2,
+    "hull_fill": 0.4166024284280204,
+    "box_fill": 0.3610884105352377,
+    "area_ratio": 1.7063016377213172
+  },
+  {
+    "id": "abc_985534_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_985534_native.obj",
+    "extents_m": [
+      0.0320000016,
+      0.031990055,
+      0.0115
+    ],
+    "faces": 3024,
+    "euler": 4,
+    "hull_fill": 0.4288745753286999,
+    "box_fill": 0.33680237734375856,
+    "area_ratio": 1.7320460951267673
+  },
+  {
+    "id": "abc_579322_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_579322_native.obj",
+    "extents_m": [
+      0.0415000022,
+      0.0669982992,
+      0.0194829698
+    ],
+    "faces": 6728,
+    "euler": 2,
+    "hull_fill": 0.19139932102640314,
+    "box_fill": 0.13121758689025728,
+    "area_ratio": 1.125534597865389
+  },
+  {
+    "id": "abc_328283_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_328283_native.obj",
+    "extents_m": [
+      0.061345987,
+      0.0709999968,
+      0.0249999994
+    ],
+    "faces": 28,
+    "euler": 2,
+    "hull_fill": 0.23961552348372142,
+    "box_fill": 0.23961552348372145,
+    "area_ratio": 1.195192858394605
+  },
+  {
+    "id": "abc_889180_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_889180_native.obj",
+    "extents_m": [
+      0.0300000002,
+      0.0240000002,
+      0.0250000004
+    ],
+    "faces": 28,
+    "euler": 2,
+    "hull_fill": 0.40624999917013904,
+    "box_fill": 0.40624999917013904,
+    "area_ratio": 1.4782608673824826
+  },
+  {
+    "id": "abc_569547_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_569547_native.obj",
+    "extents_m": [
+      0.0499999988,
+      0.0323179662,
+      0.0497869905
+    ],
+    "faces": 1244,
+    "euler": 2,
+    "hull_fill": 0.16546045455266303,
+    "box_fill": 0.07629211406223231,
+    "area_ratio": 1.0435611833047338
+  },
+  {
+    "id": "abc_218004_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_218004_native.obj",
+    "extents_m": [
+      0.0249948278,
+      0.024730756,
+      0.0499999989
+    ],
+    "faces": 1412,
+    "euler": 2,
+    "hull_fill": 0.3187688322548967,
+    "box_fill": 0.1604863274332316,
+    "area_ratio": 1.1111780500565318
+  },
+  {
+    "id": "abc_533333_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_533333_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0381000004,
+      0.0381000005
+    ],
+    "faces": 220,
+    "euler": 2,
+    "hull_fill": 0.3399599737268387,
+    "box_fill": 0.23293555069957336,
+    "area_ratio": 1.1447547480792217
+  },
+  {
+    "id": "abc_8483_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_8483_native.obj",
+    "extents_m": [
+      0.0699782446,
+      0.0700000002,
+      0.0419999985
+    ],
+    "faces": 3276,
+    "euler": 2,
+    "hull_fill": 0.40932467051237154,
+    "box_fill": 0.19535009967951888,
+    "area_ratio": 1.268939427866202
+  },
+  {
+    "id": "abc_839856_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_839856_native.obj",
+    "extents_m": [
+      0.01399999996,
+      0.01999999956,
+      0.0299968924
+    ],
+    "faces": 1694,
+    "euler": 2,
+    "hull_fill": 0.36565914291357726,
+    "box_fill": 0.28691878964392886,
+    "area_ratio": 1.165564237725643
+  },
+  {
+    "id": "abc_414401_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_414401_native.obj",
+    "extents_m": [
+      0.0401995312,
+      0.0560000018,
+      0.0264999997
+    ],
+    "faces": 6940,
+    "euler": 2,
+    "hull_fill": 0.1910754060398789,
+    "box_fill": 0.13369284391591613,
+    "area_ratio": 0.9077566816323693
+  },
+  {
+    "id": "abc_100895_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_100895_native.obj",
+    "extents_m": [
+      0.0359999984,
+      0.035994405,
+      0.014
+    ],
+    "faces": 4840,
+    "euler": 2,
+    "hull_fill": 0.48550313994303906,
+    "box_fill": 0.3194312169470222,
+    "area_ratio": 1.3802514370367926
+  },
+  {
+    "id": "abc_588571_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_588571_native.obj",
+    "extents_m": [
+      0.0253999996,
+      0.0253921058,
+      0.0228599994
+    ],
+    "faces": 2794,
+    "euler": 2,
+    "hull_fill": 0.3855057864197359,
+    "box_fill": 0.17035603400231225,
+    "area_ratio": 1.1518814571501532
+  },
+  {
+    "id": "abc_94260_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_94260_native.obj",
+    "extents_m": [
+      0.0600000024,
+      0.0419282056,
+      0.0350000001
+    ],
+    "faces": 60,
+    "euler": 2,
+    "hull_fill": 0.2827297126721424,
+    "box_fill": 0.2796151667688029,
+    "area_ratio": 0.9530396921257182
+  },
+  {
+    "id": "abc_716390_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_716390_native.obj",
+    "extents_m": [
+      0.075000003,
+      0.0500000008,
+      0.0300000003
+    ],
+    "faces": 2036,
+    "euler": 2,
+    "hull_fill": 0.27339928967368293,
+    "box_fill": 0.21132857455666576,
+    "area_ratio": 0.9084331684250034
+  },
+  {
+    "id": "abc_753156_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_753156_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0219931622,
+      0.0110000004
+    ],
+    "faces": 8316,
+    "euler": 2,
+    "hull_fill": 0.40975222482499674,
+    "box_fill": 0.1911133641873597,
+    "area_ratio": 1.0629365599840481
+  },
+  {
+    "id": "abc_601867_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_601867_native.obj",
+    "extents_m": [
+      0.0629569888,
+      0.0611382462,
+      0.0358901992
+    ],
+    "faces": 9686,
+    "euler": 2,
+    "hull_fill": 0.3570767982187368,
+    "box_fill": 0.18155943033318397,
+    "area_ratio": 0.8917518647565247
+  },
+  {
+    "id": "abc_993127_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_993127_native.obj",
+    "extents_m": [
+      0.0685800016,
+      0.076200001,
+      0.0253999978
+    ],
+    "faces": 36,
+    "euler": 2,
+    "hull_fill": 0.35185183022801186,
+    "box_fill": 0.35185183022801186,
+    "area_ratio": 0.8007246043699873
+  },
+  {
+    "id": "abc_981525_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_981525_native.obj",
+    "extents_m": [
+      0.0324999988,
+      0.0500999988,
+      0.0148
+    ],
+    "faces": 28,
+    "euler": 2,
+    "hull_fill": 0.4948655434336079,
+    "box_fill": 0.30135818381059243,
+    "area_ratio": 1.015366486223419
+  },
+  {
+    "id": "abc_213125_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_213125_native.obj",
+    "extents_m": [
+      0.0253999996,
+      0.030162002,
+      0.030162002
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 0.4506155960020253,
+    "box_fill": 0.29083524710799546,
+    "area_ratio": 0.9307839058367666
+  },
+  {
+    "id": "abc_848064_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_848064_native.obj",
+    "extents_m": [
+      0.0280000008,
+      0.0319999978,
+      0.0160000008
+    ],
+    "faces": 2514,
+    "euler": 2,
+    "hull_fill": 0.4843548249114183,
+    "box_fill": 0.2822136620369555,
+    "area_ratio": 0.9338097032764865
+  },
+  {
+    "id": "abc_421206_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_421206_native.obj",
+    "extents_m": [
+      0.01904407888,
+      0.01269999984,
+      0.0190500002
+    ],
+    "faces": 9328,
+    "euler": 2,
+    "hull_fill": 0.6534504482859791,
+    "box_fill": 0.4935964386435501,
+    "area_ratio": 1.3126652213489465
+  },
+  {
+    "id": "abc_824529_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_824529_native.obj",
+    "extents_m": [
+      0.0392275992,
+      0.0388755388,
+      0.0199999288
+    ],
+    "faces": 5036,
+    "euler": 2,
+    "hull_fill": 0.5172037171635712,
+    "box_fill": 0.35900357318399767,
+    "area_ratio": 0.9129459251032307
+  },
+  {
+    "id": "abc_5035_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_5035_native.obj",
+    "extents_m": [
+      0.0365000022,
+      0.0249922294,
+      0.0250000004
+    ],
+    "faces": 2268,
+    "euler": 2,
+    "hull_fill": 0.508849838587347,
+    "box_fill": 0.2057109643775124,
+    "area_ratio": 0.8610135683324806
+  },
+  {
+    "id": "abc_861647_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_861647_native.obj",
+    "extents_m": [
+      0.0219999998,
+      0.0219931622,
+      0.00750000053
+    ],
+    "faces": 7812,
+    "euler": 2,
+    "hull_fill": 0.6146103411344294,
+    "box_fill": 0.3367098893959019,
+    "area_ratio": 1.067093575708438
+  },
+  {
+    "id": "abc_236004_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_236004_native.obj",
+    "extents_m": [
+      0.0508000012,
+      0.0508000012,
+      0.0253999997
+    ],
+    "faces": 84,
+    "euler": 2,
+    "hull_fill": 0.5483425388787362,
+    "box_fill": 0.5483425388787362,
+    "area_ratio": 0.8975565326604844
+  },
+  {
+    "id": "abc_374468_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_374468_native.obj",
+    "extents_m": [
+      0.0549999998,
+      0.0340000018,
+      0.0339894332
+    ],
+    "faces": 2016,
+    "euler": 2,
+    "hull_fill": 0.6079346450625327,
+    "box_fill": 0.31746986593849624,
+    "area_ratio": 0.9874247931111862
+  },
+  {
+    "id": "abc_321996_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_321996_native.obj",
+    "extents_m": [
+      0.01999999956,
+      0.0289984494,
+      0.0250000004
+    ],
+    "faces": 404,
+    "euler": 2,
+    "hull_fill": 0.631432443334428,
+    "box_fill": 0.4597365361970967,
+    "area_ratio": 1.0012900880899573
+  },
+  {
+    "id": "abc_10801_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_10801_native.obj",
+    "extents_m": [
+      0.01499999966,
+      0.01499533746,
+      0.0280000018
+    ],
+    "faces": 11088,
+    "euler": 2,
+    "hull_fill": 0.581816808211003,
+    "box_fill": 0.2876844121452712,
+    "area_ratio": 0.8674449285466183
+  },
+  {
+    "id": "abc_577455_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_577455_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0381000004,
+      0.0266700005
+    ],
+    "faces": 4740,
+    "euler": 2,
+    "hull_fill": 0.6934496187411295,
+    "box_fill": 0.39719062630744034,
+    "area_ratio": 1.1188847658698895
+  },
+  {
+    "id": "abc_759637_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_759637_native.obj",
+    "extents_m": [
+      0.01905000024,
+      0.01904407888,
+      0.0190500002
+    ],
+    "faces": 2214,
+    "euler": 2,
+    "hull_fill": 0.7010554981796843,
+    "box_fill": 0.40782507731592854,
+    "area_ratio": 1.1453682240781609
+  },
+  {
+    "id": "abc_142430_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_142430_native.obj",
+    "extents_m": [
+      0.0340359994,
+      0.026390599,
+      0.0182118006
+    ],
+    "faces": 36,
+    "euler": 2,
+    "hull_fill": 0.6762207075415362,
+    "box_fill": 0.4839684465597598,
+    "area_ratio": 1.052046504650946
+  },
+  {
+    "id": "abc_801008_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_801008_native.obj",
+    "extents_m": [
+      0.031990055,
+      0.0320000024,
+      0.0320000015
+    ],
+    "faces": 1260,
+    "euler": 2,
+    "hull_fill": 0.6317529266229203,
+    "box_fill": 0.234114990170165,
+    "area_ratio": 0.9235182728883093
+  },
+  {
+    "id": "abc_141233_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_141233_native.obj",
+    "extents_m": [
+      0.01674764044,
+      0.01674243436,
+      0.0471465755
+    ],
+    "faces": 1038,
+    "euler": 2,
+    "hull_fill": 0.5709499991815785,
+    "box_fill": 0.3076192396344958,
+    "area_ratio": 0.783830129717911
+  },
+  {
+    "id": "abc_101996_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_101996_native.obj",
+    "extents_m": [
+      0.0253999996,
+      0.0381000014,
+      0.0254000006
+    ],
+    "faces": 36,
+    "euler": 2,
+    "hull_fill": 0.6428571184950654,
+    "box_fill": 0.43749997378235916,
+    "area_ratio": 0.938225654244339
+  },
+  {
+    "id": "abc_282572_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_282572_native.obj",
+    "extents_m": [
+      0.0381000014,
+      0.0253999996,
+      0.0254000006
+    ],
+    "faces": 32,
+    "euler": 2,
+    "hull_fill": 0.6428571203985809,
+    "box_fill": 0.4374999759755743,
+    "area_ratio": 0.9371394418834642
+  },
+  {
+    "id": "abc_147389_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_147389_native.obj",
+    "extents_m": [
+      0.01905000024,
+      0.01904407888,
+      0.0126999994
+    ],
+    "faces": 1008,
+    "euler": 2,
+    "hull_fill": 0.7267759587844557,
+    "box_fill": 0.4642094769517561,
+    "area_ratio": 1.218597671806749
+  },
+  {
+    "id": "abc_891273_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_891273_native.obj",
+    "extents_m": [
+      0.0426553376,
+      0.042524431,
+      0.0329999998
+    ],
+    "faces": 4406,
+    "euler": 2,
+    "hull_fill": 0.7759075907296391,
+    "box_fill": 0.5427880868294911,
+    "area_ratio": 1.4811152408781973
+  },
+  {
+    "id": "abc_768206_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_768206_native.obj",
+    "extents_m": [
+      0.01999999956,
+      0.01999999956,
+      0.0199999996
+    ],
+    "faces": 3060,
+    "euler": 2,
+    "hull_fill": 0.7456361508440956,
+    "box_fill": 0.7456361508440956,
+    "area_ratio": 1.2827141038141996
+  },
+  {
+    "id": "abc_973732_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_973732_native.obj",
+    "extents_m": [
+      0.01999999956,
+      0.01999999956,
+      0.0199999996
+    ],
+    "faces": 3060,
+    "euler": 2,
+    "hull_fill": 0.7456361508440956,
+    "box_fill": 0.7456361508440956,
+    "area_ratio": 1.2827141038141996
+  },
+  {
+    "id": "abc_434288_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_434288_native.obj",
+    "extents_m": [
+      0.023,
+      0.01999999956,
+      0.00749999983
+    ],
+    "faces": 464,
+    "euler": 2,
+    "hull_fill": 0.7363544727235438,
+    "box_fill": 0.6958016113331328,
+    "area_ratio": 1.2123521191763809
+  },
+  {
+    "id": "abc_160185_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_160185_native.obj",
+    "extents_m": [
+      0.0480000004,
+      0.0479850806,
+      0.0190000003
+    ],
+    "faces": 2520,
+    "euler": 2,
+    "hull_fill": 0.7539822299735827,
+    "box_fill": 0.5103095506673341,
+    "area_ratio": 1.218739931276686
+  },
+  {
+    "id": "abc_810476_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_810476_native.obj",
+    "extents_m": [
+      0.0459172278,
+      0.0459029562,
+      0.0407132655
+    ],
+    "faces": 756,
+    "euler": 2,
+    "hull_fill": 0.6933925406098532,
+    "box_fill": 0.5445328047002825,
+    "area_ratio": 0.9282499904112401
+  },
+  {
+    "id": "abc_668837_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_668837_native.obj",
+    "extents_m": [
+      0.052172415,
+      0.0521561988,
+      0.0476840623
+    ],
+    "faces": 2268,
+    "euler": 2,
+    "hull_fill": 0.7402849066163348,
+    "box_fill": 0.3164238303474642,
+    "area_ratio": 1.0750554357190398
+  },
+  {
+    "id": "abc_595198_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_595198_native.obj",
+    "extents_m": [
+      0.073025003,
+      0.076200001,
+      0.0301624984
+    ],
+    "faces": 44,
+    "euler": 2,
+    "hull_fill": 0.7711670489207905,
+    "box_fill": 0.7711670489207906,
+    "area_ratio": 1.1902854104468528
+  },
+  {
+    "id": "abc_443425_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_443425_native.obj",
+    "extents_m": [
+      0.01616580784,
+      0.01400000044,
+      0.0209999997
+    ],
+    "faces": 778,
+    "euler": 2,
+    "hull_fill": 0.7153919386743272,
+    "box_fill": 0.40138869608023253,
+    "area_ratio": 0.9447519407658306
+  },
+  {
+    "id": "abc_649249_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_649249_native.obj",
+    "extents_m": [
+      0.0370000004,
+      0.0289999992,
+      0.0120000001
+    ],
+    "faces": 4186,
+    "euler": 6,
+    "hull_fill": 0.7311810509642692,
+    "box_fill": 0.5151093168412526,
+    "area_ratio": 0.9973953572318297
+  },
+  {
+    "id": "abc_789381_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_789381_native.obj",
+    "extents_m": [
+      0.04,
+      0.0399999992,
+      0.0299999984
+    ],
+    "faces": 40,
+    "euler": 2,
+    "hull_fill": 0.7325005876583301,
+    "box_fill": 0.507709271208825,
+    "area_ratio": 1.0018402333409873
+  },
+  {
+    "id": "abc_583958_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_583958_native.obj",
+    "extents_m": [
+      0.01722119934,
+      0.01721584796,
+      0.0257555987
+    ],
+    "faces": 1512,
+    "euler": 2,
+    "hull_fill": 0.7163080192680595,
+    "box_fill": 0.40144364164980834,
+    "area_ratio": 0.944565826153303
+  },
+  {
+    "id": "abc_783864_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_783864_native.obj",
+    "extents_m": [
+      0.04,
+      0.0399999992,
+      0.0300000003
+    ],
+    "faces": 40,
+    "euler": 2,
+    "hull_fill": 0.7349921414210955,
+    "box_fill": 0.5101441581547398,
+    "area_ratio": 1.002347972134563
+  },
+  {
+    "id": "abc_688517_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_688517_native.obj",
+    "extents_m": [
+      0.01574799978,
+      0.01574310474,
+      0.0253999997
+    ],
+    "faces": 1512,
+    "euler": 2,
+    "hull_fill": 0.7895198953857657,
+    "box_fill": 0.5949384313175866,
+    "area_ratio": 1.2405115184678563
+  },
+  {
+    "id": "abc_674095_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_674095_native.obj",
+    "extents_m": [
+      0.0299999994,
+      0.029990675,
+      0.0447999984
+    ],
+    "faces": 2058,
+    "euler": 2,
+    "hull_fill": 0.7834592102873017,
+    "box_fill": 0.6112784832533683,
+    "area_ratio": 1.2054896655812062
+  },
+  {
+    "id": "abc_742945_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_742945_native.obj",
+    "extents_m": [
+      0.0253999996,
+      0.0381000004,
+      0.031750001
+    ],
+    "faces": 36,
+    "euler": 2,
+    "hull_fill": 0.7450980288982433,
+    "box_fill": 0.6333333189943627,
+    "area_ratio": 1.0177103453477951
+  },
+  {
+    "id": "abc_282571_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_282571_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999996,
+      0.0254000006
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 0.7368420757737684,
+    "box_fill": 0.5833332963692036,
+    "area_ratio": 0.9682567758048085
+  },
+  {
+    "id": "abc_525865_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_525865_native.obj",
+    "extents_m": [
+      0.0888825878,
+      0.088854961,
+      0.0253999988
+    ],
+    "faces": 11208,
+    "euler": 2,
+    "hull_fill": 0.785211310611179,
+    "box_fill": 0.2960219388375131,
+    "area_ratio": 1.150785192261767
+  },
+  {
+    "id": "abc_740544_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_740544_native.obj",
+    "extents_m": [
+      0.0380999986,
+      0.0253999996,
+      0.0317500019
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 0.7499999835547909,
+    "box_fill": 0.5999999789501327,
+    "area_ratio": 0.9687499951118818
+  },
+  {
+    "id": "abc_143569_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_143569_native.obj",
+    "extents_m": [
+      0.023,
+      0.0229999992,
+      0.00899999961
+    ],
+    "faces": 1656,
+    "euler": 2,
+    "hull_fill": 0.8053786756487787,
+    "box_fill": 0.7224825696558312,
+    "area_ratio": 1.2171263494064848
+  },
+  {
+    "id": "abc_564745_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_564745_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0380881578,
+      0.0284225997
+    ],
+    "faces": 2268,
+    "euler": 2,
+    "hull_fill": 0.7843629807571514,
+    "box_fill": 0.3960373927692615,
+    "area_ratio": 1.0689135145111193
+  },
+  {
+    "id": "abc_547900_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_547900_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0380881578,
+      0.0243585999
+    ],
+    "faces": 2268,
+    "euler": 2,
+    "hull_fill": 0.7794676041751176,
+    "box_fill": 0.4230205715295803,
+    "area_ratio": 1.0416205382923374
+  },
+  {
+    "id": "abc_4926_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_4926_native.obj",
+    "extents_m": [
+      0.0212500002,
+      0.0212500002,
+      0.0212500002
+    ],
+    "faces": 156,
+    "euler": 2,
+    "hull_fill": 0.7698499051485155,
+    "box_fill": 0.585354522805663,
+    "area_ratio": 0.9871063015959735
+  },
+  {
+    "id": "abc_717445_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_717445_native.obj",
+    "extents_m": [
+      0.0329999988,
+      0.0225000008,
+      0.0199999996
+    ],
+    "faces": 36,
+    "euler": 2,
+    "hull_fill": 0.772340735935991,
+    "box_fill": 0.5574494980430572,
+    "area_ratio": 0.996786083845755
+  },
+  {
+    "id": "abc_359161_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_359161_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999996,
+      0.031750001
+    ],
+    "faces": 36,
+    "euler": 2,
+    "hull_fill": 0.7843137115243622,
+    "box_fill": 0.6666666507768475,
+    "area_ratio": 1.0177103467942559
+  },
+  {
+    "id": "abc_614371_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_614371_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999996,
+      0.031750001
+    ],
+    "faces": 36,
+    "euler": 2,
+    "hull_fill": 0.7843137115243622,
+    "box_fill": 0.6666666507768475,
+    "area_ratio": 1.0177103467942559
+  },
+  {
+    "id": "abc_291442_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_291442_native.obj",
+    "extents_m": [
+      0.087183781,
+      0.0668298304,
+      0.0250000004
+    ],
+    "faces": 8898,
+    "euler": 2,
+    "hull_fill": 0.7519456113816455,
+    "box_fill": 0.6164351044648347,
+    "area_ratio": 0.8741141263157376
+  },
+  {
+    "id": "abc_397619_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_397619_native.obj",
+    "extents_m": [
+      0.0283243134,
+      0.0283155106,
+      0.0147500001
+    ],
+    "faces": 8316,
+    "euler": 2,
+    "hull_fill": 0.8022234976545433,
+    "box_fill": 0.3888506931914128,
+    "area_ratio": 1.0371507560302606
+  },
+  {
+    "id": "abc_646625_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_646625_native.obj",
+    "extents_m": [
+      0.0254000006,
+      0.0385619662,
+      0.031750001
+    ],
+    "faces": 28,
+    "euler": 2,
+    "hull_fill": 0.8017226012775497,
+    "box_fill": 0.6655953284340221,
+    "area_ratio": 1.0072453853369958
+  },
+  {
+    "id": "abc_589603_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_589603_native.obj",
+    "extents_m": [
+      0.01999999956,
+      0.0199937839,
+      0.0349999983
+    ],
+    "faces": 1008,
+    "euler": 2,
+    "hull_fill": 0.7806119322531202,
+    "box_fill": 0.4334298873201108,
+    "area_ratio": 0.9020704397504583
+  },
+  {
+    "id": "abc_691738_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_691738_native.obj",
+    "extents_m": [
+      0.01300000026,
+      0.01299595926,
+      0.0130000003
+    ],
+    "faces": 1512,
+    "euler": 2,
+    "hull_fill": 0.8191768862065429,
+    "box_fill": 0.5048892277370782,
+    "area_ratio": 1.0171019372903394
+  },
+  {
+    "id": "abc_692957_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_692957_native.obj",
+    "extents_m": [
+      0.01300000026,
+      0.01299595926,
+      0.0130000003
+    ],
+    "faces": 1512,
+    "euler": 2,
+    "hull_fill": 0.8191768862065429,
+    "box_fill": 0.5048892277370782,
+    "area_ratio": 1.0171019372903394
+  },
+  {
+    "id": "abc_512412_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_512412_native.obj",
+    "extents_m": [
+      0.01412874832,
+      0.0206618998,
+      0.0206554784
+    ],
+    "faces": 6564,
+    "euler": 2,
+    "hull_fill": 0.8334067770194824,
+    "box_fill": 0.4860078252880758,
+    "area_ratio": 1.088682688252364
+  },
+  {
+    "id": "abc_308395_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_308395_native.obj",
+    "extents_m": [
+      0.0399999992,
+      0.0600000024,
+      0.0399999991
+    ],
+    "faces": 40,
+    "euler": 2,
+    "hull_fill": 0.8249999862077784,
+    "box_fill": 0.5156249914314239,
+    "area_ratio": 1.023005008322472
+  },
+  {
+    "id": "abc_272605_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_272605_native.obj",
+    "extents_m": [
+      0.0639698132,
+      0.0641607642,
+      0.0253999997
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 0.8140843406193748,
+    "box_fill": 0.6864605709351634,
+    "area_ratio": 0.9414192147423862
+  },
+  {
+    "id": "abc_487995_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_487995_native.obj",
+    "extents_m": [
+      0.0274379076,
+      0.0253999996,
+      0.0417032596
+    ],
+    "faces": 830,
+    "euler": 2,
+    "hull_fill": 0.8300801098358644,
+    "box_fill": 0.5191215998661253,
+    "area_ratio": 0.9909898714208889
+  },
+  {
+    "id": "abc_359896_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_359896_native.obj",
+    "extents_m": [
+      0.0328056254,
+      0.0253999996,
+      0.031750001
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 0.8321528023339474,
+    "box_fill": 0.767722746538464,
+    "area_ratio": 1.002712271638896
+  },
+  {
+    "id": "abc_353613_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_353613_native.obj",
+    "extents_m": [
+      0.0254000006,
+      0.0381000004,
+      0.031750001
+    ],
+    "faces": 24,
+    "euler": 2,
+    "hull_fill": 0.8409090687708805,
+    "box_fill": 0.6166666369871171,
+    "area_ratio": 1.0244733417418126
+  },
+  {
+    "id": "abc_740307_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_740307_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0254000006,
+      0.031750001
+    ],
+    "faces": 24,
+    "euler": 2,
+    "hull_fill": 0.8409090748694463,
+    "box_fill": 0.6166666376539425,
+    "area_ratio": 1.0244733416269556
+  },
+  {
+    "id": "abc_105238_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_105238_native.obj",
+    "extents_m": [
+      0.0253999996,
+      0.0381000004,
+      0.0254000002
+    ],
+    "faces": 34,
+    "euler": 2,
+    "hull_fill": 0.8429487034794716,
+    "box_fill": 0.4748610989525006,
+    "area_ratio": 1.0093288172342842
+  },
+  {
+    "id": "abc_79916_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_79916_native.obj",
+    "extents_m": [
+      0.0227710996,
+      0.020316842,
+      0.0203200001
+    ],
+    "faces": 1524,
+    "euler": 2,
+    "hull_fill": 0.8393233535291615,
+    "box_fill": 0.5090740103713552,
+    "area_ratio": 0.9859422428186911
+  },
+  {
+    "id": "abc_282145_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_282145_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999988,
+      0.0254000016
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 0.8333333453169021,
+    "box_fill": 0.4166666726584509,
+    "area_ratio": 0.9253254718871795
+  },
+  {
+    "id": "abc_228172_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_228172_native.obj",
+    "extents_m": [
+      0.072295487,
+      0.0703854114,
+      0.0250000004
+    ],
+    "faces": 480,
+    "euler": 2,
+    "hull_fill": 0.8579748154522826,
+    "box_fill": 0.6852494250064859,
+    "area_ratio": 1.0353014593097951
+  },
+  {
+    "id": "abc_241657_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_241657_native.obj",
+    "extents_m": [
+      0.0302238558,
+      0.0299999994,
+      0.0149983293
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 0.855760747348769,
+    "box_fill": 0.6617289440698974,
+    "area_ratio": 0.9990686501293343
+  },
+  {
+    "id": "abc_735657_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_735657_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999996,
+      0.0317500029
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 0.8749999846948822,
+    "box_fill": 0.6999999781102377,
+    "area_ratio": 0.9720484733745569
+  },
+  {
+    "id": "abc_568155_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_568155_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999996,
+      0.031750001
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 0.8750000033628624,
+    "box_fill": 0.700000007559058,
+    "area_ratio": 0.972048479490768
+  },
+  {
+    "id": "abc_612325_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_612325_native.obj",
+    "extents_m": [
+      0.0380999996,
+      0.0253999996,
+      0.0317500019
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 0.8761864849990068,
+    "box_fill": 0.7022823867649941,
+    "area_ratio": 0.9722669661848591
+  },
+  {
+    "id": "abc_931927_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_931927_native.obj",
+    "extents_m": [
+      0.0388453006,
+      0.0346410162,
+      0.0320000015
+    ],
+    "faces": 1874,
+    "euler": 2,
+    "hull_fill": 0.9161158914611707,
+    "box_fill": 0.6978129468307654,
+    "area_ratio": 1.2341735493284174
+  },
+  {
+    "id": "abc_537488_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_537488_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999996,
+      0.0317499992
+    ],
+    "faces": 28,
+    "euler": 2,
+    "hull_fill": 0.8999999930118108,
+    "box_fill": 0.5999999919947504,
+    "area_ratio": 1.0347580329494404
+  },
+  {
+    "id": "abc_743038_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_743038_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999996,
+      0.0317499992
+    ],
+    "faces": 28,
+    "euler": 2,
+    "hull_fill": 0.8999999930118111,
+    "box_fill": 0.5999999919947506,
+    "area_ratio": 1.0347580329494404
+  },
+  {
+    "id": "abc_765923_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_765923_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999996,
+      0.0317499992
+    ],
+    "faces": 28,
+    "euler": 2,
+    "hull_fill": 0.899999993070866,
+    "box_fill": 0.5999999919160103,
+    "area_ratio": 1.0347580329803832
+  },
+  {
+    "id": "abc_137010_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_137010_native.obj",
+    "extents_m": [
+      0.0299999994,
+      0.01999999956,
+      0.0199999996
+    ],
+    "faces": 24,
+    "euler": 2,
+    "hull_fill": 0.9000000091610383,
+    "box_fill": 0.750000012591986,
+    "area_ratio": 1.0062036306130366
+  },
+  {
+    "id": "abc_740551_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_740551_native.obj",
+    "extents_m": [
+      0.0381000004,
+      0.0253999996,
+      0.0297364667
+    ],
+    "faces": 28,
+    "euler": 2,
+    "hull_fill": 0.9037740695291846,
+    "box_fill": 0.6025160429922999,
+    "area_ratio": 1.0327126285682922
+  },
+  {
+    "id": "abc_877220_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_877220_native.obj",
+    "extents_m": [
+      0.01400000044,
+      0.01399564836,
+      0.0450000018
+    ],
+    "faces": 2520,
+    "euler": 3,
+    "hull_fill": 0.9351920665959389,
+    "box_fill": 0.5274737510301845,
+    "area_ratio": 1.1893707605265806
+  },
+  {
+    "id": "abc_647102_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_647102_native.obj",
+    "extents_m": [
+      0.0268463138,
+      0.0268379692,
+      0.0444499999
+    ],
+    "faces": 8820,
+    "euler": 2,
+    "hull_fill": 0.9759041941191307,
+    "box_fill": 0.5951400064023172,
+    "area_ratio": 0.979248348661885
+  },
+  {
+    "id": "abc_78128_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_78128_native.obj",
+    "extents_m": [
+      0.0354953446,
+      0.0354843102,
+      0.0344394185
+    ],
+    "faces": 8820,
+    "euler": 2,
+    "hull_fill": 0.9999999944385548,
+    "box_fill": 0.6860133360774918,
+    "area_ratio": 1.0000000000000002
+  },
+  {
+    "id": "abc_199784_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_199784_native.obj",
+    "extents_m": [
+      0.042375544,
+      0.0253999996,
+      0.0423887204
+    ],
+    "faces": 1008,
+    "euler": 2,
+    "hull_fill": 0.9999999960759767,
+    "box_fill": 0.7160403943253372,
+    "area_ratio": 1.0
+  },
+  {
+    "id": "abc_181508_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_181508_native.obj",
+    "extents_m": [
+      0.0120000001,
+      0.0120000001,
+      0.0299999993
+    ],
+    "faces": 764,
+    "euler": 2,
+    "hull_fill": 0.9999999997432756,
+    "box_fill": 0.7760861490700732,
+    "area_ratio": 1.0
+  },
+  {
+    "id": "abc_328629_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_328629_native.obj",
+    "extents_m": [
+      0.0310999994,
+      0.0250000004,
+      0.0125000002
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 1.0,
+    "box_fill": 0.5980662276132798,
+    "area_ratio": 0.9999999999999998
+  },
+  {
+    "id": "abc_781904_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_781904_native.obj",
+    "extents_m": [
+      0.0270000008,
+      0.0270000008,
+      0.0299999989
+    ],
+    "faces": 6,
+    "euler": 2,
+    "hull_fill": 1.0,
+    "box_fill": 0.3333333333333333,
+    "area_ratio": 0.9999999999999998
+  },
+  {
+    "id": "abc_781914_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_781914_native.obj",
+    "extents_m": [
+      0.0270000008,
+      0.0270000008,
+      0.0299999989
+    ],
+    "faces": 6,
+    "euler": 2,
+    "hull_fill": 1.0,
+    "box_fill": 0.3333333333333333,
+    "area_ratio": 0.9999999999999998
+  },
+  {
+    "id": "abc_805600_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_805600_native.obj",
+    "extents_m": [
+      0.0229307338,
+      0.0198585987,
+      0.0253999997
+    ],
+    "faces": 20,
+    "euler": 2,
+    "hull_fill": 1.0,
+    "box_fill": 0.750000000436096,
+    "area_ratio": 1.0000000000000002
+  },
+  {
+    "id": "abc_83992_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_83992_native.obj",
+    "extents_m": [
+      0.025117062,
+      0.0253999996,
+      0.0309290681
+    ],
+    "faces": 12,
+    "euler": 2,
+    "hull_fill": 1.0,
+    "box_fill": 0.3596282753007301,
+    "area_ratio": 0.9999999999999998
+  },
+  {
+    "id": "abc_699849_native",
+    "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_699849_native.obj",
+    "extents_m": [
+      0.0303819404,
+      0.0508590694,
+      0.0303913876
+    ],
+    "faces": 252,
+    "euler": 2,
+    "hull_fill": 1.0000000000000002,
+    "box_fill": 0.26177227242785184,
+    "area_ratio": 0.9999999999999999
+  }
+]

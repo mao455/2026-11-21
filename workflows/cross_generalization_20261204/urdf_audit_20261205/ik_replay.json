@@ -1,0 +1,225 @@
+[
+  {
+    "label": "threefinger_15836",
+    "index": 0,
+    "old_error_mm": [
+      2.30892897527591,
+      2.310220890446207
+    ],
+    "result": {
+      "accepted": false,
+      "error_m": [
+        0.0023686756054148565,
+        0.0023703360663895954
+      ],
+      "normal_error_rad": [
+        0.06730509442737177,
+        0.06517626313327066
+      ],
+      "geometry": {
+        "table_clearance_m": 0.00047957844103736075,
+        "table_clearance_link": "Empty_Link11",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": false
+      },
+      "nfev": 23,
+      "source": "position feasibility within unchanged normal/mesh/posture gates"
+    },
+    "cpu_s": 0.08834018299999968
+  },
+  {
+    "label": "threefinger_15836",
+    "index": 1,
+    "old_error_mm": [
+      2.2868390548102813,
+      2.2872306246702516
+    ],
+    "result": {
+      "accepted": false,
+      "error_m": [
+        0.00232644222048287,
+        0.0023312004528015552
+      ],
+      "normal_error_rad": [
+        0.0643862874811003,
+        0.06502771412903516
+      ],
+      "geometry": {
+        "table_clearance_m": 0.0004672474517902134,
+        "table_clearance_link": "Empty_Link11",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": false
+      },
+      "nfev": 22,
+      "source": "position feasibility within unchanged normal/mesh/posture gates"
+    },
+    "cpu_s": 0.05819596399999938
+  },
+  {
+    "label": "threefinger_15836",
+    "index": 2,
+    "old_error_mm": [
+      2.5333811700347257,
+      2.499543440669141
+    ],
+    "result": {
+      "accepted": false,
+      "error_m": [
+        0.0026201228496139416,
+        0.002572319391826948
+      ],
+      "normal_error_rad": [
+        0.03375925442359132,
+        0.028491140098213314
+      ],
+      "geometry": {
+        "table_clearance_m": 0.0004492560503815829,
+        "table_clearance_link": "Empty_Link11",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": false
+      },
+      "nfev": 35,
+      "source": "position feasibility within unchanged normal/mesh/posture gates"
+    },
+    "cpu_s": 0.10675836100000069
+  },
+  {
+    "label": "threefinger_15836",
+    "index": 3,
+    "old_error_mm": [
+      2.4989197146841406,
+      2.503281125522199
+    ],
+    "result": {
+      "accepted": false,
+      "error_m": [
+        0.0025920623726293198,
+        0.002591906425203052
+      ],
+      "normal_error_rad": [
+        0.027528618594344332,
+        0.03251428480429349
+      ],
+      "geometry": {
+        "table_clearance_m": 0.0004634495137622874,
+        "table_clearance_link": "Empty_Link4",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": false
+      },
+      "nfev": 26,
+      "source": "position feasibility within unchanged normal/mesh/posture gates"
+    },
+    "cpu_s": 0.07171854899999985
+  },
+  {
+    "label": "threefinger_15836",
+    "index": 4,
+    "old_error_mm": [
+      2.082995207749737,
+      2.2973507170843472
+    ],
+    "result": {
+      "accepted": false,
+      "error_m": [
+        0.0012783960124894747,
+        0.0022233533014513794
+      ],
+      "normal_error_rad": [
+        0.03636291338700303,
+        0.05756228886783022
+      ],
+      "geometry": {
+        "table_clearance_m": 0.0007908814811132675,
+        "table_clearance_link": "Empty_Link4",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "nfev": 24,
+      "source": "position feasibility within unchanged normal/mesh/posture gates"
+    },
+    "cpu_s": 0.08017480100000185
+  },
+  {
+    "label": "wuji_15836",
+    "index": 0,
+    "old_error_mm": [
+      0.014569476734030015,
+      0.008964491047033145
+    ],
+    "result": {
+      "accepted": false,
+      "error_m": [
+        2.36295563067575e-05,
+        0.0003617970061434863
+      ],
+      "normal_error_rad": [
+        0.4734088878724064,
+        0.13948231121190913
+      ],
+      "geometry": {
+        "table_clearance_m": 0.0009640046297326316,
+        "table_clearance_link": "left_finger3_fingereye_link",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [
+          [
+            "left_finger1_fingereye_link",
+            "left_finger2_link2"
+          ],
+          [
+            "left_finger1_fingereye_link",
+            "left_finger2_link3"
+          ],
+          [
+            "left_finger1_fingereye_link",
+            "left_finger3_fingereye_link"
+          ],
+          [
+            "left_finger2_link2",
+            "left_finger3_link2"
+          ]
+        ],
+        "object_collisions": [
+          "left_finger1_fingereye_link"
+        ],
+        "passed": false
+      },
+      "nfev": 45,
+      "source": "position feasibility within unchanged normal/mesh/posture gates"
+    },
+    "cpu_s": 0.30499266699999694
+  }
+]

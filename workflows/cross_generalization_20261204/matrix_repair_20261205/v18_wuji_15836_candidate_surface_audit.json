@@ -1,0 +1,74 @@
+[
+  {
+    "candidate": "1-joint-regions-12",
+    "points_mm": [
+      [
+        -4.131299995271868,
+        20.778083554195334,
+        8.00001101624296
+      ],
+      [
+        -6.353441637243518,
+        -21.076159540772903,
+        6.860825306100556
+      ]
+    ],
+    "distance_mm": [
+      2.8936853731047947,
+      1.4740194838161078
+    ],
+    "forward_ray_hit_mm": [
+      null,
+      1.4773855523776955
+    ],
+    "scope": "offline initial true mesh diagnostic only; not policy input or a physical contact certificate"
+  },
+  {
+    "candidate": "1-joint-regions-12-broad-0",
+    "points_mm": [
+      [
+        -2.523716857524254,
+        20.748068306876064,
+        6.278442043188351
+      ],
+      [
+        -15.561656326481241,
+        -18.56015283879233,
+        8.318915148344292
+      ]
+    ],
+    "distance_mm": [
+      1.5186255129492392,
+      2.3357874796351346
+    ],
+    "forward_ray_hit_mm": [
+      1.8108752401025188,
+      3.2921164870503943
+    ],
+    "scope": "offline initial true mesh diagnostic only; not policy input or a physical contact certificate"
+  },
+  {
+    "candidate": "1-joint-regions-24",
+    "points_mm": [
+      [
+        1.6063226470759295,
+        20.8274733389632,
+        6.982839225843769
+      ],
+      [
+        -11.597171164449263,
+        -20.821048446211638,
+        7.132691421448491
+      ]
+    ],
+    "distance_mm": [
+      1.3476300659657192,
+      1.4566336129279356
+    ],
+    "forward_ray_hit_mm": [
+      null,
+      1.9746630217421481
+    ],
+    "scope": "offline initial true mesh diagnostic only; not policy input or a physical contact certificate"
+  }
+]

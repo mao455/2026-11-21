@@ -1,0 +1,7 @@
+{
+  "label": "cross_v12",
+  "object": "cylinder",
+  "return_code": 1,
+  "wall_s": 2.790576457977295,
+  "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/master_cross_trace/cross_v12_cylinder"
+}

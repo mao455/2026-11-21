@@ -1,0 +1,2576 @@
+[
+  {
+    "label": "wuji_56856",
+    "intervals": [
+      {
+        "step": 6468,
+        "round": 0,
+        "old": {
+          "left_finger1_joint1": {
+            "settled": true,
+            "drive_deficit": -0.03307431855978593,
+            "tracking_ratio": 1.033074318559786,
+            "max_abs_qvel": 0.0335969552397728,
+            "evidence_state": "following_command"
+          },
+          "left_finger2_joint1": {
+            "settled": false,
+            "drive_deficit": 0.02195600773108375,
+            "tracking_ratio": 0.9780439922689163,
+            "max_abs_qvel": 0.09622892737388611,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "left_finger1_joint1": {
+              "tracking_ratio": 0.38249939423487667,
+              "drive_deficit": 0.6175006057651233,
+              "settled": true,
+              "evidence_state": "settled_resistance_proxy",
+              "pad_speed_m_s": 0.0015532870827323951,
+              "pad_tracking_error_m": 0.000967630721393045,
+              "commanded_pad_increment_m": 0.0005508229525850969,
+              "measured_pad_increment_m": [
+                -4.766754861824929e-05,
+                9.248094298197618e-05,
+                0.00023165846253565825
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "left_finger2_joint1": {
+              "tracking_ratio": 0.6299962074660818,
+              "drive_deficit": 0.37000379253391824,
+              "settled": false,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.004758385028942617,
+              "pad_tracking_error_m": 0.0001681886463706346,
+              "commanded_pad_increment_m": 0.00022112521951144686,
+              "measured_pad_increment_m": [
+                -3.522417148900392e-05,
+                1.0927707666523456e-05,
+                0.0001388638326542263
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6552,
+        "round": 1,
+        "old": {
+          "left_finger1_joint1": {
+            "settled": false,
+            "drive_deficit": -0.01963129468957625,
+            "tracking_ratio": 1.0196312946895763,
+            "max_abs_qvel": 0.16927477717399597,
+            "evidence_state": "following_command"
+          },
+          "left_finger2_joint1": {
+            "settled": true,
+            "drive_deficit": -0.004813978178574985,
+            "tracking_ratio": 1.004813978178575,
+            "max_abs_qvel": 0.05673466622829437,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "left_finger1_joint1": {
+              "tracking_ratio": 1.0291048871010868,
+              "drive_deficit": -0.02910488710108683,
+              "settled": false,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.007280811893940875,
+              "pad_tracking_error_m": 0.001443918879700366,
+              "commanded_pad_increment_m": 0.0023791771507283704,
+              "measured_pad_increment_m": [
+                7.454708648621522e-05,
+                0.000697405613337379,
+                -0.002393508997038607
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "left_finger2_joint1": {
+              "tracking_ratio": 1.0054651742126977,
+              "drive_deficit": -0.005465174212697654,
+              "settled": false,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.002763267085541956,
+              "pad_tracking_error_m": 0.00019946591791087382,
+              "commanded_pad_increment_m": 0.0023384982826888554,
+              "measured_pad_increment_m": [
+                7.30812193674435e-05,
+                0.0005858332803516039,
+                -0.002276563758687525
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6660,
+        "round": 2,
+        "old": {
+          "left_finger1_joint1": {
+            "settled": false,
+            "drive_deficit": 0.660996788252501,
+            "tracking_ratio": 0.33900321174749903,
+            "max_abs_qvel": 0.19126439094543457,
+            "evidence_state": "suspected_lag"
+          },
+          "left_finger2_joint1": {
+            "settled": true,
+            "drive_deficit": 2.891350438594899,
+            "tracking_ratio": -1.8913504385948992,
+            "max_abs_qvel": 0.04110796004533768,
+            "evidence_state": "settled_resistance_proxy"
+          }
+        },
+        "new": {
+          "fingers": {
+            "left_finger1_joint1": {
+              "tracking_ratio": 0.047367817137886035,
+              "drive_deficit": 0.9526321828621139,
+              "settled": false,
+              "evidence_state": "suspected_lag",
+              "pad_speed_m_s": 0.008191619936024502,
+              "pad_tracking_error_m": 0.0016870815619554765,
+              "commanded_pad_increment_m": 0.00024998767162135783,
+              "measured_pad_increment_m": [
+                2.723935085255369e-06,
+                2.6108717638140266e-05,
+                -4.087022325154066e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "left_finger2_joint1": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": false,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 0.0024184533594783265,
+              "pad_tracking_error_m": 0.0001594363582433845,
+              "commanded_pad_increment_m": 7.134093280617053e-07,
+              "measured_pad_increment_m": [
+                -5.110434799657226e-06,
+                -2.8365639266753062e-06,
+                4.77850109991268e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6744,
+        "round": 3,
+        "old": {
+          "left_finger1_joint1": {
+            "settled": false,
+            "drive_deficit": 0.6712468458666527,
+            "tracking_ratio": 0.32875315413334727,
+            "max_abs_qvel": 0.1985221952199936,
+            "evidence_state": "suspected_lag"
+          },
+          "left_finger2_joint1": {
+            "settled": true,
+            "drive_deficit": null,
+            "tracking_ratio": null,
+            "max_abs_qvel": 0.035951174795627594,
+            "evidence_state": "information_insufficient_zero_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "left_finger1_joint1": {
+              "tracking_ratio": 0.04744522196800636,
+              "drive_deficit": 0.9525547780319936,
+              "settled": false,
+              "evidence_state": "suspected_lag",
+              "pad_speed_m_s": 0.008506598909242416,
+              "pad_tracking_error_m": 0.0017841334255505915,
+              "commanded_pad_increment_m": 9.999510810922874e-05,
+              "measured_pad_increment_m": [
+                1.250314406661679e-06,
+                1.0331972316257598e-05,
+                -1.6147211127692795e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "left_finger2_joint1": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": false,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 0.002330036156234089,
+              "pad_tracking_error_m": 0.00014678211289791457,
+              "commanded_pad_increment_m": 7.824404436618885e-13,
+              "measured_pad_increment_m": [
+                -2.4326364808091583e-06,
+                -1.2791896859265517e-06,
+                1.9572705017317782e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6828,
+        "round": 4,
+        "old": {
+          "left_finger1_joint1": {
+            "settled": false,
+            "drive_deficit": null,
+            "tracking_ratio": null,
+            "max_abs_qvel": 0.19845902919769287,
+            "evidence_state": "information_insufficient_zero_command"
+          },
+          "left_finger2_joint1": {
+            "settled": true,
+            "drive_deficit": null,
+            "tracking_ratio": null,
+            "max_abs_qvel": 0.0357501283288002,
+            "evidence_state": "information_insufficient_zero_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "left_finger1_joint1": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": false,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 0.00849905121896843,
+              "pad_tracking_error_m": 0.0017841235325290708,
+              "commanded_pad_increment_m": 0.0,
+              "measured_pad_increment_m": [
+                2.3329662854343347e-08,
+                1.1555068429869308e-08,
+                -1.2986941771986338e-08
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "left_finger2_joint1": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": false,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 0.002330750245010608,
+              "pad_tracking_error_m": 0.0001467662625763764,
+              "commanded_pad_increment_m": 0.0,
+              "measured_pad_increment_m": [
+                9.95604571008002e-10,
+                -3.3463092290186847e-08,
+                -2.1654607898491385e-08
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "threefinger_cylinder",
+    "intervals": [
+      {
+        "step": 6516,
+        "round": 0,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": -0.2660853629128974,
+            "tracking_ratio": 1.2660853629128974,
+            "max_abs_qvel": 0.0011145513271912932,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": -0.26635053291515254,
+            "tracking_ratio": 1.2663505329151525,
+            "max_abs_qvel": 0.0011324499500915408,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 1.1848847524489023,
+              "drive_deficit": -0.18488475244890235,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00012985723749512577,
+              "pad_tracking_error_m": 1.2637361259751917e-05,
+              "commanded_pad_increment_m": 0.0002811317208229184,
+              "measured_pad_increment_m": [
+                -0.00017002824497291957,
+                0.0002979370633944198,
+                -3.98756442132886e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 1.183654441189972,
+              "drive_deficit": -0.1836544411899721,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00013112217361170925,
+              "pad_tracking_error_m": 1.2819074186879518e-05,
+              "commanded_pad_increment_m": 0.00028138395379474345,
+              "measured_pad_increment_m": [
+                -0.00017133393340929004,
+                -0.00029748586112197245,
+                -3.907217315016198e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6516,
+        "round": 1,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": -0.004793648233743175,
+            "tracking_ratio": 1.0047936482337432,
+            "max_abs_qvel": 0.0010509896092116833,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": -0.004491039215744674,
+            "tracking_ratio": 1.0044910392157447,
+            "max_abs_qvel": 0.0010630427859723568,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 1.1848847524489023,
+              "drive_deficit": -0.18488475244890235,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00012985723749512577,
+              "pad_tracking_error_m": 1.2637361259751917e-05,
+              "commanded_pad_increment_m": 0.0002811317208229184,
+              "measured_pad_increment_m": [
+                -0.00017002824497291957,
+                0.0002979370633944198,
+                -3.98756442132886e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 1.183654441189972,
+              "drive_deficit": -0.1836544411899721,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00013112217361170925,
+              "pad_tracking_error_m": 1.2819074186879518e-05,
+              "commanded_pad_increment_m": 0.00028138395379474345,
+              "measured_pad_increment_m": [
+                -0.00017133393340929004,
+                -0.00029748586112197245,
+                -3.907217315016198e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6612,
+        "round": 2,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.04290743301080202,
+            "tracking_ratio": 0.957092566989198,
+            "max_abs_qvel": 0.001058804802596569,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.04322714152689078,
+            "tracking_ratio": 0.9567728584731092,
+            "max_abs_qvel": 0.0010706805624067783,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9926317266207644,
+              "drive_deficit": 0.007368273379235624,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00015526261534075573,
+              "pad_tracking_error_m": 1.5067161214622516e-05,
+              "commanded_pad_increment_m": 0.000367010731966884,
+              "measured_pad_increment_m": [
+                7.309411517653075e-05,
+                0.0003495987708655394,
+                7.229434284500291e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9925687112450797,
+              "drive_deficit": 0.007431288754920273,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00015702972794821168,
+              "pad_tracking_error_m": 1.5346020286053783e-05,
+              "commanded_pad_increment_m": 0.00036739758575367624,
+              "measured_pad_increment_m": [
+                7.19746213375394e-05,
+                -0.00035024599356953817,
+                7.21121131593283e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6612,
+        "round": 3,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.046289557359868616,
+            "tracking_ratio": 0.9537104426401314,
+            "max_abs_qvel": 0.0011298186145722866,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.11397752643718362,
+            "tracking_ratio": 0.8860224735628164,
+            "max_abs_qvel": 0.0048872604966163635,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9926317266207644,
+              "drive_deficit": 0.007368273379235624,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00015526261534075573,
+              "pad_tracking_error_m": 1.5067161214622516e-05,
+              "commanded_pad_increment_m": 0.000367010731966884,
+              "measured_pad_increment_m": [
+                7.309411517653075e-05,
+                0.0003495987708655394,
+                7.229434284500291e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9925687112450797,
+              "drive_deficit": 0.007431288754920273,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00015702972794821168,
+              "pad_tracking_error_m": 1.5346020286053783e-05,
+              "commanded_pad_increment_m": 0.00036739758575367624,
+              "measured_pad_increment_m": [
+                7.19746213375394e-05,
+                -0.00035024599356953817,
+                7.21121131593283e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6708,
+        "round": 4,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.04751160135013033,
+            "tracking_ratio": 0.9524883986498697,
+            "max_abs_qvel": 0.002261354820802808,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.19211139857960846,
+            "tracking_ratio": 0.8078886014203915,
+            "max_abs_qvel": 0.0074329497292637825,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9338782265908888,
+              "drive_deficit": 0.06612177340911118,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002717563064883207,
+              "pad_tracking_error_m": 7.153012073606409e-05,
+              "commanded_pad_increment_m": 0.0005126897364933965,
+              "measured_pad_increment_m": [
+                0.00024967330027192425,
+                0.0004066904701848194,
+                3.9701826890531366e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.8131082713011648,
+              "drive_deficit": 0.1868917286988352,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00035330371111299863,
+              "pad_tracking_error_m": 0.00012354016007182664,
+              "commanded_pad_increment_m": 0.0003715159783240489,
+              "measured_pad_increment_m": [
+                0.00019490709887096114,
+                -0.00022686262738811844,
+                5.483557794411231e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6708,
+        "round": 5,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.04833035567510291,
+            "tracking_ratio": 0.9516696443248971,
+            "max_abs_qvel": 0.008684657514095306,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.04854777714843084,
+            "tracking_ratio": 0.9514522228515692,
+            "max_abs_qvel": 0.008912994526326656,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9338782265908888,
+              "drive_deficit": 0.06612177340911118,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002717563064883207,
+              "pad_tracking_error_m": 7.153012073606409e-05,
+              "commanded_pad_increment_m": 0.0005126897364933965,
+              "measured_pad_increment_m": [
+                0.00024967330027192425,
+                0.0004066904701848194,
+                3.9701826890531366e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.8131082713011648,
+              "drive_deficit": 0.1868917286988352,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00035330371111299863,
+              "pad_tracking_error_m": 0.00012354016007182664,
+              "commanded_pad_increment_m": 0.0003715159783240489,
+              "measured_pad_increment_m": [
+                0.00019490709887096114,
+                -0.00022686262738811844,
+                5.483557794411231e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6804,
+        "round": 6,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.02092628110502648,
+            "tracking_ratio": 0.9790737188949735,
+            "max_abs_qvel": 0.011199443601071835,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.03582972601502843,
+            "tracking_ratio": 0.9641702739849716,
+            "max_abs_qvel": 0.017813317477703094,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9658415325298594,
+              "drive_deficit": 0.03415846747014062,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00022751812204677783,
+              "pad_tracking_error_m": 8.883064247435693e-05,
+              "commanded_pad_increment_m": 0.0003988734077029986,
+              "measured_pad_increment_m": [
+                -0.00031096087760457136,
+                -3.3453949907467917e-06,
+                0.00022743144916731461
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.8557540571311792,
+              "drive_deficit": 0.14424594286882075,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002541409048028622,
+              "pad_tracking_error_m": 9.202781745786735e-05,
+              "commanded_pad_increment_m": 0.0003998151561020262,
+              "measured_pad_increment_m": [
+                -0.0002711817231888791,
+                3.692346525223031e-06,
+                0.00020873614494731907
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6804,
+        "round": 7,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.000981080790588118,
+            "tracking_ratio": 0.9990189192094119,
+            "max_abs_qvel": 0.010443242266774178,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.013031340444725092,
+            "tracking_ratio": 0.9869686595552749,
+            "max_abs_qvel": 0.01676819659769535,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9658415325298594,
+              "drive_deficit": 0.03415846747014062,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00022751812204677783,
+              "pad_tracking_error_m": 8.883064247435693e-05,
+              "commanded_pad_increment_m": 0.0003988734077029986,
+              "measured_pad_increment_m": [
+                -0.00031096087760457136,
+                -3.3453949907467917e-06,
+                0.00022743144916731461
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.8557540571311792,
+              "drive_deficit": 0.14424594286882075,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002541409048028622,
+              "pad_tracking_error_m": 9.202781745786735e-05,
+              "commanded_pad_increment_m": 0.0003998151561020262,
+              "measured_pad_increment_m": [
+                -0.0002711817231888791,
+                3.692346525223031e-06,
+                0.00020873614494731907
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6900,
+        "round": 8,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": -0.006934542759682749,
+            "tracking_ratio": 1.0069345427596827,
+            "max_abs_qvel": 0.007197883911430836,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": -0.021396728468524362,
+            "tracking_ratio": 1.0213967284685244,
+            "max_abs_qvel": 0.010437019169330597,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.8927517337037495,
+              "drive_deficit": 0.1072482662962505,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00011052283367974238,
+              "pad_tracking_error_m": 7.972614173789046e-05,
+              "commanded_pad_increment_m": 0.00014380294530697154,
+              "measured_pad_increment_m": [
+                -0.00011730403632756459,
+                -2.305617579417482e-06,
+                -5.2189081595432896e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.8560617429676105,
+              "drive_deficit": 0.1439382570323895,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00014948827327988145,
+              "pad_tracking_error_m": 6.672361818561128e-05,
+              "commanded_pad_increment_m": 0.0001448560238833413,
+              "measured_pad_increment_m": [
+                -9.314033418089673e-05,
+                8.351812824016619e-07,
+                -9.468464961451262e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6900,
+        "round": 9,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": -0.08216045066069788,
+            "tracking_ratio": 1.0821604506606979,
+            "max_abs_qvel": 0.0034526351373642683,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": -0.7003662280683411,
+            "tracking_ratio": 1.7003662280683411,
+            "max_abs_qvel": 0.02945365384221077,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.8927517337037495,
+              "drive_deficit": 0.1072482662962505,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00011052283367974238,
+              "pad_tracking_error_m": 7.972614173789046e-05,
+              "commanded_pad_increment_m": 0.00014380294530697154,
+              "measured_pad_increment_m": [
+                -0.00011730403632756459,
+                -2.305617579417482e-06,
+                -5.2189081595432896e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.8560617429676105,
+              "drive_deficit": 0.1439382570323895,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00014948827327988145,
+              "pad_tracking_error_m": 6.672361818561128e-05,
+              "commanded_pad_increment_m": 0.0001448560238833413,
+              "measured_pad_increment_m": [
+                -9.314033418089673e-05,
+                8.351812824016619e-07,
+                -9.468464961451262e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6996,
+        "round": 10,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.03056328890673754,
+            "tracking_ratio": 0.9694367110932625,
+            "max_abs_qvel": 0.0067567965015769005,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.11063698122238552,
+            "tracking_ratio": 0.8893630187776145,
+            "max_abs_qvel": 0.004436725750565529,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9482082957565188,
+              "drive_deficit": 0.05179170424348123,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002827063988447997,
+              "pad_tracking_error_m": 5.496134040951707e-05,
+              "commanded_pad_increment_m": 0.0006401395368298113,
+              "measured_pad_increment_m": [
+                -0.0004402692418918053,
+                -5.393182848856953e-06,
+                0.00041790826848442375
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9925622858125085,
+              "drive_deficit": 0.0074377141874915065,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00030977197664134627,
+              "pad_tracking_error_m": 0.00010543622086008594,
+              "commanded_pad_increment_m": 0.0006455935192383185,
+              "measured_pad_increment_m": [
+                -0.0004419553795588227,
+                7.790454755312107e-06,
+                0.0004657004632596107
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 6996,
+        "round": 11,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.01655723176320656,
+            "tracking_ratio": 0.9834427682367934,
+            "max_abs_qvel": 0.005022503435611725,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.04213169158300811,
+            "tracking_ratio": 0.9578683084169919,
+            "max_abs_qvel": 0.006485801190137863,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9482082957565188,
+              "drive_deficit": 0.05179170424348123,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002827063988447997,
+              "pad_tracking_error_m": 5.496134040951707e-05,
+              "commanded_pad_increment_m": 0.0006401395368298113,
+              "measured_pad_increment_m": [
+                -0.0004402692418918053,
+                -5.393182848856953e-06,
+                0.00041790826848442375
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9925622858125085,
+              "drive_deficit": 0.0074377141874915065,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00030977197664134627,
+              "pad_tracking_error_m": 0.00010543622086008594,
+              "commanded_pad_increment_m": 0.0006455935192383185,
+              "measured_pad_increment_m": [
+                -0.0004419553795588227,
+                7.790454755312107e-06,
+                0.0004657004632596107
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 7092,
+        "round": 12,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.022035002205982313,
+            "tracking_ratio": 0.9779649977940177,
+            "max_abs_qvel": 0.008360889740288258,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.052308496239014346,
+            "tracking_ratio": 0.9476915037609857,
+            "max_abs_qvel": 0.005556007381528616,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9160664234794761,
+              "drive_deficit": 0.08393357652052391,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 8.627719281150625e-05,
+              "pad_tracking_error_m": 6.401685850174228e-05,
+              "commanded_pad_increment_m": 0.00012950490273986142,
+              "measured_pad_increment_m": [
+                8.439162276754897e-05,
+                -3.42287716613085e-06,
+                8.372513441690099e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9716015554127108,
+              "drive_deficit": 0.02839844458728924,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00010729465068210048,
+              "pad_tracking_error_m": 6.718785489166994e-05,
+              "commanded_pad_increment_m": 7.55830293250065e-05,
+              "measured_pad_increment_m": [
+                8.047048169862459e-05,
+                -7.978741557619629e-07,
+                4.2347138393072914e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 7092,
+        "round": 13,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.01952296864943459,
+            "tracking_ratio": 0.9804770313505654,
+            "max_abs_qvel": 0.014101618900895119,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.017496865774218606,
+            "tracking_ratio": 0.9825031342257814,
+            "max_abs_qvel": 0.01598271355032921,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9160664234794761,
+              "drive_deficit": 0.08393357652052391,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 8.627719281150625e-05,
+              "pad_tracking_error_m": 6.401685850174228e-05,
+              "commanded_pad_increment_m": 0.00012950490273986142,
+              "measured_pad_increment_m": [
+                8.439162276754897e-05,
+                -3.42287716613085e-06,
+                8.372513441690099e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9716015554127108,
+              "drive_deficit": 0.02839844458728924,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00010729465068210048,
+              "pad_tracking_error_m": 6.718785489166994e-05,
+              "commanded_pad_increment_m": 7.55830293250065e-05,
+              "measured_pad_increment_m": [
+                8.047048169862459e-05,
+                -7.978741557619629e-07,
+                4.2347138393072914e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 7188,
+        "round": 14,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": -0.17808807832445628,
+            "tracking_ratio": 1.1780880783244563,
+            "max_abs_qvel": 0.001800117315724492,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.13792106916817892,
+            "tracking_ratio": 0.8620789308318211,
+            "max_abs_qvel": 0.007442406844347715,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.6862812415954067,
+              "drive_deficit": 0.3137187584045933,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00012124156576234932,
+              "pad_tracking_error_m": 7.488596629759847e-05,
+              "commanded_pad_increment_m": 8.154519039901617e-05,
+              "measured_pad_increment_m": [
+                5.4244659986796284e-05,
+                -1.6524226770751882e-07,
+                2.7814886539523354e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.8270109828925771,
+              "drive_deficit": 0.17298901710742287,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002779134930158003,
+              "pad_tracking_error_m": 8.728360799873733e-05,
+              "commanded_pad_increment_m": 9.744624058831137e-05,
+              "measured_pad_increment_m": [
+                4.597488626309487e-05,
+                -2.202849543967919e-06,
+                6.733390160629238e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 7188,
+        "round": 15,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": null,
+            "tracking_ratio": null,
+            "max_abs_qvel": 0.002516997279599309,
+            "evidence_state": "information_insufficient_zero_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": null,
+            "tracking_ratio": null,
+            "max_abs_qvel": 0.004376441240310669,
+            "evidence_state": "information_insufficient_zero_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.6862812415954067,
+              "drive_deficit": 0.3137187584045933,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00012124156576234932,
+              "pad_tracking_error_m": 7.488596629759847e-05,
+              "commanded_pad_increment_m": 8.154519039901617e-05,
+              "measured_pad_increment_m": [
+                5.4244659986796284e-05,
+                -1.6524226770751882e-07,
+                2.7814886539523354e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.8270109828925771,
+              "drive_deficit": 0.17298901710742287,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002779134930158003,
+              "pad_tracking_error_m": 8.728360799873733e-05,
+              "commanded_pad_increment_m": 9.744624058831137e-05,
+              "measured_pad_increment_m": [
+                4.597488626309487e-05,
+                -2.202849543967919e-06,
+                6.733390160629238e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 8556,
+        "round": 0,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.09429208874999861,
+            "tracking_ratio": 0.9057079112500014,
+            "max_abs_qvel": 0.005080954637378454,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.08658020538265276,
+            "tracking_ratio": 0.9134197946173472,
+            "max_abs_qvel": 0.026161396875977516,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.8294244215363976,
+              "drive_deficit": 0.17057557846360238,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0001980790806831393,
+              "pad_tracking_error_m": 4.653523166639046e-05,
+              "commanded_pad_increment_m": 0.00012029754558944338,
+              "measured_pad_increment_m": [
+                8.720236358866762e-05,
+                -2.8285648648641165e-05,
+                4.577223629970151e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 1.1103616183757732,
+              "drive_deficit": -0.11036161837577319,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00024985745659383666,
+              "pad_tracking_error_m": 2.3365935564418312e-05,
+              "commanded_pad_increment_m": 0.0005322584657716688,
+              "measured_pad_increment_m": [
+                0.00010489448553374636,
+                -0.0005805429477394684,
+                5.538097040053147e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 8556,
+        "round": 1,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.06028550401860766,
+            "tracking_ratio": 0.9397144959813923,
+            "max_abs_qvel": 0.010197202675044537,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.10027510497403125,
+            "tracking_ratio": 0.8997248950259688,
+            "max_abs_qvel": 0.018406398594379425,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.8294244215363976,
+              "drive_deficit": 0.17057557846360238,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0001980790806831393,
+              "pad_tracking_error_m": 4.653523166639046e-05,
+              "commanded_pad_increment_m": 0.00012029754558944338,
+              "measured_pad_increment_m": [
+                8.720236358866762e-05,
+                -2.8285648648641165e-05,
+                4.577223629970151e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 1.1103616183757732,
+              "drive_deficit": -0.11036161837577319,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00024985745659383666,
+              "pad_tracking_error_m": 2.3365935564418312e-05,
+              "commanded_pad_increment_m": 0.0005322584657716688,
+              "measured_pad_increment_m": [
+                0.00010489448553374636,
+                -0.0005805429477394684,
+                5.538097040053147e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 8652,
+        "round": 2,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": -0.27996773383527507,
+            "tracking_ratio": 1.279967733835275,
+            "max_abs_qvel": 0.005098343826830387,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": -0.8032756889237103,
+            "tracking_ratio": 1.8032756889237103,
+            "max_abs_qvel": 0.0008548636687919497,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9693461301836558,
+              "drive_deficit": 0.030653869816344215,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002543636331399736,
+              "pad_tracking_error_m": 4.7427241720030966e-05,
+              "commanded_pad_increment_m": 0.00011001912211435284,
+              "measured_pad_increment_m": [
+                3.8739085609695856e-05,
+                6.507201521054398e-06,
+                -9.970301349160327e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9300194831626353,
+              "drive_deficit": 0.06998051683736473,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 5.086942286610717e-05,
+              "pad_tracking_error_m": 5.003076361819149e-06,
+              "commanded_pad_increment_m": 0.00011282974146044874,
+              "measured_pad_increment_m": [
+                1.6687208323734604e-05,
+                -2.019864575110268e-05,
+                -0.00010406197136375583
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 8652,
+        "round": 3,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.03710860946451899,
+            "tracking_ratio": 0.962891390535481,
+            "max_abs_qvel": 0.013060420751571655,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.03611489116086242,
+            "tracking_ratio": 0.9638851088391376,
+            "max_abs_qvel": 0.0070406063459813595,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9693461301836558,
+              "drive_deficit": 0.030653869816344215,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002543636331399736,
+              "pad_tracking_error_m": 4.7427241720030966e-05,
+              "commanded_pad_increment_m": 0.00011001912211435284,
+              "measured_pad_increment_m": [
+                3.8739085609695856e-05,
+                6.507201521054398e-06,
+                -9.970301349160327e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9300194831626353,
+              "drive_deficit": 0.06998051683736473,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 5.086942286610717e-05,
+              "pad_tracking_error_m": 5.003076361819149e-06,
+              "commanded_pad_increment_m": 0.00011282974146044874,
+              "measured_pad_increment_m": [
+                1.6687208323734604e-05,
+                -2.019864575110268e-05,
+                -0.00010406197136375583
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 8748,
+        "round": 4,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.17486277082384816,
+            "tracking_ratio": 0.8251372291761518,
+            "max_abs_qvel": 0.005827455781400204,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.12352585050353515,
+            "tracking_ratio": 0.8764741494964648,
+            "max_abs_qvel": 0.003540232079103589,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.948273767499939,
+              "drive_deficit": 0.05172623250006103,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00024047745066683377,
+              "pad_tracking_error_m": 4.171752428818892e-05,
+              "commanded_pad_increment_m": 0.0001496309273648021,
+              "measured_pad_increment_m": [
+                2.9657776538627445e-05,
+                2.8654644527899287e-06,
+                0.00013897457719302952
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9227072562134938,
+              "drive_deficit": 0.07729274378650619,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 6.625771866752092e-05,
+              "pad_tracking_error_m": 6.28669197346042e-06,
+              "commanded_pad_increment_m": 0.00014859155717768347,
+              "measured_pad_increment_m": [
+                3.099109481002893e-05,
+                -1.9475154117848392e-08,
+                0.00013358182549241815
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 8748,
+        "round": 5,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.14193857063581528,
+            "tracking_ratio": 0.8580614293641847,
+            "max_abs_qvel": 0.0033569231163710356,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.06025871930065019,
+            "tracking_ratio": 0.9397412806993498,
+            "max_abs_qvel": 0.00689894612878561,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.948273767499939,
+              "drive_deficit": 0.05172623250006103,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00024047745066683377,
+              "pad_tracking_error_m": 4.171752428818892e-05,
+              "commanded_pad_increment_m": 0.0001496309273648021,
+              "measured_pad_increment_m": [
+                2.9657776538627445e-05,
+                2.8654644527899287e-06,
+                0.00013897457719302952
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9227072562134938,
+              "drive_deficit": 0.07729274378650619,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 6.625771866752092e-05,
+              "pad_tracking_error_m": 6.28669197346042e-06,
+              "commanded_pad_increment_m": 0.00014859155717768347,
+              "measured_pad_increment_m": [
+                3.099109481002893e-05,
+                -1.9475154117848392e-08,
+                0.00013358182549241815
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 8844,
+        "round": 6,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.03974918995433929,
+            "tracking_ratio": 0.9602508100456607,
+            "max_abs_qvel": 0.012144584208726883,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.09120054584612369,
+            "tracking_ratio": 0.9087994541538763,
+            "max_abs_qvel": 0.005739141721278429,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9086477145562083,
+              "drive_deficit": 0.0913522854437917,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00024328332293924176,
+              "pad_tracking_error_m": 4.4199426479186223e-05,
+              "commanded_pad_increment_m": 7.346202718598637e-05,
+              "measured_pad_increment_m": [
+                -5.335942206660671e-05,
+                -2.3545993943219212e-06,
+                -4.015054513076266e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 1.3763078876899805e-05,
+              "pad_tracking_error_m": 1.0345816549509499e-06,
+              "commanded_pad_increment_m": 2.3818339446257023e-05,
+              "measured_pad_increment_m": [
+                -1.584514412758531e-05,
+                2.1739613140919767e-08,
+                -1.556073707145722e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 8844,
+        "round": 7,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": -0.16629107766719353,
+            "tracking_ratio": 1.1662910776671935,
+            "max_abs_qvel": 0.0046663130633533,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.06678206442479329,
+            "tracking_ratio": 0.9332179355752067,
+            "max_abs_qvel": 0.010104681365191936,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9086477145562083,
+              "drive_deficit": 0.0913522854437917,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.00024328332293924176,
+              "pad_tracking_error_m": 4.4199426479186223e-05,
+              "commanded_pad_increment_m": 7.346202718598637e-05,
+              "measured_pad_increment_m": [
+                -5.335942206660671e-05,
+                -2.3545993943219212e-06,
+                -4.015054513076266e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 1.3763078876899805e-05,
+              "pad_tracking_error_m": 1.0345816549509499e-06,
+              "commanded_pad_increment_m": 2.3818339446257023e-05,
+              "measured_pad_increment_m": [
+                -1.584514412758531e-05,
+                2.1739613140919767e-08,
+                -1.556073707145722e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 8940,
+        "round": 8,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.04294373236426263,
+            "tracking_ratio": 0.9570562676357374,
+            "max_abs_qvel": 0.028026992455124855,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.5485496824818483,
+            "tracking_ratio": 0.4514503175181517,
+            "max_abs_qvel": 0.0007403185591101646,
+            "evidence_state": "settled_resistance_proxy"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.957180125430133,
+              "drive_deficit": 0.04281987456986702,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002457289075896952,
+              "pad_tracking_error_m": 4.205262761206329e-05,
+              "commanded_pad_increment_m": 0.00010582026936274809,
+              "measured_pad_increment_m": [
+                6.748052848187802e-05,
+                2.0350185235672863e-06,
+                -7.572143143400045e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9500355740919951,
+              "drive_deficit": 0.04996442590800487,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 5.1655145427821104e-05,
+              "pad_tracking_error_m": 5.283309239706501e-06,
+              "commanded_pad_increment_m": 0.00010077090802295271,
+              "measured_pad_increment_m": [
+                4.3525730399895934e-05,
+                -1.5000837131490252e-08,
+                -8.542153389548557e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 8940,
+        "round": 9,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.12164062533726461,
+            "tracking_ratio": 0.8783593746627354,
+            "max_abs_qvel": 0.011572570540010929,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.015210059017812694,
+            "tracking_ratio": 0.9847899409821873,
+            "max_abs_qvel": 0.0004952699528075755,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.957180125430133,
+              "drive_deficit": 0.04281987456986702,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0002457289075896952,
+              "pad_tracking_error_m": 4.205262761206329e-05,
+              "commanded_pad_increment_m": 0.00010582026936274809,
+              "measured_pad_increment_m": [
+                6.748052848187802e-05,
+                2.0350185235672863e-06,
+                -7.572143143400045e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9500355740919951,
+              "drive_deficit": 0.04996442590800487,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 5.1655145427821104e-05,
+              "pad_tracking_error_m": 5.283309239706501e-06,
+              "commanded_pad_increment_m": 0.00010077090802295271,
+              "measured_pad_increment_m": [
+                4.3525730399895934e-05,
+                -1.5000837131490252e-08,
+                -8.542153389548557e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 9036,
+        "round": 10,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": -0.1147498502385369,
+            "tracking_ratio": 1.114749850238537,
+            "max_abs_qvel": 0.006257019005715847,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.04616223420442078,
+            "tracking_ratio": 0.9538377657955792,
+            "max_abs_qvel": 0.00497742835432291,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 0.0002351546471137988,
+              "pad_tracking_error_m": 5.148925378005996e-05,
+              "commanded_pad_increment_m": 9.793857885698512e-06,
+              "measured_pad_increment_m": [
+                -9.364732560968037e-06,
+                -8.470512050828827e-06,
+                -6.492756768783359e-06
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 1.4815251390885722e-05,
+              "pad_tracking_error_m": 1.4281014903231188e-06,
+              "commanded_pad_increment_m": 3.0206679797756164e-05,
+              "measured_pad_increment_m": [
+                -2.6702513050036458e-05,
+                4.815127490880727e-07,
+                -1.0543068926394117e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 9036,
+        "round": 11,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": -0.03516794255409006,
+            "tracking_ratio": 1.03516794255409,
+            "max_abs_qvel": 0.003960229456424713,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": -0.3882157239455235,
+            "tracking_ratio": 1.3882157239455235,
+            "max_abs_qvel": 0.000489984464365989,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 0.0002351546471137988,
+              "pad_tracking_error_m": 5.148925378005996e-05,
+              "commanded_pad_increment_m": 9.793857885698512e-06,
+              "measured_pad_increment_m": [
+                -9.364732560968037e-06,
+                -8.470512050828827e-06,
+                -6.492756768783359e-06
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 1.4815251390885722e-05,
+              "pad_tracking_error_m": 1.4281014903231188e-06,
+              "commanded_pad_increment_m": 3.0206679797756164e-05,
+              "measured_pad_increment_m": [
+                -2.6702513050036458e-05,
+                4.815127490880727e-07,
+                -1.0543068926394117e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 9132,
+        "round": 12,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.029058353896947775,
+            "tracking_ratio": 0.9709416461030522,
+            "max_abs_qvel": 0.006812653038650751,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.046610660683180094,
+            "tracking_ratio": 0.9533893393168199,
+            "max_abs_qvel": 0.00598842091858387,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9111493962306674,
+              "drive_deficit": 0.08885060376933263,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0003414362920335026,
+              "pad_tracking_error_m": 4.9594620517567464e-05,
+              "commanded_pad_increment_m": 9.960784745719221e-05,
+              "measured_pad_increment_m": [
+                5.9874042909940917e-05,
+                -3.170761030265104e-06,
+                6.827481360185961e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9582814266095462,
+              "drive_deficit": 0.04171857339045382,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 4.622119470996936e-05,
+              "pad_tracking_error_m": 4.1022586423440455e-06,
+              "commanded_pad_increment_m": 9.997131329350767e-05,
+              "measured_pad_increment_m": [
+                6.025388701280665e-05,
+                -3.66515377353549e-08,
+                7.448029433698711e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 9132,
+        "round": 13,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.2536523015127812,
+            "tracking_ratio": 0.7463476984872188,
+            "max_abs_qvel": 0.004371758550405502,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": -0.6003454085796287,
+            "tracking_ratio": 1.6003454085796287,
+            "max_abs_qvel": 0.00048677384620532393,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9111493962306674,
+              "drive_deficit": 0.08885060376933263,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.0003414362920335026,
+              "pad_tracking_error_m": 4.9594620517567464e-05,
+              "commanded_pad_increment_m": 9.960784745719221e-05,
+              "measured_pad_increment_m": [
+                5.9874042909940917e-05,
+                -3.170761030265104e-06,
+                6.827481360185961e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9582814266095462,
+              "drive_deficit": 0.04171857339045382,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 4.622119470996936e-05,
+              "pad_tracking_error_m": 4.1022586423440455e-06,
+              "commanded_pad_increment_m": 9.997131329350767e-05,
+              "measured_pad_increment_m": [
+                6.025388701280665e-05,
+                -3.66515377353549e-08,
+                7.448029433698711e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 9228,
+        "round": 14,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.13453337184918202,
+            "tracking_ratio": 0.865466628150818,
+            "max_abs_qvel": 0.0051337555050849915,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.03422824637038491,
+            "tracking_ratio": 0.9657717536296151,
+            "max_abs_qvel": 0.002369849244132638,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 0.0003001469168236522,
+              "pad_tracking_error_m": 5.4153135885590155e-05,
+              "commanded_pad_increment_m": 4.755030267673456e-05,
+              "measured_pad_increment_m": [
+                -6.492417869125022e-06,
+                -7.205732528551417e-06,
+                -3.0440239486589915e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 2.595516785799001e-05,
+              "pad_tracking_error_m": 2.135228060813266e-06,
+              "commanded_pad_increment_m": 4.3935475214655304e-05,
+              "measured_pad_increment_m": [
+                1.1210243572756795e-05,
+                -1.0847920018340618e-07,
+                -3.9300500905670166e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 9228,
+        "round": 15,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.04411830111272386,
+            "tracking_ratio": 0.9558816988872761,
+            "max_abs_qvel": 0.025299901142716408,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.05644734642890337,
+            "tracking_ratio": 0.9435526535710966,
+            "max_abs_qvel": 0.006656509358435869,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 0.0003001469168236522,
+              "pad_tracking_error_m": 5.4153135885590155e-05,
+              "commanded_pad_increment_m": 4.755030267673456e-05,
+              "measured_pad_increment_m": [
+                -6.492417869125022e-06,
+                -7.205732528551417e-06,
+                -3.0440239486589915e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 2.595516785799001e-05,
+              "pad_tracking_error_m": 2.135228060813266e-06,
+              "commanded_pad_increment_m": 4.3935475214655304e-05,
+              "measured_pad_increment_m": [
+                1.1210243572756795e-05,
+                -1.0847920018340618e-07,
+                -3.9300500905670166e-05
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 9324,
+        "round": 16,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.11024814268298677,
+            "tracking_ratio": 0.8897518573170132,
+            "max_abs_qvel": 0.01231248490512371,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.06772672794926593,
+            "tracking_ratio": 0.9322732720507341,
+            "max_abs_qvel": 0.011474838480353355,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9647877062234069,
+              "drive_deficit": 0.03521229377659307,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.000287454386817339,
+              "pad_tracking_error_m": 5.305986629142242e-05,
+              "commanded_pad_increment_m": 0.0002408036016682412,
+              "measured_pad_increment_m": [
+                0.0001638438342951576,
+                5.279069877229398e-06,
+                0.00016503950652160815
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9446850561439004,
+              "drive_deficit": 0.055314943856099585,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 9.607236471719144e-05,
+              "pad_tracking_error_m": 8.899416312053447e-06,
+              "commanded_pad_increment_m": 0.00021733798669060412,
+              "measured_pad_increment_m": [
+                0.00014675075171388663,
+                -4.323733347570691e-08,
+                0.00014359267225672045
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 9324,
+        "round": 17,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": 0.17272936096247404,
+            "tracking_ratio": 0.827270639037526,
+            "max_abs_qvel": 0.0045670196413993835,
+            "evidence_state": "following_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": 0.07414590092246076,
+            "tracking_ratio": 0.9258540990775392,
+            "max_abs_qvel": 0.01439136266708374,
+            "evidence_state": "following_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": 0.9647877062234069,
+              "drive_deficit": 0.03521229377659307,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 0.000287454386817339,
+              "pad_tracking_error_m": 5.305986629142242e-05,
+              "commanded_pad_increment_m": 0.0002408036016682412,
+              "measured_pad_increment_m": [
+                0.0001638438342951576,
+                5.279069877229398e-06,
+                0.00016503950652160815
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": 0.9446850561439004,
+              "drive_deficit": 0.055314943856099585,
+              "settled": true,
+              "evidence_state": "following_command",
+              "pad_speed_m_s": 9.607236471719144e-05,
+              "pad_tracking_error_m": 8.899416312053447e-06,
+              "commanded_pad_increment_m": 0.00021733798669060412,
+              "measured_pad_increment_m": [
+                0.00014675075171388663,
+                -4.323733347570691e-08,
+                0.00014359267225672045
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      },
+      {
+        "step": 9420,
+        "round": 18,
+        "old": {
+          "hand_joint_1": {
+            "settled": true,
+            "drive_deficit": null,
+            "tracking_ratio": null,
+            "max_abs_qvel": 0.001980036962777376,
+            "evidence_state": "information_insufficient_zero_command"
+          },
+          "hand_joint_8": {
+            "settled": true,
+            "drive_deficit": null,
+            "tracking_ratio": null,
+            "max_abs_qvel": 0.00032319457386620343,
+            "evidence_state": "information_insufficient_zero_command"
+          }
+        },
+        "new": {
+          "fingers": {
+            "hand_joint_1": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 0.0002464897600516816,
+              "pad_tracking_error_m": 4.165439294582754e-05,
+              "commanded_pad_increment_m": 0.0,
+              "measured_pad_increment_m": [
+                -3.5497570748665996e-06,
+                2.495037610085113e-06,
+                -9.240665692522576e-06
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            },
+            "hand_joint_8": {
+              "tracking_ratio": null,
+              "drive_deficit": null,
+              "settled": true,
+              "evidence_state": "information_insufficient_small_pad_command",
+              "pad_speed_m_s": 1.0373876790970635e-05,
+              "pad_tracking_error_m": 6.822644085173246e-07,
+              "commanded_pad_increment_m": 0.0,
+              "measured_pad_increment_m": [
+                -8.812200932378778e-06,
+                -1.555908171954612e-07,
+                -3.578336026849316e-06
+              ],
+              "contact_confirmed": false,
+              "force_observable": false
+            }
+          },
+          "frame": "current palm local coordinates",
+          "source": "URDF FK and measured encoders; no native contacts",
+          "thresholds": {
+            "min_command_m": 5e-05,
+            "settled_pad_speed_m_s": 0.002,
+            "tracking_band_m": 0.0003,
+            "resistance_deficit": 0.45
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "wuji_cylinder",
+    "intervals": []
+  }
+]

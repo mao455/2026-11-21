@@ -1,0 +1,43 @@
+wuji_abc_253893_open_down {
+  "version": "flexion_side_v1",
+  "forward_axis_in_palm": [
+    0.9960957073712867,
+    -0.0003170834926302857,
+    0.0882793362829304
+  ],
+  "approach_kind": "palmar_normal",
+  "flexion_coherence": 0.9575981374879671,
+  "maximum_tilt_rad": 0.3490658503988659,
+  "planning_joint_bounds": {},
+  "source": "signed terminal hinge cross distal direction; coherent palmar normals or radial finger-cage axis; swivel bounds keep flexion toward root center"
+}
+patch_counts [('left_finger1_joint1', {'original_count': 48, 'kept_count': 10, 'minimum_flexion_cosine': 0.5}), ('left_finger2_joint1', {'original_count': 48, 'kept_count': 15, 'minimum_flexion_cosine': 0.5}), ('left_finger3_joint1', {'original_count': 48, 'kept_count': 15, 'minimum_flexion_cosine': 0.5}), ('left_finger4_joint1', {'original_count': 48, 'kept_count': 14, 'minimum_flexion_cosine': 0.5}), ('left_finger5_joint1', {'original_count': 48, 'kept_count': 16, 'minimum_flexion_cosine': 0.5})]
+old_approach_deg 125.58538183330462
+old_bounds_failures []
+old_enclosure {'passed': False, 'available': True, 'maximum_outside_m': 0.02714556142048885, 'tolerance_m': 0.002, 'source': 'public contact-center projection inside all terminal body centers along anatomical approach axis'}
+threefinger_abc_15836_open_down_retry1 {
+  "version": "flexion_side_v1",
+  "forward_axis_in_palm": [
+    0.1418988240546965,
+    -0.0006833958318612857,
+    0.9898809305679301
+  ],
+  "approach_kind": "finger_cage_axis",
+  "flexion_coherence": 0.5773535342348622,
+  "maximum_tilt_rad": 0.3490658503988659,
+  "planning_joint_bounds": {
+    "hand_joint_1": [
+      0.0,
+      2.26457
+    ],
+    "hand_joint_8": [
+      -2.26457,
+      0.0
+    ]
+  },
+  "source": "signed terminal hinge cross distal direction; coherent palmar normals or radial finger-cage axis; swivel bounds keep flexion toward root center"
+}
+patch_counts [('hand_joint_1', {'original_count': 54, 'kept_count': 8, 'minimum_flexion_cosine': 0.5}), ('hand_joint_5', {'original_count': 54, 'kept_count': 8, 'minimum_flexion_cosine': 0.5}), ('hand_joint_8', {'original_count': 54, 'kept_count': 8, 'minimum_flexion_cosine': 0.5})]
+old_approach_deg 39.58006833696009
+old_bounds_failures [('hand_joint_1', 2.742029905319214, [0.0, 2.26457])]
+old_enclosure {'passed': False, 'available': True, 'maximum_outside_m': 0.02723877339513264, 'tolerance_m': 0.002, 'source': 'public contact-center projection inside all terminal body centers along anatomical approach axis'}

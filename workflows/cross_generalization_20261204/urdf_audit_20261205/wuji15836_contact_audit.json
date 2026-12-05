@@ -1,0 +1,1087 @@
+{
+  "scope": "private offline diagnosis only; positive normal force >1e-6 N; speculative zero-force events excluded",
+  "positive_contact_steps": 1228,
+  "two_link_positive_contact_steps": 535,
+  "by_phase": {
+    "s5_preload_hold": {
+      "steps": 494,
+      "first_step": 6953,
+      "last_step": 14352,
+      "links": {
+        "left_finger3_link4": 494,
+        "left_finger2_link4": 250
+      },
+      "max_force_n": 0.2300059199333191,
+      "steps_two_links": 250
+    },
+    "s5_preload_adjust": {
+      "steps": 437,
+      "first_step": 6955,
+      "last_step": 14328,
+      "links": {
+        "left_finger3_link4": 437,
+        "left_finger2_link4": 186
+      },
+      "max_force_n": 0.2137357611209154,
+      "steps_two_links": 186
+    },
+    "s5_proof": {
+      "steps": 297,
+      "first_step": 7567,
+      "last_step": 14510,
+      "links": {
+        "left_finger2_link4": 99,
+        "left_finger3_link4": 297
+      },
+      "max_force_n": 0.22918294928967953,
+      "steps_two_links": 99
+    }
+  },
+  "closure_actions": [
+    {
+      "step": 6186,
+      "round": 0,
+      "squeeze_mm": [
+        0.5732666006666667,
+        0.75
+      ],
+      "reason": "fixed_schedule",
+      "motors": {}
+    },
+    {
+      "step": 6234,
+      "round": 1,
+      "squeeze_mm": [
+        0.6465332013333334,
+        1.0430664026666665
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 7.129445090262296e-05,
+          "pad_tracking_error_m": 7.097510341018452e-06,
+          "commanded_pad_increment_m": 0.00014052924330772173
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00010609939064180031,
+          "pad_tracking_error_m": 1.0282750504779757e-05,
+          "commanded_pad_increment_m": 0.00021439998535176193
+        }
+      }
+    },
+    {
+      "step": 6282,
+      "round": 2,
+      "squeeze_mm": [
+        0.719799802,
+        1.3361328053333332
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 6.785574956951634e-05,
+          "pad_tracking_error_m": 6.741979490550622e-06,
+          "commanded_pad_increment_m": 0.00015871220887847111
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0001002220881254202,
+          "pad_tracking_error_m": 9.732348568959096e-06,
+          "commanded_pad_increment_m": 0.0002448889365621298
+        }
+      }
+    },
+    {
+      "step": 6330,
+      "round": 3,
+      "squeeze_mm": [
+        0.7930664026666667,
+        1.629199208
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 7.945202281132539e-05,
+          "pad_tracking_error_m": 7.88154941139121e-06,
+          "commanded_pad_increment_m": 0.00015691687481155116
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00012092513206689507,
+          "pad_tracking_error_m": 1.1758458488091227e-05,
+          "commanded_pad_increment_m": 0.00024703785223327725
+        }
+      }
+    },
+    {
+      "step": 6378,
+      "round": 4,
+      "squeeze_mm": [
+        0.8663330033333334,
+        1.922265610666667
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 6.662293968812798e-05,
+          "pad_tracking_error_m": 6.60949400943341e-06,
+          "commanded_pad_increment_m": 0.00015535968222521625
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0001023713281355265,
+          "pad_tracking_error_m": 9.938176471709897e-06,
+          "commanded_pad_increment_m": 0.0002488606606799725
+        }
+      }
+    },
+    {
+      "step": 6426,
+      "round": 5,
+      "squeeze_mm": [
+        0.9395996040000001,
+        2.2153320133333336
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 6.233227701742876e-05,
+          "pad_tracking_error_m": 6.219266575335155e-06,
+          "commanded_pad_increment_m": 0.00012196770646649713
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0001506470857635235,
+          "pad_tracking_error_m": 1.464716774766465e-05,
+          "commanded_pad_increment_m": 0.00030572289930097345
+        }
+      }
+    },
+    {
+      "step": 6474,
+      "round": 6,
+      "squeeze_mm": [
+        1.0128662046666668,
+        2.5083984160000004
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.740387882411716e-05,
+          "pad_tracking_error_m": 3.7641317180115304e-06,
+          "commanded_pad_increment_m": 8.52246717943966e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00016857263279099105,
+          "pad_tracking_error_m": 1.640648147650971e-05,
+          "commanded_pad_increment_m": 0.0003959851067124554
+        }
+      }
+    },
+    {
+      "step": 6522,
+      "round": 7,
+      "squeeze_mm": [
+        1.0861328053333332,
+        2.801464818666667
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 6.280897466431897e-05,
+          "pad_tracking_error_m": 6.34065678533565e-06,
+          "commanded_pad_increment_m": 0.00012638727068584981
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00011617791546330492,
+          "pad_tracking_error_m": 1.1324532994161178e-05,
+          "commanded_pad_increment_m": 0.00023361873205510986
+        }
+      }
+    },
+    {
+      "step": 6570,
+      "round": 8,
+      "squeeze_mm": [
+        1.159399406,
+        3.094531221333334
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 7.928146955382093e-05,
+          "pad_tracking_error_m": 8.082157558548453e-06,
+          "commanded_pad_increment_m": 0.00018713417206788697
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00021910446152890753,
+          "pad_tracking_error_m": 2.1288060351611272e-05,
+          "commanded_pad_increment_m": 0.0005066489470479269
+        }
+      }
+    },
+    {
+      "step": 6618,
+      "round": 9,
+      "squeeze_mm": [
+        1.2326660066666664,
+        3.3875976240000005
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 4.192244440840763e-05,
+          "pad_tracking_error_m": 4.227514141999582e-06,
+          "commanded_pad_increment_m": 7.850648791709506e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0001960728203850494,
+          "pad_tracking_error_m": 1.910935682660343e-05,
+          "commanded_pad_increment_m": 0.0003870692163746346
+        }
+      }
+    },
+    {
+      "step": 6666,
+      "round": 10,
+      "squeeze_mm": [
+        1.305932607333333,
+        3.6806640266666673
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.121462962613914e-05,
+          "pad_tracking_error_m": 3.0680430997923555e-06,
+          "commanded_pad_increment_m": 7.326374189457121e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0001270970738562561,
+          "pad_tracking_error_m": 1.241284738587008e-05,
+          "commanded_pad_increment_m": 0.00029305810561295454
+        }
+      }
+    },
+    {
+      "step": 6714,
+      "round": 11,
+      "squeeze_mm": [
+        1.3791992079999995,
+        3.9737304293333335
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.698242791216302e-05,
+          "pad_tracking_error_m": 3.695737754840595e-06,
+          "commanded_pad_increment_m": 7.32637466421518e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0001494320194775729,
+          "pad_tracking_error_m": 1.4609075985777048e-05,
+          "commanded_pad_increment_m": 0.00029305828086929783
+        }
+      }
+    },
+    {
+      "step": 6762,
+      "round": 12,
+      "squeeze_mm": [
+        1.4524658086666662,
+        4.266796832
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.167025904583703e-05,
+          "pad_tracking_error_m": 3.1780022151465773e-06,
+          "commanded_pad_increment_m": 7.32576171860787e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00012715577919412323,
+          "pad_tracking_error_m": 1.240862605662642e-05,
+          "commanded_pad_increment_m": 0.00029306162671536315
+        }
+      }
+    },
+    {
+      "step": 6810,
+      "round": 13,
+      "squeeze_mm": [
+        1.5257324093333329,
+        4.5598632346666665
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.700460015184525e-05,
+          "pad_tracking_error_m": 3.609666968791424e-06,
+          "commanded_pad_increment_m": 7.326990523356064e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00015140880659179418,
+          "pad_tracking_error_m": 1.479990855410917e-05,
+          "commanded_pad_increment_m": 0.0002930554523050094
+        }
+      }
+    },
+    {
+      "step": 6858,
+      "round": 14,
+      "squeeze_mm": [
+        1.5989990099999993,
+        4.852929637333332
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.163355187823134e-05,
+          "pad_tracking_error_m": 3.1143697538833623e-06,
+          "commanded_pad_increment_m": 7.326376705656756e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.000122536132469642,
+          "pad_tracking_error_m": 1.1914337244250887e-05,
+          "commanded_pad_increment_m": 0.0002930587973255686
+        }
+      }
+    },
+    {
+      "step": 6906,
+      "round": 15,
+      "squeeze_mm": [
+        1.672265610666666,
+        5.145996039999999
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.7020343497706287e-05,
+          "pad_tracking_error_m": 3.703198868823767e-06,
+          "commanded_pad_increment_m": 7.326377724127086e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00014163382124878575,
+          "pad_tracking_error_m": 1.3742098772538591e-05,
+          "commanded_pad_increment_m": 0.0002930589630095504
+        }
+      }
+    },
+    {
+      "step": 6954,
+      "round": 16,
+      "squeeze_mm": [
+        1.7455322113333325,
+        5.439062442666665
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 2.8359877887631148e-05,
+          "pad_tracking_error_m": 3.2027927319841477e-06,
+          "commanded_pad_increment_m": 7.326378006058715e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 2.8133938761636596e-05,
+          "pad_tracking_error_m": 1.2729629859804915e-05,
+          "commanded_pad_increment_m": 0.0002930591360913735
+        }
+      }
+    },
+    {
+      "step": 7002,
+      "round": 17,
+      "squeeze_mm": [
+        1.8187988119999992,
+        5.5
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 5.122105394329603e-05,
+          "pad_tracking_error_m": 2.4705436435145854e-05,
+          "commanded_pad_increment_m": 7.326379870925072e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "settled_resistance_proxy",
+          "pad_speed_m_s": 0.00029615232141739947,
+          "pad_tracking_error_m": 0.00025861477903302033,
+          "commanded_pad_increment_m": 0.00029305929592505256
+        }
+      }
+    },
+    {
+      "step": 7050,
+      "round": 18,
+      "squeeze_mm": [
+        1.8920654126666656,
+        5.5
+      ],
+      "reason": "persistent_settled_digit_hold_others_probe",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 6.442531338329411e-05,
+          "pad_tracking_error_m": 2.7833676766741083e-05,
+          "commanded_pad_increment_m": 7.326379497435638e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "settled_resistance_proxy",
+          "pad_speed_m_s": 0.00019573478858891786,
+          "pad_tracking_error_m": 0.00030885150154546484,
+          "commanded_pad_increment_m": 6.093610118308509e-05
+        }
+      }
+    },
+    {
+      "step": 7098,
+      "round": 19,
+      "squeeze_mm": [
+        1.9653320133333325,
+        5.5
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 6.600673201317413e-05,
+          "pad_tracking_error_m": 2.8139941410044184e-05,
+          "commanded_pad_increment_m": 7.326381170498738e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.0001878737708341277,
+          "pad_tracking_error_m": 0.00030844549717153665,
+          "commanded_pad_increment_m": 1.0171845727930788e-14
+        }
+      }
+    },
+    {
+      "step": 7146,
+      "round": 20,
+      "squeeze_mm": [
+        2.038598613999999,
+        5.5
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 5.679171100819668e-05,
+          "pad_tracking_error_m": 2.752549651126876e-05,
+          "commanded_pad_increment_m": 7.326380987545699e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.0001889777949086483,
+          "pad_tracking_error_m": 0.0003083641463670687,
+          "commanded_pad_increment_m": 1.8608040980661818e-14
+        }
+      }
+    },
+    {
+      "step": 7194,
+      "round": 21,
+      "squeeze_mm": [
+        2.111865214666666,
+        5.5
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 6.827130236642738e-05,
+          "pad_tracking_error_m": 2.775736928129462e-05,
+          "commanded_pad_increment_m": 7.32638260098243e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.0001687480539328763,
+          "pad_tracking_error_m": 0.0003083097505893006,
+          "commanded_pad_increment_m": 2.6943134421204967e-14
+        }
+      }
+    },
+    {
+      "step": 7242,
+      "round": 22,
+      "squeeze_mm": [
+        2.185131815333333,
+        5.5
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 5.8213000758111117e-05,
+          "pad_tracking_error_m": 2.7290775132573045e-05,
+          "commanded_pad_increment_m": 7.326382813612953e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.0001700652946009099,
+          "pad_tracking_error_m": 0.0003082540421536314,
+          "commanded_pad_increment_m": 2.6077602217760812e-14
+        }
+      }
+    },
+    {
+      "step": 7290,
+      "round": 23,
+      "squeeze_mm": [
+        2.2583984159999995,
+        5.5
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 6.271740401694437e-05,
+          "pad_tracking_error_m": 2.7601828429324806e-05,
+          "commanded_pad_increment_m": 7.325662638145323e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.0001680727140588516,
+          "pad_tracking_error_m": 0.0003082461811942484,
+          "commanded_pad_increment_m": 1.6853343402273277e-08
+        }
+      }
+    },
+    {
+      "step": 7338,
+      "round": 24,
+      "squeeze_mm": [
+        2.3316650166666664,
+        5.5
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 5.5252771878377735e-05,
+          "pad_tracking_error_m": 2.7814758474132152e-05,
+          "commanded_pad_increment_m": 7.32710713064292e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.00024287838896303322,
+          "pad_tracking_error_m": 0.0003083898310884071,
+          "commanded_pad_increment_m": 1.6853389243674882e-08
+        }
+      }
+    },
+    {
+      "step": 7386,
+      "round": 25,
+      "squeeze_mm": [
+        2.4049316173333333,
+        5.5
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0003104463743072987,
+          "pad_tracking_error_m": 5.9115115421370967e-05,
+          "commanded_pad_increment_m": 7.326385485730397e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.0004599434305688219,
+          "pad_tracking_error_m": 0.00030312185680738226,
+          "commanded_pad_increment_m": 1.2826527438209915e-13
+        }
+      }
+    },
+    {
+      "step": 7434,
+      "round": 26,
+      "squeeze_mm": [
+        2.478198218,
+        5.5
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00044688968694011017,
+          "pad_tracking_error_m": 9.379180053560461e-05,
+          "commanded_pad_increment_m": 7.326385975604958e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.0007967095148687816,
+          "pad_tracking_error_m": 0.00029539218717032433,
+          "commanded_pad_increment_m": 2.0958785261825614e-13
+        }
+      }
+    },
+    {
+      "step": 7482,
+      "round": 27,
+      "squeeze_mm": [
+        2.5514648186666666,
+        5.5
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.000509076335723429,
+          "pad_tracking_error_m": 0.0001244531353037913,
+          "commanded_pad_increment_m": 7.326387205597495e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.0007019988563207232,
+          "pad_tracking_error_m": 0.0002886007897747006,
+          "commanded_pad_increment_m": 3.287675460131069e-13
+        }
+      }
+    },
+    {
+      "step": 13632,
+      "round": 0,
+      "squeeze_mm": [
+        0.5732666006666667,
+        0.75
+      ],
+      "reason": "fixed_schedule",
+      "motors": {}
+    },
+    {
+      "step": 13680,
+      "round": 1,
+      "squeeze_mm": [
+        0.6465332013333334,
+        1.0430664026666665
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 5.741670795108327e-05,
+          "pad_tracking_error_m": 5.707157892095075e-06,
+          "commanded_pad_increment_m": 0.00013327437639423556
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00010778081560975503,
+          "pad_tracking_error_m": 1.0508592594659433e-05,
+          "commanded_pad_increment_m": 0.00025519105024223365
+        }
+      }
+    },
+    {
+      "step": 13728,
+      "round": 2,
+      "squeeze_mm": [
+        0.719799802,
+        1.3361328053333332
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 6.514771154902313e-05,
+          "pad_tracking_error_m": 6.473085258093072e-06,
+          "commanded_pad_increment_m": 0.00015157222987609485
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0001266487351266191,
+          "pad_tracking_error_m": 1.2325534015585105e-05,
+          "commanded_pad_increment_m": 0.0003007961589965384
+        }
+      }
+    },
+    {
+      "step": 13776,
+      "round": 3,
+      "squeeze_mm": [
+        0.7930664026666667,
+        1.629199208
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 6.535126711266562e-05,
+          "pad_tracking_error_m": 6.493844560471929e-06,
+          "commanded_pad_increment_m": 0.00015176537880998232
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00012681476383537445,
+          "pad_tracking_error_m": 1.236197987599291e-05,
+          "commanded_pad_increment_m": 0.00030084476277687046
+        }
+      }
+    },
+    {
+      "step": 13824,
+      "round": 4,
+      "squeeze_mm": [
+        0.8663330033333334,
+        1.922265610666667
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 4.690392856666269e-05,
+          "pad_tracking_error_m": 4.6886961141524394e-06,
+          "commanded_pad_increment_m": 0.00010860724555561142
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0001248744452613804,
+          "pad_tracking_error_m": 1.2146255052434947e-05,
+          "commanded_pad_increment_m": 0.00029324836272849803
+        }
+      }
+    },
+    {
+      "step": 13872,
+      "round": 5,
+      "squeeze_mm": [
+        0.9395996040000001,
+        2.2153320133333336
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.198603759014293e-05,
+          "pad_tracking_error_m": 3.175512790594726e-06,
+          "commanded_pad_increment_m": 7.326344929120329e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00012489608163139527,
+          "pad_tracking_error_m": 1.2223513857907872e-05,
+          "commanded_pad_increment_m": 0.0002930528571728751
+        }
+      }
+    },
+    {
+      "step": 13920,
+      "round": 6,
+      "squeeze_mm": [
+        1.0128662046666668,
+        2.5083984160000004
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.1739336168252695e-05,
+          "pad_tracking_error_m": 3.1442755569028977e-06,
+          "commanded_pad_increment_m": 7.326345917488528e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00012494221267446486,
+          "pad_tracking_error_m": 1.2228518888667735e-05,
+          "commanded_pad_increment_m": 0.0002930530464393955
+        }
+      }
+    },
+    {
+      "step": 13968,
+      "round": 7,
+      "squeeze_mm": [
+        1.0861328053333332,
+        2.801464818666667
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.172125668566313e-05,
+          "pad_tracking_error_m": 3.1431578550136583e-06,
+          "commanded_pad_increment_m": 7.326346928538913e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00012500824846665588,
+          "pad_tracking_error_m": 1.2235930161142385e-05,
+          "commanded_pad_increment_m": 0.00029305323430825903
+        }
+      }
+    },
+    {
+      "step": 14016,
+      "round": 8,
+      "squeeze_mm": [
+        1.159399406,
+        3.094531221333334
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.175531410162105e-05,
+          "pad_tracking_error_m": 3.1466973400438276e-06,
+          "commanded_pad_increment_m": 7.326348151702602e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00012495725262269815,
+          "pad_tracking_error_m": 1.2229843560329439e-05,
+          "commanded_pad_increment_m": 0.0002930534208159277
+        }
+      }
+    },
+    {
+      "step": 14064,
+      "round": 9,
+      "squeeze_mm": [
+        1.2326660066666664,
+        3.3875976240000005
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 3.424103437635571e-05,
+          "pad_tracking_error_m": 1.5519197034630495e-05,
+          "commanded_pad_increment_m": 7.326349085150754e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0013274767016743484,
+          "pad_tracking_error_m": 0.0001203404591376646,
+          "commanded_pad_increment_m": 0.0002930536059993271
+        }
+      }
+    },
+    {
+      "step": 14112,
+      "round": 10,
+      "squeeze_mm": [
+        1.305932607333333,
+        3.6806640266666673
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 4.32020893177714e-05,
+          "pad_tracking_error_m": 4.337986468730715e-05,
+          "commanded_pad_increment_m": 7.326350124650552e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "settled_resistance_proxy",
+          "pad_speed_m_s": 9.859063860329773e-05,
+          "pad_tracking_error_m": 0.0003725118958227014,
+          "commanded_pad_increment_m": 0.00029305378989110087
+        }
+      }
+    },
+    {
+      "step": 14160,
+      "round": 11,
+      "squeeze_mm": [
+        1.3791992079999995,
+        3.6806640266666673
+      ],
+      "reason": "persistent_settled_digit_hold_others_probe",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.00023678930318829047,
+          "pad_tracking_error_m": 7.735404070874801e-05,
+          "commanded_pad_increment_m": 7.326351128532112e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "settled_resistance_proxy",
+          "pad_speed_m_s": 0.00013860675130322189,
+          "pad_tracking_error_m": 0.0006097902455190965,
+          "commanded_pad_increment_m": 0.0002930539725158456
+        }
+      }
+    },
+    {
+      "step": 14208,
+      "round": 12,
+      "squeeze_mm": [
+        1.4524658086666662,
+        3.6806640266666673
+      ],
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": true,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0009672195690982852,
+          "pad_tracking_error_m": 0.0001084107576970184,
+          "commanded_pad_increment_m": 7.32635224384058e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.000243023291575986,
+          "pad_tracking_error_m": 0.0006041282827991453,
+          "commanded_pad_increment_m": 7.483409687496354e-15
+        }
+      }
+    },
+    {
+      "step": 14256,
+      "round": 13,
+      "squeeze_mm": [
+        1.5257324093333329,
+        3.6806640266666673
+      ],
+      "reason": "bounded_probe_with_tracked_unsettled_motor",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": false,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.0020587221690479295,
+          "pad_tracking_error_m": 0.0001370850865758773,
+          "commanded_pad_increment_m": 7.326353024352115e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.00042124731993366965,
+          "pad_tracking_error_m": 0.0006044051583778507,
+          "commanded_pad_increment_m": 8.760525993804508e-15
+        }
+      }
+    },
+    {
+      "step": 14304,
+      "round": 14,
+      "squeeze_mm": [
+        1.5257324093333329,
+        3.6806640266666673
+      ],
+      "reason": "bounded_probe_with_tracked_unsettled_motor",
+      "motors": {
+        "left_finger2_joint1": {
+          "settled": false,
+          "evidence_state": "following_command",
+          "pad_speed_m_s": 0.002750379528632018,
+          "pad_tracking_error_m": 0.00016349680584267813,
+          "commanded_pad_increment_m": 7.32635453130148e-05
+        },
+        "left_finger3_joint1": {
+          "settled": true,
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_speed_m_s": 0.0005328227268703388,
+          "pad_tracking_error_m": 0.0006043198726476314,
+          "commanded_pad_increment_m": 1.782714202376027e-14
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1192 @@
+[
+  {
+    "id": "abc_131706_native",
+    "extents_mm": [
+      86.87500659999999,
+      86.87140040000001,
+      14.0207997
+    ],
+    "concavity": 0.9291594015092264,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_131706_native.obj"
+  },
+  {
+    "id": "abc_14442_native",
+    "extents_mm": [
+      59.9999986,
+      26.5999996,
+      32.6695694
+    ],
+    "concavity": 0.8961943361136053,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_14442_native.obj"
+  },
+  {
+    "id": "abc_164789_native",
+    "extents_mm": [
+      79.3749988,
+      79.3749988,
+      25.3999997
+    ],
+    "concavity": 0.8626120124724672,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_164789_native.obj"
+  },
+  {
+    "id": "abc_128816_native",
+    "extents_mm": [
+      42.0000012,
+      41.986945999999996,
+      19.3911269
+    ],
+    "concavity": 0.7941449684451123,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_128816_native.obj"
+  },
+  {
+    "id": "abc_141899_native",
+    "extents_mm": [
+      72.8453696,
+      72.8453696,
+      32.7801332
+    ],
+    "concavity": 0.7847618170003184,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_141899_native.obj"
+  },
+  {
+    "id": "abc_140777_native",
+    "extents_mm": [
+      57.9999984,
+      9.99999978,
+      11.8000004
+    ],
+    "concavity": 0.783212503349206,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_140777_native.obj"
+  },
+  {
+    "id": "abc_124373_native",
+    "extents_mm": [
+      46.9999984,
+      14.99999966,
+      15.799999200000002
+    ],
+    "concavity": 0.77534770964666,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_124373_native.obj"
+  },
+  {
+    "id": "abc_161961_native",
+    "extents_mm": [
+      75.00000299999999,
+      74.97669020000001,
+      41.9999994
+    ],
+    "concavity": 0.7705480183420583,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_161961_native.obj"
+  },
+  {
+    "id": "abc_175467_native",
+    "extents_mm": [
+      59.9999986,
+      60.0000024,
+      25.0000004
+    ],
+    "concavity": 0.7390262914080714,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_175467_native.obj"
+  },
+  {
+    "id": "abc_178801_native",
+    "extents_mm": [
+      76.200001,
+      76.200001,
+      25.3999978
+    ],
+    "concavity": 0.7378992523354213,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_178801_native.obj"
+  },
+  {
+    "id": "abc_128323_native",
+    "extents_mm": [
+      46.0374988,
+      46.02319,
+      36.987517
+    ],
+    "concavity": 0.6988741144200039,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_128323_native.obj"
+  },
+  {
+    "id": "abc_105363_native",
+    "extents_mm": [
+      76.9017264,
+      93.5275816,
+      25.0000004
+    ],
+    "concavity": 0.6961748835491282,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_105363_native.obj"
+  },
+  {
+    "id": "abc_115336_native",
+    "extents_mm": [
+      59.587501,
+      74.5500028,
+      14.9999997
+    ],
+    "concavity": 0.6842312907211103,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_115336_native.obj"
+  },
+  {
+    "id": "abc_176799_native",
+    "extents_mm": [
+      25.3999996,
+      25.3921058,
+      13.969999300000001
+    ],
+    "concavity": 0.6801203646026518,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_176799_native.obj"
+  },
+  {
+    "id": "abc_105627_native",
+    "extents_mm": [
+      62.293915,
+      8.06500018,
+      26.7323628
+    ],
+    "concavity": 0.6738728234088041,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_105627_native.obj"
+  },
+  {
+    "id": "abc_158688_native",
+    "extents_mm": [
+      11.99627016,
+      40.3289124,
+      12.0000001
+    ],
+    "concavity": 0.6708215060320284,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_158688_native.obj"
+  },
+  {
+    "id": "abc_126702_native",
+    "extents_mm": [
+      70.0000002,
+      85.00000080000001,
+      4.58258833
+    ],
+    "concavity": 0.6605007450848965,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_126702_native.obj"
+  },
+  {
+    "id": "abc_106634_native",
+    "extents_mm": [
+      76.200001,
+      74.8085118,
+      38.1000005
+    ],
+    "concavity": 0.6579034347907422,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_106634_native.obj"
+  },
+  {
+    "id": "abc_109033_native",
+    "extents_mm": [
+      43.1800018,
+      72.38328820000001,
+      17.7800003
+    ],
+    "concavity": 0.6441524645642163,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_109033_native.obj"
+  },
+  {
+    "id": "abc_131445_native",
+    "extents_mm": [
+      30.000000200000002,
+      30.000000200000002,
+      29.9999993
+    ],
+    "concavity": 0.6275102945876336,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_131445_native.obj"
+  },
+  {
+    "id": "abc_158585_native",
+    "extents_mm": [
+      99.9999978,
+      43.9999978,
+      26.0000015
+    ],
+    "concavity": 0.6115940129730814,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_158585_native.obj"
+  },
+  {
+    "id": "abc_151730_native",
+    "extents_mm": [
+      44.45,
+      44.436182800000005,
+      13.7794996
+    ],
+    "concavity": 0.6002237730829207,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_151730_native.obj"
+  },
+  {
+    "id": "abc_134391_native",
+    "extents_mm": [
+      73.9997104,
+      13.00000026,
+      21.4568246
+    ],
+    "concavity": 0.5903827343393102,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_134391_native.obj"
+  },
+  {
+    "id": "abc_128498_native",
+    "extents_mm": [
+      85.092999,
+      97.63790660000001,
+      45.0000018
+    ],
+    "concavity": 0.5785703565068963,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_128498_native.obj"
+  },
+  {
+    "id": "abc_103991_native",
+    "extents_mm": [
+      54.999997799999996,
+      29.9928114,
+      24.897515799999997
+    ],
+    "concavity": 0.5719114869552777,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_103991_native.obj"
+  },
+  {
+    "id": "abc_167378_native",
+    "extents_mm": [
+      33.020001,
+      29.5910006,
+      13.3349998
+    ],
+    "concavity": 0.5628797179674382,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_167378_native.obj"
+  },
+  {
+    "id": "abc_150804_native",
+    "extents_mm": [
+      70.0000002,
+      99.9928266,
+      47.995027199999996
+    ],
+    "concavity": 0.5594992358605245,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_150804_native.obj"
+  },
+  {
+    "id": "abc_173396_native",
+    "extents_mm": [
+      20.4977058,
+      20.4989798,
+      19.0499984
+    ],
+    "concavity": 0.5589903090567412,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_173396_native.obj"
+  },
+  {
+    "id": "abc_1782_native",
+    "extents_mm": [
+      31.973999000000003,
+      31.3690016,
+      6.34999992
+    ],
+    "concavity": 0.5583821932583372,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_1782_native.obj"
+  },
+  {
+    "id": "abc_129250_native",
+    "extents_mm": [
+      96.13168619999999,
+      84.9449038,
+      9.99999978
+    ],
+    "concavity": 0.5536068108920209,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_129250_native.obj"
+  },
+  {
+    "id": "abc_141499_native",
+    "extents_mm": [
+      46.9899998,
+      46.9753928,
+      9.85519937
+    ],
+    "concavity": 0.5480231236366243,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_141499_native.obj"
+  },
+  {
+    "id": "abc_170328_native",
+    "extents_mm": [
+      19.05000024,
+      35.5600006,
+      32.5042177
+    ],
+    "concavity": 0.5477242601800792,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_170328_native.obj"
+  },
+  {
+    "id": "abc_158642_native",
+    "extents_mm": [
+      19.99999956,
+      19.99999956,
+      19.9999996
+    ],
+    "concavity": 0.5458908734397343,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_158642_native.obj"
+  },
+  {
+    "id": "abc_146947_native",
+    "extents_mm": [
+      94.1849984,
+      45.0000018,
+      6.199999829999999
+    ],
+    "concavity": 0.5265236338054518,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_146947_native.obj"
+  },
+  {
+    "id": "abc_141326_native",
+    "extents_mm": [
+      93.16719699999999,
+      25.5459026,
+      22.225
+    ],
+    "concavity": 0.518009179194112,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_141326_native.obj"
+  },
+  {
+    "id": "abc_100895_native",
+    "extents_mm": [
+      35.999998399999996,
+      35.994405,
+      14.0
+    ],
+    "concavity": 0.5144968600569609,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_100895_native.obj"
+  },
+  {
+    "id": "abc_176707_native",
+    "extents_mm": [
+      43.9953394,
+      29.9999994,
+      18.9999994
+    ],
+    "concavity": 0.5058671865998824,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_176707_native.obj"
+  },
+  {
+    "id": "abc_161250_native",
+    "extents_mm": [
+      30.911339400000003,
+      30.901732000000003,
+      17.500001
+    ],
+    "concavity": 0.5043204847855818,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_161250_native.obj"
+  },
+  {
+    "id": "abc_114479_native",
+    "extents_mm": [
+      32.3316156,
+      28.000000800000002,
+      46.0000001
+    ],
+    "concavity": 0.49903934533653393,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_114479_native.obj"
+  },
+  {
+    "id": "abc_103851_native",
+    "extents_mm": [
+      26.740484,
+      38.1598472,
+      10.2018723
+    ],
+    "concavity": 0.495677733278461,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_103851_native.obj"
+  },
+  {
+    "id": "abc_171301_native",
+    "extents_mm": [
+      29.000001,
+      35.0000002,
+      17.0000009
+    ],
+    "concavity": 0.4886383079698754,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_171301_native.obj"
+  },
+  {
+    "id": "abc_149350_native",
+    "extents_mm": [
+      44.4499702,
+      43.9150278,
+      10.795
+    ],
+    "concavity": 0.48764598233492173,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_149350_native.obj"
+  },
+  {
+    "id": "abc_129368_native",
+    "extents_mm": [
+      20.3724914,
+      49.8947222,
+      10.1600001
+    ],
+    "concavity": 0.4738761659378147,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_129368_native.obj"
+  },
+  {
+    "id": "abc_121354_native",
+    "extents_mm": [
+      23.129738,
+      25.0000004,
+      6.00000005
+    ],
+    "concavity": 0.4737728027768351,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_121354_native.obj"
+  },
+  {
+    "id": "abc_111513_native",
+    "extents_mm": [
+      70.0000002,
+      63.9965794,
+      14.9999997
+    ],
+    "concavity": 0.4580643426518033,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_111513_native.obj"
+  },
+  {
+    "id": "abc_15836_native",
+    "extents_mm": [
+      31.750001,
+      39.6862664,
+      6.34999992
+    ],
+    "concavity": 0.4531575854956287,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_15836_native.obj"
+  },
+  {
+    "id": "abc_127339_native",
+    "extents_mm": [
+      84.9236212,
+      34.277494,
+      25.0000004
+    ],
+    "concavity": 0.4490217116610642,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_127339_native.obj"
+  },
+  {
+    "id": "abc_103908_native",
+    "extents_mm": [
+      89.9999998,
+      9.99999978,
+      17.5000001
+    ],
+    "concavity": 0.4481081245461549,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_103908_native.obj"
+  },
+  {
+    "id": "abc_129154_native",
+    "extents_mm": [
+      81.6392302,
+      25.399211800000003,
+      12.6999998
+    ],
+    "concavity": 0.437693757629221,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_129154_native.obj"
+  },
+  {
+    "id": "abc_141233_native",
+    "extents_mm": [
+      16.747640439999998,
+      16.74243436,
+      47.146575500000004
+    ],
+    "concavity": 0.4290500008184215,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_141233_native.obj"
+  },
+  {
+    "id": "abc_106002_native",
+    "extents_mm": [
+      20.5738768,
+      6.985000100000001,
+      26.288816699999998
+    ],
+    "concavity": 0.4281948496561657,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_106002_native.obj"
+  },
+  {
+    "id": "abc_101654_native",
+    "extents_mm": [
+      38.1000004,
+      25.3999996,
+      25.4000006
+    ],
+    "concavity": 0.4244275230392758,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_101654_native.obj"
+  },
+  {
+    "id": "abc_10801_native",
+    "extents_mm": [
+      14.99999966,
+      14.99533746,
+      28.0000018
+    ],
+    "concavity": 0.418183191788997,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_10801_native.obj"
+  },
+  {
+    "id": "abc_160719_native",
+    "extents_mm": [
+      84.0176232,
+      27.875946799999998,
+      24.5005805
+    ],
+    "concavity": 0.41492960148808666,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_160719_native.obj"
+  },
+  {
+    "id": "abc_115848_native",
+    "extents_mm": [
+      21.9757538,
+      21.975752,
+      4.99999989
+    ],
+    "concavity": 0.41453243672358586,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_115848_native.obj"
+  },
+  {
+    "id": "abc_152148_native",
+    "extents_mm": [
+      27.7128126,
+      8.99999962,
+      24.0000002
+    ],
+    "concavity": 0.41141576150874626,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_152148_native.obj"
+  },
+  {
+    "id": "abc_163834_native",
+    "extents_mm": [
+      75.9999976,
+      4.2000002,
+      25.0000004
+    ],
+    "concavity": 0.4100314380999349,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_163834_native.obj"
+  },
+  {
+    "id": "abc_127657_native",
+    "extents_mm": [
+      39.9999992,
+      52.7498164,
+      9.87669639
+    ],
+    "concavity": 0.39753645499344314,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_127657_native.obj"
+  },
+  {
+    "id": "abc_172984_native",
+    "extents_mm": [
+      65.3363838,
+      66.9041556,
+      19.9999996
+    ],
+    "concavity": 0.38282260529357814,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_172984_native.obj"
+  },
+  {
+    "id": "abc_142357_native",
+    "extents_mm": [
+      12.69999984,
+      25.3999996,
+      38.1000005
+    ],
+    "concavity": 0.373333334607174,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_142357_native.obj"
+  },
+  {
+    "id": "abc_114481_native",
+    "extents_mm": [
+      35.0000002,
+      34.9894352,
+      45.0000018
+    ],
+    "concavity": 0.3716747012524825,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_114481_native.obj"
+  },
+  {
+    "id": "abc_125079_native",
+    "extents_mm": [
+      29.9999994,
+      4.999999659999999,
+      29.9999993
+    ],
+    "concavity": 0.3628715613255158,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_125079_native.obj"
+  },
+  {
+    "id": "abc_101996_native",
+    "extents_mm": [
+      25.3999996,
+      38.1000014,
+      25.4000006
+    ],
+    "concavity": 0.35714288150493456,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_101996_native.obj"
+  },
+  {
+    "id": "abc_145104_native",
+    "extents_mm": [
+      33.052558000000005,
+      46.9956472,
+      14.000000400000001
+    ],
+    "concavity": 0.3542366643863527,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_145104_native.obj"
+  },
+  {
+    "id": "abc_116549_native",
+    "extents_mm": [
+      8.50000046,
+      8.4973583,
+      34.9999983
+    ],
+    "concavity": 0.3455242289754684,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_116549_native.obj"
+  },
+  {
+    "id": "abc_104891_native",
+    "extents_mm": [
+      85.0136504,
+      25.3995136,
+      27.9399995
+    ],
+    "concavity": 0.3392354480454799,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_104891_native.obj"
+  },
+  {
+    "id": "abc_142116_native",
+    "extents_mm": [
+      19.99999956,
+      11.50000002,
+      19.9999996
+    ],
+    "concavity": 0.3359560376012627,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_142116_native.obj"
+  },
+  {
+    "id": "abc_159198_native",
+    "extents_mm": [
+      17.78000034,
+      17.7772371,
+      12.6999998
+    ],
+    "concavity": 0.3341132612015928,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_159198_native.obj"
+  },
+  {
+    "id": "abc_101446_native",
+    "extents_mm": [
+      38.0960516,
+      25.4000006,
+      25.3999997
+    ],
+    "concavity": 0.3332732831088755,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_101446_native.obj"
+  },
+  {
+    "id": "abc_151474_native",
+    "extents_mm": [
+      46.0374988,
+      46.0374988,
+      4.76250006
+    ],
+    "concavity": 0.32725099794420665,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_151474_native.obj"
+  },
+  {
+    "id": "abc_142430_native",
+    "extents_mm": [
+      34.0359994,
+      26.390599,
+      18.2118006
+    ],
+    "concavity": 0.3237792924584638,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_142430_native.obj"
+  },
+  {
+    "id": "abc_114022_native",
+    "extents_mm": [
+      52.000001,
+      17.9944057,
+      17.999999199999998
+    ],
+    "concavity": 0.31306556945829256,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_114022_native.obj"
+  },
+  {
+    "id": "abc_169113_native",
+    "extents_mm": [
+      59.9999986,
+      12.0000001,
+      8.000000380000001
+    ],
+    "concavity": 0.3040787732851613,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_169113_native.obj"
+  },
+  {
+    "id": "abc_1651_native",
+    "extents_mm": [
+      96.0000008,
+      25.9939208,
+      4.000000190000001
+    ],
+    "concavity": 0.3014991657164323,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_1651_native.obj"
+  },
+  {
+    "id": "abc_146741_native",
+    "extents_mm": [
+      17.78000034,
+      12.69999984,
+      45.719999800000004
+    ],
+    "concavity": 0.2898394724440094,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_146741_native.obj"
+  },
+  {
+    "id": "abc_167103_native",
+    "extents_mm": [
+      27.382358999999997,
+      27.3823682,
+      3.9856854100000003
+    ],
+    "concavity": 0.28416635482813213,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_167103_native.obj"
+  },
+  {
+    "id": "abc_147895_native",
+    "extents_mm": [
+      50.7999994,
+      50.7999994,
+      5.08000003
+    ],
+    "concavity": 0.27873010642916485,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_147895_native.obj"
+  },
+  {
+    "id": "abc_161797_native",
+    "extents_mm": [
+      32.000001600000004,
+      31.990055,
+      3.17499996
+    ],
+    "concavity": 0.2760116190290862,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_161797_native.obj"
+  },
+  {
+    "id": "abc_102962_native",
+    "extents_mm": [
+      18.4999993,
+      12.9999998,
+      25.0000004
+    ],
+    "concavity": 0.27350293900462264,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_102962_native.obj"
+  },
+  {
+    "id": "abc_147389_native",
+    "extents_mm": [
+      19.05000024,
+      19.04407888,
+      12.6999994
+    ],
+    "concavity": 0.27322404121554433,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_147389_native.obj"
+  },
+  {
+    "id": "abc_161876_native",
+    "extents_mm": [
+      39.9999992,
+      58.5410186,
+      4.00000031
+    ],
+    "concavity": 0.25376532656605033,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_161876_native.obj"
+  },
+  {
+    "id": "abc_153620_native",
+    "extents_mm": [
+      49.988240000000005,
+      49.9942564,
+      21.999999900000002
+    ],
+    "concavity": 0.25357382276917706,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_153620_native.obj"
+  },
+  {
+    "id": "abc_155192_native",
+    "extents_mm": [
+      44.267922600000006,
+      14.00000044,
+      13.0000003
+    ],
+    "concavity": 0.2520907335441285,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_155192_native.obj"
+  },
+  {
+    "id": "abc_168725_native",
+    "extents_mm": [
+      28.5749994,
+      12.0000001,
+      12.0000001
+    ],
+    "concavity": 0.2512044291380481,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_168725_native.obj"
+  },
+  {
+    "id": "abc_114880_native",
+    "extents_mm": [
+      36.6700012,
+      12.590000400000001,
+      29.9499994
+    ],
+    "concavity": 0.25058601002517267,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_114880_native.obj"
+  },
+  {
+    "id": "abc_109162_native",
+    "extents_mm": [
+      34.0000018,
+      12.0000001,
+      19.9999996
+    ],
+    "concavity": 0.24726842820503592,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_109162_native.obj"
+  },
+  {
+    "id": "abc_160185_native",
+    "extents_mm": [
+      48.0000004,
+      47.9850806,
+      19.0000003
+    ],
+    "concavity": 0.24601777002641734,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_160185_native.obj"
+  },
+  {
+    "id": "abc_161987_native",
+    "extents_mm": [
+      13.35923188,
+      24.0000002,
+      29.9999993
+    ],
+    "concavity": 0.24117801026600993,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_161987_native.obj"
+  },
+  {
+    "id": "abc_137025_native",
+    "extents_mm": [
+      29.9999994,
+      14.99999966,
+      19.9999996
+    ],
+    "concavity": 0.2268728997441387,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_137025_native.obj"
+  },
+  {
+    "id": "abc_121898_native",
+    "extents_mm": [
+      36.5103502,
+      36.495309400000004,
+      9.39800031
+    ],
+    "concavity": 0.21958358962220648,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_121898_native.obj"
+  },
+  {
+    "id": "abc_108822_native",
+    "extents_mm": [
+      79.99999820000001,
+      35.999998399999996,
+      7.10000005
+    ],
+    "concavity": 0.21807875223969686,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_108822_native.obj"
+  },
+  {
+    "id": "abc_134268_native",
+    "extents_mm": [
+      25.3844876,
+      4.3179997000000006,
+      25.3923796
+    ],
+    "concavity": 0.21168691357314962,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_134268_native.obj"
+  },
+  {
+    "id": "abc_148825_native",
+    "extents_mm": [
+      55.5625,
+      55.5625,
+      1.58749998
+    ],
+    "concavity": 0.20768949496686406,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_148825_native.obj"
+  },
+  {
+    "id": "abc_151610_native",
+    "extents_mm": [
+      9.52500012,
+      9.52203944,
+      19.0500002
+    ],
+    "concavity": 0.20430400172484697,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_151610_native.obj"
+  },
+  {
+    "id": "abc_140249_native",
+    "extents_mm": [
+      97.8000016,
+      44.5999988,
+      4.99999989
+    ],
+    "concavity": 0.20152323331918642,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_140249_native.obj"
+  },
+  {
+    "id": "abc_116362_native",
+    "extents_mm": [
+      81.40342679999999,
+      81.3781246,
+      32.4821509
+    ],
+    "concavity": 0.19532553210354475,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_116362_native.obj"
+  },
+  {
+    "id": "abc_143569_native",
+    "extents_mm": [
+      23.0,
+      22.999999199999998,
+      8.99999961
+    ],
+    "concavity": 0.19462132435122126,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_143569_native.obj"
+  },
+  {
+    "id": "abc_15596_native",
+    "extents_mm": [
+      24.3999996,
+      24.3924168,
+      20.0000014
+    ],
+    "concavity": 0.1915540811936397,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_15596_native.obj"
+  },
+  {
+    "id": "abc_105238_native",
+    "extents_mm": [
+      25.3999996,
+      38.1000004,
+      25.4000002
+    ],
+    "concavity": 0.1570512965205284,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_105238_native.obj"
+  },
+  {
+    "id": "abc_109176_native",
+    "extents_mm": [
+      65.9665614,
+      65.9665614,
+      3.8999998899999997
+    ],
+    "concavity": 0.10350651917092024,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_109176_native.obj"
+  },
+  {
+    "id": "abc_137010_native",
+    "extents_mm": [
+      29.9999994,
+      19.99999956,
+      19.9999996
+    ],
+    "concavity": 0.09999999083896172,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_137010_native.obj"
+  },
+  {
+    "id": "abc_136592_native",
+    "extents_mm": [
+      37.0000004,
+      37.0000004,
+      12.0000001
+    ],
+    "concavity": 0.08211643998101426,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_136592_native.obj"
+  },
+  {
+    "id": "abc_119822_native",
+    "extents_mm": [
+      99.99378019999999,
+      19.99999956,
+      9.99999978
+    ],
+    "concavity": 0.08203352324351765,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_119822_native.obj"
+  },
+  {
+    "id": "abc_119244_native",
+    "extents_mm": [
+      19.05000024,
+      19.05000024,
+      19.0500002
+    ],
+    "concavity": 0.06104982873543985,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_119244_native.obj"
+  },
+  {
+    "id": "abc_119314_native",
+    "extents_mm": [
+      74.6682622,
+      89.20435979999999,
+      9.49316937
+    ],
+    "concavity": 0.06073658245405722,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_119314_native.obj"
+  },
+  {
+    "id": "abc_179060_native",
+    "extents_mm": [
+      50.0000008,
+      19.99999956,
+      19.9999996
+    ],
+    "concavity": 0.056525233499668426,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_179060_native.obj"
+  },
+  {
+    "id": "abc_176806_native",
+    "extents_mm": [
+      40.3999984,
+      11.99999964,
+      40.3999984
+    ],
+    "concavity": 0.007942839080404163,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_176806_native.obj"
+  },
+  {
+    "id": "abc_136451_native",
+    "extents_mm": [
+      76.200001,
+      50.7999994,
+      6.34999992
+    ],
+    "concavity": 1.3940247817201268e-06,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_136451_native.obj"
+  },
+  {
+    "id": "abc_102945_native",
+    "extents_mm": [
+      44.4430914,
+      1.58749998,
+      44.4499999
+    ],
+    "concavity": 4.175567119846235e-07,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_102945_native.obj"
+  },
+  {
+    "id": "abc_166839_native",
+    "extents_mm": [
+      41.6827724,
+      41.6698158,
+      41.763637200000005
+    ],
+    "concavity": 6.087771620144622e-09,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_166839_native.obj"
+  },
+  {
+    "id": "abc_170411_native",
+    "extents_mm": [
+      19.04407888,
+      19.0381594,
+      19.0500002
+    ],
+    "concavity": 5.8732121388516134e-09,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_170411_native.obj"
+  },
+  {
+    "id": "abc_108554_native",
+    "extents_mm": [
+      12.69999984,
+      44.45,
+      12.6960529
+    ],
+    "concavity": 0.0,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_108554_native.obj"
+  },
+  {
+    "id": "abc_111783_native",
+    "extents_mm": [
+      50.0000008,
+      48.992384200000004,
+      48.9999987
+    ],
+    "concavity": 0.0,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_111783_native.obj"
+  },
+  {
+    "id": "abc_120835_native",
+    "extents_mm": [
+      38.1000004,
+      38.1000004,
+      6.34999992
+    ],
+    "concavity": 0.0,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_120835_native.obj"
+  },
+  {
+    "id": "abc_145502_native",
+    "extents_mm": [
+      17.99999922,
+      43.0000014,
+      8.000000380000001
+    ],
+    "concavity": 0.0,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_145502_native.obj"
+  },
+  {
+    "id": "abc_152039_native",
+    "extents_mm": [
+      50.7999994,
+      9.52500012,
+      3.17499996
+    ],
+    "concavity": 0.0,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_152039_native.obj"
+  },
+  {
+    "id": "abc_155190_native",
+    "extents_mm": [
+      24.0000002,
+      13.00000026,
+      4.99999989
+    ],
+    "concavity": 0.0,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_155190_native.obj"
+  },
+  {
+    "id": "abc_176242_native",
+    "extents_mm": [
+      35.0000002,
+      35.0000002,
+      35.0000001
+    ],
+    "concavity": 0.0,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_176242_native.obj"
+  },
+  {
+    "id": "abc_152578_native",
+    "extents_mm": [
+      9.99844586,
+      41.5036008,
+      9.99999978
+    ],
+    "concavity": -2.220446049250313e-16,
+    "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_152578_native.obj"
+  }
+]

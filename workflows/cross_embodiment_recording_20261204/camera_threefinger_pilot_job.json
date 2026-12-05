@@ -1,0 +1,10 @@
+{
+  "hand": "threefinger",
+  "object_id": "video_pin_24",
+  "label": "rounded_pin_24mm",
+  "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/rerecord_cases/threefinger_pin24.json",
+  "manifest": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/camera_objects.json",
+  "controller": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/rerecord_controllers/threefinger_commands.py",
+  "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/camera_threefinger_video_pin_24_c00",
+  "recording_method": "fresh physical command re-execution from an open pregrasp state"
+}

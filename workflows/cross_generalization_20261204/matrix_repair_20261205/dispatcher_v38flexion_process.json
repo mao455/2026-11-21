@@ -1,0 +1,15 @@
+{
+  "pid": 301434,
+  "command": [
+    "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+    "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/run_matrix.py",
+    "v38flexion",
+    "wuji_15836",
+    "threefinger_15836",
+    "xhand_15836",
+    "wuji_cylinder",
+    "threefinger_cylinder"
+  ],
+  "start_unix": 1796448355.5289047,
+  "note": "one globally reserved validation backend; source_v37coupling plus closing-face preference; concurrent video/anatomical changes excluded"
+}

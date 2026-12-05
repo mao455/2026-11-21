@@ -1,0 +1,422 @@
+[
+  {
+    "candidate": "1-joint-regions-12",
+    "available_mm": 7.499973462044051,
+    "rays": [
+      [
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            1.5
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -1.5,
+            -0.0,
+            -0.0
+          ],
+          "min_gap_mm": 0.13132185944763872,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -1.5,
+            -0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -0.0,
+            -1.5
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        }
+      ],
+      [
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            1.5
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -1.5,
+            -0.0,
+            -0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -1.5,
+            -0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -0.0,
+            -1.5
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        }
+      ]
+    ],
+    "coverage": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "candidate": "1-joint-regions-12-broad-0",
+    "available_mm": 7.499734826749062,
+    "rays": [
+      [
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            1.5
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -1.5,
+            -0.0,
+            -0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -1.5,
+            -0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -0.0,
+            -1.5
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        }
+      ],
+      [
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            1.5
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -1.5,
+            -0.0,
+            -0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -1.5,
+            -0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -0.0,
+            -1.5
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        }
+      ]
+    ],
+    "coverage": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "candidate": "1-joint-regions-24",
+    "available_mm": 1.099998050628617,
+    "rays": [
+      [
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.09939176452568353,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.6143934913399284,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "min_gap_mm": 0.608744892238447,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            1.5
+          ],
+          "min_gap_mm": 0.5042938600797395,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -1.5,
+            -0.0,
+            -0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -1.5,
+            -0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -0.0,
+            -1.5
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        }
+      ],
+      [
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.07583720459312286,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            0.0,
+            0.0,
+            1.5
+          ],
+          "min_gap_mm": 0.2638292331124869,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -1.5,
+            -0.0,
+            -0.0
+          ],
+          "min_gap_mm": 0.2526946430857287,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -1.5,
+            -0.0
+          ],
+          "min_gap_mm": 0.7565054575681872,
+          "backed": true
+        },
+        {
+          "jitter_mm": [
+            -0.0,
+            -0.0,
+            -1.5
+          ],
+          "min_gap_mm": 0.0,
+          "backed": true
+        }
+      ]
+    ],
+    "coverage": [
+      1.0,
+      1.0
+    ]
+  }
+]

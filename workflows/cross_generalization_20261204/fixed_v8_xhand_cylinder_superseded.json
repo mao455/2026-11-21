@@ -1,0 +1,14 @@
+{
+  "status": "superseded_before_completion",
+  "scored_as_completed_trial": false,
+  "reason": "Intermediate v8 superseded by v10 preserving stand-off and coupled close route; prioritize final native validation within two simulator slots",
+  "parent_pid": 76586,
+  "child_pids": [
+    76651,
+    79133,
+    79135,
+    79136,
+    79102
+  ],
+  "time": 1796387750.4491596
+}

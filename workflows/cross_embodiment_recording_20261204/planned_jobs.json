@@ -1,0 +1,212 @@
+[
+  {
+    "hand": "wuji",
+    "object_id": "abc_917706",
+    "label": "slotted_sleeve",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_917706.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_917706_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_917706",
+    "label": "slotted_sleeve",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_917706.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_917706_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_712698",
+    "label": "lobed_hub",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_712698.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_712698_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_712698",
+    "label": "lobed_hub",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_712698.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_712698_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_384833",
+    "label": "flanged_sleeve",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_384833.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_384833_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_384833",
+    "label": "flanged_sleeve",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_384833.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_384833_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_899222",
+    "label": "hex_collar",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_899222.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_899222_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_899222",
+    "label": "hex_collar",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_899222.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_899222_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_300857",
+    "label": "splined_sleeve",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_300857.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_300857_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_300857",
+    "label": "splined_sleeve",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_300857.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_300857_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_960932",
+    "label": "drilled_flange",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_960932.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_960932_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_960932",
+    "label": "drilled_flange",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_960932.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_960932_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_161250",
+    "label": "splined_nut",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_161250.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_161250_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_161250",
+    "label": "splined_nut",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_161250.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_161250_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_300071",
+    "label": "double_bore_housing",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_300071.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_300071_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_300071",
+    "label": "double_bore_housing",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_300071.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_300071_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_480016",
+    "label": "toothed_pulley",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_480016.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_480016_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_480016",
+    "label": "toothed_pulley",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_480016.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_480016_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_302686",
+    "label": "spool",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_302686.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_302686_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_302686",
+    "label": "spool",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_302686.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_302686_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_654832",
+    "label": "thin_flange",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_654832.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_654832_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_654832",
+    "label": "thin_flange",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_654832.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_654832_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_237551",
+    "label": "threaded_ring",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_237551.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_237551_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_237551",
+    "label": "threaded_ring",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_237551.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_237551_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_252028",
+    "label": "flanged_cap",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_252028.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_252028_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_252028",
+    "label": "flanged_cap",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_252028.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_252028_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_151730",
+    "label": "bearing_ring",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_151730.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_151730_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_151730",
+    "label": "bearing_ring",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_151730.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_151730_01"
+  },
+  {
+    "hand": "wuji",
+    "object_id": "abc_253893",
+    "label": "gear_bracket",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/wuji_253893.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_253893_01"
+  },
+  {
+    "hand": "threefinger",
+    "object_id": "abc_253893",
+    "label": "gear_bracket",
+    "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/cases/threefinger_253893.json",
+    "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_253893_01"
+  }
+]

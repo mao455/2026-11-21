@@ -18,8 +18,15 @@ import xml.etree.ElementTree as ET
 def _load_fingereye_camera_cfg():
     """Load the workspace-level camera configuration supplied for production."""
 
-    config_path = Path(__file__).resolve().parent.parent / "fingereye_camera_cfg.py"
-    if not config_path.is_file():
+    config_path = next(
+        (
+            parent / "fingereye_camera_cfg.py"
+            for parent in Path(__file__).resolve().parents
+            if (parent / "fingereye_camera_cfg.py").is_file()
+        ),
+        None,
+    )
+    if config_path is None:
         raise FileNotFoundError("Workspace camera configuration fingereye_camera_cfg.py was not found")
     module_name = "_fingereye_workspace_camera_cfg"
     spec = importlib.util.spec_from_file_location(module_name, config_path)

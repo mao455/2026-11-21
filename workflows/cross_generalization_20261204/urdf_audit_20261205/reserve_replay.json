@@ -1,0 +1,774 @@
+[
+  {
+    "label": "threefinger_cylinder",
+    "candidate": "1-direct-7",
+    "old_claimed_reserve_m": 0.0075,
+    "trials": [
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0005,
+          0.0005
+        ],
+        "commanded_squeeze_m": [
+          0.0004999891408139854,
+          0.0004999891404572124
+        ],
+        "target_error_m": [
+          1.3124355372016536e-08,
+          1.326795509187077e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": []
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.001,
+          0.001
+        ],
+        "commanded_squeeze_m": [
+          0.0009999771383346248,
+          0.0009999771383461548
+        ],
+        "target_error_m": [
+          2.2863081139010376e-08,
+          2.2863032722358745e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": []
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.002,
+          0.002
+        ],
+        "commanded_squeeze_m": [
+          0.0019999554327551064,
+          0.001999955417572752
+        ],
+        "target_error_m": [
+          1.4009783549363434e-07,
+          1.4439209119783905e-07
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": []
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.003,
+          0.003
+        ],
+        "commanded_squeeze_m": [
+          0.0029999116174908567,
+          0.002999911617200552
+        ],
+        "target_error_m": [
+          8.838290714172715e-08,
+          8.838583562183839e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "hand_joint_8"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0055,
+          0.0055
+        ],
+        "commanded_squeeze_m": [
+          0.004099081144803533,
+          0.003474317436518922
+        ],
+        "target_error_m": [
+          0.0014010068553232588,
+          0.0020259885078056906
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0075,
+          0.0075
+        ],
+        "commanded_squeeze_m": [
+          0.004099160628820995,
+          0.0034746160452016066
+        ],
+        "target_error_m": [
+          0.0034010528219299194,
+          0.004025640207737708
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "threefinger_cylinder",
+    "candidate": "1-direct-3",
+    "old_claimed_reserve_m": 0.0075,
+    "trials": [
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0005,
+          0.0005
+        ],
+        "commanded_squeeze_m": [
+          0.0004999879274218798,
+          0.0004999879274226066
+        ],
+        "target_error_m": [
+          1.2073756310122482e-08,
+          1.2073727032415625e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": []
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.001,
+          0.001
+        ],
+        "commanded_squeeze_m": [
+          0.0009999749809166559,
+          0.0009999749809185595
+        ],
+        "target_error_m": [
+          2.5021330712839382e-08,
+          2.50212874885209e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": []
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.002,
+          0.002
+        ],
+        "commanded_squeeze_m": [
+          0.001999948724624304,
+          0.0019999487246283214
+        ],
+        "target_error_m": [
+          5.127772573494904e-08,
+          5.127769301648171e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": []
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.003,
+          0.003
+        ],
+        "commanded_squeeze_m": [
+          0.0029998979905007522,
+          0.0029998979901341366
+        ],
+        "target_error_m": [
+          1.0201016745901326e-07,
+          1.0201595986613357e-07
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "hand_joint_8"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0055,
+          0.0055
+        ],
+        "commanded_squeeze_m": [
+          0.004287553265395967,
+          0.003282726364102288
+        ],
+        "target_error_m": [
+          0.001212552655728855,
+          0.0022174677469696436
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0075,
+          0.0075
+        ],
+        "commanded_squeeze_m": [
+          0.004288032003030467,
+          0.003283246059298642
+        ],
+        "target_error_m": [
+          0.003212248691133622,
+          0.004217504101039886
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "threefinger_cylinder",
+    "candidate": "1-direct-11",
+    "old_claimed_reserve_m": 0.0075,
+    "trials": [
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0005,
+          0.0005
+        ],
+        "commanded_squeeze_m": [
+          0.0004999882166423468,
+          0.0004999882218108499
+        ],
+        "target_error_m": [
+          1.1985999002024459e-08,
+          1.1997124292037794e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": []
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.001,
+          0.001
+        ],
+        "commanded_squeeze_m": [
+          0.0009999756119103314,
+          0.0009999756113607768
+        ],
+        "target_error_m": [
+          2.4395054460822986e-08,
+          2.439521409041861e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": []
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.002,
+          0.002
+        ],
+        "commanded_squeeze_m": [
+          0.0019999399434663793,
+          0.0019999399433091886
+        ],
+        "target_error_m": [
+          6.005675358271483e-08,
+          6.006021761604043e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "hand_joint_8"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.003,
+          0.003
+        ],
+        "commanded_squeeze_m": [
+          0.002999894020428345,
+          0.0028067038041556082
+        ],
+        "target_error_m": [
+          1.059857541814341e-07,
+          0.00019331730613835
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "hand_joint_8"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0055,
+          0.0055
+        ],
+        "commanded_squeeze_m": [
+          0.003816920458013118,
+          0.002807265694675963
+        ],
+        "target_error_m": [
+          0.001683263344005998,
+          0.0026930311842023086
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0075,
+          0.0075
+        ],
+        "commanded_squeeze_m": [
+          0.003817342128453649,
+          0.002807714415561865
+        ],
+        "target_error_m": [
+          0.003683042236472005,
+          0.00469280798899921
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "wuji_56856",
+    "candidate": "1-joint-regions-2",
+    "old_claimed_reserve_m": 0.007049999999999997,
+    "trials": [
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0005,
+          0.0005
+        ],
+        "commanded_squeeze_m": [
+          0.0005000022726335263,
+          0.0004999975837984186
+        ],
+        "target_error_m": [
+          5.296295339244137e-09,
+          2.4273099280839414e-09
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger2_joint2",
+          "left_finger2_joint3"
+        ]
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.001,
+          0.001
+        ],
+        "commanded_squeeze_m": [
+          0.000999819889297076,
+          0.0009776311208918123
+        ],
+        "target_error_m": [
+          3.6690052621527463e-07,
+          2.237117494757705e-05
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger1_joint3",
+          "left_finger2_joint2",
+          "left_finger2_joint3"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.002,
+          0.002
+        ],
+        "commanded_squeeze_m": [
+          0.001939219868356018,
+          0.0009470717810095132
+        ],
+        "target_error_m": [
+          0.00012282576241387104,
+          0.00105304696961029
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger1_joint3",
+          "left_finger2_joint2"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.003,
+          0.003
+        ],
+        "commanded_squeeze_m": [
+          0.0028810493048469638,
+          0.0009180104827687404
+        ],
+        "target_error_m": [
+          0.00024251081194435952,
+          0.0020822138791143185
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger1_joint3",
+          "left_finger2_joint2",
+          "left_finger2_joint3"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0055,
+          0.0055
+        ],
+        "commanded_squeeze_m": [
+          0.005234421420240151,
+          0.0008539837416105448
+        ],
+        "target_error_m": [
+          0.0005656995266761847,
+          0.004647748194416662
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger1_joint3",
+          "left_finger2_joint2",
+          "left_finger2_joint3"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0075,
+          0.0075
+        ],
+        "commanded_squeeze_m": [
+          0.007499528931072884,
+          0.0009806416114593488
+        ],
+        "target_error_m": [
+          1.0211620967803674e-06,
+          0.0065200677945704485
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger1_joint3",
+          "left_finger2_joint2",
+          "left_finger2_joint3"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "wuji_56856",
+    "candidate": "1-joint-regions-1",
+    "old_claimed_reserve_m": 0.0075,
+    "trials": [
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0005,
+          0.0005
+        ],
+        "commanded_squeeze_m": [
+          0.000499971098088331,
+          0.0004999842337404076
+        ],
+        "target_error_m": [
+          4.9199681800268984e-08,
+          2.8383002716354852e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger2_joint2"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.001,
+          0.001
+        ],
+        "commanded_squeeze_m": [
+          0.0009999652584634817,
+          0.0006647422789641986
+        ],
+        "target_error_m": [
+          4.0862533955977604e-08,
+          0.0003452582435231118
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger2_joint1",
+          "left_finger2_joint2",
+          "left_finger2_joint4"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.002,
+          0.002
+        ],
+        "commanded_squeeze_m": [
+          0.0019999420669538776,
+          0.0006903868822615564
+        ],
+        "target_error_m": [
+          6.847099716031709e-08,
+          0.0013252986168430445
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger2_joint1",
+          "left_finger2_joint2",
+          "left_finger2_joint4"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.003,
+          0.003
+        ],
+        "commanded_squeeze_m": [
+          0.002999919947947814,
+          0.0007059901706662448
+        ],
+        "target_error_m": [
+          9.543997395971184e-08,
+          0.0023151785957739503
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger2_joint1",
+          "left_finger2_joint2",
+          "left_finger2_joint4"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0055,
+          0.0055
+        ],
+        "commanded_squeeze_m": [
+          0.005499854409797476,
+          0.0007453297715205851
+        ],
+        "target_error_m": [
+          1.7028293266537475e-07,
+          0.004793949246312768
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger2_joint1",
+          "left_finger2_joint2",
+          "left_finger2_joint4"
+        ]
+      },
+      {
+        "passed": false,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0075,
+          0.0075
+        ],
+        "commanded_squeeze_m": [
+          0.007499824859734289,
+          0.0007771430839771795
+        ],
+        "target_error_m": [
+          2.233243493271001e-07,
+          0.006777691707559013
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger2_joint1",
+          "left_finger2_joint2",
+          "left_finger2_joint4"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "wuji_56856",
+    "candidate": "1-joint-regions-3",
+    "old_claimed_reserve_m": 0.0075,
+    "trials": [
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0005,
+          0.0005
+        ],
+        "commanded_squeeze_m": [
+          0.0004999849628933798,
+          0.0004999852629371197
+        ],
+        "target_error_m": [
+          1.509932059002879e-08,
+          1.5019855091070436e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger3_joint3"
+        ]
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.001,
+          0.001
+        ],
+        "commanded_squeeze_m": [
+          0.0009999654071694408,
+          0.0009999714623858404
+        ],
+        "target_error_m": [
+          4.725062788919515e-08,
+          2.995367229767112e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger3_joint3"
+        ]
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.002,
+          0.002
+        ],
+        "commanded_squeeze_m": [
+          0.0019999387582436638,
+          0.0019999403150939648
+        ],
+        "target_error_m": [
+          6.126090459173367e-08,
+          6.211416533014118e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger3_joint3"
+        ]
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.003,
+          0.003
+        ],
+        "commanded_squeeze_m": [
+          0.0029999052145188512,
+          0.002999912930300041
+        ],
+        "target_error_m": [
+          9.525642658328327e-08,
+          9.298583339456871e-08
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger3_joint3"
+        ]
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0055,
+          0.0055
+        ],
+        "commanded_squeeze_m": [
+          0.005499815968575529,
+          0.005499838603108446
+        ],
+        "target_error_m": [
+          2.1374666110348416e-07,
+          1.753936688084924e-07
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger3_joint3"
+        ]
+      },
+      {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0075,
+          0.0075
+        ],
+        "commanded_squeeze_m": [
+          0.007499568003383729,
+          0.007499880718111078
+        ],
+        "target_error_m": [
+          1.7204728392911112e-06,
+          9.388541747969791e-07
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "saturated_joint_names": [
+          "left_finger3_joint3"
+        ]
+      }
+    ]
+  }
+]

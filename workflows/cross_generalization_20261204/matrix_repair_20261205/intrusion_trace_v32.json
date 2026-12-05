@@ -1,0 +1,464 @@
+{
+  "scope": "OFFLINE DIAGNOSIS ONLY: recorded native contacts and authored-mesh audit, never policy input; physics and evaluator unchanged",
+  "episode": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v32_threefinger_cylinder/episode",
+  "first_invalid_step": 9953,
+  "invalid_steps": 2846,
+  "recorded_steps": 12900,
+  "held_lift_m": 0.03156434169068234,
+  "success": false,
+  "sampled_physics": [
+    {
+      "step": 9780,
+      "phase": "s5_preload_hold",
+      "authored_mesh_audit": {
+        "hand_object_intrusion_links": [],
+        "tolerance_m": 0.0005,
+        "hand_table_min_z": 0.001475299431394697,
+        "object_min_z": -2.044947912452881e-05,
+        "passed": true
+      },
+      "native_contact_diagnostic": {
+        "Empty_Link11": {
+          "min_native_separation_m": -7.063764314807486e-06,
+          "normal_force_sum_n": 0.11738873273134232
+        }
+      }
+    },
+    {
+      "step": 9900,
+      "phase": "s5_preload_adjust",
+      "authored_mesh_audit": {
+        "hand_object_intrusion_links": [],
+        "tolerance_m": 0.0005,
+        "hand_table_min_z": 0.00155026801345403,
+        "object_min_z": -5.25634325100145e-05,
+        "passed": true
+      },
+      "native_contact_diagnostic": {
+        "Empty_Link11": {
+          "min_native_separation_m": -1.7552305507706478e-05,
+          "normal_force_sum_n": 0.2914482653141022
+        },
+        "Empty_Link4": {
+          "min_native_separation_m": 7.960624088809709e-07,
+          "normal_force_sum_n": 0.16596733033657074
+        }
+      }
+    },
+    {
+      "step": 9952,
+      "phase": "s5_preload_adjust",
+      "authored_mesh_audit": {
+        "hand_object_intrusion_links": [],
+        "tolerance_m": 0.0005,
+        "hand_table_min_z": 0.0013585983290288553,
+        "object_min_z": -3.2223054006478495e-06,
+        "passed": true
+      },
+      "native_contact_diagnostic": {
+        "Empty_Link11": {
+          "min_native_separation_m": -0.00014543792349286377,
+          "normal_force_sum_n": 0.645719978492707
+        },
+        "Empty_Link4": {
+          "min_native_separation_m": 1.3788147725790623e-06,
+          "normal_force_sum_n": 0.5854600071907043
+        }
+      }
+    },
+    {
+      "step": 9953,
+      "phase": "s5_preload_adjust",
+      "authored_mesh_audit": {
+        "hand_object_intrusion_links": [
+          "Empty_Link11"
+        ],
+        "tolerance_m": 0.0005,
+        "hand_table_min_z": 0.001349863964755331,
+        "object_min_z": -2.2808517115306063e-06,
+        "passed": false
+      },
+      "native_contact_diagnostic": {
+        "Empty_Link11": {
+          "min_native_separation_m": -0.00014598476991523057,
+          "normal_force_sum_n": 0.6038424908941806
+        },
+        "Empty_Link4": {
+          "min_native_separation_m": 1.3437313555186847e-06,
+          "normal_force_sum_n": 0.5886846780776978
+        }
+      }
+    },
+    {
+      "step": 9954,
+      "phase": "s5_preload_adjust",
+      "authored_mesh_audit": {
+        "hand_object_intrusion_links": [
+          "Empty_Link11"
+        ],
+        "tolerance_m": 0.0005,
+        "hand_table_min_z": 0.0013377375277993722,
+        "object_min_z": -3.3112164712012032e-06,
+        "passed": false
+      },
+      "native_contact_diagnostic": {
+        "Empty_Link11": {
+          "min_native_separation_m": -0.00014660148008260876,
+          "normal_force_sum_n": 0.6359473733768937
+        },
+        "Empty_Link4": {
+          "min_native_separation_m": 1.4515469501930056e-06,
+          "normal_force_sum_n": 0.5956119298934937
+        }
+      }
+    },
+    {
+      "step": 10020,
+      "phase": "s5_preload_hold",
+      "authored_mesh_audit": {
+        "hand_object_intrusion_links": [],
+        "tolerance_m": 0.0005,
+        "hand_table_min_z": 0.001120557954844878,
+        "object_min_z": -4.82640199669146e-06,
+        "passed": true
+      },
+      "native_contact_diagnostic": {
+        "Empty_Link11": {
+          "min_native_separation_m": -0.00029499270021915436,
+          "normal_force_sum_n": 1.3730174130178057
+        },
+        "Empty_Link4": {
+          "min_native_separation_m": 2.2352369342115708e-06,
+          "normal_force_sum_n": 0.7300523519515991
+        }
+      }
+    },
+    {
+      "step": 11000,
+      "phase": "s5_hold",
+      "authored_mesh_audit": {
+        "hand_object_intrusion_links": [
+          "Empty_Link11"
+        ],
+        "tolerance_m": 0.0005,
+        "hand_table_min_z": 0.03091880023706932,
+        "object_min_z": 0.029516446017568056,
+        "passed": false
+      },
+      "native_contact_diagnostic": {
+        "Empty_Link11": {
+          "min_native_separation_m": -0.0001283496239921078,
+          "normal_force_sum_n": 0.5920483786612749
+        },
+        "Empty_Link4": {
+          "min_native_separation_m": 1.4108445611782372e-06,
+          "normal_force_sum_n": 0.5483746528625488
+        }
+      }
+    },
+    {
+      "step": 12500,
+      "phase": "s5_lift",
+      "authored_mesh_audit": {
+        "hand_object_intrusion_links": [
+          "Empty_Link11"
+        ],
+        "tolerance_m": 0.0005,
+        "hand_table_min_z": 0.03286658501559119,
+        "object_min_z": 0.03146422272146237,
+        "passed": false
+      },
+      "native_contact_diagnostic": {
+        "Empty_Link11": {
+          "min_native_separation_m": -0.00012834512745030224,
+          "normal_force_sum_n": 0.5907546393573284
+        },
+        "Empty_Link4": {
+          "min_native_separation_m": 1.3882404346077237e-06,
+          "normal_force_sum_n": 0.5483033061027527
+        }
+      }
+    }
+  ],
+  "public_closure_decisions": [
+    {
+      "kind": "s5_closure_action",
+      "step": 9612,
+      "round": 0,
+      "reason": "fixed_schedule",
+      "squeeze_m": [
+        0.00075,
+        0.00075
+      ],
+      "contact_proxy_at_m": [
+        null,
+        null
+      ]
+    },
+    {
+      "kind": "s5_closure_response",
+      "step": 9660,
+      "fingers": {
+        "hand_joint_1": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 1.1616979314780637e-05,
+          "commanded_pad_increment_m": 0.0002480691997376934,
+          "drive_deficit": -0.17418771225374363,
+          "settled": true
+        },
+        "hand_joint_8": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 1.1579210943043659e-05,
+          "commanded_pad_increment_m": 0.0002518593397265161,
+          "drive_deficit": -0.2074540307233208,
+          "settled": true
+        }
+      }
+    },
+    {
+      "kind": "s5_closure_action",
+      "step": 9660,
+      "round": 1,
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "squeeze_m": [
+        0.0011,
+        0.0011
+      ],
+      "contact_proxy_at_m": [
+        null,
+        null
+      ]
+    },
+    {
+      "kind": "s5_closure_response",
+      "step": 9708,
+      "fingers": {
+        "hand_joint_1": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 1.4497065090575125e-05,
+          "commanded_pad_increment_m": 0.0003472852462469296,
+          "drive_deficit": 0.009406231172669144,
+          "settled": true
+        },
+        "hand_joint_8": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 1.494089599188967e-05,
+          "commanded_pad_increment_m": 0.00035262418747995127,
+          "drive_deficit": 0.0094834593275962,
+          "settled": true
+        }
+      }
+    },
+    {
+      "kind": "s5_closure_action",
+      "step": 9708,
+      "round": 2,
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "squeeze_m": [
+        0.0014500000000000001,
+        0.0014500000000000001
+      ],
+      "contact_proxy_at_m": [
+        null,
+        null
+      ]
+    },
+    {
+      "kind": "s5_closure_response",
+      "step": 9756,
+      "fingers": {
+        "hand_joint_1": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 1.4556483786313982e-05,
+          "commanded_pad_increment_m": 0.0003472693621354531,
+          "drive_deficit": 0.0001962158624624344,
+          "settled": true
+        },
+        "hand_joint_8": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 1.5006965492702907e-05,
+          "commanded_pad_increment_m": 0.0003526480897395335,
+          "drive_deficit": 0.0001977790403353552,
+          "settled": true
+        }
+      }
+    },
+    {
+      "kind": "s5_closure_action",
+      "step": 9756,
+      "round": 3,
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "squeeze_m": [
+        0.0018000000000000002,
+        0.0018000000000000002
+      ],
+      "contact_proxy_at_m": [
+        null,
+        null
+      ]
+    },
+    {
+      "kind": "s5_closure_response",
+      "step": 9804,
+      "fingers": {
+        "hand_joint_1": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 3.431409365529682e-05,
+          "commanded_pad_increment_m": 0.00034725516084124796,
+          "drive_deficit": 0.053144256474894735,
+          "settled": true
+        },
+        "hand_joint_8": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 0.00023956758953767545,
+          "commanded_pad_increment_m": 0.0003526758313671883,
+          "drive_deficit": 0.033032078463939185,
+          "settled": true
+        }
+      }
+    },
+    {
+      "kind": "s5_closure_action",
+      "step": 9804,
+      "round": 4,
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "squeeze_m": [
+        0.00215,
+        0.00215
+      ],
+      "contact_proxy_at_m": [
+        null,
+        null
+      ]
+    },
+    {
+      "kind": "s5_closure_response",
+      "step": 9852,
+      "fingers": {
+        "hand_joint_1": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 4.692024329014564e-05,
+          "commanded_pad_increment_m": 0.0003472265201133597,
+          "drive_deficit": 0.03195401560833744,
+          "settled": true
+        },
+        "hand_joint_8": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 0.0005033518961273964,
+          "commanded_pad_increment_m": 0.00035269060998621346,
+          "drive_deficit": 0.01995680800067967,
+          "settled": true
+        }
+      }
+    },
+    {
+      "kind": "s5_closure_action",
+      "step": 9852,
+      "round": 5,
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "squeeze_m": [
+        0.0025,
+        0.0025
+      ],
+      "contact_proxy_at_m": [
+        null,
+        null
+      ]
+    },
+    {
+      "kind": "s5_closure_response",
+      "step": 9900,
+      "fingers": {
+        "hand_joint_1": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 7.68729786563127e-05,
+          "commanded_pad_increment_m": 0.0005993628150381815,
+          "drive_deficit": 0.047887411615344044,
+          "settled": true
+        },
+        "hand_joint_8": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 0.00039799412493734973,
+          "commanded_pad_increment_m": 0.00010051475509779802,
+          "drive_deficit": -0.050349522545046765,
+          "settled": true
+        }
+      }
+    },
+    {
+      "kind": "s5_closure_action",
+      "step": 9900,
+      "round": 6,
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "squeeze_m": [
+        0.0026750000000000003,
+        0.0026750000000000003
+      ],
+      "contact_proxy_at_m": [
+        null,
+        null
+      ]
+    },
+    {
+      "kind": "s5_closure_response",
+      "step": 9948,
+      "fingers": {
+        "hand_joint_1": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 0.0003025110422223664,
+          "commanded_pad_increment_m": 0.00034992061851592986,
+          "drive_deficit": 0.3631279937628885,
+          "settled": true
+        },
+        "hand_joint_8": {
+          "evidence_state": "information_insufficient_small_pad_command",
+          "pad_tracking_error_m": 9.94721148960308e-05,
+          "commanded_pad_increment_m": 4.382986500709473e-06,
+          "drive_deficit": null,
+          "settled": true
+        }
+      }
+    },
+    {
+      "kind": "s5_closure_action",
+      "step": 9948,
+      "round": 7,
+      "reason": "bounded_motor_probe_with_whole_object_association",
+      "squeeze_m": [
+        0.0027625,
+        0.0027625
+      ],
+      "contact_proxy_at_m": [
+        null,
+        null
+      ]
+    },
+    {
+      "kind": "s5_closure_response",
+      "step": 10032,
+      "fingers": {
+        "hand_joint_1": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 0.0003747131656901962,
+          "commanded_pad_increment_m": 0.0007018439314464378,
+          "drive_deficit": 0.09450741506120397,
+          "settled": true
+        },
+        "hand_joint_8": {
+          "evidence_state": "following_command",
+          "pad_tracking_error_m": 0.00018502150362130943,
+          "commanded_pad_increment_m": 0.0006856747787228003,
+          "drive_deficit": -0.18336123103444502,
+          "settled": true
+        }
+      }
+    }
+  ],
+  "findings": [
+    "Selected contacting chain Empty_Link11 first fails during preload, while table clearance is positive.",
+    "At first failure authored triangles intersect the object interior eroded by 0.5mm; native minimum contact separation is about -0.146mm. These are distinct geometric quantities and do not prove either a physics error or an evaluator error.",
+    "At step9852 the selected digit hand_joint_8 has about0.503mm pad tracking error but only0.020 incremental drive deficit, so it is classified following_command. The policy subsequently increases squeeze.",
+    "At step9948 the closure path passed with selected-chain object checking exempted; native geometry first fails5steps later. Exemption permits contact but does not certify a bound on intrusion.",
+    "Need reconstruct exact authored collision pieces and witness before assigning excessive squeeze versus cooked-geometry mismatch; no penetration fix is claimed."
+  ]
+}

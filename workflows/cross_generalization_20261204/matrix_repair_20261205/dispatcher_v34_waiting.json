@@ -1,0 +1,7 @@
+{
+  "pid": 241744,
+  "script": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/launch_v34_after_current.py",
+  "start_unix": 1796439617.9912417,
+  "wait_for": "own v33 finish; recording backends idle; fewer than2 total backends",
+  "superseded_waiter_pid": 240858
+}

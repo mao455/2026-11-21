@@ -1,0 +1,2119 @@
+[
+  {
+    "episode": "v32_threefinger_cylinder",
+    "rows": [
+      {
+        "step": 9660,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          1.1616979314790073e-05,
+          1.1579210943042128e-05
+        ],
+        "normal_error_m": [
+          1.1070960267907287e-05,
+          1.1577627457041378e-05
+        ],
+        "tangent_error_m": [
+          3.519665772012817e-06,
+          1.914902854667063e-07
+        ],
+        "patches": [
+          {
+            "finger": "hand_joint_1",
+            "link": "Empty_Link4",
+            "surface_link": "Empty_Link4",
+            "point_m": [
+              0.03838436026126146,
+              0.0013984134420752525,
+              0.009999999776482582
+            ],
+            "outward_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "support_radius_m": 0.0012,
+            "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad",
+            "geometry_class": "terminal_body_mesh_patch",
+            "contact_model": {
+              "friction_coefficient": 0.3,
+              "normal_force_limit_n": 1.0,
+              "support_radius_m": 0.0012,
+              "compliance_m_per_n": null,
+              "source": "explicit conservative simulation assumptions, not hardware measurements",
+              "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+              "friction_source": "shared planning assumption; environment material is separately configured",
+              "support_radius_source": "static calibration",
+              "compliance_source": "unknown; online motor tracking is only a contact proxy"
+            }
+          },
+          {
+            "finger": "hand_joint_8",
+            "link": "Empty_Link11",
+            "surface_link": "Empty_Link11",
+            "point_m": [
+              0.03838436026126146,
+              0.0013984134420752525,
+              -0.010000000707805157
+            ],
+            "outward_normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "support_radius_m": 0.0012,
+            "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad",
+            "geometry_class": "terminal_body_mesh_patch",
+            "contact_model": {
+              "friction_coefficient": 0.3,
+              "normal_force_limit_n": 1.0,
+              "support_radius_m": 0.0012,
+              "compliance_m_per_n": null,
+              "source": "explicit conservative simulation assumptions, not hardware measurements",
+              "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+              "friction_source": "shared planning assumption; environment material is separately configured",
+              "support_radius_source": "static calibration",
+              "compliance_source": "unknown; online motor tracking is only a contact proxy"
+            }
+          }
+        ],
+        "closure_round": 0,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 9708,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          1.4497065090575542e-05,
+          1.4940895991891566e-05
+        ],
+        "normal_error_m": [
+          1.4482947151912281e-05,
+          1.493042936841979e-05
+        ],
+        "tangent_error_m": [
+          6.396389882581084e-07,
+          5.591528549057523e-07
+        ],
+        "patches": null,
+        "closure_round": 1,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 9756,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          1.4556483786313689e-05,
+          1.5006965492703437e-05
+        ],
+        "normal_error_m": [
+          1.4543652343799899e-05,
+          1.499512053408634e-05
+        ],
+        "tangent_error_m": [
+          6.110619640404307e-07,
+          5.961320888979849e-07
+        ],
+        "patches": null,
+        "closure_round": 2,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 9804,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          3.431409365530356e-05,
+          0.00023956758953761034
+        ],
+        "normal_error_m": [
+          3.3163265181030564e-05,
+          2.9512499075349662e-05
+        ],
+        "tangent_error_m": [
+          8.81219983418385e-06,
+          0.0002377428071576266
+        ],
+        "patches": null,
+        "closure_round": 3,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 9852,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          4.692024329015149e-05,
+          0.0005033518961273441
+        ],
+        "normal_error_m": [
+          4.428978043547502e-05,
+          3.698618425805053e-05
+        ],
+        "tangent_error_m": [
+          1.5489499003661102e-05,
+          0.000501991188676676
+        ],
+        "patches": null,
+        "closure_round": 4,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 9900,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          7.687297865629614e-05,
+          0.00039799412493729964
+        ],
+        "normal_error_m": [
+          7.276353158605844e-05,
+          3.177774843753328e-05
+        ],
+        "tangent_error_m": [
+          2.479764744115931e-05,
+          0.000396723453036051
+        ],
+        "patches": null,
+        "closure_round": 5,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 9948,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          0.0003025110422223337,
+          9.947211489601794e-05
+        ],
+        "normal_error_m": [
+          0.00019780882586671925,
+          9.61829609670182e-05
+        ],
+        "tangent_error_m": [
+          0.00022887682074791338,
+          2.5368083520511428e-05
+        ],
+        "patches": null,
+        "closure_round": 6,
+        "states": [
+          "following_command",
+          "information_insufficient_small_pad_command"
+        ]
+      },
+      {
+        "step": 10032,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          0.00037471316569017684,
+          0.0001850215036213135
+        ],
+        "normal_error_m": [
+          0.0002480947097958735,
+          0.0001347880583461795
+        ],
+        "tangent_error_m": [
+          0.0002808183959658897,
+          0.0001267483180541605
+        ],
+        "patches": null,
+        "closure_round": 7,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      }
+    ]
+  },
+  {
+    "episode": "v32_wuji_15836",
+    "rows": [
+      {
+        "step": 6228,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.00011586589775615437,
+          8.996824543417197e-06,
+          1.0578827847362496e-05
+        ],
+        "normal_error_m": [
+          2.8013052984806068e-05,
+          6.151794204384024e-06,
+          8.819965553077967e-06
+        ],
+        "tangent_error_m": [
+          0.00011242853341260868,
+          6.564928021840091e-06,
+          5.84121616332167e-06
+        ],
+        "patches": [
+          {
+            "finger": "left_finger3_joint1",
+            "link": "left_finger3_link4",
+            "surface_link": "left_finger3_fingereye_link",
+            "point_m": [
+              0.0007669114989128133,
+              0.0109899882175682,
+              0.04919424665730049
+            ],
+            "outward_normal": [
+              -9.020900888258241e-20,
+              1.0,
+              1.290878211615554e-17
+            ],
+            "support_radius_m": 0.0008791992079999999,
+            "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance",
+            "geometry_class": "fixed_assembly_exterior_patch",
+            "contact_model": {
+              "friction_coefficient": 0.3,
+              "normal_force_limit_n": 1.0,
+              "support_radius_m": 0.0008791992079999999,
+              "compliance_m_per_n": null,
+              "source": "explicit conservative simulation assumptions, not hardware measurements",
+              "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+              "friction_source": "shared planning assumption; environment material is separately configured",
+              "support_radius_source": "13-ray collision-mesh patch disc",
+              "compliance_source": "unknown; online motor tracking is only a contact proxy"
+            },
+            "contact_center_source": "shared optimization inside unchanged-radius original source-face cell"
+          },
+          {
+            "finger": "left_finger5_joint1",
+            "link": "left_finger5_link4",
+            "surface_link": "left_finger5_link4",
+            "point_m": [
+              -0.005570093905310065,
+              -0.0038700721834380412,
+              0.02568920082007234
+            ],
+            "outward_normal": [
+              -0.4738469870747225,
+              -0.5104406604781185,
+              0.7175788214341827
+            ],
+            "support_radius_m": 0.00033178301600000004,
+            "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad",
+            "geometry_class": "fixed_assembly_exterior_patch",
+            "contact_model": {
+              "friction_coefficient": 0.3,
+              "normal_force_limit_n": 1.0,
+              "support_radius_m": 0.0006635660320000001,
+              "compliance_m_per_n": null,
+              "source": "explicit conservative simulation assumptions, not hardware measurements",
+              "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+              "friction_source": "shared planning assumption; environment material is separately configured",
+              "support_radius_source": "13-ray collision-mesh patch disc",
+              "compliance_source": "unknown; online motor tracking is only a contact proxy"
+            },
+            "contact_center_source": "shared optimization inside unchanged-radius original source-face cell"
+          },
+          {
+            "finger": "left_finger4_joint1",
+            "link": "left_finger4_link4",
+            "surface_link": "left_finger4_link4",
+            "point_m": [
+              0.0035633397606449763,
+              0.0033054071511944587,
+              0.019766024692267136
+            ],
+            "outward_normal": [
+              0.7500994899581199,
+              0.5216292805208346,
+              0.4065140205059172
+            ],
+            "support_radius_m": 0.000691330956,
+            "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance",
+            "geometry_class": "fixed_assembly_exterior_patch",
+            "contact_model": {
+              "friction_coefficient": 0.3,
+              "normal_force_limit_n": 1.0,
+              "support_radius_m": 0.000691330956,
+              "compliance_m_per_n": null,
+              "source": "explicit conservative simulation assumptions, not hardware measurements",
+              "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+              "friction_source": "shared planning assumption; environment material is separately configured",
+              "support_radius_source": "13-ray collision-mesh patch disc",
+              "compliance_source": "unknown; online motor tracking is only a contact proxy"
+            },
+            "contact_center_source": "shared optimization inside unchanged-radius original source-face cell"
+          }
+        ],
+        "closure_round": 0,
+        "states": [
+          "following_command",
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 6276,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0002085097114301656,
+          6.275268779872844e-05,
+          6.95969439242634e-05
+        ],
+        "normal_error_m": [
+          0.00012493424575100081,
+          4.657793152229213e-05,
+          2.3275404093629787e-05
+        ],
+        "tangent_error_m": [
+          0.00016693631719706607,
+          4.205230220890822e-05,
+          6.558955837536417e-05
+        ],
+        "patches": null,
+        "closure_round": 1,
+        "states": [
+          "following_command",
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 6360,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0004098350125207014,
+          0.00020610313366576868,
+          0.00024154213931228946
+        ],
+        "normal_error_m": [
+          0.00033621591498541925,
+          0.00014433171863761498,
+          4.901652407534452e-05
+        ],
+        "tangent_error_m": [
+          0.00023435783750146017,
+          0.00014712870794634906,
+          0.00023651635341161642
+        ],
+        "patches": null,
+        "closure_round": 2,
+        "states": [
+          "settled_resistance_proxy",
+          "settled_resistance_proxy",
+          "following_command"
+        ]
+      },
+      {
+        "step": 6444,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005722323941872891,
+          0.0003182790632790416,
+          0.0003735472222176473
+        ],
+        "normal_error_m": [
+          0.0005019788357574781,
+          0.00022329115791561114,
+          7.545129391405903e-05
+        ],
+        "tangent_error_m": [
+          0.0002747128708467876,
+          0.0002268096579039125,
+          0.0003658478228351437
+        ],
+        "patches": null,
+        "closure_round": 3,
+        "states": [
+          "settled_resistance_proxy",
+          "settled_resistance_proxy",
+          "following_command"
+        ]
+      },
+      {
+        "step": 6528,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005736074515529048,
+          0.000319616163028112,
+          0.0003746199833518959
+        ],
+        "normal_error_m": [
+          0.0005022936874687614,
+          0.000224026873420183,
+          7.560060440025906e-05
+        ],
+        "tangent_error_m": [
+          0.0002769955956437794,
+          0.00022796151353768034,
+          0.0003669123608450529
+        ],
+        "patches": null,
+        "closure_round": 4,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 6612,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005623870003650822,
+          0.00031426056004491053,
+          0.000366234800197826
+        ],
+        "normal_error_m": [
+          0.0004873453963258031,
+          0.00022030440024719058,
+          7.159106642191689e-05
+        ],
+        "tangent_error_m": [
+          0.00028066635505468194,
+          0.00022411084496620532,
+          0.00035916938634092155
+        ],
+        "patches": null,
+        "closure_round": 5,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 6696,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005428081365043844,
+          0.00031644043507732836,
+          0.00035631849844202507
+        ],
+        "normal_error_m": [
+          0.00047054616066253413,
+          0.0002201020208658665,
+          6.659430235799257e-05
+        ],
+        "tangent_error_m": [
+          0.0002706048479630604,
+          0.00022735357785328688,
+          0.00035004009945352216
+        ],
+        "patches": null,
+        "closure_round": 6,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 6780,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005459873753851171,
+          0.00031803849468256697,
+          0.0003577037776358019
+        ],
+        "normal_error_m": [
+          0.0004717700107159804,
+          0.00021992052918761763,
+          6.6668578048796e-05
+        ],
+        "tangent_error_m": [
+          0.0002748368080679377,
+          0.0002297464797157759,
+          0.0003514360443037607
+        ],
+        "patches": null,
+        "closure_round": 7,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 6864,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005493824934357016,
+          0.00031901809316132025,
+          0.00035904951549548686
+        ],
+        "normal_error_m": [
+          0.0004731463660342692,
+          0.00022009305880842063,
+          6.71395737642779e-05
+        ],
+        "tangent_error_m": [
+          0.00027920179154545925,
+          0.00023093633154754568,
+          0.0003527163622690262
+        ],
+        "patches": null,
+        "closure_round": 8,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 6948,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005503824256872723,
+          0.00031945759620974844,
+          0.000359315942605615
+        ],
+        "normal_error_m": [
+          0.00047334903927248037,
+          0.00022082359335330465,
+          6.765046879289341e-05
+        ],
+        "tangent_error_m": [
+          0.0002808229006424254,
+          0.000230846477977562,
+          0.00035289001216053616
+        ],
+        "patches": null,
+        "closure_round": 9,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7032,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005535433657827864,
+          0.00032148993452073185,
+          0.0003607523317852286
+        ],
+        "normal_error_m": [
+          0.00047457363317861956,
+          0.00022102052068954093,
+          6.770453758188317e-05
+        ],
+        "tangent_error_m": [
+          0.00028493880833221143,
+          0.00023346457425542898,
+          0.0003543421234898598
+        ],
+        "patches": null,
+        "closure_round": 10,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7116,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005402776989234559,
+          0.00030999115506887557,
+          0.0003508508494049807
+        ],
+        "normal_error_m": [
+          0.00045806700186938707,
+          0.0002151935470199748,
+          6.417557091783051e-05
+        ],
+        "tangent_error_m": [
+          0.00028648667290541674,
+          0.00022312833424264523,
+          0.00034493160862055964
+        ],
+        "patches": null,
+        "closure_round": 11,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7200,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005189760656920117,
+          0.00030777104446307984,
+          0.00033447573621604845
+        ],
+        "normal_error_m": [
+          0.00043130638082288826,
+          0.00021168562991399816,
+          5.6900078524881266e-05
+        ],
+        "tangent_error_m": [
+          0.00028863638478650083,
+          0.00022341040686997765,
+          0.00032960036283525234
+        ],
+        "patches": null,
+        "closure_round": 12,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7284,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005297492529761123,
+          0.0003156807129910234,
+          0.00033942171912399447
+        ],
+        "normal_error_m": [
+          0.0004368706090526036,
+          0.00021473935274083966,
+          5.725343058847987e-05
+        ],
+        "tangent_error_m": [
+          0.00029963034221312774,
+          0.00023138998020434283,
+          0.00033455813859318667
+        ],
+        "patches": null,
+        "closure_round": 13,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7368,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005186674041894807,
+          0.00030911775951831513,
+          0.0003348461955990765
+        ],
+        "normal_error_m": [
+          0.00043012487575583416,
+          0.0002122747778358679,
+          5.6387911151583416e-05
+        ],
+        "tangent_error_m": [
+          0.00028984214225105757,
+          0.0002247069379088146,
+          0.0003300642031228714
+        ],
+        "patches": null,
+        "closure_round": 14,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7452,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005218232610133772,
+          0.00031143418633939154,
+          0.00033718128711936657
+        ],
+        "normal_error_m": [
+          0.0004326360843140209,
+          0.00021245464043569186,
+          5.7148701996867444e-05
+        ],
+        "tangent_error_m": [
+          0.0002917628048330807,
+          0.00022771534462617964,
+          0.00033230294347710187
+        ],
+        "patches": null,
+        "closure_round": 15,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7536,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005286313899844715,
+          0.0003149147734793271,
+          0.00034028164578495037
+        ],
+        "normal_error_m": [
+          0.00043630484537433834,
+          0.00021416575523711012,
+          5.7776505397094255e-05
+        ],
+        "tangent_error_m": [
+          0.0002984781874438885,
+          0.00023087733504883963,
+          0.0003353408324111664
+        ],
+        "patches": null,
+        "closure_round": 16,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7620,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005301215680716557,
+          0.00031545524566666086,
+          0.0003412104000684566
+        ],
+        "normal_error_m": [
+          0.0004370837705825086,
+          0.0002144292405938289,
+          5.81645772620622e-05
+        ],
+        "tangent_error_m": [
+          0.00029997775655559524,
+          0.00023137007757479628,
+          0.00033621632778138805
+        ],
+        "patches": null,
+        "closure_round": 17,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7704,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005292870096104043,
+          0.00031511984312460896,
+          0.0003412861512934819
+        ],
+        "normal_error_m": [
+          0.00043661704115189844,
+          0.00021427646986841114,
+          5.834617331366109e-05
+        ],
+        "tangent_error_m": [
+          0.00029918271660990986,
+          0.0002310543442387745,
+          0.0003362617449612276
+        ],
+        "patches": null,
+        "closure_round": 18,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7788,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005302051794979165,
+          0.00031554574283741325,
+          0.0003420009028733585
+        ],
+        "normal_error_m": [
+          0.0004371246398969887,
+          0.0002144806952953677,
+          5.867937803895083e-05
+        ],
+        "tangent_error_m": [
+          0.00030006596201726345,
+          0.0002314457758707872,
+          0.00033692929252167184
+        ],
+        "patches": null,
+        "closure_round": 19,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7872,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005296976980818858,
+          0.0003154363056127012,
+          0.00034220488867601486
+        ],
+        "normal_error_m": [
+          0.00043684347436006633,
+          0.00021443822042933238,
+          5.886952488196318e-05
+        ],
+        "tangent_error_m": [
+          0.0002995787546911074,
+          0.0002313359300188593,
+          0.0003371031961787602
+        ],
+        "patches": null,
+        "closure_round": 20,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7956,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005319166243082463,
+          0.0003164986586709988,
+          0.0003431953523385421
+        ],
+        "normal_error_m": [
+          0.00043793168900426425,
+          0.0002149600635839513,
+          5.904435592871759e-05
+        ],
+        "tangent_error_m": [
+          0.0003019124558234594,
+          0.00023230060698268767,
+          0.00033807811804335836
+        ],
+        "patches": null,
+        "closure_round": 21,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 8040,
+        "fingers": [
+          "left_finger3_joint1",
+          "left_finger5_joint1",
+          "left_finger4_joint1"
+        ],
+        "error_m": [
+          0.0005319133753524359,
+          0.0003165058117342124,
+          0.00034316173202403127
+        ],
+        "normal_error_m": [
+          0.0004379145194818729,
+          0.0002149566159002463,
+          5.86942170214232e-05
+        ],
+        "tangent_error_m": [
+          0.00030193163548356705,
+          0.00023231354274395362,
+          0.00033810495887220455
+        ],
+        "patches": null,
+        "closure_round": 22,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command"
+        ]
+      }
+    ]
+  },
+  {
+    "episode": "v32_xhand_15836",
+    "rows": [
+      {
+        "step": 8808,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          1.137608446348133e-05,
+          1.168078657107366e-05
+        ],
+        "normal_error_m": [
+          1.0974739349218503e-05,
+          1.1633245868806777e-05
+        ],
+        "tangent_error_m": [
+          2.9950615915163403e-06,
+          1.052789378206703e-06
+        ],
+        "patches": [
+          {
+            "finger": "left_hand_thumb_joint1",
+            "link": "left_hand_thumb_link3",
+            "surface_link": "left_hand_thumb_camera_component3_link",
+            "point_m": [
+              -0.004921725769802298,
+              -0.06288127811822372,
+              0.014160353456777665
+            ],
+            "outward_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "support_radius_m": 0.0012,
+            "source": "c559413a0e0 tested XHand static contact frame; no grasp pose or trajectory",
+            "geometry_class": "legacy_static_contact_surface",
+            "contact_model": {
+              "friction_coefficient": 0.3,
+              "normal_force_limit_n": 1.0,
+              "support_radius_m": 0.0012,
+              "compliance_m_per_n": null,
+              "source": "explicit conservative simulation assumptions, not hardware measurements",
+              "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+              "friction_source": "shared planning assumption; environment material is separately configured",
+              "support_radius_source": "static calibration",
+              "compliance_source": "unknown; online motor tracking is only a contact proxy"
+            }
+          },
+          {
+            "finger": "left_hand_index_spread_joint",
+            "link": "left_hand_index_link2",
+            "surface_link": "left_hand_index_camera_component3_link",
+            "point_m": [
+              0.014045697334830359,
+              -0.0066130116137382705,
+              0.06212280944282746
+            ],
+            "outward_normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "support_radius_m": 0.0012,
+            "source": "c559413a0e0 tested XHand static contact frame; no grasp pose or trajectory",
+            "geometry_class": "legacy_static_contact_surface",
+            "contact_model": {
+              "friction_coefficient": 0.3,
+              "normal_force_limit_n": 1.0,
+              "support_radius_m": 0.0012,
+              "compliance_m_per_n": null,
+              "source": "explicit conservative simulation assumptions, not hardware measurements",
+              "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+              "friction_source": "shared planning assumption; environment material is separately configured",
+              "support_radius_source": "static calibration",
+              "compliance_source": "unknown; online motor tracking is only a contact proxy"
+            }
+          }
+        ],
+        "closure_round": 0,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 8856,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          1.4806909337701345e-05,
+          1.4953598343470903e-05
+        ],
+        "normal_error_m": [
+          1.4482958857652911e-05,
+          1.4881318921881381e-05
+        ],
+        "tangent_error_m": [
+          3.0803355113429553e-06,
+          1.468485806234098e-06
+        ],
+        "patches": null,
+        "closure_round": 1,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 8904,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          1.4877129581904646e-05,
+          1.5021267609957681e-05
+        ],
+        "normal_error_m": [
+          1.4553046470966465e-05,
+          1.4949285405924975e-05
+        ],
+        "tangent_error_m": [
+          3.0883366090296867e-06,
+          1.4687908163392443e-06
+        ],
+        "patches": null,
+        "closure_round": 2,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 8952,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          1.4878053427038129e-05,
+          1.50222066295201e-05
+        ],
+        "normal_error_m": [
+          1.4558763200623867e-05,
+          1.4950718339884725e-05
+        ],
+        "tangent_error_m": [
+          3.065760565660904e-06,
+          1.4638009227461295e-06
+        ],
+        "patches": null,
+        "closure_round": 3,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 9000,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          1.4886055963698683e-05,
+          1.504704532674196e-05
+        ],
+        "normal_error_m": [
+          1.4571464061947923e-05,
+          1.497599112771224e-05
+        ],
+        "tangent_error_m": [
+          3.0441907374094246e-06,
+          1.4605693436846194e-06
+        ],
+        "patches": null,
+        "closure_round": 4,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 9048,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          1.4873560047322311e-05,
+          0.00018445215934734404
+        ],
+        "normal_error_m": [
+          1.4579145968779514e-05,
+          0.0001837750668027143
+        ],
+        "tangent_error_m": [
+          2.944705639333534e-06,
+          1.5789993969470215e-05
+        ],
+        "patches": null,
+        "closure_round": 5,
+        "states": [
+          "following_command",
+          "settled_resistance_proxy"
+        ]
+      },
+      {
+        "step": 9096,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          1.4871909940015686e-05,
+          0.00042749733750604215
+        ],
+        "normal_error_m": [
+          1.4572104228737339e-05,
+          0.0004259512791293995
+        ],
+        "tangent_error_m": [
+          2.9711081452469482e-06,
+          3.6324666313450446e-05
+        ],
+        "patches": null,
+        "closure_round": 6,
+        "states": [
+          "following_command",
+          "settled_resistance_proxy"
+        ]
+      },
+      {
+        "step": 9144,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          0.00025965012281834864,
+          0.0004885733763406595
+        ],
+        "normal_error_m": [
+          0.00025824325059419146,
+          0.00048718412076814184
+        ],
+        "tangent_error_m": [
+          2.6992773146329085e-05,
+          3.681815503640213e-05
+        ],
+        "patches": null,
+        "closure_round": 7,
+        "states": [
+          "settled_resistance_proxy",
+          "following_command"
+        ]
+      },
+      {
+        "step": 9192,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          0.0005943089362819467,
+          0.0008644583810348811
+        ],
+        "normal_error_m": [
+          0.0005912893747840442,
+          0.0008622314344722479
+        ],
+        "tangent_error_m": [
+          5.983299267187995e-05,
+          6.201004716477785e-05
+        ],
+        "patches": null,
+        "closure_round": 8,
+        "states": [
+          "settled_resistance_proxy",
+          "settled_resistance_proxy"
+        ]
+      },
+      {
+        "step": 9240,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          0.0009244828816911437,
+          0.0012465304325799704
+        ],
+        "normal_error_m": [
+          0.0009193446079976837,
+          0.0012435002286625288
+        ],
+        "tangent_error_m": [
+          9.733493866822659e-05,
+          8.686369013717477e-05
+        ],
+        "patches": null,
+        "closure_round": 9,
+        "states": [
+          "settled_resistance_proxy",
+          "settled_resistance_proxy"
+        ]
+      },
+      {
+        "step": 9324,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          0.0011970402942311172,
+          0.0013320055700337882
+        ],
+        "normal_error_m": [
+          0.001189725149768559,
+          0.0013289246682919782
+        ],
+        "tangent_error_m": [
+          0.0001321345300105181,
+          9.054316432560765e-05
+        ],
+        "patches": null,
+        "closure_round": 10,
+        "states": [
+          "settled_resistance_proxy",
+          "settled_resistance_proxy"
+        ]
+      },
+      {
+        "step": 9408,
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "error_m": [
+          0.0011970935862705711,
+          0.0013320092454164676
+        ],
+        "normal_error_m": [
+          0.0011897600468081383,
+          0.0013289274614387227
+        ],
+        "tangent_error_m": [
+          0.00013230300566969484,
+          9.055623727265717e-05
+        ],
+        "patches": null,
+        "closure_round": 11,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command"
+        ]
+      }
+    ]
+  },
+  {
+    "episode": "v27_threefinger_box",
+    "rows": [
+      {
+        "step": 10092,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          1.0270109761677052e-05,
+          1.2668516415984892e-05
+        ],
+        "normal_error_m": [
+          9.991978903759706e-06,
+          1.2381101784484928e-05
+        ],
+        "tangent_error_m": [
+          2.373923356748303e-06,
+          2.683212027459367e-06
+        ],
+        "patches": [
+          {
+            "finger": "hand_joint_1",
+            "link": "Empty_Link4",
+            "surface_link": "Empty_Link4",
+            "point_m": [
+              0.03838436026126146,
+              0.0013984134420752525,
+              0.009999999776482582
+            ],
+            "outward_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "support_radius_m": 0.0012,
+            "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad",
+            "geometry_class": "terminal_body_mesh_patch",
+            "contact_model": {
+              "friction_coefficient": 0.3,
+              "normal_force_limit_n": 1.0,
+              "support_radius_m": 0.0012,
+              "compliance_m_per_n": null,
+              "source": "explicit conservative simulation assumptions, not hardware measurements",
+              "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+              "friction_source": "shared planning assumption; environment material is separately configured",
+              "support_radius_source": "static calibration",
+              "compliance_source": "unknown; online motor tracking is only a contact proxy"
+            }
+          },
+          {
+            "finger": "hand_joint_8",
+            "link": "Empty_Link11",
+            "surface_link": "Empty_Link11",
+            "point_m": [
+              0.03838436026126146,
+              0.0013984134420752525,
+              -0.010000000707805157
+            ],
+            "outward_normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "support_radius_m": 0.0012,
+            "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad",
+            "geometry_class": "terminal_body_mesh_patch",
+            "contact_model": {
+              "friction_coefficient": 0.3,
+              "normal_force_limit_n": 1.0,
+              "support_radius_m": 0.0012,
+              "compliance_m_per_n": null,
+              "source": "explicit conservative simulation assumptions, not hardware measurements",
+              "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+              "friction_source": "shared planning assumption; environment material is separately configured",
+              "support_radius_source": "static calibration",
+              "compliance_source": "unknown; online motor tracking is only a contact proxy"
+            }
+          }
+        ],
+        "closure_round": 0,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 10140,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          1.878984781836963e-05,
+          1.9207448342050674e-05
+        ],
+        "normal_error_m": [
+          1.4094395518593387e-05,
+          1.4586873290501911e-05
+        ],
+        "tangent_error_m": [
+          1.2426037019216723e-05,
+          1.2495967326277183e-05
+        ],
+        "patches": null,
+        "closure_round": 1,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 10188,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          1.550132041885413e-05,
+          1.5961903486651337e-05
+        ],
+        "normal_error_m": [
+          1.4429555921925452e-05,
+          1.4915676330969452e-05
+        ],
+        "tangent_error_m": [
+          5.663819437800783e-06,
+          5.683745464650014e-06
+        ],
+        "patches": null,
+        "closure_round": 2,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 10236,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          5.1465814404254215e-05,
+          1.507269579624298e-05
+        ],
+        "normal_error_m": [
+          3.689005853480515e-05,
+          1.4537551081580356e-05
+        ],
+        "tangent_error_m": [
+          3.588667766165864e-05,
+          3.980674203765289e-06
+        ],
+        "patches": null,
+        "closure_round": 3,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 10284,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          0.00012492763975660665,
+          1.2865527278249148e-06
+        ],
+        "normal_error_m": [
+          5.556151950497145e-05,
+          1.1985438461096942e-06
+        ],
+        "tangent_error_m": [
+          0.0001118920583663343,
+          4.676650194597729e-07
+        ],
+        "patches": null,
+        "closure_round": 4,
+        "states": [
+          "following_command",
+          "information_insufficient_small_pad_command"
+        ]
+      },
+      {
+        "step": 10332,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          0.00035868069439168147,
+          0.00015991682109762524
+        ],
+        "normal_error_m": [
+          0.0003458888834856259,
+          0.00015981183045501947
+        ],
+        "tangent_error_m": [
+          9.493535068859101e-05,
+          5.79383435955588e-06
+        ],
+        "patches": null,
+        "closure_round": 5,
+        "states": [
+          "following_command",
+          "information_insufficient_small_pad_command"
+        ]
+      },
+      {
+        "step": 10380,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          0.0005898485535568721,
+          0.00030179522599033256
+        ],
+        "normal_error_m": [
+          0.0005896592248931461,
+          0.0002985432618612358
+        ],
+        "tangent_error_m": [
+          1.4943715453256451e-05,
+          4.418460396800457e-05
+        ],
+        "patches": null,
+        "closure_round": 6,
+        "states": [
+          "following_command",
+          "information_insufficient_small_pad_command"
+        ]
+      },
+      {
+        "step": 10428,
+        "fingers": [
+          "hand_joint_1",
+          "hand_joint_8"
+        ],
+        "error_m": [
+          0.0009694606578449461,
+          0.0005066220222689291
+        ],
+        "normal_error_m": [
+          0.0009583718595726488,
+          0.0004885005965408535
+        ],
+        "tangent_error_m": [
+          0.00014620993772113388,
+          0.00013428715734235054
+        ],
+        "patches": null,
+        "closure_round": 7,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      }
+    ]
+  },
+  {
+    "episode": "v27_wuji_box",
+    "rows": [
+      {
+        "step": 7272,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0003197420328431049,
+          0.0006975888620707063
+        ],
+        "normal_error_m": [
+          0.00022607218409125666,
+          0.0004365399332445579
+        ],
+        "tangent_error_m": [
+          0.00022611133352145392,
+          0.0005441168138993132
+        ],
+        "patches": [
+          {
+            "finger": "left_finger4_joint1",
+            "link": "left_finger4_link4",
+            "surface_link": "left_finger4_link4",
+            "point_m": [
+              -0.002472959160775053,
+              0.007426005586910595,
+              0.013410002032267136
+            ],
+            "outward_normal": [
+              -0.1295716454153347,
+              0.9868673120246028,
+              0.09645774806462204
+            ],
+            "support_radius_m": 0.000691330956,
+            "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance",
+            "geometry_class": "fixed_assembly_exterior_patch",
+            "contact_model": {
+              "friction_coefficient": 0.3,
+              "normal_force_limit_n": 1.0,
+              "support_radius_m": 0.000691330956,
+              "compliance_m_per_n": null,
+              "source": "explicit conservative simulation assumptions, not hardware measurements",
+              "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+              "friction_source": "shared planning assumption; environment material is separately configured",
+              "support_radius_source": "13-ray collision-mesh patch disc",
+              "compliance_source": "unknown; online motor tracking is only a contact proxy"
+            }
+          },
+          {
+            "finger": "left_finger5_joint1",
+            "link": "left_finger5_link4",
+            "surface_link": "left_finger5_link4",
+            "point_m": [
+              0.001940765877580425,
+              -0.005072700774191238,
+              0.020840245590072342
+            ],
+            "outward_normal": [
+              0.5588917357761142,
+              -0.7900061060614826,
+              0.25205233596762433
+            ],
+            "support_radius_m": 0.0006635660320000001,
+            "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad",
+            "geometry_class": "fixed_assembly_exterior_patch",
+            "contact_model": {
+              "friction_coefficient": 0.3,
+              "normal_force_limit_n": 1.0,
+              "support_radius_m": 0.0006635660320000001,
+              "compliance_m_per_n": null,
+              "source": "explicit conservative simulation assumptions, not hardware measurements",
+              "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+              "friction_source": "shared planning assumption; environment material is separately configured",
+              "support_radius_source": "13-ray collision-mesh patch disc",
+              "compliance_source": "unknown; online motor tracking is only a contact proxy"
+            }
+          }
+        ],
+        "closure_round": 0,
+        "states": [
+          "following_command",
+          "suspected_lag"
+        ]
+      },
+      {
+        "step": 7356,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0004153952699921022,
+          0.0008903571974646338
+        ],
+        "normal_error_m": [
+          0.0002705333792765674,
+          0.0005540592225352636
+        ],
+        "tangent_error_m": [
+          0.00031522201862974676,
+          0.0006969607714934152
+        ],
+        "patches": null,
+        "closure_round": 1,
+        "states": [
+          "following_command",
+          "suspected_lag"
+        ]
+      },
+      {
+        "step": 7440,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0005326344549748266,
+          0.0010896096800593483
+        ],
+        "normal_error_m": [
+          0.00030914508740719523,
+          0.000671058364982442
+        ],
+        "tangent_error_m": [
+          0.0004337381439974219,
+          0.0008584462275915294
+        ],
+        "patches": null,
+        "closure_round": 2,
+        "states": [
+          "following_command",
+          "suspected_lag"
+        ]
+      },
+      {
+        "step": 7524,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0006492400595343969,
+          0.001237533799149158
+        ],
+        "normal_error_m": [
+          0.000383076891188852,
+          0.0007711048671911394
+        ],
+        "tangent_error_m": [
+          0.0005241800743459366,
+          0.0009679293299774961
+        ],
+        "patches": null,
+        "closure_round": 3,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7608,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0007464633486826782,
+          0.0014138658954672195
+        ],
+        "normal_error_m": [
+          0.0004320053186906253,
+          0.0008809389562815114
+        ],
+        "tangent_error_m": [
+          0.0006087519491135688,
+          0.0011058767226372768
+        ],
+        "patches": null,
+        "closure_round": 4,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7692,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0008335793606745206,
+          0.0016024660606884383
+        ],
+        "normal_error_m": [
+          0.00047413298466848205,
+          0.0009964448775341445
+        ],
+        "tangent_error_m": [
+          0.0006856037218334653,
+          0.0012549880802996843
+        ],
+        "patches": null,
+        "closure_round": 5,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7776,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0009044366572090023,
+          0.001784619202668066
+        ],
+        "normal_error_m": [
+          0.0005100143640864649,
+          0.0011076870471051555
+        ],
+        "tangent_error_m": [
+          0.0007469210234883426,
+          0.0013992480495634318
+        ],
+        "patches": null,
+        "closure_round": 6,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7860,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0009903594532306604,
+          0.0019927931951102683
+        ],
+        "normal_error_m": [
+          0.0005619779149653124,
+          0.0012401193428343213
+        ],
+        "tangent_error_m": [
+          0.0008154708270039912,
+          0.0015599130533481553
+        ],
+        "patches": null,
+        "closure_round": 7,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 7944,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.001086357963502777,
+          0.002223682490465138
+        ],
+        "normal_error_m": [
+          0.0005782337801922026,
+          0.0013687495812576204
+        ],
+        "tangent_error_m": [
+          0.000919684359065944,
+          0.0017525091732165992
+        ],
+        "patches": null,
+        "closure_round": 8,
+        "states": [
+          "following_command",
+          "following_command"
+        ]
+      },
+      {
+        "step": 8028,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0011620979833673942,
+          0.0024127995569534076
+        ],
+        "normal_error_m": [
+          0.0006031489057960731,
+          0.0014785211839414899
+        ],
+        "tangent_error_m": [
+          0.0009933192439410222,
+          0.0019067188598927785
+        ],
+        "patches": null,
+        "closure_round": 9,
+        "states": [
+          "following_command",
+          "information_insufficient_small_pad_command"
+        ]
+      },
+      {
+        "step": 8112,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0012132767400525881,
+          0.0025220305735392298
+        ],
+        "normal_error_m": [
+          0.000622556517494876,
+          0.0015420783531094975
+        ],
+        "tangent_error_m": [
+          0.0010413759313894707,
+          0.0019956534184917283
+        ],
+        "patches": null,
+        "closure_round": 10,
+        "states": [
+          "following_command",
+          "information_insufficient_small_pad_command"
+        ]
+      },
+      {
+        "step": 8196,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0012332823410745174,
+          0.002548015415326575
+        ],
+        "normal_error_m": [
+          0.0006900327135186176,
+          0.0015670665116124395
+        ],
+        "tangent_error_m": [
+          0.001022174244970189,
+          0.0020091503440321937
+        ],
+        "patches": null,
+        "closure_round": 11,
+        "states": [
+          "following_command",
+          "information_insufficient_small_pad_command"
+        ]
+      },
+      {
+        "step": 8280,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0012823089082087764,
+          0.002630571410794529
+        ],
+        "normal_error_m": [
+          0.0008244198269495425,
+          0.001639207866229454
+        ],
+        "tangent_error_m": [
+          0.0009821649988693707,
+          0.0020574021285546013
+        ],
+        "patches": null,
+        "closure_round": 12,
+        "states": [
+          "settled_resistance_proxy",
+          "information_insufficient_small_pad_command"
+        ]
+      },
+      {
+        "step": 8364,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0013373540080504611,
+          0.0027231757470724286
+        ],
+        "normal_error_m": [
+          0.0009559427697155219,
+          0.0017172957851297067
+        ],
+        "tangent_error_m": [
+          0.0009352481830387326,
+          0.0021134288102084785
+        ],
+        "patches": null,
+        "closure_round": 13,
+        "states": [
+          "suspected_lag",
+          "information_insufficient_small_pad_command"
+        ]
+      },
+      {
+        "step": 8448,
+        "fingers": [
+          "left_finger4_joint1",
+          "left_finger5_joint1"
+        ],
+        "error_m": [
+          0.0013372710015391576,
+          0.0027232535676289895
+        ],
+        "normal_error_m": [
+          0.0009558493031775558,
+          0.0017174009355169313
+        ],
+        "tangent_error_m": [
+          0.0009352250216779508,
+          0.002113443640197106
+        ],
+        "patches": null,
+        "closure_round": 14,
+        "states": [
+          "information_insufficient_small_pad_command",
+          "information_insufficient_small_pad_command"
+        ]
+      }
+    ]
+  }
+]

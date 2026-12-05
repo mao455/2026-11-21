@@ -1,0 +1,107 @@
+{
+  "version": "v34",
+  "expected": 12,
+  "required_cases": 12,
+  "required_successful": 0,
+  "completed": 0,
+  "successful": 0,
+  "all_targets_successful": false,
+  "cases": [
+    {
+      "hand": "xhand",
+      "object": "cylinder",
+      "label": "v34_xhand_cylinder",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "box",
+      "label": "v34_xhand_box",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "56856",
+      "label": "v34_xhand_56856",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "15836",
+      "label": "v34_xhand_15836",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "cylinder",
+      "label": "v34_wuji_cylinder",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "box",
+      "label": "v34_wuji_box",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "56856",
+      "label": "v34_wuji_56856",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "15836",
+      "label": "v34_wuji_15836",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "cylinder",
+      "label": "v34_threefinger_cylinder",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "box",
+      "label": "v34_threefinger_box",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "56856",
+      "label": "v34_threefinger_56856",
+      "status": "queued",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "15836",
+      "label": "v34_threefinger_15836",
+      "status": "queued",
+      "success": null,
+      "required": true
+    }
+  ]
+}

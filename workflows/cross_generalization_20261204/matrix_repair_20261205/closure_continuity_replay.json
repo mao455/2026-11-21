@@ -1,0 +1,232 @@
+{
+  "scope": "Same target/bounds, compare closure solution continuity; no physical command.",
+  "reference": [
+    -0.054769225243769336,
+    0.0007916954982267098,
+    0.27386613012789335,
+    -0.00857259183182002,
+    0.0003244630752803346,
+    -3.141328790440756,
+    0.05886632053476522,
+    1.1138254017844826,
+    0.5073839922087512,
+    0.7771915837523377,
+    1.4973672628402714,
+    0.9374767541885375,
+    0.9909394383430479,
+    -0.04076968103740894,
+    1.1207801903040546,
+    -0.5209024237424956,
+    -0.7632779940768006
+  ],
+  "previous_command": [
+    -0.05356922530376307,
+    0.0012006841098013774,
+    0.2738217541386181,
+    -0.00857259183182002,
+    0.0003244630752803346,
+    -3.141328790440756,
+    0.002643037512937314,
+    1.1091837614324178,
+    0.5098567841810351,
+    0.7786944609793534,
+    1.4973672628402714,
+    0.9374767541885375,
+    0.9909394383430479,
+    -1.0000000000000001e-07,
+    1.1151585500411134,
+    -0.5239596383209468,
+    -0.7646711550884971
+  ],
+  "targets": [
+    [
+      0.0005018310675586838,
+      0.014961329717096199,
+      0.015496036736427476
+    ],
+    [
+      0.0004981119321702376,
+      -0.01300653142527477,
+      0.015516109173315161
+    ]
+  ],
+  "rows": [
+    {
+      "label": "recorded",
+      "q": [
+        -0.054253817280091376,
+        0.0012779216331078587,
+        0.2738622240456038,
+        -0.00857259183182002,
+        0.0003244630752803346,
+        -3.141328790440756,
+        9.99999999998398e-08,
+        1.1128402772700858,
+        0.5033195563340054,
+        0.7814411140875863,
+        1.4973672628402714,
+        0.9374767541885375,
+        0.9909394383430479,
+        -1.0000000000000001e-07,
+        1.1206530360549718,
+        -0.5256465379252225,
+        -0.7591548937264205
+      ],
+      "palm_translation_m": 0.0006901229038591959,
+      "max_target_error_m": 1.657168711823877e-05,
+      "pad_step_m": [
+        7.139189188086173e-05,
+        7.139188907085256e-05
+      ],
+      "whole_path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 4,
+        "checked_nodes": 4,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.001019830678880236,
+        "commanded_peak_translation_m_s": 0.00542860043729082,
+        "commanded_peak_joint_rad_s": 0.05183817394324386,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained",
+        "measured_connection_passed": true,
+        "max_selected_pad_delta_m": 0.0,
+        "max_selected_normal_delta": 0.0,
+        "unused_repair": false,
+        "search_cpu_s": 0.0,
+        "idle_links": [
+          "Empty_Link5",
+          "Empty_Link6",
+          "Empty_Link7",
+          "Empty_LinkCAM5",
+          "Empty_LinkCAM6",
+          "__optical_CAM5",
+          "__optical_CAM6"
+        ]
+      },
+      "point_normal_change": [
+        0.0026429427905572777,
+        2.797207476502889e-08
+      ]
+    },
+    {
+      "label": "original_replay",
+      "q": [
+        -0.054253817280091376,
+        0.0012779216331078587,
+        0.2738622240456038,
+        -0.00857259183182002,
+        0.0003244630752803346,
+        -3.141328790440756,
+        1.0000000000000001e-07,
+        1.1128402772700858,
+        0.5033195563340054,
+        0.7814411140875863,
+        1.4973672628402714,
+        0.9374767541885375,
+        0.9909394383430479,
+        -1.0000000000000001e-07,
+        1.1206530360549718,
+        -0.5256465379252225,
+        -0.7591548937264205
+      ],
+      "palm_translation_m": 0.0006901229038591959,
+      "max_target_error_m": 1.657168711823877e-05,
+      "pad_step_m": [
+        7.139189188086173e-05,
+        7.139188907085256e-05
+      ],
+      "whole_path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 4,
+        "checked_nodes": 4,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.001019830678880236,
+        "commanded_peak_translation_m_s": 0.00542860043729082,
+        "commanded_peak_joint_rad_s": 0.05183817394324386,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained",
+        "measured_connection_passed": true,
+        "max_selected_pad_delta_m": 0.0,
+        "max_selected_normal_delta": 0.0,
+        "unused_repair": false,
+        "search_cpu_s": 0.0,
+        "idle_links": [
+          "Empty_Link5",
+          "Empty_Link6",
+          "Empty_Link7",
+          "Empty_LinkCAM5",
+          "Empty_LinkCAM6",
+          "__optical_CAM5",
+          "__optical_CAM6"
+        ]
+      },
+      "point_normal_change": [
+        0.0026429427905572777,
+        2.797207476502889e-08
+      ]
+    },
+    {
+      "label": "continuation",
+      "q": [
+        -0.05325326173188248,
+        0.001269376740863914,
+        0.27379627655762884,
+        -0.00857259183182002,
+        0.0003244630752803346,
+        -3.141328790440756,
+        1.0000000000000001e-07,
+        1.1063528576991402,
+        0.5068991080810206,
+        0.7835038658250183,
+        1.4973672628402714,
+        0.9374767541885375,
+        0.9909394383430479,
+        -1.0000000000000001e-07,
+        1.1142443760656922,
+        -0.5294528849223566,
+        -0.7610358709912057
+      ],
+      "palm_translation_m": 0.00032434667171237717,
+      "max_target_error_m": 1.6571589456321503e-05,
+      "pad_step_m": [
+        7.139207806371991e-05,
+        7.139194075980885e-05
+      ],
+      "whole_path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 4,
+        "checked_nodes": 4,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.0012943237344560862,
+        "commanded_peak_translation_m_s": 0.0025054923863968015,
+        "commanded_peak_joint_rad_s": 0.04355972890961901,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained",
+        "measured_connection_passed": true,
+        "max_selected_pad_delta_m": 0.0,
+        "max_selected_normal_delta": 0.0,
+        "unused_repair": false,
+        "search_cpu_s": 0.0,
+        "idle_links": [
+          "Empty_Link5",
+          "Empty_Link6",
+          "Empty_Link7",
+          "Empty_LinkCAM5",
+          "Empty_LinkCAM6",
+          "__optical_CAM5",
+          "__optical_CAM6"
+        ]
+      },
+      "point_normal_change": [
+        0.0026429368142208832,
+        4.707145940197814e-08
+      ]
+    }
+  ]
+}

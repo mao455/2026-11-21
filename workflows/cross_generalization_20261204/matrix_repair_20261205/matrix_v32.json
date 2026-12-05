@@ -1,0 +1,197 @@
+{
+  "version": "v32",
+  "expected": 12,
+  "required_cases": 12,
+  "required_successful": 1,
+  "completed": 3,
+  "successful": 1,
+  "all_targets_successful": false,
+  "cases": [
+    {
+      "hand": "xhand",
+      "object": "cylinder",
+      "label": "v32_xhand_cylinder",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "box",
+      "label": "v32_xhand_box",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "56856",
+      "label": "v32_xhand_56856",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "15836",
+      "label": "v32_xhand_15836",
+      "status": "completed",
+      "success": true,
+      "required": true,
+      "controller_completed": true,
+      "error": null,
+      "geometry_passed": true,
+      "hold_min_lift_m": 0.03183129599347012,
+      "commanded_lift_m": 0.03213486075401306,
+      "failure": null,
+      "steps": 11364,
+      "runtime_modules_checked": [
+        "hand_description.py",
+        "initial_rgb_geometry.py",
+        "contact_regions.py",
+        "kinematic_candidates.py",
+        "contact_intent.py",
+        "grasp_mechanics.py",
+        "motor_feedback.py",
+        "worker.py",
+        "joint_path.py",
+        "strategy.py",
+        "surface_repair.py",
+        "closure_task.py"
+      ],
+      "runtime_source_matches": true,
+      "runtime_source_mismatches": [],
+      "receipt": {
+        "label": "xhand_15836",
+        "version": "v32",
+        "return_code": 0,
+        "elapsed_s": 563.8947598934174,
+        "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v32_xhand_15836"
+      }
+    },
+    {
+      "hand": "wuji",
+      "object": "cylinder",
+      "label": "v32_wuji_cylinder",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "box",
+      "label": "v32_wuji_box",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "56856",
+      "label": "v32_wuji_56856",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "15836",
+      "label": "v32_wuji_15836",
+      "status": "completed",
+      "success": false,
+      "required": true,
+      "controller_completed": true,
+      "error": null,
+      "geometry_passed": true,
+      "hold_min_lift_m": -0.00010000023030443117,
+      "commanded_lift_m": 0.01797652244567871,
+      "failure": "actual_lift",
+      "steps": 12444,
+      "runtime_modules_checked": [
+        "hand_description.py",
+        "initial_rgb_geometry.py",
+        "contact_regions.py",
+        "kinematic_candidates.py",
+        "contact_intent.py",
+        "grasp_mechanics.py",
+        "motor_feedback.py",
+        "worker.py",
+        "joint_path.py",
+        "strategy.py",
+        "surface_repair.py",
+        "closure_task.py"
+      ],
+      "runtime_source_matches": true,
+      "runtime_source_mismatches": [],
+      "receipt": {
+        "label": "wuji_15836",
+        "version": "v32",
+        "return_code": 0,
+        "elapsed_s": 1009.9406328201294,
+        "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v32_wuji_15836"
+      }
+    },
+    {
+      "hand": "threefinger",
+      "object": "cylinder",
+      "label": "v32_threefinger_cylinder",
+      "status": "completed",
+      "success": false,
+      "required": true,
+      "controller_completed": true,
+      "error": null,
+      "geometry_passed": false,
+      "hold_min_lift_m": 0.03156434169068234,
+      "commanded_lift_m": 0.03206095099449158,
+      "failure": "invalid_episode_geometry",
+      "steps": 12900,
+      "runtime_modules_checked": [
+        "hand_description.py",
+        "initial_rgb_geometry.py",
+        "contact_regions.py",
+        "kinematic_candidates.py",
+        "contact_intent.py",
+        "grasp_mechanics.py",
+        "motor_feedback.py",
+        "worker.py",
+        "joint_path.py",
+        "strategy.py",
+        "surface_repair.py",
+        "closure_task.py"
+      ],
+      "runtime_source_matches": true,
+      "runtime_source_mismatches": [],
+      "receipt": {
+        "label": "threefinger_cylinder",
+        "version": "v32",
+        "return_code": 0,
+        "elapsed_s": 829.2661578655243,
+        "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v32_threefinger_cylinder"
+      }
+    },
+    {
+      "hand": "threefinger",
+      "object": "box",
+      "label": "v32_threefinger_box",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "56856",
+      "label": "v32_threefinger_56856",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "15836",
+      "label": "v32_threefinger_15836",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    }
+  ]
+}

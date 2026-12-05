@@ -1,0 +1,2488 @@
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/README.md b/FingerEyeLab/experiments/rax_dexbin_tinyobj/README.md
+index 1c3b620f0a9..d7ad4611458 100644
+--- a/FingerEyeLab/experiments/rax_dexbin_tinyobj/README.md
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/README.md
+@@ -8,7 +8,7 @@
+ python run_grasp.py --robot-urdf robots/wuji/hand.urdf
+ ```
+ 
+-也可传 `/path/to/hand.urdf`。默认提供 28 mm 盒体、初态及质量/摩擦，输出自动写入 `outputs/<时间戳>/`。`--output` 指定一个尚不存在的目录；`--case-file` / `--objects` 可替换场景和物体清单。两个仓库本目录中的运行源码和配置相同。
++也可传 `/path/to/hand.urdf`。默认提供 28 mm 盒体、初态及质量/摩擦，输出自动写入 `outputs/<时间戳>/`。`--output` 指定一个尚不存在的目录；`--case-file` / `--objects` 可替换场景和物体清单。本目录包含运行源码和配置。
+ 
+ URDF 与资源约定：
+ 
+@@ -34,9 +34,31 @@ URDF 与资源约定：
+ | `sim_backend.py`, `simulator.py`, `sim_env/*.py` | 固定物理循环、Isaac 适配和场景/相机环境，无源码动态拼接 |
+ | `observation_guard.py`, `visual_observation.py`, `initial_rgb_geometry.py`, `initial_image.py` | RGB/编码器边界、初始观测 |
+ | `objects.py`, `lighting.py`, `fingereye_camera_cfg.py` | 私有物体清单、光照、共享镜头参数 |
+-| `evaluator.py`, `geometry.py`, `convex_geometry.py`, `geometry_acceleration.py`, `gravity.py`, `diagnostics.py`, `contact_diagnostics.py`, `self_contacts.py`, `recording.py` | 原评分器、严格几何、重力和隔离的物理记录 |
++| `evaluator.py`, `geometry.py`, `convex_geometry.py`, `object_geometry.py`, `nonconvex_object_audit.py`, `geometry_acceleration.py`, `gravity.py`, `diagnostics.py`, `contact_diagnostics.py`, `self_contacts.py`, `recording.py` | 原评分器、严格几何、重力和隔离的物理记录 |
+ | `config/`, `calibration/`, `robots/`, `examples/`, `xhand_collision.*`, `selfcollisions.json` | 配置、可复用静态描述、必要资源、默认例子 |
+ 
+ D111 的 8/10 是历史成绩，不是本次发布的十例成绩。本版只报告 `validation/acceptance.json` 中这次轻量检查和单盒体冒烟。停止楔体攻关与十例复跑；成功率后续由接手者调。
+ 
+-本次单例：Wuji box_28 正常完成，2 指、1 次闭合；末尾实际抬升至少 30.11 mm、保持 2 s，但第 6312 步闭合时 `left_finger3_link4` 侵入物体，原 evaluator 判失败（`invalid_episode_geometry`）。不将抬升算合法成功，也未继续调参复跑。静态镜头核验最大位置差 2.79e-8 m、角差 2.15e-7 rad。
++旧发布单例：Wuji box_28 正常完成，2 指、1 次闭合；末尾实际抬升至少 30.11 mm、保持 2 s，但第 6312 步闭合时 `left_finger3_link4` 侵入物体，原 evaluator 判失败（`invalid_episode_geometry`）。不将抬升算合法成功，也未继续调参复跑。静态镜头核验最大位置差 2.79e-8 m、角差 2.15e-7 rad。
++
++2026-12-04 本地修复：凹形网格同时使用 RGB 单手分支 origin/master 的 convexDecomposition 物理路径和基于作者三角形的 CPU winding-number 审计，避免单凸包填平孔洞；凸物体仍走原物理和加速审计路径。输入必须为单连通、闭合、法向一致的正体积实心网格，缺少有效内部见证点时拒绝。评分仍保留 0.5 mm 容差及原桌面/抬升/保持条件。闭合的初始路径和每次增量都检查未参与抓取的手指是否进入 RGB 物体包络；只有参与接触的手指保留闭合接触豁免。新增 CPU 回归可运行 `python -m unittest test_object_geometry test_nonconvex_object_audit test_closure_idle_collision test_strategy_support test_rgb_registration`。完整仿真结果另行记录，单元测试不代表抓取成功率。
++
++RGB 配准保留观察到的占用点和边界，不再用跨越凹槽的凸包三角形充当真实表面。首次闭合前、整手始终与公共 RGB 包络保持至少 3 mm 距离时可融合新视角；高度不足时检查所有作者碰撞网格与包络的实际距离。任何手部几何可能进入这一缓冲范围后永久停止静态融合。明确的可见像素矛盾不能回退成遮挡并沿用旧位置。三次不同曝光、已静止且像素与相机姿态不变的失败会提前结束重复配准，但不会变为有效观测。凹形物体逐物理步完成私有审计，避免结束时 60 秒超时丢失评分；凸物体仍延后审计。
++
++首次俯视图只用于颜色和搜索位置，不再裁剪后续手上相机重建。物体在重力下倾斜落稳后，旧轮廓可能截掉实际物体；56856 回放发现最远遗漏约 7.8 mm。当前重建使用当前曝光的多视角支持/背景证据和有界搜索区域，截断仍拒绝。
++
++初始重建增加最多两次通过整手路径检查的高位横向观察，避免同一手姿下多个镜头的共线视角造成薄物体高度过估计；仍需当前曝光、无遮挡支持和非截断体积。
++
++接近路径先验证与高位关节路线无关的下降/接近段，不可行时不消耗 RRT 搜索预算；耦合下降中的闲置手指回到已验证的最终姿态，不再永久覆盖终点关节。整段路径、速度、桌面与碰撞检查仍完整执行。回归命令另加 `test_approach_preflight`。
++
++参考版本已分开核对：本地 `master`（3cbb5062452）的数据集流程使用物体原始网格、已有关节种子以及物体姿态/尺度优化；RGB 单手控制器位于 `origin/master`（8a222451b744）。两者与本共享 RGB/编码器策略的输入条件不同，不能直接把离线轨迹成功率算作在线泛化成功率。本次修复的完整结果记录在 `validation/cross_generalization_20261204.json`；CPU 回归通过不代表 56856/15836 抓取已恢复。
++
++圆柱对照暴露了过早冻结外包络的回归：低位闲置手指即使在物体侧面且没有接触，也会触发旧的纯高度判断。新增公共包络距离检查允许已确认尚未接触的近场视角继续修正形状；曾接近到 3 mm 内、已经闭合或使用归档固定几何的情况仍禁止融合。圆柱与 56856 的已记录公共 RGB/编码器回放通过原配准门限；完整物理复测单独记录。
++
++闭合搜索恢复 RGB 单手控制器的有限范围：首次最多 5.5 mm，重试每次增加 1 mm，总上限 7.5 mm，最多 28 轮。原先 4.5 mm 上限在圆柱实跑中用尽时，手指仍正常跟随且没有阻滞，随后 RGB 确认空抓。逐指阻滞/运动停止条件、每个增量的整手几何检查和私有物理评分保持有效；较大上限不等于强制闭合到该数值。
++
++局部 RGB 修正直接构建并审计“上一命令→实测关节→修正后的接近点”，仍经过相同的整段速度/几何检查和闭合、抬升预览。旧实现先生成完整高位 RRT 路径再丢弃，56856 公共观测重放中早期修复耗时约 249 CPU 秒；最终版保留原候选的张开距离、抬掌高度及完整耦合下降，在相同公共观测回放中约 19.5 秒；早期仅走直线的 3.9 秒方案已弃用，因为它可能在近场观测前过早进入接触缓冲区。空路径拒绝，局部路线不可行时仍回到完整重规划。新增 `test_local_rgb_repair`。
++
++扩展候选的预排序与 IK 共享每组预算。原实现给五指手某组三指组合总计 9 秒，却允许排序用 90 秒，导致该组未执行一次 IK 就用完预算；排序现最多使用该组一半时间，并受总截止时间约束。此项只修正预算分配，不放宽接触或碰撞门限；新增 `test_region_search_budget`。
++
++最终物理复测：v10 的原始 56856 在近场 RGB 更新约 3.53 mm 后无法验证新的接近路径，最后触发规划 CPU 预留停止；v9 的原始 15836 有 64 个候选未通过接触位置约束。两项均未执行抓取，完整几何审计通过但任务评分失败。v10 对 v9 的最后改动只在局部 RGB 修复，15836 的该次运行没有进入这一分支；不声称另跑过 v10 的 15836。v7 圆柱成功抬升至少 29.63 mm 并保持 2 秒；中间版 v8 圆柱试验提前结束，不计成绩。50 项 CPU 回归中 49 项通过、1 项因可选原始资产缺失跳过。本补丁修复已确认的逻辑问题，尚未恢复上述两个原始物体的泛化成功。
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/RELEASE_MANIFEST.json b/FingerEyeLab/experiments/rax_dexbin_tinyobj/RELEASE_MANIFEST.json
+index 2157de18b27..ad1b123d3c6 100644
+--- a/FingerEyeLab/experiments/rax_dexbin_tinyobj/RELEASE_MANIFEST.json
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/RELEASE_MANIFEST.json
+@@ -2,11 +2,11 @@
+   "baseline": "D111 b0f59424c83",
+   "execution_commit": "4475bdfb4e46eb44b2b1f0b6f4b7b1d1995e59a9",
+   "entry": "run_grasp.py",
+-  "runtime_files": 43,
++  "runtime_files": 45,
+   "files": {
+     ".gitignore": "72e4b022737fcfc8f7b0e124722b489571727397ab80b4beb2684f812208eb18",
+-    "README.md": "c6122837aa061120368242df407f983cb8846d4d356c7f702de393e11dfe36b7",
+-    "RUNTIME_FILES.json": "4475c615997f7308c285d8203b60735e403137097352c9652d26b8183f66f9b9",
++    "README.md": "21e48c2d80a971906d1d7df13ceaf5a09caec8b5c71e129703a39c64676aa09e",
++    "RUNTIME_FILES.json": "f754b4ebfc3db38de2a3a66db83072da4806610f2abb91c4a5bf369e499081ac",
+     "calibration/assemblies.json": "a091c437824b5d8feddb1bfbf931b6a5498aa480215ea9ecf4ee0708406f8009",
+     "calibration/assembly_1.json": "099d5028b83d3b8aca20a1ddfedf4390c306c99653ad034df1ab62dc3b50981a",
+     "calibration/assembly_2.json": "b701f2398402fdaa27af2e9ca5295a2e93caab6d2261d55fc15967d8cae17a24",
+@@ -39,7 +39,7 @@
+     "objects.py": "b296d16704c008ac4640fe1062257abdccf44e462a301affe56ba9c725d44f20",
+     "observation_guard.py": "83b28141b58cacc524bdef8eb591c7b68aa1891b21c5059e32d1baeb0372d823",
+     "recording.py": "a8716a869ba1068c85005c7ad0fb4ce23ad28615a1f5c37d866634b42e23a5ef",
+-    "requirements.txt": "da4b535b8b645cce62e480fc939c9695fffed52379ec6197232a4367d393a733",
++    "requirements.txt": "048071f1ad629a9b464cc70519454bc87832da449f8ba3e9d20747694e05b6ee",
+     "resources.py": "7e2a3293359be02825f5e9328b3c5178d1b2097e0a78e6dfda51cbfb7b5725d7",
+     "robots/wuji/LICENSE": "38b27e3155e0c1c8d6f3e909e7a00359a302085dfd9ae963b52a91cbbe25afa3",
+     "robots/wuji/hand.urdf": "72013b7c572413f59fdbf26bf50b8d27f54d8502a5b3e647dd54add11e001c89",
+@@ -105,7 +105,7 @@
+     "sandbox.py": "bd84a0616c87b76594732405048d286950bc2146a743420dce8ad48c95ea6322",
+     "self_contacts.py": "fa30d5f21824978f5b9a7749f8abb052545dabc510dfd9c0b728da45929eb15f",
+     "selfcollisions.json": "6f8c6d9994ad1506a5f6ec35a839f4af64163681295c487a69d69c8add225d43",
+-    "sim_backend.py": "faa3dade1b9527805c2171aa829f22463bc809388a45a32f7c820a707097c6d1",
++    "sim_backend.py": "9b48a8ec919eb9cb19d163801f6f9e3a4146988ff15ff17f463fab3bb6cc5275",
+     "sim_env/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "sim_env/base_config.py": "fb0ff70c895aa2b650e2e62027c8191732f893a9dfce1d68eff9ead2168e2466",
+     "sim_env/base_environment.py": "1ee0864d9caff1343375813ad9b3c448c7b609f4c46e8d636bc495847cb19604",
+@@ -117,7 +117,7 @@
+     "sim_env/scene_environment.py": "d418946aec2f42021dfcefba64a668f84080b9aa3951aed81bd9fa0b69d9b01c",
+     "sim_env/scene_tools.py": "a8354b464379a688498e1caa24abc705b158f3ca62d3ceb43a60b6798f19a1af",
+     "simulator.py": "edec0755edf979c5a18974605308aa4b0acfe9891ee12a0c249056748d1a8c95",
+-    "strategy.py": "86b9a394775859b658782f3a0f8554b2f5881772e2983b258b9cf7d0ee66a821",
++    "strategy.py": "3f502bc873f0c2ef4ea807939b0c4d01e3b8bd731c91a95aab0397cca1cc8b4b",
+     "surface_repair.py": "f0bb016b46f3a362ce74c25cbf044f9eb66581bfd67d6608320ad5a8e3167ce1",
+     "validation/acceptance.json": "5fc4a92d25e007469bd940ebefd7b4836d945f15af3334deaa51329bb3364fc9",
+     "validation/before_cleanup.json": "2e1b75f8ce3bff33195744027fcf44676c0ee684da3b69ba2aac129156d06abe",
+@@ -128,6 +128,19 @@
+     "visual_observation.py": "56a05105c33122dc113c4d919ec258bad2d0eef5549ddc834702579c9457de31",
+     "worker.py": "1c6b53cbc7200c6e596b39b08eea8b587ae905ead266d47c479520d70143e466",
+     "xhand_collision.json": "29fb3a507f0650083802421311896802058d2ee255921f3ff9e52132661f0670",
+-    "xhand_collision.usdc": "8e71b5d55604a26dd78bd7d75d79c8d699fc54edc50f6119b830a35c9dc72807"
+-  }
++    "xhand_collision.usdc": "8e71b5d55604a26dd78bd7d75d79c8d699fc54edc50f6119b830a35c9dc72807",
++    "object_geometry.py": "15078f70d7060eb7f38f96cf722a8ad722d76a7033765b2375ca682db9bea289",
++    "nonconvex_object_audit.py": "97c9d216418d0330a2f17221fe999e341b9d06624a6f7bc2636ad378c421e1a6",
++    "test_object_geometry.py": "be07d75e1b1d8a246d58bf5a1f2842a5dd00917923996e322dec07eb5d63e754",
++    "test_nonconvex_object_audit.py": "3535502e377b3a8605a02a9aed647a056c5a9e4cc670aa6c6b71bc5b94c4a54b",
++    "test_closure_idle_collision.py": "c8072458d49db233f507702f11b9b87b9ec719556560f4e579fc4738cd73125e",
++    "test_strategy_support.py": "fd97004c9c05ee2fa85892210cdee89004946cc7cfd1d088181d223044fd2a86",
++    "test_rgb_registration.py": "46eacc025afaae156aa2477a3a454f763971b588f2f5cf066e594996c9dc1b40",
++    "test_approach_preflight.py": "835c26278cde9a11ab92c38ce72904d1de5bac54595862d8dd09304d1b1a0dde",
++    "test_local_rgb_repair.py": "d92002f6ff056d268104165939c4031f1b62768bac39789f2154a00555b8af75",
++    "validation/cross_generalization_20261204.json": "d8be2abdcce0807b4fce4e780989fbe9c40e0ef26992c58ec9cf4fe219e6612b",
++    "test_region_search_budget.py": "1ea7aa6f4784d73cf6e9b48c4d8dabb74c42d2ea9cdb8c67a5510e9cbde7e4e1"
++  },
++  "local_fix_base": "55bd3b4f9354924fd1971c79e8f9248ad07ed152",
++  "local_fix_snapshot": "v10 local RGB repair preserving stand-off and coupled close route; per-group ranking budget"
+ }
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/RUNTIME_FILES.json b/FingerEyeLab/experiments/rax_dexbin_tinyobj/RUNTIME_FILES.json
+index d1490779266..d69c7b8e190 100644
+--- a/FingerEyeLab/experiments/rax_dexbin_tinyobj/RUNTIME_FILES.json
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/RUNTIME_FILES.json
+@@ -99,6 +99,16 @@
+     "lines": 68,
+     "purpose": "逐指命令/实测响应与阻滞反馈"
+   },
++  {
++    "path": "nonconvex_object_audit.py",
++    "lines": 214,
++    "purpose": "master 的 CPU 凹形网格距离、三角形和包含检查"
++  },
++  {
++    "path": "object_geometry.py",
++    "lines": 25,
++    "purpose": "按原网格分派凸/凹物体几何审计"
++  },
+   {
+     "path": "objects.py",
+     "lines": 13,
+@@ -136,7 +146,7 @@
+   },
+   {
+     "path": "sim_backend.py",
+-    "lines": 390,
++    "lines": 408,
+     "purpose": "固定的 120/20/30 Hz 物理与观测循环"
+   },
+   {
+@@ -196,7 +206,7 @@
+   },
+   {
+     "path": "strategy.py",
+-    "lines": 6056,
++    "lines": 6254,
+     "purpose": "唯一共享抓取策略"
+   },
+   {
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/nonconvex_object_audit.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/nonconvex_object_audit.py
+new file mode 100644
+index 00000000000..461232001fb
+--- /dev/null
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/nonconvex_object_audit.py
+@@ -0,0 +1,214 @@
++"""Private CPU audit for one connected, authored nonconvex object solid.
++
++The kernel, SolidDistance and AuthoredMeshAudit below are copied verbatim from
++RAX/services/fingereye/pose_optimizer.py. Their winding-number signed distance
++preserves concavities and holes; the adaptive triangle audit rejects unresolved
++cases. ConcaveAudit adds input restrictions, the existing 0.5 mm maximum contact
++tolerance, and the original measured hand/object table rules.
++
++Scope: actual authored collision triangles, not a certification of PhysX cooked
++convex hulls. No policy, object state estimator, RAX service, or GPU is involved.
++All Warp arrays and launches explicitly use the CPU device.
++"""
++from __future__ import annotations
++
++import numpy as np
++from scipy.spatial.transform import Rotation
++import warp as wp
++
++
++SOURCE_PATH = "RAX/services/fingereye/pose_optimizer.py"
++SOURCE_SHA256 = "edc1cf021e26ba8dd20d8044a3b7d9cf7994d789d97357c22ab9d08eb0bca9c5"
++COPIED_SOURCE_SHA256 = "7b92d87e2b0836d74b1ad8f3312aaa7706ca0269def68e8311a42d3b252660ee"
++MAX_TOLERANCE_M = .0005
++
++
++# BEGIN verbatim reference kernel and classes.
++@wp.kernel
++def _signed_distance(mesh_id: wp.uint64, points: wp.array(dtype=wp.vec3), result: wp.array(dtype=float)):
++    i = wp.tid()
++    query = wp.mesh_query_point_sign_winding_number(mesh_id, points[i], 10.0)
++    closest = wp.mesh_eval_position(mesh_id, query.face, query.u, query.v)
++    result[i] = -query.sign * wp.length(points[i]-closest)
++
++
++class SolidDistance:
++    """Exact authored nonconvex solid query, positive inside; CPU Warp BVH."""
++
++    def __init__(self, mesh):
++        if not mesh.is_watertight or not mesh.is_winding_consistent or mesh.volume <= 0:
++            raise ValueError('Signed-distance planning requires a watertight oriented positive-volume object')
++        self.bounds = np.asarray(mesh.bounds).copy()
++        self.mesh = wp.Mesh(wp.array(np.asarray(mesh.vertices), dtype=wp.vec3, device='cpu'),
++                            wp.array(np.asarray(mesh.faces).ravel(), dtype=wp.int32, device='cpu'),
++                            support_winding_number=True)
++
++    def __call__(self, points):
++        points = np.asarray(points, dtype=np.float32).reshape(-1, 3)
++        # Outside the object's AABB cannot be inside the actual solid. Preserve
++        # a constant residual size while avoiding thousands of unnecessary queries.
++        result = np.full(len(points), -1., dtype=float)
++        inside = np.all((points >= self.bounds[0]) & (points <= self.bounds[1]), axis=1)
++        if inside.any():
++            values = wp.empty(int(inside.sum()), dtype=float, device='cpu')
++            wp.launch(_signed_distance, int(inside.sum()), [self.mesh.id,
++                wp.array(points[inside], dtype=wp.vec3, device='cpu'), values], device='cpu')
++            result[inside] = values.numpy()
++        return result
++
++    def exact(self, points):
++        """Full signed distances, needed for the triangle Lipschitz bound."""
++        points = np.asarray(points, dtype=np.float32).reshape(-1, 3)
++        if not len(points):
++            return np.empty(0)
++        result = wp.empty(len(points), dtype=float, device='cpu')
++        wp.launch(_signed_distance, len(points), [self.mesh.id,
++            wp.array(points, dtype=wp.vec3, device='cpu'), result], device='cpu')
++        return result.numpy().astype(float)
++
++
++class AuthoredMeshAudit:
++    """Reference adaptive authored-triangle audit, independent of fit samples.
++
++    Ambiguous triangles fail closed. This does not certify cooked PhysX hulls;
++    execution retains the existing trusted live penetration guard.
++    """
++
++    def __init__(self, meshes, object_mesh, distance, *, tolerance=.0005):
++        self.meshes, self.distance, self.tolerance = meshes, distance, tolerance
++        self.bounds = np.asarray(object_mesh.bounds)
++        self.hand_distances = {}
++        witnesses = object_mesh.triangles_center-object_mesh.face_normals*.001
++        witnesses = witnesses[np.linspace(0, len(witnesses)-1, min(len(witnesses), 64), dtype=int)]
++        self.witnesses = witnesses[distance(witnesses) > tolerance]
++
++    def _intrusion(self, triangles):
++        maximum = 0.
++        for _ in range(16):
++            if not len(triangles):
++                return False, False, maximum
++            if len(triangles) > 1000000:
++                return True, True, maximum
++            center = triangles.mean(axis=1)
++            radius = np.linalg.norm(triangles-center[:, None], axis=2).max(axis=1)
++            distance = self.distance.exact(center)
++            maximum = max(maximum, float(distance.max()))
++            if np.any(distance > self.tolerance+1e-6):
++                return True, False, maximum
++            unresolved = distance+radius+1e-6 > self.tolerance
++            if np.any(unresolved & (radius < 1e-5)):
++                return True, True, maximum
++            pending = triangles[unresolved]
++            if not len(pending):
++                return False, False, maximum
++            a, b, c = pending[:, 0], pending[:, 1], pending[:, 2]
++            ab, bc, ca = (a+b)/2, (b+c)/2, (c+a)/2
++            triangles = np.concatenate([np.stack(part, axis=1) for part in
++                [(a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)]])
++        return bool(len(triangles)), True, maximum
++
++    def check(self, matrices, object_transform):
++        hits, unresolved, depths = [], [], {}
++        for name, mesh in self.meshes.items():
++            matrix = matrices[name]
++            world = np.asarray(mesh.vertices) @ matrix[:3, :3].T+matrix[:3, 3]
++            local = (world-object_transform[:3, 3]) @ object_transform[:3, :3]
++            if np.any(local.max(axis=0) < self.bounds[0]) or np.any(local.min(axis=0) > self.bounds[1]):
++                continue
++            triangles = local[mesh.faces]
++            near = (np.all(triangles.max(axis=1) >= self.bounds[0], axis=1)
++                    & np.all(triangles.min(axis=1) <= self.bounds[1], axis=1))
++            hit, ambiguous, depth = self._intrusion(triangles[near])
++            depths[name] = depth
++            if not hit and mesh.is_watertight and mesh.is_winding_consistent and mesh.volume > 0 and len(self.witnesses):
++                if name not in self.hand_distances:
++                    self.hand_distances[name] = SolidDistance(mesh)
++                witnesses_world = self.witnesses@object_transform[:3, :3].T+object_transform[:3, 3]
++                hit = bool((self.hand_distances[name]((witnesses_world-matrix[:3, 3])@matrix[:3, :3]) > 1e-6).any())
++            if hit:
++                hits.append(name)
++            if ambiguous:
++                unresolved.append(name)
++        return {'passed': not hits, 'hand_object_intrusion_links': hits,
++                'conservative_unresolved_links': unresolved, 'max_triangle_interior_depth_per_link_m': depths,
++                'scope': 'adaptive authored triangles with containment witnesses; cooked hulls need native execution audit'}
++
++# END verbatim reference kernel and classes.
++
++
++def _validated_mesh_copy(mesh, name):
++    """Own the input geometry so cached BVHs cannot go stale via caller edits."""
++    mesh = mesh.copy()
++    vertices, faces = np.asarray(mesh.vertices), np.asarray(mesh.faces)
++    if (vertices.ndim != 2 or vertices.shape[1:] != (3,) or not len(vertices)
++            or not np.isfinite(vertices).all() or faces.ndim != 2
++            or faces.shape[1:] != (3,) or not len(faces)
++            or not np.issubdtype(faces.dtype, np.integer)
++            or faces.min() < 0 or faces.max() >= len(vertices)):
++        raise ValueError(name + ' requires finite, nonempty triangle geometry')
++    return mesh
++
++
++def _pose_matrix(pose, name):
++    """Convert a measured xyz+wxyz pose, with the existing quaternion order."""
++    pose = np.asarray(pose, dtype=float)
++    if pose.shape != (7,) or not np.isfinite(pose).all():
++        raise ValueError(name + ' requires seven finite xyz+wxyz values')
++    if np.linalg.norm(pose[3:]) < 1e-10:
++        raise ValueError(name + ' requires a nonzero quaternion')
++    transform = np.eye(4)
++    transform[:3, :3] = Rotation.from_quat(pose[[4, 5, 6, 3]]).as_matrix()
++    transform[:3, 3] = pose[:3]
++    return transform
++
++
++class ConcaveAudit:
++    """Measured-pose adapter retaining the existing round8 audit result schema.
++
++    Require one connected, watertight, consistently oriented positive-volume
++    object and at least one verified interior containment witness. In particular,
++    solids too thin for the reference 1 mm witness offset fail at construction;
++    an empty witness set must never silently disable containment checks.
++    """
++
++    def __init__(self, meshes, object_mesh, *, tolerance=MAX_TOLERANCE_M):
++        if (isinstance(tolerance, (bool, np.bool_)) or not np.isscalar(tolerance)
++                or not np.isfinite(tolerance) or not 0 < tolerance <= MAX_TOLERANCE_M):
++            raise ValueError('Audit tolerance must be positive and at most 0.5 mm')
++        self.tolerance = float(tolerance)
++        if not meshes:
++            raise ValueError('Audit requires at least one authored hand collision mesh')
++        self.meshes = {name: _validated_mesh_copy(mesh, 'Hand mesh ' + str(name))
++                       for name, mesh in meshes.items()}
++        self.object_mesh = _validated_mesh_copy(object_mesh, 'Object mesh')
++        if (not self.object_mesh.is_watertight or not self.object_mesh.is_winding_consistent
++                or not np.isfinite(self.object_mesh.volume) or self.object_mesh.volume <= 0):
++            raise ValueError('Audit requires a watertight oriented positive-volume object')
++        if len(self.object_mesh.split(only_watertight=False)) != 1:
++            raise ValueError('Audit requires one connected object solid')
++        self.distance = SolidDistance(self.object_mesh)
++        self.audit = AuthoredMeshAudit(self.meshes, self.object_mesh, self.distance,
++                                       tolerance=self.tolerance)
++        if not len(self.audit.witnesses):
++            raise ValueError('No verified interior containment witness; audit fails closed')
++        self.vertices = np.asarray(self.object_mesh.vertices)
++
++    def check(self, body_poses, object_pose):
++        object_transform = _pose_matrix(object_pose, 'Object pose')
++        matrices = {}
++        table_min = float('inf')
++        for name, mesh in self.meshes.items():
++            if name not in body_poses:
++                raise ValueError('Missing measured body pose for ' + str(name))
++            transform = _pose_matrix(body_poses[name], 'Body pose ' + str(name))
++            matrices[name] = transform
++            world = np.asarray(mesh.vertices) @ transform[:3, :3].T + transform[:3, 3]
++            table_min = min(table_min, float(world[:, 2].min()))
++        object_world = self.vertices @ object_transform[:3, :3].T + object_transform[:3, 3]
++        object_min = float(object_world[:, 2].min())
++        result = self.audit.check(matrices, object_transform)
++        result.update({'tolerance_m': self.tolerance, 'hand_table_min_z': table_min,
++                       'object_min_z': object_min,
++                       'passed': bool(result['passed'] and table_min >= -self.tolerance
++                                      and object_min >= -self.tolerance)})
++        return result
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/object_geometry.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/object_geometry.py
+new file mode 100644
+index 00000000000..a62aab2325d
+--- /dev/null
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/object_geometry.py
+@@ -0,0 +1,25 @@
++"""Private authored-solid audit dispatch; never exposed to the policy.
++
++Convex objects retain the original accelerated audit. Concave objects use the
++validated master winding-number/triangle audit without filling their cavities.
++"""
++import numpy as np
++from scipy.spatial import ConvexHull
++from convex_geometry import Audit as ConvexAudit
++
++
++def collision_approximation(object_mesh):
++    if (not object_mesh.is_watertight or not object_mesh.is_winding_consistent
++            or not np.isfinite(object_mesh.volume) or object_mesh.volume <= 0):
++        raise ValueError('Audit requires a watertight oriented positive-volume object')
++    hull = ConvexHull(object_mesh.vertices)
++    if np.isclose(hull.volume, object_mesh.volume, rtol=1e-5, atol=0.):
++        return 'convexHull'
++    return 'convexDecomposition'
++
++
++def make_audit(meshes, object_mesh):
++    if collision_approximation(object_mesh) == 'convexHull':
++        return ConvexAudit(meshes, object_mesh)
++    from nonconvex_object_audit import ConcaveAudit
++    return ConcaveAudit(meshes, object_mesh)
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/requirements.txt b/FingerEyeLab/experiments/rax_dexbin_tinyobj/requirements.txt
+index 7bc17127e32..07b3281ec5c 100644
+--- a/FingerEyeLab/experiments/rax_dexbin_tinyobj/requirements.txt
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/requirements.txt
+@@ -13,3 +13,4 @@ embreex==4.4.0
+ toml==0.10.2
+ PyYAML==6.0.2
+ psutil==5.9.8
++warp-lang==1.12.0
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/sim_backend.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/sim_backend.py
+index e8907688783..77ed7b8e22a 100644
+--- a/FingerEyeLab/experiments/rax_dexbin_tinyobj/sim_backend.py
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/sim_backend.py
+@@ -96,11 +96,26 @@ def main():
+         import trimesh
+         import imageio.v2 as imageio
+         from geometry import matrix, usd_collision_meshes
+-        from convex_geometry import Audit
++        from object_geometry import make_audit, collision_approximation
+         from diagnostics import Contacts
+         from gravity import set_world_gravity_force, world_to_body
++        object_mesh = trimesh.load(mesh_path, force='mesh', process=True)
++        approximation = collision_approximation(object_mesh)
++        # Concave audits are too costly for the fixed 60 s finish RPC. Audit
++        # every physical state inline so finish never loses an unscored tail.
++        evaluation_mode = 'inline' if approximation == 'convexDecomposition' else _S16_MODE
+         sample = backend._motion_sample_for_dynamic_env(payload, q_start, parameters['mass_kg'],
+                                                        parameters['friction'], parameters['friction'])
++        if approximation == 'convexDecomposition':
++            # Same master path: retain cavities in physics as well as the audit.
++            # This private scene choice never reaches the observation sandbox.
++            sample['object_collision_mesh_path'] = str(mesh_path)
++            sample['object_collision_approximation'] = approximation
++        save(out / 'object_geometry.json', dict(
++            mesh_sha256=hashlib.sha256(mesh_path.read_bytes()).hexdigest(),
++            physics_approximation=approximation,
++            audit='original_convex' if approximation == 'convexHull' else 'authored_nonconvex_triangles',
++            audit_scope='authored triangles; not a certification of cooked PhysX parts'))
+         sample_path = out / 'scene.pkl'
+         sample_path.write_bytes(pickle.dumps({'format': 'fingereye.combined_motion_static_gravity_batch_samples.v1', 'batch_samples': [sample]}))
+         cfg = backend.parse_env_cfg(backend.args_cli.task, device='cpu', num_envs=1)
+@@ -145,8 +160,7 @@ def main():
+         env.sim.forward()
+         env.scene.update(dt=0.)
+         meshes, manifest = usd_collision_meshes(env.sim.stage, '/World/envs/env_0/Robot', env.hand.body_names)
+-        object_mesh = trimesh.load(mesh_path, force='mesh', process=True)
+-        audit = Audit(meshes, object_mesh)
++        audit = make_audit(meshes, object_mesh)
+         contacts = Contacts(env)
+         from self_contacts import NativeSelfContacts
+         self_contacts = NativeSelfContacts(env, out)
+@@ -179,13 +193,13 @@ def main():
+             nonlocal _s16_finalized
+             if _s16_finalized:return
+             _marks['private_finalize_start']=time.perf_counter()
+-            if _S16_MODE == 'deferred':
++            if evaluation_mode == 'deferred':
+                 details=_s16_finalize_records(records,audit,env.hand.body_names,stream,out,_measure)
+             else:
+                 stream.flush();details=dict(states=len(records),elapsed_s=0.,private_evaluator_only=True)
+             _marks['private_finalize_done']=time.perf_counter()
+             _s16_finalized=True
+-            save(out/'stage16_evaluation_placement.json',dict(mode=_S16_MODE,**details))
++            save(out/'stage16_evaluation_placement.json',dict(mode=evaluation_mode,**details))
+         observation_index = 0
+         sensor_cache = None
+         overhead_initial = None
+@@ -283,7 +297,9 @@ def main():
+                         _measure('physics',env.scene.update,dt=env.physics_dt)
+                         obj = backend._object_pose_batch(env, ids)[0]
+                         bodies = np.c_[env.hand.data.body_pos_w[0].cpu().numpy(), env.hand.data.body_quat_w[0].cpu().numpy()]
+-                        check = None  # private evaluation reconstructed after the last command
++                        check = (_measure('inline_strict_geometry', audit.check,
++                            dict(zip(env.hand.body_names, bodies)), obj)
++                            if evaluation_mode == 'inline' else None)
+                         rec = clean({'step': len(records), 'time_s': (len(records) + 1) * env.physics_dt,
+                            'phase': request.get('phase', ''), 'target_q': target,
+                            'actual_q': backend._env_to_canonical_q(env, env.hand.data.joint_pos[0].cpu().numpy()),
+@@ -295,7 +311,9 @@ def main():
+                         if len(records) % 4 == 0:
+                             capture_sensor(request.get('phase',''))
+                         _measure('contact_diagnostic',self_contacts.record,env.physics_dt,len(records)-1,request.get('phase','')) if FULL or len(records)<=12 else None
+-                        pass  # private JSON serialization deferred; actual state remains in records
++                        if evaluation_mode == 'inline':
++                            _measure('inline_log_serialize_write', stream.write,
++                                json.dumps(rec, allow_nan=False) + '\n')
+                         if check is not None and not check['passed'] and not (out / 'first_failure.json').exists():
+                             save(out / 'first_failure.json', rec)
+                 elif op != 'observe':
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/strategy.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/strategy.py
+index a8d98e7c770..92652dfdb79 100644
+--- a/FingerEyeLab/experiments/rax_dexbin_tinyobj/strategy.py
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/strategy.py
+@@ -62,7 +62,16 @@ STAGE3_RELEASE_TICKET = None
+ S6_UPDATE_MM = 0.0008
+ S5_AXIS = 'auto'
+ S5_CLOSURE = 'servo'
+-S5_CAP = 0.0045
++# Same bounded search range as the single-hand RGB controller. Every
++# incremental command still passes the full geometry and encoder guards.
++S5_FIRST_CAP = 0.0055
++S5_CAP = 0.0075
++S5_CONTACT_ROUNDS = 28
++
++
++def s5_closure_cap(attempt):
++    return min(S5_CAP, S5_FIRST_CAP + .001 * max(0, int(attempt) - 1))
++
+ STAGE3_REFINEMENT_ATTITUDE_LIMIT_RAD = 0.12
+ STAGE3_RECOVERY_VERSION = 'recovery_v4_map_consistency'
+ STAGE3_ATTEMPT = 1
+@@ -286,7 +295,9 @@ class _S3_VOLUME:
+             angle = np.polynomial.polynomial.polyval(radius, c['fisheye_polynomial'])
+             self.rays[name] = np.c_[np.sin(angle)[:, None] * xy / np.maximum(radius[:, None], 1e-10), -np.cos(angle)]
+             self.rays[name][:, 1] *= -1
+-        radius = max(info['half'][:2]) + 0.008
++        # The object can settle/tilt after the only overhead exposure. Use a
++        # bounded search region that contains that motion, not its old mask.
++        radius = max(.045, max(info['half'][:2]) + .008)
+         self.lower = np.r_[np.asarray(info['center'])[:2] - radius, info['table_z'] + 0.0005]
+         self.axes = [np.arange(self.lower[j], self.lower[j] + 2 * radius + resolution / 2, resolution) for j in range(2)]
+         self.axes.append(np.arange(self.lower[2], info['table_z'] + 0.045, resolution))
+@@ -347,19 +358,9 @@ class _S3_VOLUME:
+             visible = valid & (dist < depth - 0.0005) & color_projection_known(frame, uv)
+             support += visible & (sdf <= 1.0)
+             free += visible & (sdf > 1.0)
+-        top = obs['initial_overhead']
+-        rgb = np.load(top['rgb_path'], allow_pickle=False)
+-        hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+-        delta = abs(hsv[:, :, 0].astype(float) - self.hue)
+-        mask = color_foreground(rgb, self.hue)
+-        sdf_top = distance_transform_edt(~mask) - distance_transform_edt(mask)
+-        pose = np.asarray(top['camera_pose_world'])
+-        R = Rotation.from_quat(pose[[4, 5, 6, 3]]).as_matrix()
+-        local = (self.grid - pose[:3]) @ R
+-        K = np.asarray(top['intrinsics'])
+-        uv = local[:, :2] / np.maximum(local[:, 2:3], 1e-09) * [K[0, 0], K[1, 1]] + [K[0, 2], K[1, 2]] - 0.5
+-        overhead = map_coordinates(sdf_top, uv[:, ::-1].T, order=1, mode='constant', cval=100.0) <= 0.5
+-        keep = (support >= 2) & (free == 0) & overhead
++        # Initial overhead supplies color/search location, never current free
++        # space. Its silhouette predates gravity settling and hand motion.
++        keep = (support >= 2) & (free == 0)
+         single_center = self.grid[keep].mean(0) if keep.any() else None
+         if fuse:
+             if not hasattr(self, 'map_support'):
+@@ -371,10 +372,10 @@ class _S3_VOLUME:
+             self.map_free |= free > 0
+             self.map_frames += 1
+             self.map_cameras.update(frames)
+-            keep = self.map_support & ~self.map_free & overhead
++            keep = self.map_support & ~self.map_free
+         volume = keep.reshape(self.shape)
+         points = self.grid[keep]
+-        report = {'method': 'occlusion_aware_rgb_visual_hull', 'step': obs['step'], 'usable_views': len(frames), 'voxel_m': self.resolution, 'occupied_voxels': int(keep.sum()), 'unknown_voxels': int(((support < 2) & (free == 0) & overhead).sum()), 'fused_frames': getattr(self, 'map_frames', 1), 'single_frame_center_world_m': None if single_center is None else single_center.tolist(), 'valid': False, 'compute_s': time.perf_counter() - start}
++        report = {'method': 'occlusion_aware_rgb_visual_hull', 'step': obs['step'], 'usable_views': len(frames), 'voxel_m': self.resolution, 'occupied_voxels': int(keep.sum()), 'unknown_voxels': int(((support < 2) & (free == 0)).sum()), 'fused_frames': getattr(self, 'map_frames', 1), 'single_frame_center_world_m': None if single_center is None else single_center.tolist(), 'valid': False, 'compute_s': time.perf_counter() - start}
+         if len(points) < 25:
+             report['reason'] = 'insufficient_multiview_support'
+             return report
+@@ -419,7 +420,7 @@ class _S3_VOLUME:
+             weights = np.exp(-(distances[near] - minimum) / 0.00015)
+             p = np.average(world[near], axis=0, weights=weights)
+             target = np.average(self.boundary[ids[near]], axis=0, weights=weights)
+-            answers.append({'digit': digit, 'shell_point_world_m': p.tolist(), 'volume_point_world_m': target.tolist(), 'gap_m': minimum, 'shell_point_local_m': (pose[:3, :3].T @ (p - pose[:3, 3])).tolist(), 'near_samples': int(near.sum())})
++            answers.append({'digit': patch['finger'], 'shell_point_world_m': p.tolist(), 'volume_point_world_m': target.tolist(), 'gap_m': minimum, 'shell_point_local_m': (pose[:3, :3].T @ (p - pose[:3, 3])).tolist(), 'near_samples': int(near.sum())})
+         return answers
+ 
+     def begin_lift(self):
+@@ -2036,7 +2037,13 @@ def _S3_APPROACH(robot, q, points, inward, initial=None):
+         if curve is not None:opened=curve[0]
+         opened=clear_unused_digits(robot,opened)
+         if curve is not None:
+-            for node in curve:node[robot.unused_finger_indices]=opened[robot.unused_finger_indices]
++            # A spare digit cleared at the raised opening is not necessarily
++            # clear at the final table height. Rejoin the already verified
++            # closed posture instead of replacing its idle joints forever.
++            ids=robot.unused_finger_indices
++            for index,node in enumerate(curve):
++                fraction=index/(len(curve)-1)
++                node[ids]=opened[ids]+fraction*(np.asarray(q)[ids]-opened[ids])
+         high=opened.copy();high[2]=.35
+         near=opened.copy();near[2]+=.045
+         report=dict(opening_m=opening,palm_rise_m=rise,rise_source='fraction of current RGB envelope height' if rise else 'fixed palm',opened_endpoint=checker.check(opened))
+@@ -2050,6 +2057,19 @@ def _S3_APPROACH(robot, q, points, inward, initial=None):
+                 fallback.append([close_ik(robot,q,points+inward*amount).tolist(),24,'close'])
+             fallback.append([fallback[-1][0],240,'probe_hold'])
+         if not report['opened_endpoint']['passed']:continue
++        # The descent and contact approach do not depend on the high-palm
++        # finger route. Reject an impossible suffix before spending the RRT
++        # budget on it. Use exact geometry here; preferred route clearance is
++        # still checked later, as is the complete retimed command sequence.
++        suffix=[]
++        for a,b,n,label in ((high,near,360,'translate'),(near,opened,360,'descend')):
++            suffix+=smooth_segment(a,b,n,label)
++        if curve is not None:
++            for current,target in zip(curve,curve[1:]):
++                suffix+=smooth_segment(current,target,_s3_steps(target-current,24,.04,.65),'route_close')
++        suffix=_s3_retime_approach(suffix,high)
++        report['approach_suffix']=_s12_path_gate(robot,robot.ik_checker,high,suffix)
++        if not report['approach_suffix']['passed']:continue
+         finger_goal=raised.copy();finger_goal[robot.all_finger_indices]=opened[robot.all_finger_indices]
+         route,stats=plan_finger_rrt_connect(robot,checker,raised,finger_goal,
+             seed=17001,max_extensions=1000,max_collision_checks=5000,object_check=True)
+@@ -2245,6 +2265,7 @@ class SelfAwareGeometry(_R13_CHECKER):
+     def __init__(self, robot, info):
+         super().__init__(robot, info)
+         self.envelope_source = 'legacy_box'
++        self.object_planes=np.c_[np.r_[np.eye(3),-np.eye(3)],np.r_[-self.object_bounds[1],self.object_bounds[0]]]
+         if 'collision_points' not in info:
+             return
+         import fcl, trimesh
+@@ -2263,6 +2284,7 @@ class SelfAwareGeometry(_R13_CHECKER):
+         b.endModel()
+         self.object = fcl.CollisionObject(b)
+         self.object_bounds = mesh.bounds
++        self.object_planes=ConvexHull(mesh.vertices).equations
+         self.envelope_source = 'RGB_convex_envelope'
+ 
+     def optimization_clearance(self, poses, object_check=True):
+@@ -2302,6 +2324,38 @@ class SelfAwareGeometry(_R13_CHECKER):
+             for i in np.flatnonzero(near):object_loss[i]=overlap(obj(i),self.object,np.minimum(upper[i]-self.object_bounds[0],self.object_bounds[1]-lower[i]))
+         return np.r_[np.minimum(lower[:,2]-self.table_z-.001,0),pair_loss,object_loss]
+ 
++    def object_separated(self,q,margin=.003):
++        """Exact public-envelope separation for precontact RGB fusion only.
++
++        A low idle digit can be far beside an object. Height alone cannot
++        decide whether the hand could have disturbed it. Every source hand
++        collider must remain outside the current RGB hull with a 3 mm buffer.
++        """
++        key=(np.asarray(q,float).tobytes(),float(margin))
++        cache=self.__dict__.setdefault('_precontact_separation',{})
++        if key in cache:return cache[key]
++        poses=self.robot.fk(np.asarray(q,float))
++        separated=True
++        for name in self.names:
++            pose=poses[name]
++            vertices=self.hulls[name]@pose[:3,:3].T+pose[:3,3]
++            gap=np.maximum(0.,np.maximum(self.object_bounds[0]-vertices.max(0),
++                                        vertices.min(0)-self.object_bounds[1]))
++            if np.linalg.norm(gap)>margin+1e-9:continue
++            # BVH surface distance alone can be positive for nested solids.
++            # Reject hand vertices inside the convex public envelope, and
++            # conservatively refuse an envelope enclosed by a hand-link AABB.
++            if (np.any(np.all(vertices@self.object_planes[:,:3].T+self.object_planes[:,3]<=1e-9,axis=1))
++                    or (np.all(vertices.min(0)<=self.object_bounds[0]+1e-9)
++                        and np.all(vertices.max(0)>=self.object_bounds[1]-1e-9))):
++                separated=False;break
++            obj=self.fcl.CollisionObject(self.models[name],self.fcl.Transform(pose[:3,:3],pose[:3,3]))
++            distance=self.fcl.distance(obj,self.object,self.fcl.DistanceRequest(),self.fcl.DistanceResult())
++            if not np.isfinite(distance) or distance<=margin+1e-9:
++                separated=False;break
++        cache[key]=separated
++        return separated
++
+     def motion_check(self,q,object_check=True):
+         key=(np.asarray(q,float).tobytes(),bool(object_check))
+         cache=self.__dict__.setdefault('_motion_checks',{})
+@@ -2444,12 +2498,17 @@ def _s12_path_gate(robot, checker, initial, acts, *, object_check=True, rate_gat
+     audit_complete = len(checks) == total_nodes
+     return dict(passed=not failures and audit_complete, audit_complete=audit_complete, total_nodes=total_nodes, checked_nodes=len(checks), first_rejection=failures[0] if failures else None, failed_path_nodes=[failure['node'] for failure in failures], min_table_clearance_m=min((check['table_clearance_m'] for check in checks), default=float('inf')), commanded_peak_translation_m_s=peak_translation, commanded_peak_joint_rad_s=peak_joint, native_rate_hz=120, object_guard_scope='original close/probe exemption retained')
+ 
+-def _s12_complete_candidate(robot, checker, initial, q, inward, meta, retime):
++def _s12_complete_candidate(robot, checker, initial, q, inward, meta, retime, *, command_prefix=None):
+     points = robot.tips(q)[0]
+-    prefix = stage3_approach(robot, q, points, inward, initial)
++    prefix = (stage3_approach(robot, q, points, inward, initial)
++              if command_prefix is None else command_prefix)
+     if retime:
+         prefix = _s3_retime_approach(prefix, initial)
+     prefix = [node for node in prefix if node[2] not in ('close', 'probe_hold')]
++    if not prefix:
++        meta.update(stage3_reject='empty_approach', first_rejection='empty_approach',
++                    feasibility_passed=False)
++        return None
+     path = _s12_path_gate(robot, checker, initial, prefix)
+     meta['approach_search']=getattr(robot,'approach_search',[])
+     meta.update(path_passed=path['passed'], path_audit=path, failed_path_nodes=path['failed_path_nodes'], commanded_peak_translation_m_s=path['commanded_peak_translation_m_s'], commanded_peak_joint_rad_s=path['commanded_peak_joint_rad_s'], first_wrist_change_phase=next((phase for target, _, phase in prefix if _s3_attitude_delta(np.asarray(initial)[3:6], np.asarray(target)[3:6]) > 0.02), None))
+@@ -2960,6 +3019,7 @@ def dispatch_checked_step(s, q, n, phase, object_check=False):
+         raise RuntimeError('finite episode budget')
+     q = np.asarray(q)
+     robot = s['robot']
++    _s5_track_static_fusion_clearance(s, q)
+     def measured_guard():
+         actual = np.asarray(s['obs']['actual_q'], dtype=float)
+         speed = np.asarray(s['obs']['actual_qvel'], dtype=float)
+@@ -2968,6 +3028,7 @@ def dispatch_checked_step(s, q, n, phase, object_check=False):
+         if not finite:
+             s5_note(s['ctx'], 's5_measured_stop', dict(reason='nonfinite_or_invalid_measured_state', phase=phase, step=s['obs']['step']))
+             raise RuntimeError('measured joint instability: invalid state')
++        _s5_track_static_fusion_clearance(s, actual)
+         limits=measured_speed_limits(robot)
+         excessive_speed=bool(np.any(abs(speed)>limits))
+         if excessive_speed:
+@@ -3060,13 +3121,15 @@ def _s5_initial_close_motion(robot, checker, initial, q, points, inward):
+                 start_points + (goal - start_points) * (index / count))
+             nodes.extend(_s5_motion_path(previous, node, 24, 's5_close'))
+             previous = node
+-        audit = _s12_path_gate(robot, checker, initial, nodes, object_check=False)
++        idle_links = _s5_unused_links(robot)
++        audit = _s5_close_path_audit(robot, checker, initial, initial, nodes,
++                                     idle_links=idle_links)
+         # The first approach-to-contact ramp needs the same whole-hand freedom
+         # as later increments. An idle finger cannot forbid a feasible pinch
+         # solely because the old preview held all unused joints fixed.
+         if (not audit['passed'] and len(robot.unused_finger_indices)
+-                and audit['first_rejection']['gate']=='clearance_collision'):
+-            repaired=[];current=initial.copy();protected=set();repairs=[]
++                and audit['first_rejection']['gate'] in ('clearance_collision', 'unused_RGB_object_collision')):
++            repaired=[];current=initial.copy();protected=set(idle_links);repairs=[]
+             deadline=min(540.,time.process_time()+12.)
+             for index in range(1,count+1):
+                 reference=_s5_close_reference(robot,q,current)
+@@ -3158,12 +3221,14 @@ def _s5_incremental_close_plan(robot, checker, start, last_command, target,
+     started = time.process_time()
+     deadline = min(540., cpu_deadline if cpu_deadline is not None else 540.)
+     nominal = _s5_motion_path(last_command, target, n, phase)
+-    original = (_s5_close_path_audit(robot, checker, start, last_command, nominal,
+-                                    idle_links=protected_idle_links)
+-                if protected_idle_links else
+-                _s12_path_gate(robot, checker, last_command, nominal, object_check=False))
+-    original.update(unused_repair=False, search_cpu_s=0.)
+-    if protected_idle_links:original['idle_links']=sorted(protected_idle_links)
++    # Contacting digits may enter the uncertain RGB envelope during closure;
++    # idle digits never gain that exemption, including the first nominal path.
++    # Waiting until a repair has succeeded made the idle collision guard
++    # unreachable when the only violation was an idle finger hitting the object.
++    idle_links = _s5_unused_links(robot) | set(protected_idle_links)
++    original = _s5_close_path_audit(robot, checker, start, last_command, nominal,
++                                    idle_links=idle_links)
++    original.update(unused_repair=False, search_cpu_s=0., idle_links=sorted(idle_links))
+     unused = np.asarray(robot.unused_finger_indices, int)
+     if original['passed'] or not len(unused) or not nominal:
+         return nominal, original
+@@ -3171,7 +3236,6 @@ def _s5_incremental_close_plan(robot, checker, start, last_command, target,
+         return nominal, original
+     if time.process_time() >= deadline:
+         return nominal, dict(original, repair_status='cpu_reserve')
+-    idle_links = _s5_unused_links(robot)
+     elapsed = np.cumsum([steps for _, steps, _ in nominal], dtype=float)
+     t = elapsed / elapsed[-1]
+     beta = 10*t**3 - 15*t**4 + 6*t**5
+@@ -3252,8 +3316,8 @@ def _s5_servo_preview(robot, checker, initial, q, points, inward):
+     current=np.asarray(initial).copy();stop=None
+     tail,amount,first=_s5_initial_close_motion(robot,checker,current,q,points,inward)
+     if not first['passed']:return [],first
+-    checks=[first];current=np.asarray(tail[-1][0]);protected_idle_links=set()
+-    for number in range(15):
++    checks=[first];current=np.asarray(tail[-1][0]);protected_idle_links=set(first.get('idle_links', _s5_unused_links(robot)))
++    for number in range(S5_CONTACT_ROUNDS):
+         if amount >= S5_CAP:break
+         previous_amount=amount
+         amount=min(S5_CAP,amount+(.00025 if number == 0 else .00035))
+@@ -3443,7 +3507,11 @@ def expanded_contact_candidates(s, robot, info, prior, checker, initial, axes, h
+             all_regions=itertools.product(*domains)
+             regions=list(all_regions)
+             regions.sort(key=lambda ids:-sum(float(robot.patch_options[i][k]['point']@robot.contact_distals[i]) for i,k in enumerate(ids)))
+-            robot.region_rank_deadline=min(520.,planning_deadline,time.process_time()+(90. if preferred_static else min(8.,group_budget[len(group)]/2)))
++            # Ranking and IK share this group's allocation. The old static
++            # ranking allowance (90s) could consume a 9s group slice without
++            # admitting even one IK solve. Keep at least half for solving.
++            rank_budget=min(90. if preferred_static else 8.,group_budget[len(group)]/2)
++            robot.region_rank_deadline=min(520.,planning_deadline,group_start+rank_budget)
+             regions,region_priority=rank_region_tuples(robot,prior,info,regions,axes,heights,task_wrench=S11_CONFIG['task_wrench'])
+             if region_priority.get('region_scores'):
+                 corrected,source_domain=source_domain_corrected_rank(robot,prior,info,
+@@ -4188,6 +4256,32 @@ def s5_vision_block(s, reason, **details):
+     return result
+ 
+ 
++def _s5_track_static_fusion_clearance(s, q):
++    """Once any hand collider could disturb the object, fusion stays shut."""
++    if not s.get('rgb_static_fusion_open', False):return
++    if s.get('actual_grasps',0):
++        s['rgb_static_fusion_open']=False;return
++    robot=s['robot'];q=np.asarray(q)
++    # The original floor is initial hull top + 1 mm. Use 3 mm here,
++    # consistent with the exact lateral-clearance check below.
++    checker=s.get('checker')
++    top=s['rgb_static_fusion_floor']-.001
++    if hasattr(checker,'object_bounds'):top=max(top,float(checker.object_bounds[1,2]))
++    if float(robot.vertices(robot.fk(q))[:,2].min())>top+.003:return
++    check=getattr(checker,'object_separated',None)
++    if check is None or not check(q,margin=.003):
++        s['rgb_static_fusion_open']=False
++
++
++def _s5_static_rgb_fusion_allowed(s, phase, exposure):
++    if (phase not in ('s5_early_rgb_settle','s5_near_rgb_settle')
++            or not s.get('rgb_static_fusion_open', False)
++            or s.get('actual_grasps', 0) or s.get('initial_rgb_geometry_applied')):
++        return False
++    _s5_track_static_fusion_clearance(s, exposure['actual_q'])
++    return s['rgb_static_fusion_open']
++
++
+ def s5_stationary_rgb(s, phase, max_wait_steps=240):
+     """Retry transient visibility at the current checked motor target.
+ 
+@@ -4202,6 +4296,10 @@ def s5_stationary_rgb(s, phase, max_wait_steps=240):
+     angular = np.setdiff1d(np.arange(len(robot.lo)), translations)
+     report = None
+     detail = {}
++    repeat_key = None
++    repeat_count = 0
++    repeat_q = None
++    repeat_exposure = None
+     for waited in range(0, max_wait_steps + 1, 6):
+         actual = np.asarray(s['obs']['actual_q'], dtype=float)
+         velocity = np.asarray(s['obs']['actual_qvel'], dtype=float)
+@@ -4231,7 +4329,15 @@ def s5_stationary_rgb(s, phase, max_wait_steps=240):
+                                     and exposure_base[:3].max() < .005
+                                     and exposure_base[3:].max() < .05)
+             if fresh:
+-                if s.get('initial_observation_complete'):
++                if (current_settled and exposure_settled
++                        and _s5_static_rgb_fusion_allowed(s, phase, exposure)):
++                    # Additional views of a still-untouched object refine its
++                    # visual hull. A first silhouette envelope is not exact shape.
++                    s.pop('pending_registered_info', None)
++                    report = s['volume'].carve(s['obs'], fuse=True)
++                    report['static_fusion_clearance_floor_m'] = s['rgb_static_fusion_floor']
++                    report['static_fusion_clearance_policy'] = 'whole source hand continuously separated from public hull by 3mm before closure'
++                elif s.get('initial_observation_complete'):
+                     refined,report=register_rgb_rigid(s['volume'],s['obs'],s['info'])
+                     if refined is not None:s['pending_registered_info']=refined
+                 else:
+@@ -4253,7 +4359,32 @@ def s5_stationary_rgb(s, phase, max_wait_steps=240):
+                       current_settled=current_settled, exposure_settled=exposure_settled,
+                       finger_velocity_rad_s=finger_velocity, image_error=image_error,
+                       map=report, valid=False)
+-        if waited == max_wait_steps:
++        # Repeated settled exposures with unchanged public segmentation and
++        # camera pose cannot repair a deterministic registration mismatch.
++        # Return the same invalid outcome; the caller retains all epoch/path
++        # guards for any occluded-model fallback. Never declare a valid pose.
++        key = (report or {}).get('evidence_signature')
++        stable_repeat = bool(fresh and current_settled and exposure_settled
++            and key and (report or {}).get('reason') ==
++                'fresh_pixels_not_explained_by_bounded_rigid_registration')
++        if stable_repeat:
++            q = np.asarray(exposure['actual_q'], dtype=float)
++            image_step = int(exposure['step'])
++            unchanged_pose = (repeat_q is not None
++                and np.max(abs(q[translations]-repeat_q[translations])) <= .0001
++                and np.max(abs(q[angular]-repeat_q[angular])) <= .001)
++            if key == repeat_key and unchanged_pose and image_step != repeat_exposure:
++                repeat_count += 1
++            elif image_step != repeat_exposure or key != repeat_key:
++                repeat_count = 1
++                repeat_q = q.copy()
++            repeat_key, repeat_exposure = key, image_step
++        else:
++            repeat_key = repeat_q = repeat_exposure = None
++            repeat_count = 0
++        if waited == max_wait_steps or repeat_count >= 3:
++            detail.update(repeated_settled_exposures=repeat_count,
++                retry_stop='unchanged_settled_evidence' if repeat_count >= 3 else 'step_budget')
+             s['stationary_rgb_state']=detail
+             s5_note(s['ctx'], 's5_stationary_rgb', detail)
+             return None
+@@ -4301,6 +4432,17 @@ def _rgb_envelope_ray_distances(volume,name,frame,world,pixels):
+     return distance
+ 
+ 
++def _rgb_evidence_signature(frames):
++    """Only public segmentation evidence; no simulator state or object model."""
++    import hashlib
++    digest = hashlib.sha256()
++    for name, frame in sorted(frames.items()):
++        digest.update(name.encode())
++        digest.update(np.asarray(frame['mask'], dtype=np.uint8).tobytes())
++        digest.update(np.asarray(frame['reliable'], dtype=np.uint8).tobytes())
++    return digest.hexdigest()
++
++
+ def register_rgb_rigid(volume, obs, previous):
+     """Move an observed outer envelope only when fresh pixels contradict it.
+ 
+@@ -4314,15 +4456,14 @@ def register_rgb_rigid(volume, obs, previous):
+         return None,dict(valid=False,reason='insufficient_current_pose_views',usable_views=len(frames))
+     cloud=np.asarray(previous['collision_points']);hull=ConvexHull(cloud)
+     points=cloud[hull.vertices]
+-    # Deterministic triangle samples cover the old silhouette as well as its interior.
+-    # Raw RGB reliability and measured-q hand depth exclude occluded/unknown pixels.
+-    samples=[]
+-    for face in hull.simplices:
+-        tri=cloud[face]
+-        for i in range(7):
+-            for j in range(7-i):
+-                samples.append(tri[0]*(i/6)+tri[1]*(j/6)+tri[2]*(1-(i+j)/6))
+-    samples=np.unique(np.round(samples,9),axis=0)
++    # Collision planning keeps its conservative convex envelope. Background
++    # evidence must come from RGB-supported occupied samples: convex-hull
++    # triangles bridge real holes and notches and are not observed surfaces.
++    occupied = np.asarray(previous.get('rgb_occupied_points',
++        getattr(volume, 'points', None) if getattr(volume, 'points', None) is not None else cloud))
++    boundary = np.asarray(previous.get('rgb_boundary_points',
++        getattr(volume, 'boundary', None) if getattr(volume, 'boundary', None) is not None else occupied))
++    samples = boundary
+     if len(samples)>900:samples=samples[np.linspace(0,len(samples)-1,900,dtype=int)]
+     center=np.asarray(previous['center']);pixels={}
+     for name,f in frames.items():
+@@ -4385,18 +4526,22 @@ def register_rgb_rigid(volume, obs, previous):
+         step=int(obs['image_state']['step']),usable_views=len(frames),truth_inputs=False,
+         current_pose_from_fresh_RGB=True,shape_preserved=True,pose_ambiguous_within_envelope=consistent,
+         parameters=x.tolist(),views_before=before,views=after,termination=termination,
+-        background_used=True,occlusion_from_measured_q=True,pixel_uncertainty=2.,minimum_explained_fraction=minimum_explained,
++        background_used=True,background_geometry='RGB_occupied_boundary',
++        evidence_signature=_rgb_evidence_signature(frames),
++        occlusion_from_measured_q=True,pixel_uncertainty=2.,minimum_explained_fraction=minimum_explained,
+         reason=None if passed else 'fresh_pixels_not_explained_by_bounded_rigid_registration')
+     if not passed:return None,report
+     rot=Rotation.from_euler('z',x[2]).as_matrix();newcloud=cloud if not np.any(x) else transform(x,cloud)
+     delta=np.eye(4);delta[:3,:3]=rot;delta[:3,3]=center-rot@center+np.r_[x[:2],0.]
+     pose=delta@np.asarray(previous.get('rgb_pose_matrix',np.eye(4)))
+     refined=dict(previous,center=center+np.r_[x[:2],0.],axes=rot[:2,:2]@previous['axes'],
+-        collision_points=newcloud,rgb_pose_matrix=pose,rgb_incremental_rotation=rot,rgb_incremental_translation=np.r_[x[:2],0.],
++        collision_points=newcloud,rgb_occupied_points=transform(x,occupied),
++        rgb_boundary_points=transform(x,boundary),
++        rgb_pose_matrix=pose,rgb_incremental_rotation=rot,rgb_incremental_translation=np.r_[x[:2],0.],
+         rgb_previous_center=center.copy(),rgb_registration=report,
+         height_source='observed rigid RGB envelope; current exposure masks constrain pose, not shape')
+-    volume.points=transform(x,points);volume.boundary=volume.points
+-    volume.tree=cKDTree(volume.points);volume.center=refined['center'];volume.last_frames=frames;volume.last_report=report
++    volume.points=refined['rgb_occupied_points'];volume.boundary=refined['rgb_boundary_points']
++    volume.tree=cKDTree(volume.boundary);volume.center=refined['center'];volume.last_frames=frames;volume.last_report=report
+     return refined,report
+ 
+ 
+@@ -4421,6 +4566,7 @@ def s5_rgb_envelope(s, report):
+         half=np.r_[(hi - lo) / 2, (top - table) / 2], top_z=top,
+         collision_points=np.concatenate([points + np.array([a, b, c])
+             for a in [-0.0005, 0.0005] for b in [-0.0005, 0.0005] for c in [-0.0005, 0.0005]]),
++        rgb_occupied_points=points.copy(),rgb_boundary_points=np.asarray(s['volume'].boundary).copy(),
+         height_source='current public multiview RGB hull; finite visibility and search domain',
+         rgb_centroid_world_m=report.get('center_world_m',np.mean(points,axis=0).tolist()))
+     change = max(float(np.linalg.norm(refined['center'] - info['center'])),
+@@ -4438,6 +4584,10 @@ def s5_occluded_preclose_prior(s, phase):
+     """
+     epoch=int(s.get('actual_grasps',0))
+     state=s.get('stationary_rgb_state',{})
++    # Visible contradictory pixels are not occlusion. In particular a moved
++    # or tipped object must not retain a stale pre-contact pose for closure.
++    if (state.get('map') or {}).get('reason') == 'fresh_pixels_not_explained_by_bounded_rigid_registration':
++        return None
+     if s.get('valid_rgb_model_epoch')!=epoch or not state.get('fresh') or not state.get('current_settled'):
+         return None
+     robot=s['robot'];actual=np.asarray(s['obs']['actual_q'])
+@@ -4479,6 +4629,22 @@ def _s5_selected_surface_change(s,refined,extent_change):
+     return report
+ 
+ 
++def _s5_local_approach_prefix(robot, actual, q, points, inward, opening, rise):
++    """Keep the admitted opening/closing geometry without a high-palm route."""
++    curve=coupled_opening_curve(robot,q,points,inward,opening,rise) if rise else None
++    opened=curve[0] if curve is not None else close_ik(robot,q,points-inward*opening)
++    opened=clear_unused_digits(robot,opened)
++    local=_s5_motion_path(actual,opened,_s3_steps(opened-actual,minimum=48),'descend')
++    if curve is not None:
++        ids=robot.unused_finger_indices
++        for index,node in enumerate(curve):
++            fraction=index/(len(curve)-1)
++            node[ids]=opened[ids]+fraction*(np.asarray(q)[ids]-opened[ids])
++        for current,target in zip(curve,curve[1:]):
++            local+=smooth_segment(current,target,_s3_steps(target-current,24,.04,.65),'route_close')
++    return local
++
++
+ def _s5_local_rgb_repair(s,update):
+     """Repair the selected surfaces from measured q, then check the full bridge.
+ 
+@@ -4504,34 +4670,57 @@ def _s5_local_rgb_repair(s,update):
+     meta.update(candidate_id=str(old['meta'].get('candidate_id'))+'-local-rgb',
+         local_repair_of=old['meta'].get('planner_candidate_id'),visual_update=update)
+     passed=_s12_endpoint_gate(robot,q,meta,s['checker'],actual,True)
+-    candidate=_s12_complete_candidate(robot,s['checker'],actual,q,inward,meta,True)if passed else None
+-    if candidate is not None:
+-        preclose=np.asarray(candidate['prefix'][-1][0])
++    candidate=None
++    if passed:
++        # A local correction used to plan a complete raised RRT route and
++        # immediately discard it. Check the command we will actually execute:
++        # last command -> measured state -> corrected opening, then the same
++        # guarded closure/lift preview used for every candidate.
++        points=robot.tips(q)[0]
+         sync=_s5_motion_path(np.asarray(s['last']),actual,24,'s5_local_rgb_sync')
+-        local=_s5_motion_path(actual,preclose,_s3_steps(preclose-actual,minimum=48),'descend')
+-        connection=_s12_path_gate(robot,s['checker'],np.asarray(s['last']),sync+local)
+-        if connection['passed']:
+-            candidate['prefix']=sync+local
+-            meta['local_connection']=connection
+-            _s12_candidate_identity(candidate)
+-            s['c']=candidate;s['candidate_pool']=[];s12_select_contacts(s,candidate)
+-            s['refined']=True;s.pop('approach_blocked',None)
+-            old_points=robot.tips(np.asarray(old['q']))[0]
+-            intent=ContactIntent(robot,targets,inward,s['info'])
+-            s['pending_rgb_command_comparison']=dict(update=update,
+-                previous_solution_q=np.asarray(old['q']).tolist(),new_solution_q=q.tolist(),
+-                old_solution_error_on_new_surface_m=intent.errors(old_points).tolist(),
+-                new_solution_error_m=meta['per_finger_error_m'],
+-                previous_next_command_q=s.get('rgb_previous_next_command'))
+-            s5_note(s['ctx'],'local_rgb_repair',dict(passed=True,cpu_s=time.process_time()-started,
+-                ik_target_error_m=meta['per_finger_error_m'],visual_update=update,
+-                command_actual_joint_error=(np.asarray(s['last'])-actual).tolist(),
+-                path=connection,measured_start_q=actual.tolist(),previous_solution_seed=old['q'].tolist()))
+-            return True
+-        meta['first_rejection']='local_connection';meta['local_connection']=connection
++        trials=[];base_meta=meta
++        # Retain the previous approach's stand-off and coupled descent. A
++        # zero-opening shortcut can enter the contact buffer before the near
++        # RGB checkpoint, freezing an uncertain hull before its final view.
++        selected=next((row for row in old['meta'].get('approach_search',[])
++                       if row.get('selected')), {})
++        rise=float(old['meta'].get('local_palm_rise_m',selected.get('palm_rise_m',0.)))
++        preferred=float(old['meta'].get('local_opening_m',selected.get('opening_m',.006)))
++        openings=list(dict.fromkeys([preferred,.006,.003,.0015]))
++        for opening in openings:
++            local=_s5_local_approach_prefix(robot,actual,q,points,inward,opening,rise)
++            trial_meta=dict(base_meta,local_opening_m=opening,local_palm_rise_m=rise)
++            robot.approach_search=[]
++            candidate=_s12_complete_candidate(robot,s['checker'],np.asarray(s['last']),
++                q,inward,trial_meta,True,command_prefix=sync+local)
++            trials.append(dict(opening_m=opening,palm_rise_m=rise,passed=candidate is not None,
++                first_rejection=trial_meta.get('first_rejection')))
++            meta=trial_meta
++            if candidate is not None:
++                break
++        meta['local_route_trials']=trials
++    if candidate is not None:
++        connection=meta['path_audit'];meta['local_connection']=connection
++        _s12_candidate_identity(candidate)
++        s['c']=candidate;s['candidate_pool']=[];s12_select_contacts(s,candidate)
++        s['refined']=True;s.pop('approach_blocked',None)
++        old_points=robot.tips(np.asarray(old['q']))[0]
++        intent=ContactIntent(robot,targets,inward,s['info'])
++        s['pending_rgb_command_comparison']=dict(update=update,
++            previous_solution_q=np.asarray(old['q']).tolist(),new_solution_q=q.tolist(),
++            old_solution_error_on_new_surface_m=intent.errors(old_points).tolist(),
++            new_solution_error_m=meta['per_finger_error_m'],
++            previous_next_command_q=s.get('rgb_previous_next_command'))
++        s5_note(s['ctx'],'local_rgb_repair',dict(passed=True,cpu_s=time.process_time()-started,
++            ik_target_error_m=meta['per_finger_error_m'],visual_update=update,
++            command_actual_joint_error=(np.asarray(s['last'])-actual).tolist(),
++            path=connection,measured_start_q=actual.tolist(),previous_solution_seed=old['q'].tolist(),
++            local_route_trials=meta['local_route_trials']))
++        return True
+     s5_note(s['ctx'],'local_rgb_repair',dict(passed=False,cpu_s=time.process_time()-started,
+         first_rejection=meta.get('first_rejection'),ik_target_error_m=meta.get('per_finger_error_m'),
+-        path=meta.get('local_connection'),fallback='full approach from measured state'))
++        path=meta.get('path_audit'),local_route_trials=meta.get('local_route_trials',[]),
++        fallback='full approach from measured state'))
+     robot.select_pair(old['meta']['contact_fingers'],old['meta']['hand_contact_regions']);apply_contact_geometry(robot,old['meta'])
+     return False
+ 
+@@ -4896,11 +5085,11 @@ def s5_close(s, mode='fixed', cap=0.0025):
+     evidence = None
+     contact_at = np.full(len(c['points']), np.nan)
+     last_increment = np.full(len(c['points']), 0.00025)
+-    protected_idle_links=set()
++    protected_idle_links=set(initial_audit.get('idle_links', _s5_unused_links(robot)))
+     blocked_streak=np.zeros(len(c['points']),dtype=int)
+     unsettled_probe_limit=np.full(len(c['points']),np.inf)
+     unchanged_command_rounds=0
+-    for i in range(15 if mode == 'servo' else 6):
++    for i in range(S5_CONTACT_ROUNDS if mode == 'servo' else 6):
+         refreshed = False
+         if mode in ('adaptive', 'servo'):
+             evidence, refreshed = _s5_stationary_closure_evidence(s, evidence)
+@@ -5846,6 +6035,8 @@ def install_initial_rgb_geometry(s, live_info):
+     geometry=payload['geometry']
+     common=dict(live_info,**{k:np.asarray(v).copy() if isinstance(v,list) else v for k,v in geometry.items()},
+         height_source='initial archived public RGB shape; current pose updated with fresh measured-exposure RGB')
++    common['rgb_occupied_points']=np.asarray(common['collision_points']).copy()
++    common['rgb_boundary_points']=common['rgb_occupied_points'].copy()
+     s['initial_rgb_geometry_applied']=declaration['sha256']
+     live={k:np.asarray(live_info[k]).tolist() for k in GEOMETRY_KEYS}
+     s5_note(s['ctx'],'initial_rgb_geometry_installed',dict(
+@@ -5876,12 +6067,14 @@ def s5_observe_initial(s):
+             report=s['volume'].carve(s['obs'],fuse=True)
+             if report.get('valid'):break
+         if wait<10:s5_step(s,s['last'],6,'observe_settle',object_check=True)
+-    if not (report or {}).get('valid'):
+-        # Repeated stationary images add no parallax. Keep the complete hand
+-        # above the search domain and use bounded lateral views before closure.
++    # Cameras on one articulation can share a weak viewing direction. Even
++    # a nonempty valid hull needs independent lateral poses before choosing
++    # contact heights. Reuse the checked high-altitude observation routes.
++    if report is not None:
++        independent_views = 0
+         home=np.asarray(s['last']).copy()
+         baseline=float(np.clip(1.5*max(s['info']['half'][:2]),.012,.035))
+-        for axis,sign in ((0,1),(0,-1),(1,1),(1,-1)):
++        for axis,sign in ((0,1),(1,1),(0,-1),(1,-1)):
+             current=np.asarray(s['last']).copy();target=home.copy()
+             target[robot.base_indices[axis]]+=sign*baseline
+             nodes=smooth_segment(current,target,_s3_steps(target-current,minimum=24),'observe_parallax')
+@@ -5892,7 +6085,9 @@ def s5_observe_initial(s):
+             updated=s5_stationary_rgb(s,'observe_parallax_settle',max_wait_steps=24)
+             report=updated or getattr(s['volume'],'last_report',report)
+             s5_note(s['ctx'],'initial_rgb_active_view',dict(step=s['obs']['step'],axis=axis,sign=sign,baseline_m=baseline,map=report,actual_closures=0))
+-            if updated is not None:break
++            if updated is not None:
++                independent_views += 1
++                if independent_views >= 2:break
+     refined,change=s5_rgb_envelope(s,report or {})
+     s5_note(s['ctx'],'initial_rgb_observation_result',dict(step=s['obs']['step'],exposure_step=s['obs']['image_state']['step'],exposure_q=s['obs']['image_state']['actual_q'],map=report,change_m=change,actual_closures=s.get('actual_grasps',0)))
+     if refined is None:return False
+@@ -5901,6 +6096,9 @@ def s5_observe_initial(s):
+     s['info']=refined;s['checker']=SelfAwareGeometry(robot,refined)
+     robot.ik_checker=s['checker']
+     s['initial_observation_complete']=True
++    s['rgb_static_fusion_floor']=float(np.asarray(refined['collision_points'])[:,2].max())+.001
++    s['rgb_static_fusion_open']=not bool(s.get('initial_rgb_geometry_applied'))
++    _s5_track_static_fusion_clearance(s, s['obs']['actual_q'])
+     return s13_legal_start(s) is not None
+ 
+ def policy_main(ctx):
+@@ -5930,7 +6128,7 @@ def policy_main(ctx):
+                 continue
+             s.setdefault('tried_contacts', []).append(dict(points=s['c']['points'].tolist(),fingers=list(s['robot'].finger_names),regions=list(s['robot'].contact_region_indices),local=s['robot'].contact_points.tolist()))
+             s['s13_pending_grasp'] = dict(branch=s['next_branch'], recovery_id=s.get('s13_recovery_id'))
+-            s5_close(s, S5_CLOSURE, S5_CAP)
++            s5_close(s, S5_CLOSURE, s5_closure_cap(s['attempt']))
+         decision = s13_evaluate(s)
+         s13_log(s, 'failure_decision', decision=decision)
+         if decision['action'] != 'retry' or s['actual_grasps'] >= S5_ATTEMPTS:
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_approach_preflight.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_approach_preflight.py
+new file mode 100644
+index 00000000000..45527d2ebfd
+--- /dev/null
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_approach_preflight.py
+@@ -0,0 +1,52 @@
++"""Approach failures must not consume high-palm search or alter contact q."""
++import unittest
++from types import SimpleNamespace
++from unittest.mock import patch
++import numpy as np
++import strategy as s
++
++
++def fixture(block_descent=False):
++    closed=np.zeros(7);closed[2]=.1;closed[6]=.3
++    initial=closed.copy();initial[2]=.35
++    def check(q,object_check=True):
++        margin=.001+10*(q[2]-.1)-max(0.,q[6]-.3)
++        return dict(passed=bool(margin>=.00065 and not (block_descent and q[2]<.112)),
++                    table_clearance_m=float(margin),self_collisions=[],object_collisions=[])
++    checker=SimpleNamespace(check=check,motion_check=check,diagnose=check)
++    robot=SimpleNamespace(ik_checker=checker,base_indices=np.arange(6),
++        all_finger_indices=np.array([6]),unused_finger_indices=np.array([6]),
++        lo=np.full(7,-2.),hi=np.full(7,2.),names=[str(i) for i in range(7)])
++    def clear(robot,q):
++        q=q.copy();q[6]=.45;return q
++    def route(robot,checker,start,goal,**kwargs):
++        return [start[6:].copy(),goal[6:].copy()],dict(reason='direct_path')
++    return robot,closed,initial,clear,route
++
++
++class ApproachPreflightTests(unittest.TestCase):
++    def run_approach(self,blocked):
++        robot,closed,initial,clear,route=fixture(blocked)
++        with patch.object(s,'close_ik',side_effect=lambda r,q,p:q.copy()), \
++             patch.object(s,'clear_unused_digits',side_effect=clear), \
++             patch('joint_path.plan_finger_rrt_connect',side_effect=route) as rrt:
++            acts=s._S3_APPROACH(robot,closed,np.zeros((1,3)),np.zeros((1,3)),initial)
++        return robot,closed,initial,acts,rrt
++
++    def test_coupled_approach_returns_to_verified_idle_posture(self):
++        robot,closed,initial,acts,rrt=self.run_approach(False)
++        self.assertTrue(any(a.get('selected') for a in robot.approach_search))
++        self.assertTrue(s._s12_path_gate(robot,robot.ik_checker,initial,acts)['passed'])
++        np.testing.assert_allclose(acts[-1][0],closed)
++        self.assertEqual(rrt.call_count,1)
++
++    def test_impossible_descent_is_rejected_before_rrt(self):
++        robot,closed,initial,acts,rrt=self.run_approach(True)
++        rrt.assert_not_called()
++        suffixes=[a['approach_suffix'] for a in robot.approach_search if 'approach_suffix' in a]
++        self.assertEqual(len(suffixes),6)
++        self.assertTrue(all(not a['passed'] for a in suffixes))
++        self.assertFalse(any(a.get('selected') for a in robot.approach_search))
++
++
++if __name__=='__main__':unittest.main()
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_closure_idle_collision.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_closure_idle_collision.py
+new file mode 100644
+index 00000000000..3c4fcda545c
+--- /dev/null
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_closure_idle_collision.py
+@@ -0,0 +1,64 @@
++"""An idle digit cannot inherit the contacting digits' closure exemption."""
++import unittest
++from types import SimpleNamespace
++from unittest.mock import patch
++import numpy as np
++import strategy
++
++
++def robot_and_checker(collisions):
++    description = SimpleNamespace(discover_finger_chains=lambda: ([], {
++        'idle_link': ['idle_joint'], 'active_link': ['active_joint']}))
++    robot = SimpleNamespace(description=description,
++        names=['x','y','z','yaw','pitch','active_joint','idle_joint'],
++        unused_finger_indices=np.array([6]))
++    checker = SimpleNamespace(check=lambda q, object_check=True:
++        dict(passed=not collisions, object_collisions=collisions))
++    return robot, checker
++
++
++def nominal_audit(module, collisions):
++    robot, checker = robot_and_checker(collisions)
++    q = np.zeros(7)
++    nodes = [(q, 24, 's5_close')]
++    with patch.object(module, '_s5_motion_path', return_value=nodes), \
++         patch.object(module, '_s12_path_gate', return_value=dict(
++             passed=True, checked_nodes=1, min_table_clearance_m=.01,
++             first_rejection=None)):
++        return module._s5_incremental_close_plan(robot, checker, q, q, q,
++                                                 cpu_deadline=0.)[1]
++
++
++class IdleClosureTests(unittest.TestCase):
++    def test_first_nominal_increment_rejects_idle_object_collision(self):
++        report = nominal_audit(strategy, ['idle_link'])
++        self.assertFalse(report['passed'])
++        self.assertEqual(report['first_rejection']['gate'], 'unused_RGB_object_collision')
++        self.assertEqual(report['repair_status'], 'cpu_reserve')
++        self.assertEqual(report['idle_links'], ['idle_link'])
++
++    def test_active_contact_exemption_and_clear_idle_fingers_are_retained(self):
++        for collisions in [[], ['active_link']]:
++            with self.subTest(collisions=collisions):
++                self.assertTrue(nominal_audit(strategy, collisions)['passed'])
++
++    def test_initial_contact_ramp_also_checks_idle_fingers(self):
++        robot, checker = robot_and_checker(['idle_link'])
++        robot.selected_patches = [dict(support_radius_m=.0012)]
++        robot.tips = lambda q: (np.zeros((1,3)),)
++        robot.unused_finger_indices = np.array([], dtype=int)
++        q = np.zeros(7)
++        with patch.object(strategy, '_s5_unused_links', return_value={'idle_link'}), \
++             patch.object(strategy, 'close_ik', return_value=q), \
++             patch.object(strategy, '_s12_path_gate', return_value=dict(
++                 passed=True, checked_nodes=1, min_table_clearance_m=.01,
++                 first_rejection=None)):
++            nodes, amount, report = strategy._s5_initial_close_motion(
++                robot, checker, q, q, np.zeros((1,3)), np.ones((1,3)))
++        self.assertFalse(report['passed'])
++        self.assertEqual(nodes, [])
++        self.assertIsNone(amount)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_local_rgb_repair.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_local_rgb_repair.py
+new file mode 100644
+index 00000000000..7867e0490ef
+--- /dev/null
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_local_rgb_repair.py
+@@ -0,0 +1,80 @@
++"""Local repair uses its actual command bridge and retains every admission gate."""
++import unittest
++from types import SimpleNamespace
++from unittest.mock import patch
++import numpy as np
++import strategy as s
++
++
++class LocalCandidateTests(unittest.TestCase):
++    def setUp(self):
++        self.initial=np.zeros(7)
++        self.q=np.array([.002,0.,0.,0.,0.,0.,.01])
++        self.robot=SimpleNamespace(tips=lambda q:(np.array([q[:3]]),None),
++            lo=np.full(7,-1.),hi=np.full(7,1.),names=list('abcdefg'))
++        self.checker=SimpleNamespace(check=lambda q,object_check=True:
++            dict(passed=bool(q[1]>=0),table_clearance_m=.01,
++                 self_collisions=[],object_collisions=[]))
++        self.prefix=[(self.q.copy(),120,'descend')]
++        self.meta={}
++
++    def complete(self,prefix=None,retime=False):
++        return s._s12_complete_candidate(self.robot,self.checker,self.initial,
++            self.q,np.zeros((1,3)),self.meta,retime,command_prefix=prefix)
++
++    def test_local_bridge_skips_global_planning_and_previews_its_endpoint(self):
++        with patch.object(s,'stage3_approach',side_effect=AssertionError('global route')), \
++             patch.object(s,'_s5_servo_preview',return_value=([],dict(passed=True,min_table_clearance_m=.01))) as preview:
++            candidate=self.complete(self.prefix)
++        self.assertTrue(candidate['meta']['feasibility_passed'])
++        self.assertEqual(candidate['meta']['path_audit']['checked_nodes'],1)
++        np.testing.assert_array_equal(preview.call_args.args[2],self.prefix[-1][0])
++        self.assertIn('command_plan_sha256',candidate['meta'])
++
++    def test_normal_candidate_still_plans_global_route(self):
++        with patch.object(s,'stage3_approach',return_value=self.prefix) as plan, \
++             patch.object(s,'_s5_servo_preview',return_value=([],dict(passed=True,min_table_clearance_m=.01))):
++            self.assertIsNotNone(self.complete())
++        plan.assert_called_once()
++
++    def test_local_bridge_rejects_interior_collision_joint_limit_and_velocity(self):
++        for gate,index,value,steps in [('clearance_collision',1,-.01,120),
++                ('joint_limits',6,1.1,1200),('commanded_velocity',0,.1,1)]:
++            with self.subTest(gate=gate):
++                middle=self.q.copy();middle[index]=value
++                prefix=[(middle,steps,'descend'),self.prefix[-1]]
++                with patch.object(s,'_s5_servo_preview') as preview:
++                    self.assertIsNone(self.complete(prefix))
++                preview.assert_not_called()
++                self.assertEqual(self.meta['path_audit']['first_rejection']['gate'],gate)
++
++    def test_local_bridge_rejects_invalid_servo_close_or_lift(self):
++        with patch.object(s,'_s5_servo_preview',return_value=([],dict(passed=False,first_rejection='idle_collision'))):
++            self.assertIsNone(self.complete(self.prefix))
++        self.assertEqual(self.meta['first_rejection'],'servo_close_lift')
++
++    def test_coupled_prefix_keeps_observation_standoff_and_checked_close_route(self):
++        from test_approach_preflight import fixture
++        robot,q,initial,clear,_=fixture(False)
++        robot.tips=lambda q:(np.array([q[:3]]),None)
++        with patch.object(s,'close_ik',side_effect=lambda r,q,p:q.copy()), \
++             patch.object(s,'clear_unused_digits',side_effect=clear), \
++             patch.object(s,'stage3_approach',side_effect=AssertionError('global route')), \
++             patch.object(s,'_s5_servo_preview',return_value=([],dict(passed=True,min_table_clearance_m=.001))):
++            prefix=s._s5_local_approach_prefix(robot,initial,q,np.zeros((1,3)),np.zeros((1,3)),.003,.03)
++            candidate=s._s12_complete_candidate(robot,robot.ik_checker,initial,q,np.zeros((1,3)),{},True,command_prefix=prefix)
++        self.assertIsNotNone(candidate)
++        self.assertAlmostEqual(candidate['prefix'][-1][0][2],q[2]+.03)
++        self.assertTrue(candidate['close_route'])
++        np.testing.assert_allclose(candidate['close_route'][-1][0],q)
++        self.assertEqual(candidate['meta']['path_audit']['checked_nodes'],len(candidate['prefix'])+len(candidate['close_route']))
++
++    def test_empty_or_filtered_prefix_is_refused(self):
++        for prefix in [[],[(self.q,6,'close')],[(self.initial,6,'descend')]]:
++            with self.subTest(prefix=prefix),patch.object(s,'_s5_servo_preview') as preview:
++                self.assertIsNone(self.complete(prefix,retime=True))
++                preview.assert_not_called()
++                self.assertEqual(self.meta['first_rejection'],'empty_approach')
++
++
++if __name__=='__main__':unittest.main()
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_nonconvex_object_audit.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_nonconvex_object_audit.py
+new file mode 100644
+index 00000000000..f24d20ca879
+--- /dev/null
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_nonconvex_object_audit.py
+@@ -0,0 +1,176 @@
++"""CPU geometry regressions for the independent nonconvex measured-state audit."""
++from __future__ import annotations
++
++import hashlib
++from pathlib import Path
++import unittest
++
++import numpy as np
++from scipy.spatial.transform import Rotation
++import trimesh
++
++import nonconvex_object_audit as implementation
++from nonconvex_object_audit import ConcaveAudit, SolidDistance
++
++
++def pose(x=0., y=0., z=.03):
++    return np.array([x, y, z, 1., 0., 0., 0.])
++
++
++def transformed_pose(transform, value):
++    original = np.eye(4)
++    original[:3, :3] = Rotation.from_quat(value[[4, 5, 6, 3]]).as_matrix()
++    original[:3, 3] = value[:3]
++    result = transform @ original
++    quaternion = Rotation.from_matrix(result[:3, :3]).as_quat()
++    return np.r_[result[:3, 3], quaternion[[3, 0, 1, 2]]]
++
++
++class NonconvexObjectAuditTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.box = trimesh.creation.box(extents=[.02] * 3)
++        cls.hand = trimesh.creation.box(extents=[.01] * 3)
++
++    def box_audit(self, hand=None):
++        return ConcaveAudit({'hand': self.hand if hand is None else hand}, self.box)
++
++    def test_hole_stays_empty_and_ring_wall_is_solid(self):
++        annulus = trimesh.creation.annulus(r_min=.004, r_max=.009, height=.004, sections=32)
++        hand = trimesh.creation.box(extents=[.002, .002, .006])
++        audit = ConcaveAudit({'hand': hand}, annulus)
++        depths = audit.distance([[0., 0., 0.], [.006, 0., 0.]])
++        self.assertLess(depths[0], 0.)
++        self.assertGreater(depths[1], .001)
++        self.assertTrue(audit.check({'hand': pose()}, pose())['passed'])
++        wall = audit.check({'hand': pose(x=.006)}, pose())
++        self.assertFalse(wall['passed'])
++        self.assertEqual(wall['hand_object_intrusion_links'], ['hand'])
++
++    def test_contact_tolerance_allows_point_two_mm_but_rejects_point_five_one(self):
++        audit = self.box_audit()
++        tolerated = audit.check({'hand': pose(x=.0148)}, pose())
++        penetrating = audit.check({'hand': pose(x=.01449)}, pose())
++        self.assertTrue(tolerated['passed'])
++        self.assertFalse(penetrating['passed'])
++        self.assertEqual(tolerated['tolerance_m'], .0005)
++        self.assertEqual(penetrating['hand_object_intrusion_links'], ['hand'])
++
++    def test_hand_wholly_inside_object_is_rejected(self):
++        audit = self.box_audit(trimesh.creation.box(extents=[.005] * 3))
++        result = audit.check({'hand': pose()}, pose())
++        self.assertFalse(result['passed'])
++        self.assertEqual(result['hand_object_intrusion_links'], ['hand'])
++
++    def test_object_wholly_inside_closed_hand_is_rejected(self):
++        audit = self.box_audit(trimesh.creation.box(extents=[.04] * 3))
++        result = audit.check({'hand': pose()}, pose())
++        self.assertFalse(result['passed'])
++        self.assertEqual(result['hand_object_intrusion_links'], ['hand'])
++        self.assertIn('hand', audit.audit.hand_distances)
++
++    def test_crossing_triangle_is_rejected_even_with_every_vertex_outside(self):
++        hand = trimesh.Trimesh(vertices=[[-.03, -.03, 0.], [.03, -.03, 0.], [0., .03, 0.]],
++                               faces=[[0, 1, 2]], process=False)
++        audit = self.box_audit(hand)
++        self.assertTrue((audit.distance(hand.vertices) < 0.).all())
++        result = audit.check({'hand': pose()}, pose())
++        self.assertFalse(result['passed'])
++        self.assertEqual(result['hand_object_intrusion_links'], ['hand'])
++
++    def test_common_rigid_transform_preserves_hand_object_decision(self):
++        audit = self.box_audit()
++        transform = np.eye(4)
++        transform[:3, :3] = Rotation.from_euler('xyz', [.3, -.2, .7]).as_matrix()
++        transform[:3, 3] = [.2, -.1, .3]
++        for x in [.0148, .01449]:
++            with self.subTest(x=x):
++                original = audit.check({'hand': pose(x=x)}, pose())
++                changed = audit.check({'hand': transformed_pose(transform, pose(x=x))},
++                                      transformed_pose(transform, pose()))
++                self.assertEqual(original['passed'], changed['passed'])
++                self.assertEqual(original['hand_object_intrusion_links'],
++                                 changed['hand_object_intrusion_links'])
++
++    def test_hand_and_object_table_rules_retain_half_mm_tolerance(self):
++        audit = self.box_audit()
++        for intrusion, expected in [(.0004, True), (.0006, False)]:
++            with self.subTest(body='hand', intrusion=intrusion):
++                result = audit.check({'hand': pose(x=.05, z=.005-intrusion)}, pose())
++                self.assertEqual(result['passed'], expected)
++                self.assertAlmostEqual(result['hand_table_min_z'], -intrusion)
++                self.assertEqual(result['hand_object_intrusion_links'], [])
++            with self.subTest(body='object', intrusion=intrusion):
++                result = audit.check({'hand': pose(x=.05)}, pose(z=.01-intrusion))
++                self.assertEqual(result['passed'], expected)
++                self.assertAlmostEqual(result['object_min_z'], -intrusion)
++                self.assertEqual(result['hand_object_intrusion_links'], [])
++
++    def test_thin_solid_without_reference_witness_fails_at_construction(self):
++        # The reference's fixed 1 mm inward offsets land only 0.2 mm from
++        # the opposite face, below the required 0.5 mm witness interior depth.
++        thin = trimesh.creation.box(extents=[.0012] * 3)
++        with self.assertRaisesRegex(ValueError, 'No verified interior containment witness'):
++            ConcaveAudit({'hand': self.hand}, thin)
++
++    def test_open_inverted_and_multiple_connected_solids_are_rejected(self):
++        opened = self.box.copy()
++        opened.update_faces(np.arange(len(opened.faces)-1))
++        inverted = self.box.copy()
++        inverted.invert()
++        second = self.box.copy()
++        second.apply_translation([.04, 0., 0.])
++        disconnected = trimesh.util.concatenate([self.box, second])
++        for obj in [opened, inverted]:
++            with self.subTest(kind='invalid solid'), self.assertRaisesRegex(ValueError, 'watertight oriented positive-volume'):
++                ConcaveAudit({'hand': self.hand}, obj)
++        with self.assertRaisesRegex(ValueError, 'one connected'):
++            ConcaveAudit({'hand': self.hand}, disconnected)
++
++    def test_invalid_tolerance_pose_and_missing_body_fail_closed(self):
++        for tolerance in [0., -.0001, .0006, float('nan'), float('inf'), True]:
++            with self.subTest(tolerance=tolerance), self.assertRaisesRegex(ValueError, 'tolerance'):
++                ConcaveAudit({'hand': self.hand}, self.box, tolerance=tolerance)
++        audit = self.box_audit()
++        with self.assertRaisesRegex(ValueError, 'Missing measured body pose'):
++            audit.check({}, pose())
++        with self.assertRaisesRegex(ValueError, 'finite'):
++            audit.check({'hand': pose(x=float('nan'))}, pose())
++        with self.assertRaisesRegex(ValueError, 'nonzero quaternion'):
++            audit.check({'hand': pose()}, np.zeros(7))
++
++    def test_owned_geometry_prevents_stale_bvh_after_caller_mutation(self):
++        obj, hand = self.box.copy(), self.hand.copy()
++        audit = ConcaveAudit({'hand': hand}, obj)
++        obj.apply_translation([10., 0., 0.])
++        hand.apply_translation([10., 0., 0.])
++        self.assertFalse(audit.check({'hand': pose()}, pose())['passed'])
++        self.assertAlmostEqual(float(audit.object_mesh.bounds.mean(0)[0]), 0.)
++
++    def test_reference_block_remains_verbatim(self):
++        raw = Path(implementation.__file__).read_text()
++        block = raw.split('# BEGIN verbatim reference kernel and classes.\n', 1)[1]
++        block = block.split('# END verbatim reference kernel and classes.', 1)[0]
++        # The final newline separates the copied block from the end marker.
++        self.assertEqual(hashlib.sha256(block[:-1].encode()).hexdigest(),
++                         implementation.COPIED_SOURCE_SHA256)
++
++    def test_native_dagger_object_remains_nonconvex_and_auditable(self):
++        # Optional integration regression when run inside the full FingerEye
++        # workspace; the copied package does not depend on the external object.
++        path = Path(__file__).resolve().parents[4] / 'FingerEyeLab/assets/objects/manifest_native_obj/abc_268985_native.obj'
++        if not path.exists():
++            self.skipTest('Original DAgger object is not included in this package location')
++        obj = trimesh.load_mesh(path, process=True)
++        audit = ConcaveAudit({'hand': trimesh.creation.box(extents=[.001] * 3)}, obj)
++        self.assertGreater((obj.convex_hull.volume-obj.volume)/obj.convex_hull.volume, .4)
++        self.assertGreater(len(audit.audit.witnesses), 0)
++        self.assertTrue(audit.check({'hand': pose(x=.1)}, pose())['passed'])
++        candidates = obj.triangles_center-obj.face_normals*.001
++        inside = candidates[int(np.argmax(audit.distance(candidates)))]
++        result = audit.check({'hand': pose(*inside[:2], z=float(inside[2]+.03))}, pose())
++        self.assertFalse(result['passed'])
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_object_geometry.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_object_geometry.py
+new file mode 100644
+index 00000000000..6c635fcb1a5
+--- /dev/null
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_object_geometry.py
+@@ -0,0 +1,53 @@
++"""Regression: dispatch preserves convex acceleration and actual concave holes."""
++import unittest
++from unittest.mock import patch
++import numpy as np
++import trimesh
++import geometry
++import convex_geometry
++from object_geometry import make_audit, collision_approximation
++from nonconvex_object_audit import ConcaveAudit
++
++
++class AuditDispatchTests(unittest.TestCase):
++    def test_convex_paths_and_concave_hole_with_acceleration(self):
++        from geometry_acceleration import install
++        pose = np.array([0., 0., .03, 1., 0., 0., 0.])
++        hand = {'hand': trimesh.creation.box([.002, .002, .006])}
++        objects = [trimesh.creation.box([.02] * 3),
++                   trimesh.creation.cylinder(radius=.01, height=.02),
++                   trimesh.creation.annulus(r_min=.004, r_max=.009, height=.004)]
++        self.assertEqual([collision_approximation(obj) for obj in objects],
++                         ['convexHull', 'convexHull', 'convexDecomposition'])
++        audits = [make_audit(hand, obj) for obj in objects]
++        self.assertIsInstance(audits[0], convex_geometry.Audit)
++        self.assertIsInstance(audits[1], convex_geometry.Audit)
++        self.assertIsInstance(audits[2], ConcaveAudit)
++        expected = [audit.check({'hand': pose}, pose)['passed'] for audit in audits]
++        self.assertEqual(expected, [False, False, True])
++        with patch.object(convex_geometry.Audit, 'check', convex_geometry.Audit.check), \
++             patch.object(geometry.Audit, 'check', geometry.Audit.check):
++            stats = install(verify=True)
++            for audit, passed in zip(audits, expected):
++                self.assertEqual(audit.check({'hand': pose}, pose)['passed'], passed)
++            self.assertEqual(stats['mismatches'], 0)
++            wall = pose.copy(); wall[0] = .006
++            self.assertFalse(audits[2].check({'hand': wall}, pose)['passed'])
++
++    def test_small_cavity_is_not_hidden_by_absolute_volume_tolerance(self):
++        obj = trimesh.creation.annulus(r_min=.0006, r_max=.004, height=.004)
++        hand = {'hand': trimesh.creation.box([.0002] * 3)}
++        audit = make_audit(hand, obj)
++        self.assertIsInstance(audit, ConcaveAudit)
++        self.assertEqual(collision_approximation(obj), 'convexDecomposition')
++        pose = np.array([0., 0., .03, 1., 0., 0., 0.])
++        self.assertTrue(audit.check({'hand': pose}, pose)['passed'])
++
++    def test_invalid_solid_is_not_repaired_or_convexified(self):
++        obj = trimesh.creation.box([.02] * 3); obj.invert()
++        with self.assertRaisesRegex(ValueError, 'watertight oriented positive-volume'):
++            make_audit({'hand': obj}, obj)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_region_search_budget.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_region_search_budget.py
+new file mode 100644
+index 00000000000..052d5ec29a6
+--- /dev/null
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_region_search_budget.py
+@@ -0,0 +1,45 @@
++"""Expanded ranking must leave CPU for IK within the declared group slice."""
++import unittest
++from types import SimpleNamespace
++from unittest.mock import patch
++import numpy as np
++import strategy as s
++
++
++class RankingObserved(Exception):pass
++
++
++class RegionSearchBudgetTests(unittest.TestCase):
++    def inspect(self,preferred_static,planning_deadline):
++        catalog={str(i):dict(geometry_class='legacy_static_contact_surface') for i in range(5)}
++        robot=SimpleNamespace(catalog=catalog,configure_contacts=lambda n:None)
++        def select(group):
++            robot.finger_names=group
++            robot.contact_region_indices=tuple(0 for _ in group)
++            robot.patch_options=[[dict(geometry_class='terminal_body_mesh_patch',point=np.zeros(3))] for _ in group]
++            robot.contact_distals=[np.array([0.,0.,1.]) for _ in group]
++        robot.select_pair=select
++        ctx=SimpleNamespace(robot_description={'contact_mode':'auto'},note=lambda text:None)
++        observed={}
++        def rank(*args,**kwargs):
++            observed.update(deadline=robot.region_rank_deadline,budget=robot.candidate_cpu_budget_s)
++            raise RankingObserved()
++        with patch.object(s.time,'process_time',return_value=100.), \
++             patch.object(s,'rank_region_tuples',side_effect=rank), \
++             self.assertRaises(RankingObserved):
++            s.expanded_contact_candidates(dict(ctx=ctx,attempt=1),robot,{},np.zeros(6),None,np.zeros(6),[],[],0.,'test',preferred_static=preferred_static,planning_deadline_cpu=planning_deadline)
++        return observed
++
++    def test_static_and_general_ranking_leave_half_of_five_digit_group_budget(self):
++        for preferred in [True,False]:
++            with self.subTest(preferred_static=preferred):
++                row=self.inspect(preferred,540.)
++                self.assertEqual(row['budget'],9.)
++                self.assertEqual(row['deadline'],104.5)
++                self.assertGreater(100.+row['budget']-row['deadline'],0.)
++
++    def test_global_deadline_can_shorten_ranking(self):
++        self.assertEqual(self.inspect(True,102.)['deadline'],102.)
++
++
++if __name__=='__main__':unittest.main()
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_rgb_registration.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_rgb_registration.py
+new file mode 100644
+index 00000000000..08ee1672de9
+--- /dev/null
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_rgb_registration.py
+@@ -0,0 +1,234 @@
++"""RGB shape, pose evidence and bounded stationary retry regressions."""
++import unittest
++from types import SimpleNamespace
++from unittest.mock import patch
++import numpy as np
++from scipy.ndimage import distance_transform_edt
++import strategy as s
++
++
++class OrthoVolume:
++    def __init__(self, hole=.006, shift=0., observed_hole=None):
++        axis=np.arange(-.010,.0101,.0005)
++        xy=np.stack(np.meshgrid(axis,axis),-1).reshape(-1,2)
++        keep=(np.linalg.norm(xy,axis=1)<=.010)&(np.linalg.norm(xy,axis=1)>=hole)
++        xy=xy[keep]
++        self.points=np.concatenate([np.c_[xy,np.full(len(xy),z)] for z in [.010,.012]])
++        self.boundary=self.points.copy()
++        yy,xx=np.indices((100,100));r=np.hypot((xx-50)*.0005-shift,(yy-50)*.0005)
++        mask=(r<=.0105)&(r>=(hole if observed_hole is None else observed_hole)-.0005)
++        frame=dict(mask=mask,reliable=np.ones_like(mask),camera=np.eye(4),
++            sdf=distance_transform_edt(~mask)-distance_transform_edt(mask),
++            robot_depth=np.full(mask.shape,np.inf))
++        self.frame_set={'view_a':frame,'view_b':frame}
++
++    def frames(self,obs):return {},self.frame_set
++    def project(self,name,world,camera):
++        uv=world[:,:2]/.0005+50
++        return uv,np.full(len(uv),.1),np.all((uv>=0)&(uv<100),axis=1)
++
++
++def register(volume):
++    previous=dict(collision_points=volume.points.copy(),center=np.array([0.,0.,.011]),axes=np.eye(2))
++    with patch.object(s,'s9_exposure',side_effect=lambda obs:obs):
++        return s.register_rgb_rigid(volume,dict(image_state=dict(step=4)),previous)
++
++
++class RGBRegistrationTests(unittest.TestCase):
++    def test_unchanged_notch_is_not_a_background_contradiction(self):
++        volume=OrthoVolume();original=volume.points.copy()
++        refined,report=register(volume)
++        self.assertTrue(report['valid'],report)
++        self.assertTrue(report['pose_ambiguous_within_envelope'])
++        np.testing.assert_array_equal(volume.points,original)
++        np.testing.assert_array_equal(refined['rgb_boundary_points'],original)
++
++    def test_translated_concavity_retains_all_observed_points(self):
++        volume=OrthoVolume(shift=.003);original=volume.points.copy()
++        refined,report=register(volume)
++        self.assertTrue(report['valid'],report)
++        self.assertGreater(report['parameters'][0],.001)
++        self.assertEqual(volume.points.shape,original.shape)
++        np.testing.assert_allclose(np.linalg.norm(volume.points[0]-volume.points,axis=1),
++                                   np.linalg.norm(original[0]-original,axis=1),atol=1e-10)
++        # Recovery creates a new volume; the carried RGB shape must survive.
++        fresh=OrthoVolume(shift=.003);fresh.points=fresh.boundary=None
++        with patch.object(s,'s9_exposure',side_effect=lambda obs:obs):
++            again,check=s.register_rgb_rigid(fresh,dict(image_state=dict(step=8)),refined)
++        self.assertTrue(check['valid']);self.assertEqual(fresh.points.shape,original.shape)
++
++    def test_true_background_contradiction_is_still_rejected(self):
++        volume=OrthoVolume(hole=.002,observed_hole=.008)
++        original=volume.points.copy();refined,report=register(volume)
++        self.assertIsNone(refined);self.assertFalse(report['valid'])
++        np.testing.assert_array_equal(volume.points,original)
++
++    def test_convex_shape_and_occluded_background(self):
++        self.assertTrue(register(OrthoVolume(hole=0))[1]['valid'])
++        volume=OrthoVolume(hole=.002,observed_hole=.008)
++        for frame in volume.frame_set.values():frame['robot_depth'][:]=.05
++        self.assertTrue(register(volume)[1]['valid'])
++
++
++class StationaryRetryTests(unittest.TestCase):
++    def run_case(self,*,duplicate=False,moving=False,valid_after=None,unstable=False):
++        robot=SimpleNamespace(base_indices=list(range(6)),lo=np.full(7,-1.))
++        obs=dict(step=0,actual_q=np.zeros(7),actual_qvel=np.zeros(7),image_state=dict(step=0))
++        if unstable:obs['actual_qvel'][0]=1.
++        state=dict(robot=robot,obs=obs,hand={},volume=object(),info={},last=np.zeros(7),
++                   ctx=None,initial_observation_complete=True)
++        calls=[]
++        def expose(obs):return dict(step=obs['image_state']['step'],actual_q=obs['actual_q'],actual_qvel=obs['actual_qvel'])
++        def registration(*args):
++            calls.append(obs['step']);valid=len(calls)==valid_after
++            return ({} if valid else None),dict(valid=valid,evidence_signature='same',
++                reason=None if valid else 'fresh_pixels_not_explained_by_bounded_rigid_registration')
++        def step(state,q,n,*args,**kwargs):
++            obs['step']+=n
++            if not duplicate:obs['image_state']['step']=obs['step']
++            if moving:obs['actual_q'][0]+=.001
++        with patch.object(s,'s9_exposure',side_effect=expose), \
++             patch.object(s,'stable_joint_response',return_value=(True,0.)), \
++             patch.object(s,'register_rgb_rigid',side_effect=registration), \
++             patch.object(s,'s5_step',side_effect=step), patch.object(s,'s5_note'):
++            result=s.s5_stationary_rgb(state,'test',max_wait_steps=24)
++        return result,state,calls
++
++    def test_three_distinct_settled_failures_return_invalid_early(self):
++        result,state,calls=self.run_case()
++        self.assertIsNone(result);self.assertEqual(calls,[0,6,12])
++        self.assertEqual(state['stationary_rgb_state']['retry_stop'],'unchanged_settled_evidence')
++
++    def test_stale_exposure_and_moving_camera_cannot_short_circuit(self):
++        for flags in [dict(duplicate=True),dict(moving=True)]:
++            result,state,calls=self.run_case(**flags)
++            self.assertIsNone(result);self.assertEqual(len(calls),5)
++            self.assertEqual(state['stationary_rgb_state']['retry_stop'],'step_budget')
++
++    def test_transient_failure_can_become_valid(self):
++        result,state,calls=self.run_case(valid_after=3)
++        self.assertTrue(result['valid']);self.assertEqual(len(calls),3)
++
++    def test_joint_instability_remains_terminal(self):
++        with self.assertRaisesRegex(RuntimeError,'joint instability'):
++            self.run_case(unstable=True)
++
++
++
++class StaticFusionTests(unittest.TestCase):
++    def state(self):
++        robot=SimpleNamespace(fk=lambda q:q,vertices=lambda q:np.array([[0.,0.,q[0]]]))
++        return dict(robot=robot,rgb_static_fusion_open=True,rgb_static_fusion_floor=.03,actual_grasps=0)
++
++    def test_high_untouched_object_can_fuse_new_camera_views(self):
++        state=self.state()
++        self.assertTrue(s._s5_static_rgb_fusion_allowed(state,'s5_early_rgb_settle',dict(actual_q=[.05])))
++        self.assertTrue(s._s5_static_rgb_fusion_allowed(state,'s5_near_rgb_settle',dict(actual_q=[.05])))
++
++    def test_descending_into_height_band_permanently_closes_fusion(self):
++        state=self.state();s._s5_track_static_fusion_clearance(state,[.029])
++        s._s5_track_static_fusion_clearance(state,[.05])
++        self.assertFalse(s._s5_static_rgb_fusion_allowed(state,'s5_early_rgb_settle',dict(actual_q=[.05])))
++
++    def test_closure_and_archived_geometry_never_fuse(self):
++        for field,value in [('actual_grasps',1),('initial_rgb_geometry_applied','sha')]:
++            state=self.state();state[field]=value
++            self.assertFalse(s._s5_static_rgb_fusion_allowed(state,'s5_early_rgb_settle',dict(actual_q=[.05])))
++
++    def test_low_but_laterally_clear_hand_can_fuse_before_closure(self):
++        state=self.state();state['checker']=SimpleNamespace(object_separated=lambda q,margin:True)
++        self.assertTrue(s._s5_static_rgb_fusion_allowed(state,'s5_near_rgb_settle',dict(actual_q=[.01])))
++
++    def test_any_possible_contact_permanently_closes_fusion(self):
++        state=self.state();state['checker']=SimpleNamespace(object_separated=lambda q,margin:False)
++        s._s5_track_static_fusion_clearance(state,[.01])
++        state['checker'].object_separated=lambda q,margin:True
++        self.assertFalse(s._s5_static_rgb_fusion_allowed(state,'s5_near_rgb_settle',dict(actual_q=[.05])))
++
++    def test_current_taller_envelope_overrides_initial_height_shortcut(self):
++        state=self.state();state['checker']=SimpleNamespace(object_bounds=np.array([[0,0,0],[.1,.1,.06]]),object_separated=lambda q,margin:False)
++        self.assertFalse(s._s5_static_rgb_fusion_allowed(state,'s5_near_rgb_settle',dict(actual_q=[.05])))
++
++    def test_visible_mismatch_does_not_become_occluded_prior(self):
++        state=dict(stationary_rgb_state=dict(map=dict(reason='fresh_pixels_not_explained_by_bounded_rigid_registration')))
++        self.assertIsNone(s.s5_occluded_preclose_prior(state,'near'))
++
++
++class PublicEnvelopeSeparationTests(unittest.TestCase):
++    def checker(self):
++        import fcl,itertools
++        checker=s.SelfAwareGeometry.__new__(s.SelfAwareGeometry)
++        def fk(q):
++            pose=np.eye(4);pose[0,3]=q[0];return dict(hand=pose)
++        checker.robot=SimpleNamespace(fk=fk);checker.fcl=fcl
++        checker.names=['hand'];checker.models=dict(hand=fcl.Box(.01,.01,.01))
++        checker.hulls=dict(hand=np.array(list(itertools.product([-.005,.005],repeat=3))))
++        checker.object=fcl.CollisionObject(fcl.Box(.01,.01,.01))
++        checker.object_bounds=np.array([[-.005]*3,[.005]*3])
++        checker.object_planes=np.c_[np.r_[np.eye(3),-np.eye(3)],np.full(6,-.005)]
++        return checker
++
++    def test_entire_hand_needs_strict_buffer_including_contact_and_containment(self):
++        checker=self.checker()
++        self.assertTrue(checker.object_separated([.014],margin=.003))
++        for x in [.013,.012,0.]:
++            self.assertFalse(checker.object_separated([x],margin=.003))
++
++    def test_nested_triangle_meshes_never_count_as_separated(self):
++        import trimesh
++        for hand_size,object_size in [(.01,.05),(.05,.01)]:
++            with self.subTest(hand_size=hand_size):
++                checker=self.checker()
++                hand=trimesh.creation.box(extents=[hand_size]*3)
++                obj=trimesh.creation.box(extents=[object_size]*3)
++                def bvh(mesh):
++                    model=checker.fcl.BVHModel();model.beginModel(len(mesh.vertices),len(mesh.faces))
++                    model.addSubModel(np.asarray(mesh.vertices),np.asarray(mesh.faces,dtype=np.int32));model.endModel();return model
++                checker.models['hand']=bvh(hand);checker.hulls['hand']=np.asarray(hand.vertices)
++                checker.object=checker.fcl.CollisionObject(bvh(obj));checker.object_bounds=obj.bounds
++                checker.object_planes=s.ConvexHull(obj.vertices).equations
++                self.assertFalse(checker.object_separated([0.],margin=.003))
++
++    def test_cached_distance_gate_respects_different_margins(self):
++        checker=self.checker()
++        self.assertTrue(checker.object_separated([.014],margin=.003))
++        self.assertFalse(checker.object_separated([.014],margin=.005))
++
++
++class LiveCarvingTests(unittest.TestCase):
++    def volume(self):
++        volume=s._S3_VOLUME.__new__(s._S3_VOLUME)
++        axes=[np.arange(-.006,.0061,.001)]*2+[np.arange(.0005,.0106,.001)]
++        volume.shape=tuple(len(a) for a in axes);volume.resolution=.001
++        volume.grid=np.stack(np.meshgrid(*axes,indexing='ij'),-1).reshape(-1,3)
++        projections={'xz':(0,2),'xy':(0,1),'yz':(1,2)}
++        frames={};center=np.array([.002,0.,.005])
++        yy,xx=np.indices((100,100))
++        for name,indices in projections.items():
++            c=center[list(indices)]*1000+50
++            mask=(abs(xx-c[0])<=2)&(abs(yy-c[1])<=2)
++            frames[name]=dict(mask=mask,reliable=np.ones_like(mask),camera=np.eye(4),
++                sdf=distance_transform_edt(~mask)-distance_transform_edt(mask),
++                robot_depth=np.full(mask.shape,np.inf))
++        volume.frames=lambda obs:({},frames)
++        volume.project=lambda name,world,camera:(world[:,projections[name]]*1000+50,
++             np.full(len(world),.1),np.ones(len(world),dtype=bool))
++        return volume,frames
++
++    def test_current_geometry_does_not_require_or_clip_to_old_overhead(self):
++        volume,frames=self.volume()
++        report=volume.carve(dict(step=4),fuse=True)
++        self.assertTrue(report['valid'],report)
++        self.assertGreater(volume.points[:,0].max(),.003)
++        self.assertAlmostEqual(volume.center[0],.002,places=6)
++        self.assertEqual(report['accumulated_camera_count'],3)
++
++    def test_live_background_still_carves_occupied_voxels(self):
++        volume,frames=self.volume();report=volume.carve(dict(step=4),fuse=True)
++        initial=len(volume.points)
++        frame=frames['xy'];frame['mask'][:,53:]=False
++        frame['sdf']=distance_transform_edt(~frame['mask'])-distance_transform_edt(frame['mask'])
++        report=volume.carve(dict(step=8),fuse=True)
++        self.assertTrue(report['valid']);self.assertLess(len(volume.points),initial)
++
++if __name__=='__main__':unittest.main()
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_strategy_support.py b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_strategy_support.py
+new file mode 100644
+index 00000000000..69d2a40938d
+--- /dev/null
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/test_strategy_support.py
+@@ -0,0 +1,29 @@
++"""Contact support reports preserve selected source digit identities."""
++import unittest
++from types import SimpleNamespace
++import numpy as np
++from scipy.spatial import cKDTree
++import trimesh
++from strategy import _S3_VOLUME
++
++
++class SurfaceSupportTests(unittest.TestCase):
++    def test_two_and_three_contacts_report_their_selected_digit(self):
++        for fingers in [('index', 'thumb'), ('finger4', 'finger2', 'finger5')]:
++            with self.subTest(fingers=fingers):
++                mesh = trimesh.creation.box([.002] * 3)
++                robot = SimpleNamespace(
++                    selected_patches=[dict(finger=f, surface_link=f) for f in fingers],
++                    surfaces={f: mesh for f in fingers},
++                    fk=lambda q: {f: np.eye(4) for f in fingers})
++                volume = _S3_VOLUME.__new__(_S3_VOLUME)
++                volume.robot = robot
++                volume.boundary = np.asarray(mesh.vertices) + [.003, 0., 0.]
++                volume.tree = cKDTree(volume.boundary)
++                rows = volume.support(np.zeros(6))
++                self.assertEqual([r['digit'] for r in rows], list(fingers))
++                self.assertTrue(all(np.isfinite(r['gap_m']) for r in rows))
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/FingerEyeLab/experiments/rax_dexbin_tinyobj/validation/cross_generalization_20261204.json b/FingerEyeLab/experiments/rax_dexbin_tinyobj/validation/cross_generalization_20261204.json
+new file mode 100644
+index 00000000000..8dc9fb9f3da
+--- /dev/null
++++ b/FingerEyeLab/experiments/rax_dexbin_tinyobj/validation/cross_generalization_20261204.json
+@@ -0,0 +1,570 @@
++{
++  "local_master": "3cbb5062452 (older BC/offline synthesis lineage)",
++  "cross_hand_base": "55bd3b4f9354924fd1971c79e8f9248ad07ed152",
++  "single_hand_controller": "image_based_scripted_grasping/FingerEyeLab/experiments/rax_dexbin_tinyobj/versions/mask_adaptive_grasp_v4/controller.py",
++  "findings": [
++    {
++      "kind": "input/backend",
++      "detail": "Current cross release rejects both native nonconvex meshes before policy execution; master has independent concave audit and decomposition path, though its generic launcher currently allowlists only abc_268985."
++    },
++    {
++      "kind": "closure_policy",
++      "detail": "The first nominal closure and un-repaired later increments bypass idle-digit RGB object collision checks. Reproduced: old audit accepts an idle collision, fixed audit rejects it before any command."
++    },
++    {
++      "kind": "latent_runtime_error",
++      "detail": "RGBVolume.support referenced undefined digit instead of the selected patch finger."
++    },
++    {
++      "kind": "rgb_shape",
++      "detail": "Background registration sampled convex-hull triangles across real notches and overwrote 13504 observed occupied samples with 115 hull vertices. Fixed registration preserves the full RGB-supported geometry; synthetic hole/translation/occlusion/contradiction regressions pass."
++    },
++    {
++      "kind": "precontact_fusion",
++      "detail": "Initial outer visual hull was treated as exact rigid shape. Public replay of 56856 high-clearance exposure 7530 fails old rigid registration even though private diagnostics show <0.002mm translation and 0.009deg rotation; fusing a new untouched-object view removes erroneous volume and passes the original image admission thresholds."
++    },
++    {
++      "kind": "stale_pose_fallback",
++      "detail": "After real object motion (56856 +15.3deg and ~3mm by step8094), failed registration was re-labelled unknown_occluded and allowed a stale pose. Explicit visible contradictions now block this fallback."
++    },
++    {
++      "kind": "retry_cost",
++      "detail": "Stationary failure formerly repeats up to41 full optimizations per checkpoint. Identical segmentation with three distinct fresh settled exposures and bounded unchanged camera q now returns invalid early."
++    },
++    {
++      "kind": "private_audit_completion",
++      "detail": "Baseline 56856 deferred concave audit exceeded60s finish timeout and produced only8647/12528 scored frames; new concave path evaluates every frame inline with unchanged tolerances."
++    },
++    {
++      "kind": "stale_initial_overhead_clipping",
++      "detail": "Initial overhead mask was used as permanent free-space during every current RGB carve. Native56856 settles by ~29deg before first finger observation; the old mask cuts up to7.7856mm off actual geometry. Removed stale mask clipping, kept calibrated current-camera background carving, widened bounded XY search, and retained truncation refusal. Public replay now produces a valid full volume."
++    },
++    {
++      "kind": "approach_idle_endpoint",
++      "detail": "Coupled opening replaced every idle-digit state, including the verified closed endpoint, by the raised-open solution. A table-safe endpoint could become invalid during descent. Idle joints now rejoin the verified endpoint; every interpolated path node remains audited."
++    },
++    {
++      "kind": "approach_search_order",
++      "detail": "56856 spent 350+ seconds on six preferred RRT searches before discovering their descent/contact suffixes were geometrically invalid. Exact suffix preflight now runs before the independent high-palm route search. No collision threshold or acceptance gate removed."
++    },
++    {
++      "kind": "premature_precontact_shape_freeze",
++      "detail": "Matched original cylinder policy succeeds while v4 fails. Height-only fusion gating froze an uncertain hull even though the hand remained separated and private diagnostic motion was negligible. Full public source-mesh separation with a 3mm buffer now permits untouched-object near views; fusion stays permanently disabled after any possible approach within the buffer or after closure. Archived public RGB/command/encoder replay passes original registration thresholds for both cylinder and56856."
++    },
++    {
++      "kind": "insufficient_contact_search_range",
++      "detail": "v6 cylinder reached near observation and executed closure, but both fingers exhausted4.5mm with nearly zero tracking error and no contact proxy. RGB then confirmed the empty lift. Restored the RGB single-hand controller bounds:5.5mm first attempt, +1mm per retry,7.5mm maximum,28 rounds. Existing motion vetoes, resistance holds and per-increment full-hand geometry checks remain active."
++    },
++    {
++      "kind": "discarded_global_route_during_local_rgb_repair",
++      "detail": "Local RGB correction computed a full raised RRT approach and discarded its global prefix. Final v10 rechecks the local bridge, original opening/stand-off and coupled close route through the same path and closure/lift gates. The intermediate zero-opening shortcut was removed after v8 lost near-view registration. Empty prefixes refuse; failed local bridges retain full-replan fallback."
++    },
++    {
++      "kind": "region_ranking_exceeds_group_allocation",
++      "detail": "Preferred-static ranking allowed90 CPU seconds inside a9 second group budget on a five-digit hand. A recorded three-digit group spent90.01 seconds ranking and admitted no IK. Ranking now receives at most half of its group allocation, capped by the global deadline; no feasibility guard changed."
++    }
++  ],
++  "cpu_tests": {
++    "total": 50,
++    "passed": 49,
++    "skipped": 1,
++    "skip_reason": "optional native DAgger268985 asset absent",
++    "log": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cpu_tests_v10.log"
++  },
++  "full_closed_loop_status": "Final native trials completed: v10 56856 failed after near RGB shape update invalidated the approach and the planning CPU reserve was reached; v9 15836 failed with no admitted grasp candidate. Both have complete geometry scoring. Matched original and fixed v7 cylinder succeeded. Intermediate v8 cylinder was superseded before completion and is not scored.",
++  "policy_boundary": "RGB, own q/qvel, static URDF only",
++  "physics_changes": "Concave objects use the same convexDecomposition path as master; original convex scenes/evaluator tolerances unchanged",
++  "baseline_56856": {
++    "controller_completed": false,
++    "success": false,
++    "requested_steps": 12528,
++    "cpu_budget_exhausted": true,
++    "missing_final_physics": true
++  },
++  "baseline_15836": "aborted before completion to prioritize latest fixed validation; not scored",
++  "source_worktree": "/home/CNS2025331827/docs/fingereye_cross_generalization_20261204",
++  "fixed_v2_private_audit": {
++    "scored_frames": 7710,
++    "requested_frames": 7710,
++    "geometry_passed": true,
++    "summary_completed": true,
++    "run_superseded": true
++  },
++  "requested_single_hand_reference": "local master 3cbb5062452",
++  "additional_rgb_controller_reference": "origin/master 8a222451b744a16a127ed9c14802abbac0e0ff6e",
++  "local_master_comparison": {
++    "pipeline": "FingerEyeLab/scripts/run_dataset_grasp_pipeline_6dof_synthesis.py",
++    "synthesis": "FingerEyeLab/scripts/synthesize_final_grasp_6dof_obj_pose.py",
++    "planner": "FingerEyeLab/scripts/plan_synth_grasp_motion.py",
++    "evidence": "Local master reads original object meshes and saved joint seeds, optimizes object pose/scale and surface triangle contacts, then plans and rolls out synthesized candidates. It is not the same observation contract as the shared RGB/encoder controller.",
++    "transfer_limit": "Do not insert object mesh, pose, stored grasp q, or rescaled easy fixtures into the online policy and report them as cross-embodiment generalization."
++  },
++  "native_generalization_recovered": false,
++  "full_closed_loop_results": {
++    "fixed_v3_xhand_56856": {
++      "success": false,
++      "controller_completed": true,
++      "error": null,
++      "elapsed_s": 830.6019356329998,
++      "physics": {
++        "steps": 7806,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.002003498542762827
++      }
++    },
++    "fixed_v3_xhand_15836": {
++      "success": false,
++      "controller_completed": true,
++      "error": null,
++      "elapsed_s": 639.2759124869999,
++      "physics": {
++        "steps": 2424,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.00010000046313507482
++      }
++    },
++    "fixed_v4_xhand_56856": {
++      "success": false,
++      "controller_completed": true,
++      "error": null,
++      "elapsed_s": 639.6220262739989,
++      "physics": {
++        "steps": 2304,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.002003498542762827
++      }
++    },
++    "fixed_v4_xhand_15836": {
++      "success": false,
++      "controller_completed": true,
++      "error": null,
++      "elapsed_s": 644.059007281,
++      "physics": {
++        "steps": 2664,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.00010000069596571848
++      }
++    },
++    "fixed_v4_xhand_cylinder": {
++      "success": false,
++      "controller_completed": false,
++      "error": "RuntimeError: process exited without response: 137",
++      "elapsed_s": 968.8020215889992,
++      "physics": {
++        "steps": 16380,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.00010000372276408598
++      },
++      "limitation": "600 CPU second worker budget exhausted; no grasp executed. Matched original cylinder later succeeded, as did frozen v7 after repairs."
++    },
++    "fixed_v5_xhand_56856": {
++      "success": false,
++      "controller_completed": false,
++      "error": "RuntimeError: process exited without response: 137",
++      "elapsed_s": 1127.4359603149987,
++      "physics": {
++        "steps": 7716,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.002003498542762827
++      },
++      "limitation": "Reached approach and near RGB registration after suffix preflight freed planning budget; no executed closure, worker exhausted 600 CPU seconds."
++    },
++    "compat_xhand_cylinder": {
++      "success": true,
++      "controller_completed": true,
++      "error": null,
++      "elapsed_s": 964.585236036999,
++      "physics": {
++        "steps": 10644,
++        "geometry_passed": true,
++        "hold_physics_passed": true,
++        "hold_min_lift_m": 0.02965604683413403
++      }
++    },
++    "fixed_v6_xhand_cylinder": {
++      "success": false,
++      "controller_completed": true,
++      "error": null,
++      "elapsed_s": 959.2813220259995,
++      "physics": {
++        "steps": 18066,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.00010000372276408598
++      }
++    },
++    "fixed_v6_xhand_56856": {
++      "status": "superseded_before_first_grasp",
++      "replacement": "fixed_v7_xhand_56856",
++      "scored_as_completed_trial": false
++    },
++    "fixed_v7_xhand_cylinder": {
++      "success": true,
++      "controller_completed": true,
++      "error": null,
++      "elapsed_s": 746.0205054130001,
++      "controller_sha256": "1a12730b6b592b05ff5625432b34830a249f9acfe230ab4962ac514179db2639",
++      "physics": {
++        "steps": 14844,
++        "geometry_passed": true,
++        "hold_physics_passed": true,
++        "hold_min_lift_m": 0.02963200008525746,
++        "commanded_lift_m": 0.08904973417520523,
++        "hold_min_table_clearance_m": 0.029671600548480566,
++        "continuous_physics_evidence": true
++      },
++      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v7_xhand_cylinder/episode/result.json"
++    },
++    "fixed_v7_xhand_56856": {
++      "success": false,
++      "controller_completed": false,
++      "error": "RuntimeError: process exited without response: 137",
++      "elapsed_s": 1139.2533403910002,
++      "controller_sha256": "1a12730b6b592b05ff5625432b34830a249f9acfe230ab4962ac514179db2639",
++      "physics": {
++        "steps": 7314,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.002003498542762827,
++        "commanded_lift_m": -0.041869863867759705,
++        "hold_min_table_clearance_m": 2.572577376973805e-05,
++        "continuous_physics_evidence": true
++      },
++      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v7_xhand_56856/episode/result.json",
++      "limitation": "600 CPU second worker budget exhausted during repeated local RGB repair; no grasp executed. This exposed the discarded-global-route defect."
++    },
++    "fixed_v7_xhand_15836": {
++      "success": false,
++      "controller_completed": true,
++      "error": null,
++      "elapsed_s": 628.8443988100007,
++      "controller_sha256": "1a12730b6b592b05ff5625432b34830a249f9acfe230ab4962ac514179db2639",
++      "physics": {
++        "steps": 2664,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.00010000069596571848,
++        "commanded_lift_m": 0.0,
++        "hold_min_table_clearance_m": -4.507469256160565e-09,
++        "continuous_physics_evidence": true
++      },
++      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v7_xhand_15836/episode/result.json",
++      "limitation": "Completed with no admitted grasp candidate. Forty-two direct and additional expanded candidates failed original endpoint gates; completion is not grasp success."
++    },
++    "fixed_v8_xhand_cylinder": {
++      "status": "superseded_before_completion",
++      "scored_as_completed_trial": false,
++      "reason": "Intermediate v8 superseded by v10 preserving stand-off and coupled close route; prioritize final native validation within two simulator slots",
++      "parent_pid": 76586,
++      "child_pids": [
++        76651,
++        79133,
++        79135,
++        79136,
++        79102
++      ],
++      "time": 1796387750.4491596
++    },
++    "fixed_v8_xhand_56856": {
++      "success": false,
++      "controller_completed": true,
++      "error": null,
++      "elapsed_s": 715.0125052929998,
++      "controller_sha256": "2d0b5c287580179aeba457997397a9a02878fd22da349e52c575eaa444d1bc4c",
++      "physics": {
++        "steps": 9540,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.0020034994740854017,
++        "commanded_lift_m": -0.0130925253033638,
++        "hold_min_table_clearance_m": 2.5724865780501083e-05,
++        "continuous_physics_evidence": true
++      },
++      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v8_xhand_56856/episode/result.json",
++      "limitation": "Intermediate direct local shortcut passed geometry but reached near observation after the static-fusion buffer closed; near RGB became invalid. Final v10 preserves the previous stand-off and coupled descent."
++    },
++    "fixed_v9_xhand_15836": {
++      "success": false,
++      "controller_completed": true,
++      "error": null,
++      "elapsed_s": 982.3221430970007,
++      "controller_sha256": "e1dcb5f45f76dd896d93c3ef1a78deef438d52ee2b8026f19ca1c56be6398a8e",
++      "physics": {
++        "steps": 2664,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.00010000069596571848,
++        "commanded_lift_m": 0.0,
++        "hold_min_table_clearance_m": -4.507469256160565e-09,
++        "continuous_physics_evidence": true
++      },
++      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v9_xhand_15836/episode/result.json",
++      "diagnostic": {
++        "accepted_candidates": 0,
++        "rejections": {
++          "per_finger_position": 64
++        },
++        "executed_phases": {
++          "hand_initialization": 24,
++          "observe_retreat": 240,
++          "observe_open": 120,
++          "observe_reorient": 792,
++          "observe_translate": 936,
++          "observe_descend": 312,
++          "observe_parallax": 240
++        },
++        "local_rgb_repair_calls": 0,
++        "reason": "No candidate passed original endpoint gates; no physical grasp executed",
++        "version": "v9 ranking-budget repair; v10 differs only in local RGB repair, which this run never reached"
++      }
++    },
++    "fixed_v10_xhand_56856": {
++      "success": false,
++      "controller_completed": true,
++      "error": null,
++      "elapsed_s": 825.9345745579994,
++      "controller_sha256": "3f502bc873f0c2ef4ea807939b0c4d01e3b8bd731c91a95aab0397cca1cc8b4b",
++      "physics": {
++        "steps": 9252,
++        "geometry_passed": true,
++        "hold_physics_passed": false,
++        "hold_min_lift_m": -0.002003498542762827,
++        "commanded_lift_m": -0.03625301271677017,
++        "hold_min_table_clearance_m": 2.5725465039974724e-05,
++        "continuous_physics_evidence": true
++      },
++      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v10_xhand_56856/episode/result.json",
++      "diagnostic": {
++        "reason": "near_rgb_no_full_approach_from_actual, then planning_cpu_reserve",
++        "near_rgb_extent_change_m": 0.0035286616638459823,
++        "local_repair_cpu_s": [
++          50.838789872999996,
++          21.09040111799993
++        ],
++        "executed_grasps": 0,
++        "scope": "Fresh near RGB is valid; the revised full-hand approach cannot be certified within the original budget. No contact/velocity/collision threshold relaxed."
++      }
++    }
++  },
++  "video_delivery": {
++    "folder": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/exports/cross_embodiment_success20_20261204",
++    "count": 20,
++    "hands": {
++      "threefinger": 10,
++      "wuji": 10
++    },
++    "objects": {
++      "threefinger": {
++        "r14_cylinder": 10
++      },
++      "wuji": {
++        "video_abc_199784": 8,
++        "d107_cylinder_28": 2
++      }
++    },
++    "scope": "Fresh physical command executions, mostly repeated validated pregrasp-to-lift trajectories. Not 20 independent perception/planning successes, nor 20 distinct difficult objects."
++  },
++  "approach_preflight_replay": {
++    "scope": "CPU diagnostic using the archived public envelope, actual legal command seed, identical contact binding, and live direct-candidate surface mode",
++    "elapsed_s": 142.02012485999876,
++    "variants": 9,
++    "rrt_searches": 0,
++    "selected": false,
++    "meaning": "All six raised suffixes were rejected before high-palm RRT. This is faster rejection, not grasp success."
++  },
++  "review_status": "Audit and confirmed logic repairs complete. The user-reported native grasp failures remain unresolved; do not describe this patch as a recovered cross-embodiment success rate.",
++  "source_branch": "fix/cross-embodiment-generalization-20261204",
++  "reproduction": {
++    "python": "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
++    "tests": "python -m unittest test_region_search_budget test_local_rgb_repair test_approach_preflight test_object_geometry test_nonconvex_object_audit test_closure_idle_collision test_strategy_support test_rgb_registration",
++    "native_scene_manifest": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cases/objects.json",
++    "native_cases": [
++      "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cases/56856.json",
++      "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cases/15836.json"
++    ],
++    "latest_policy_snapshot": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v10",
++    "simulator_concurrency_limit": 2
++  },
++  "precontact_rgb_replay": [
++    {
++      "case": "fixed_v4_xhand_cylinder",
++      "phase": "s5_early_rgb_settle",
++      "step": 8484,
++      "allowed": true,
++      "first_closed": null,
++      "carve": {
++        "valid": true,
++        "reason": null,
++        "occupied_voxels": 25156,
++        "fused_frames": 4
++      },
++      "height_m": 0.036000000000000004,
++      "registration_valid": true
++    },
++    {
++      "case": "fixed_v4_xhand_cylinder",
++      "phase": "s5_near_rgb_settle",
++      "step": 9960,
++      "allowed": true,
++      "first_closed": null,
++      "carve": {
++        "valid": true,
++        "reason": null,
++        "occupied_voxels": 23701,
++        "fused_frames": 5
++      },
++      "height_m": 0.036000000000000004,
++      "registration_valid": true
++    },
++    {
++      "case": "fixed_v5_xhand_56856",
++      "phase": "s5_early_rgb_settle",
++      "step": 7500,
++      "allowed": true,
++      "first_closed": null,
++      "carve": {
++        "valid": true,
++        "reason": null,
++        "occupied_voxels": 15880,
++        "fused_frames": 4
++      },
++      "height_m": 0.029,
++      "registration_valid": true
++    },
++    {
++      "case": "fixed_v5_xhand_56856",
++      "phase": "s5_near_rgb_settle",
++      "step": 7662,
++      "allowed": true,
++      "first_closed": null,
++      "carve": {
++        "valid": true,
++        "reason": null,
++        "occupied_voxels": 14152,
++        "fused_frames": 5
++      },
++      "height_m": 0.027,
++      "registration_valid": true
++    }
++  ],
++  "current_snapshot": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v10",
++  "final_guard_validation": "Nested-solid and precontact separation regressions pass. Frozen v7 cylinder completes the original physical lift and final2s protocol; later full trial outcomes are recorded individually.",
++  "local_rgb_repair_replay": [
++    {
++      "checkpoint": "early",
++      "rgb_step": 7104,
++      "actual_step": 7128,
++      "passed": true,
++      "cpu_s": 19.489240766,
++      "previous_cpu_s": 248.74828782400004,
++      "scope": "archived public RGB, measured q and commands; no private object geometry or pose"
++    },
++    {
++      "checkpoint": "near",
++      "rgb_step": 7314,
++      "actual_step": 7314,
++      "passed": true,
++      "cpu_s": 19.950368940999997,
++      "previous_cpu_s": null,
++      "scope": "archived public RGB, measured q and commands; no private object geometry or pose"
++    }
++  ],
++  "native_15836_seed_diagnostic": {
++    "candidates": 11,
++    "endpoint_passes": 0,
++    "cpu_s": 43.92436441499999,
++    "scope": "Public RGB envelope only. Whole-hand FK seeds and extra sampled heights did not pass original gates; no seed-bank change promoted.",
++    "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/probe_15836_seeds.json"
++  },
++  "snapshot_scope": {
++    "v8": "local RGB repair, tested on56856 and cylinder",
++    "v9": "v8 plus ranking-budget repair, tested on15836; other v8 physics results retain their v8 hash",
++    "v10": "local repair preserves the previous opening, stand-off and coupled close route; tested on56856"
++  },
++  "region_budget_replay": {
++    "cpu_s": 63.5040138,
++    "accepted": 0,
++    "rejected": 3,
++    "events": [
++      {
++        "stage": "cross_region_reachability",
++        "group": [
++          "left_hand_thumb_joint1",
++          "left_hand_index_spread_joint"
++        ],
++        "cpu_s": 4.3971045250000005,
++        "accepted": null
++      },
++      {
++        "stage": "cross_region_search",
++        "group": [
++          "left_hand_thumb_joint1",
++          "left_hand_index_spread_joint"
++        ],
++        "cpu_s": 21.452277725,
++        "accepted": 0
++      },
++      {
++        "stage": "cross_region_reachability",
++        "group": [
++          "left_hand_thumb_joint1",
++          "left_hand_index_spread_joint",
++          "left_hand_middle_joint1"
++        ],
++        "cpu_s": 4.324749473000001,
++        "accepted": null
++      },
++      {
++        "stage": "cross_region_search",
++        "group": [
++          "left_hand_thumb_joint1",
++          "left_hand_index_spread_joint",
++          "left_hand_middle_joint1"
++        ],
++        "cpu_s": 20.683661827,
++        "accepted": 0
++      },
++      {
++        "stage": "cross_region_reachability",
++        "group": [
++          "left_hand_thumb_joint1",
++          "left_hand_middle_joint1"
++        ],
++        "cpu_s": 4.497868212999997,
++        "accepted": null
++      },
++      {
++        "stage": "cross_region_search",
++        "group": [
++          "left_hand_thumb_joint1",
++          "left_hand_middle_joint1"
++        ],
++        "cpu_s": 21.35207044199999,
++        "accepted": 0
++      }
++    ],
++    "scope": "Public RGB replay. Former90s ranking now4.3s and an IK solve is admitted. Per-solve costs can still exceed the nominal9s group slice; this is not a hard real-time bound."
++  },
++  "final_native_results": {
++    "abc_56856_native": {
++      "snapshot": "v10",
++      "success": false,
++      "geometry_passed": true,
++      "executed_grasps": 0
++    },
++    "abc_15836_native": {
++      "snapshot": "v9",
++      "success": false,
++      "geometry_passed": true,
++      "executed_grasps": 0,
++      "version_scope": "v10 differs only in local RGB repair, which the v9 15836 trial never reached; no separate v10 15836 run claimed"
++    }
++  },
++  "code_commit": "b3b44ad6e24"
++}

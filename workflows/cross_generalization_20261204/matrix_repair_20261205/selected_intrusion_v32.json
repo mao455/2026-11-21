@@ -1,0 +1,331 @@
+{
+  "scope": "OFFLINE ONLY; authored URDF fixed descendants in recorded native body frame; interior erosion depth, NOT PhysX contact separation or a contact force measurement",
+  "episode": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v32_threefinger_cylinder/episode",
+  "source_script_sha256": "ed670bcaf443eddb22da9f9cff70e79bfbb9dfd9f609190ba65dfafbe4d749f7",
+  "rows": [
+    {
+      "step": 9900,
+      "phase": "s5_preload_adjust",
+      "recorded_intrusion": false,
+      "pieces": [
+        {
+          "link": "Empty_Link11",
+          "mesh_vertices": 97325,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.000343505859375,
+            0.000343597412109375
+          ],
+          "max_vertex_interior_depth_m": -0.0004135260057346688,
+          "deepest_vertex_world_m": [
+            6.180523094928211e-05,
+            -0.013860147986112951,
+            0.01126943066513613
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM7",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.009072303527322148,
+          "deepest_vertex_world_m": [
+            -0.01096428845161826,
+            -0.019638874881490548,
+            0.018712155766577074
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM8",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.011981238807341385,
+          "deepest_vertex_world_m": [
+            -0.016359001273167056,
+            -0.019607137693218972,
+            0.011682634947853335
+          ]
+        }
+      ],
+      "reproduced": true,
+      "native_min_separation_m": -1.7552305507706478e-05
+    },
+    {
+      "step": 9952,
+      "phase": "s5_preload_adjust",
+      "recorded_intrusion": false,
+      "pieces": [
+        {
+          "link": "Empty_Link11",
+          "mesh_vertices": 97325,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.000498779296875,
+            0.000498870849609375
+          ],
+          "max_vertex_interior_depth_m": -0.000427353056648783,
+          "deepest_vertex_world_m": [
+            0.0004887329237761549,
+            -0.013728642679049479,
+            0.011149824844120249
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM7",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.008860222370015932,
+          "deepest_vertex_world_m": [
+            -0.010589556021766373,
+            -0.01949357021645225,
+            0.01852544060765487
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM8",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.011724172809246687,
+          "deepest_vertex_world_m": [
+            -0.01594127545053675,
+            -0.01945561031353768,
+            0.011463163721376263
+          ]
+        }
+      ],
+      "reproduced": true,
+      "native_min_separation_m": -0.00014543792349286377
+    },
+    {
+      "step": 9953,
+      "phase": "s5_preload_adjust",
+      "recorded_intrusion": true,
+      "pieces": [
+        {
+          "link": "Empty_Link11",
+          "mesh_vertices": 97325,
+          "authored_intrusion_at_original_tolerance": true,
+          "interior_erosion_depth_interval_m": [
+            0.0005006103515625001,
+            0.0005007019042968751
+          ],
+          "max_vertex_interior_depth_m": -0.0004289697097246987,
+          "deepest_vertex_world_m": [
+            0.0004973135356510748,
+            -0.01372796957797201,
+            0.011146939229826118
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM7",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.008856804245129586,
+          "deepest_vertex_world_m": [
+            -0.010582485049563668,
+            -0.01949287841512009,
+            0.018520301608970415
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM8",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.011719550950234673,
+          "deepest_vertex_world_m": [
+            -0.015932761969480305,
+            -0.019454926730365394,
+            0.01145693179231743
+          ]
+        }
+      ],
+      "reproduced": true,
+      "native_min_separation_m": -0.00014598476991523057
+    },
+    {
+      "step": 9954,
+      "phase": "s5_preload_adjust",
+      "recorded_intrusion": true,
+      "pieces": [
+        {
+          "link": "Empty_Link11",
+          "mesh_vertices": 97325,
+          "authored_intrusion_at_original_tolerance": true,
+          "interior_erosion_depth_interval_m": [
+            0.000504180908203125,
+            0.0005042724609375
+          ],
+          "max_vertex_interior_depth_m": -0.00042828628602406375,
+          "deepest_vertex_world_m": [
+            0.0005115378026953471,
+            -0.013725615303617432,
+            0.011144908769317279
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM7",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.008851317241438058,
+          "deepest_vertex_world_m": [
+            -0.010570881083965526,
+            -0.01949046349120367,
+            0.01851437960231481
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM8",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.01171133995638251,
+          "deepest_vertex_world_m": [
+            -0.01591866784689005,
+            -0.019452508873020406,
+            0.011449124277684242
+          ]
+        }
+      ],
+      "reproduced": true,
+      "native_min_separation_m": -0.00014660148008260876
+    },
+    {
+      "step": 10020,
+      "phase": "s5_preload_hold",
+      "recorded_intrusion": false,
+      "pieces": [
+        {
+          "link": "Empty_Link11",
+          "mesh_vertices": 97325,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0004947509765625001,
+            0.0004948425292968751
+          ],
+          "max_vertex_interior_depth_m": -0.0005157952125856447,
+          "deepest_vertex_world_m": [
+            -0.0006200234173477787,
+            -0.013659858029340511,
+            0.028103277101876763
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM7",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.008854947526935782,
+          "deepest_vertex_world_m": [
+            -0.01048310683863006,
+            -0.019492150787329663,
+            0.018461680704635924
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM8",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.011692062955347396,
+          "deepest_vertex_world_m": [
+            -0.015764209290422194,
+            -0.019451747557584206,
+            0.011346456105955
+          ]
+        }
+      ],
+      "reproduced": true,
+      "native_min_separation_m": -0.00029499270021915436
+    },
+    {
+      "step": 11000,
+      "phase": "s5_hold",
+      "recorded_intrusion": true,
+      "pieces": [
+        {
+          "link": "Empty_Link11",
+          "mesh_vertices": 97325,
+          "authored_intrusion_at_original_tolerance": true,
+          "interior_erosion_depth_interval_m": [
+            0.000508209228515625,
+            0.00050830078125
+          ],
+          "max_vertex_interior_depth_m": -0.0004006553226668201,
+          "deepest_vertex_world_m": [
+            -0.0007552194624998732,
+            -0.013498162324577274,
+            0.058279226801719375
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM7",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.008930709879495242,
+          "deepest_vertex_world_m": [
+            -0.010571423369998126,
+            -0.019339129198808192,
+            0.048270600726725066
+          ]
+        },
+        {
+          "link": "Empty_LinkCAM8",
+          "mesh_vertices": 162,
+          "authored_intrusion_at_original_tolerance": false,
+          "interior_erosion_depth_interval_m": [
+            0.0,
+            0.0
+          ],
+          "max_vertex_interior_depth_m": -0.011827187899174004,
+          "deepest_vertex_world_m": [
+            -0.015848357800634066,
+            -0.01930302580110817,
+            0.04115226130123991
+          ]
+        }
+      ],
+      "reproduced": true,
+      "native_min_separation_m": -0.0001283496239921078
+    }
+  ]
+}

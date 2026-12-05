@@ -1,0 +1,93 @@
+{
+  "scope": "public RGB only; proposal comparison, not physical verification",
+  "old_points": [
+    [
+      -0.017691023904978374,
+      -0.0005317730814703881,
+      0.005484441915396293
+    ],
+    [
+      0.01769072887456381,
+      -0.0005125533127235335,
+      0.005518441863683575
+    ]
+  ],
+  "new_contacts": [
+    {
+      "finger": "0",
+      "point_world_m": [
+        -0.017799978264878818,
+        -0.013521917831911348,
+        0.0055
+      ],
+      "outward_normal_world": [
+        -0.9999999999999991,
+        4.301820034578919e-08,
+        -0.0
+      ],
+      "intent_type": "precontact_opposition",
+      "position_uncertainty_m": 0.0015,
+      "normal_uncertainty_rad": 0.15,
+      "observed_probe_corridor": {
+        "available": true,
+        "passed": true,
+        "probe_cap_m": 0.0055,
+        "voxel_m": 0.001,
+        "contact_confirmed": false,
+        "source": "bounded rays intersect public occupied voxel boxes; no convex filling or contact measurement",
+        "tangent_shift_m": -0.013000000000000001,
+        "visual_support_travel_m": [
+          0.0003000001290545784,
+          0.000300000301127365
+        ],
+        "remaining_probe_travel_m": [
+          0.005199999870945421,
+          0.0051999996988726345
+        ],
+        "selection": "maximum_bilateral_probe_reserve"
+      },
+      "height_fraction": 0.29729729729729726,
+      "angular_offset_rad": 0.0,
+      "visibility": "RGB envelope bounds; physical contact and surface normal unobserved",
+      "height_source": "same public envelope height hypothesis as single-hand approach"
+    },
+    {
+      "finger": "1",
+      "point_world_m": [
+        0.017800022165303155,
+        -0.0135219193633593,
+        0.0055
+      ],
+      "outward_normal_world": [
+        0.9999999999999991,
+        -4.301820034578919e-08,
+        0.0
+      ],
+      "intent_type": "precontact_opposition",
+      "position_uncertainty_m": 0.0015,
+      "normal_uncertainty_rad": 0.15,
+      "observed_probe_corridor": {
+        "available": true,
+        "passed": true,
+        "probe_cap_m": 0.0055,
+        "voxel_m": 0.001,
+        "contact_confirmed": false,
+        "source": "bounded rays intersect public occupied voxel boxes; no convex filling or contact measurement",
+        "tangent_shift_m": -0.013000000000000001,
+        "visual_support_travel_m": [
+          0.0003000001290545784,
+          0.000300000301127365
+        ],
+        "remaining_probe_travel_m": [
+          0.005199999870945421,
+          0.0051999996988726345
+        ],
+        "selection": "maximum_bilateral_probe_reserve"
+      },
+      "height_fraction": 0.29729729729729726,
+      "angular_offset_rad": 0.0,
+      "visibility": "RGB envelope bounds; physical contact and surface normal unobserved",
+      "height_source": "same public envelope height hypothesis as single-hand approach"
+    }
+  ]
+}

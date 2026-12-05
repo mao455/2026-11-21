@@ -1,0 +1,600 @@
+[
+  {
+    "case": "fixed_v4_xhand_cylinder",
+    "phase": "s5_early_rgb_settle",
+    "step": 8484,
+    "allowed": true,
+    "first_closed": null,
+    "carve": {
+      "valid": true,
+      "reason": null,
+      "occupied_voxels": 25156,
+      "fused_frames": 4
+    },
+    "height_m": 0.036000000000000004,
+    "registration": {
+      "valid": true,
+      "method": "bidirectional_visible_rgb_rigid_registration",
+      "step": 8484,
+      "usable_views": 9,
+      "truth_inputs": false,
+      "current_pose_from_fresh_RGB": true,
+      "shape_preserved": true,
+      "pose_ambiguous_within_envelope": true,
+      "parameters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "views_before": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 116,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 37,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "thumb_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 223,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 4,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 5,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.516527026422395
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 866,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 783,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        }
+      },
+      "views": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 116,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 37,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "thumb_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 223,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 4,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 5,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.516527026422395
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 866,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 783,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        }
+      },
+      "termination": "prior envelope explains fresh pixels; pose remains within RGB uncertainty",
+      "background_used": true,
+      "background_geometry": "RGB_occupied_boundary",
+      "evidence_signature": "55a68593489e2793a5408c228e6f8805eae14c04bb3f90d6cf01fa1d3bfd1569",
+      "occlusion_from_measured_q": true,
+      "pixel_uncertainty": 2.0,
+      "minimum_explained_fraction": 0.9,
+      "reason": null
+    }
+  },
+  {
+    "case": "fixed_v4_xhand_cylinder",
+    "phase": "s5_near_rgb_settle",
+    "step": 9960,
+    "allowed": true,
+    "first_closed": null,
+    "carve": {
+      "valid": true,
+      "reason": null,
+      "occupied_voxels": 23701,
+      "fused_frames": 5
+    },
+    "height_m": 0.036000000000000004,
+    "registration": {
+      "valid": true,
+      "method": "bidirectional_visible_rgb_rigid_registration",
+      "step": 9960,
+      "usable_views": 8,
+      "truth_inputs": false,
+      "current_pose_from_fresh_RGB": true,
+      "shape_preserved": true,
+      "pose_ambiguous_within_envelope": true,
+      "parameters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "views_before": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 694,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 747,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 676,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 732,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 214,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 290,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 77,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 122,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.10743481447376503
+        }
+      },
+      "views": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 694,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 747,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 676,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 732,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 214,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 290,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 77,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 122,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.10743481447376503
+        }
+      },
+      "termination": "prior envelope explains fresh pixels; pose remains within RGB uncertainty",
+      "background_used": true,
+      "background_geometry": "RGB_occupied_boundary",
+      "evidence_signature": "44de87018a0e54a60e2357fd63dabd9267d6b091a2b55de5bbf462d3608be090",
+      "occlusion_from_measured_q": true,
+      "pixel_uncertainty": 2.0,
+      "minimum_explained_fraction": 0.9,
+      "reason": null
+    }
+  },
+  {
+    "case": "fixed_v5_xhand_56856",
+    "phase": "s5_early_rgb_settle",
+    "step": 7500,
+    "allowed": true,
+    "first_closed": null,
+    "carve": {
+      "valid": true,
+      "reason": null,
+      "occupied_voxels": 15880,
+      "fused_frames": 4
+    },
+    "height_m": 0.029,
+    "registration": {
+      "valid": true,
+      "method": "bidirectional_visible_rgb_rigid_registration",
+      "step": 7500,
+      "usable_views": 4,
+      "truth_inputs": false,
+      "current_pose_from_fresh_RGB": true,
+      "shape_preserved": true,
+      "pose_ambiguous_within_envelope": true,
+      "parameters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "views_before": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 441,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.11155513802295872
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 304,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.3130113202662386
+        },
+        "thumb_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 61,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.40008464996640214
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 46,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.3020054497789266
+        }
+      },
+      "views": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 441,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.11155513802295872
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 304,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.3130113202662386
+        },
+        "thumb_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 61,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.40008464996640214
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 46,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.3020054497789266
+        }
+      },
+      "termination": "prior envelope explains fresh pixels; pose remains within RGB uncertainty",
+      "background_used": true,
+      "background_geometry": "RGB_occupied_boundary",
+      "evidence_signature": "eda91d520707bd533789b36540cf24edeeece97fa6b7f30259f4470c823fdcbc",
+      "occlusion_from_measured_q": true,
+      "pixel_uncertainty": 2.0,
+      "minimum_explained_fraction": 0.9,
+      "reason": null
+    }
+  },
+  {
+    "case": "fixed_v5_xhand_56856",
+    "phase": "s5_near_rgb_settle",
+    "step": 7662,
+    "allowed": true,
+    "first_closed": null,
+    "carve": {
+      "valid": true,
+      "reason": null,
+      "occupied_voxels": 14152,
+      "fused_frames": 5
+    },
+    "height_m": 0.027,
+    "registration": {
+      "valid": true,
+      "method": "bidirectional_visible_rgb_rigid_registration",
+      "step": 7660,
+      "usable_views": 10,
+      "truth_inputs": false,
+      "current_pose_from_fresh_RGB": true,
+      "shape_preserved": true,
+      "pose_ambiguous_within_envelope": true,
+      "parameters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "views_before": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 610,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 546,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "thumb_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 17,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.5170774255162988
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 59,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 32,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.7664717868443238
+        },
+        "index_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 35,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.21192274448362036
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 861,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9708333333333333,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 828,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 525,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 415,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.3761170210395509
+        }
+      },
+      "views": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 610,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 546,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "thumb_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 17,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.5170774255162988
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 59,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 32,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.7664717868443238
+        },
+        "index_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 35,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.21192274448362036
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 861,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9708333333333333,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 828,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 525,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 415,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.3761170210395509
+        }
+      },
+      "termination": "prior envelope explains fresh pixels; pose remains within RGB uncertainty",
+      "background_used": true,
+      "background_geometry": "RGB_occupied_boundary",
+      "evidence_signature": "d0912832ee9470fe4014edfd475c235cfe2b1262a16b8c17e13b5d2b2ef30e2c",
+      "occlusion_from_measured_q": true,
+      "pixel_uncertainty": 2.0,
+      "minimum_explained_fraction": 0.9,
+      "reason": null
+    }
+  }
+]

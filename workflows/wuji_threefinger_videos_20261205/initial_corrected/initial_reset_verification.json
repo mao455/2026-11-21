@@ -1,0 +1,46 @@
+[
+  {
+    "run": "wuji_abc_56856_open_down_retry1",
+    "max_joint_error": 5.515038647985193e-08,
+    "forward": [
+      3.239395668375167e-08,
+      4.450590027071932e-08,
+      -0.9999999999999984
+    ],
+    "minimum_world_z_m": 0.08502126225523211,
+    "self_collisions": []
+  },
+  {
+    "run": "threefinger_abc_56856_open_down",
+    "max_joint_error": 7.20602661985481e-08,
+    "forward": [
+      2.194573108563644e-09,
+      7.191083378863417e-08,
+      -0.9999999999999972
+    ],
+    "minimum_world_z_m": 0.05000000000000002,
+    "self_collisions": []
+  },
+  {
+    "run": "wuji_abc_15836_open_down_retry1",
+    "max_joint_error": 5.515038647985193e-08,
+    "forward": [
+      3.239395668375167e-08,
+      4.450590027071932e-08,
+      -0.9999999999999984
+    ],
+    "minimum_world_z_m": 0.08502126225523211,
+    "self_collisions": []
+  },
+  {
+    "run": "threefinger_abc_124373_open_down",
+    "max_joint_error": 7.20602661985481e-08,
+    "forward": [
+      2.194573108563644e-09,
+      7.191083378863417e-08,
+      -0.9999999999999972
+    ],
+    "minimum_world_z_m": 0.05000000000000002,
+    "self_collisions": []
+  }
+]

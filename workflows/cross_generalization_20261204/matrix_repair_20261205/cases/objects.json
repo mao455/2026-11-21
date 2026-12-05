@@ -1,0 +1,34 @@
+{
+  "objects": [
+    {
+      "object_id": "abc_56856",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_56856_native.obj",
+      "sha256": "39e2ea8e858a9b9748206a8c0056c06dd2d72bfddfd9d17093498e4512b30580"
+    },
+    {
+      "object_id": "abc_15836",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_15836_native.obj",
+      "sha256": "ced64d0c237f40db40bb16e0df33ee88df9dc47c8fad75ed15d649365ba55d6a"
+    },
+    {
+      "object_id": "d107_cylinder_28",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/camera_source/FingerEyeLab/assets/objects/d107_transfer/cylinder_28.obj",
+      "sha256": "d31685f371db0e7a7300033cea8c32c7a9c0004dc55e81464ed34a1fc09b0094"
+    },
+    {
+      "object_id": "d107_box_28",
+      "asset": "/home/CNS2025331827/docs/fingereye_cross_generalization_20261204/FingerEyeLab/experiments/rax_dexbin_tinyobj/examples/box.obj",
+      "sha256": "be9d2db86a4541590e84a139be3786a68ddde8e37044367c05781eedc0415e15"
+    },
+    {
+      "object_id": "abc_128816",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_128816_native.obj",
+      "sha256": "628eb900123a753f6bb2dcb4a4dc2a85f1465cc841af506310f11e4cd69dfe15"
+    },
+    {
+      "object_id": "abc_124373",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_124373_native.obj",
+      "sha256": "92c49107243dce40f84ff016b8c56b7b18a74c233daa785129fc93834e9d73f1"
+    }
+  ]
+}

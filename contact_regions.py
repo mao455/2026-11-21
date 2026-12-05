@@ -396,6 +396,45 @@ def _surface_catalog_ids(region):
                 surface_start_id='points-' + digest(starts))
 
 
+def supported_surface_starts(info, points, normals, context=None):
+    """Move a convex-face start to local observed support on the same plane.
+
+    Retain the collision hull and every normal/force/IK gate. This seed repair
+    avoids spending the finite IK budget in a notch filled only by convexity.
+    """
+    points,normals=np.asarray(points,float),np.asarray(normals,float)
+    if 'rgb_occupied_points' not in info:
+        return points.copy()
+    from contact_intent import ObservedContactSupport
+    context = {} if context is None else context
+    if not context:
+        context.update(model=ObservedContactSupport(info),
+            occupied=np.asarray(info['rgb_occupied_points'],float),
+            hull=ConvexHull(np.asarray(info['collision_points'])),projections={})
+    model,occupied,hull = (context[k] for k in ('model','occupied','hull'))
+    output = []
+    for point, normal in zip(points, normals):
+        if model.report([point])['passed']:
+            output.append(point)
+            continue
+        plane_key=tuple(np.r_[normal,point@normal].round(10))
+        projected=context['projections'].get(plane_key)
+        if projected is None:
+            distance = (occupied - point) @ normal
+            eligible = abs(distance) <= np.sqrt(3.)*model.half + .0008
+            projected = occupied[eligible] - distance[eligible, None]*normal
+            if len(projected):
+                inside = np.max(projected @ hull.equations[:,:3].T + hull.equations[:,3],axis=1) <= 1e-7
+                projected = projected[inside]
+            if len(projected):
+                supported = np.linalg.norm(model.offsets(projected),axis=1) < .0008
+                projected = projected[supported]
+            context['projections'][plane_key]=projected
+        if not len(projected): return None
+        output.append(projected[np.argmin(np.linalg.norm(projected-point,axis=1))])
+    return np.asarray(output)
+
+
 def generate_contact_sets(info, count, axes=None, heights=None, max_sets=96):
     """RGB-only stable catalog; repeated and distinct finite facets share2F.
 
@@ -405,11 +444,6 @@ def generate_contact_sets(info, count, axes=None, heights=None, max_sets=96):
     allocation, max_sets, optimizer call count and runtime budgets are unchanged.
     Allocation omissions are explicit metadata, not geometric refusals.
     """
-    if 'contact_surface' in info:
-        from observed_surface import contact_sets
-        rows=contact_sets(info,count,axes,heights,max_sets)
-        for row in rows:row.update(_surface_catalog_ids(row))
-        return rows
     if heights is not None:
         heights = tuple(heights)
     horizontal = _horizontal_contact_sets(info, count, axes, heights, max_sets)
@@ -468,11 +502,17 @@ def generate_contact_sets(info, count, axes=None, heights=None, max_sets=96):
         ungenerated_finite_assignment_count=eligible_total-len(added),
         scope='Catalog allocation only; ungenerated assignments are unvisited, not geometrically rejected')
     output, seen = [], set()
+    support_context={}
     for index in range(max(len(old), len(added))):
         for family in (added, old):
             if index >= len(family):
                 continue
             region = family[index]
+            supported = supported_surface_starts(info,region['points'],region['outward_normals'],support_context)
+            if supported is None:continue
+            if any(np.linalg.norm(supported[a]-supported[b])<1e-6 for a,b in combinations(range(len(supported)),2)):continue
+            region['points'] = supported
+            region['provenance']['start_support'] = 'local RGB occupied voxels when available'
             key = tuple(sorted(tuple(np.round(np.r_[p, n], 9))
                                for p, n in zip(region['points'], region['outward_normals'])))
             if key in seen:
@@ -529,24 +569,38 @@ def sort_task_candidates(candidates, tolerance=.1):
         available=preview.get('achievable_squeeze_m')
         coverage=(min(1.,float(available)/max(uncertainty,.0003))
                   if available is not None else 1.)
+        checked_coverage=meta.get('closure_coverage',{})
+        coverage=float(checked_coverage.get('minimum_fraction',coverage))
+        budgeted=bool(checked_coverage.get('all_budgeted',coverage>=1.-1e-9))
         normal=np.asarray(task['nominal'].get('outward_normals',[]),dtype=float)
         balance=(float(np.linalg.norm(normal.mean(0))) if normal.size else 0.)
         # These are ordering preferences, never collision/contact certificates.
         # When conditional models tie, prefer enough checked approach-to-contact
         # travel and balanced normals before saving a fraction of motion time.
-        # A third digit must add load/anti-torque reserve to beat a pair on merit.
+        # An extra contact is another physical hypothesis to establish. When
+        # checked travel covers the uncertainty and all load margins tie, it
+        # must not win just by balancing normals or adding unused travel.
+        # This matters especially when every conditional load model fails:
+        # adding a free-space digit can improve normal balance with zero gain
+        # in achievable task load. Prefer fewer contacts only AFTER comparing
+        # the common load/torque margins and required closure coverage.
         # Twelve decimals eliminate solver round-off ties without grouping
         # meaningful differences in reserve under an uncertainty-width rule.
-        key = (not meets_task, not gravity, -round(robust, 12),
+        # A conditional force score assumes contacts already exist. First
+        # compare whether the checked path can reach visual backing AND cover
+        # the same physical position uncertainty. Keep incomplete hypotheses
+        # as fallbacks; their theoretical force reserve is not reachability.
+        key = (not budgeted, -round(coverage,6) if not budgeted else 0.,
+               not meets_task, not gravity, -round(robust, 12),
                not bool(task['nominal'].get('gravity_feasible',False)),
-               -round(float(meta.get('post_contact_correction_reserve',{}).get('minimum_legal_FK_feed_m',0.)),6),
                -round(nominal,12),
                -round(float(task['robust'].get('lateral_margin',0.)),12),
                -round(float(task['robust'].get('torque_margin',0.)),12),
                -round(float(task['nominal'].get('lateral_margin',0.)),12),
                -round(float(task['nominal'].get('torque_margin',0.)),12),
                bool(meta.get('load_repair')) and not meta['load_repair'].get('model_gain',False),
-               -round(coverage,6),round(balance,6),len(candidate.get('points',())),
+               len(candidate.get('points',())),
+               -round(coverage,6),-round(float(available or 0.),6),round(balance,6),
                float(terms.get('planned_motion_s', float('inf'))),
                -float(terms.get('min_table_clearance_m', 0.)),
                float(meta.get('quality_score', 0.)), index)
@@ -556,8 +610,7 @@ def sort_task_candidates(candidates, tolerance=.1):
     ordered = []
     for _, candidate, robust, nominal, gravity, meets_task in sorted(values, key=lambda item: item[0]):
         candidate['meta']['rank_reason'] = dict(
-            rule='task/gravity classes; legal directional correction reserve; conditional load/torque; motion for ties',
-            correction_reserve= candidate['meta'].get('post_contact_correction_reserve'),
+            rule='checked visual-entry plus uncertainty budget; conditional task/load/torque reserve; fewer contact hypotheses for ties; excess travel; normal balance; motion',
             load_gate='robust_task_supported' if meets_task else 'conditional_task_not_met',
             robust_task_margin=robust, nominal_task_margin=nominal,
             gravity_feasible=gravity, task_requirement_margin=1.,
@@ -1144,7 +1197,7 @@ def rank_region_tuples(robot,prior,info,regions,axes,heights,*,task_wrench=None)
     ranked=sorted(records,key=lambda row:(row['table_priority_proven_impossible'],not row['nominal_surface_task']['task_feasible'],row['score']));ordered=[tuple(row['regions'])for row in ranked]
     assert len(ordered)==len(original)and sorted(ordered)==sorted(original)
     assert tuple(r.contact_region_indices)==selected
-    return ordered,dict(status='ranked',priority_rule='existing table-proven impossible last; conditional nominal public task pass first within each class; original FK cost next; unknown retained; no new rejection',table_priority_context_available=table_context is not None,table_priority_errors=table_priority_errors,all_existing_table_impossible_targets_retained_for_downstream=True,nominal_surface_task_cache_hits=priority_cache_hits,nominal_surface_task_cache_misses=priority_cache_misses,nominal_surface_task_cache_size=len(_SURFACE_TASK_PRIORITY_CACHE),nominal_surface_task_priority_errors=priority_errors,all_existing_force_surviving_targets_retained=True,nominal_surface_task_target_count_per_radius=len(target_rows),nominal_surface_task_radius_variants=len(priority_rows),approximation='fixed catalog center,upright+yaw;nominal finite RGB footprint task priority has no q/effort/covariance;necessary table/FCL/path and final robust task remain downstream',count=count,tuple_count=len(original),seed_count=len(configs),target_sets=len(sets),catalog_allocation=sets[0]['provenance'].get('catalog_allocation') if sets else None,target_permutations=len(target_rows),existing_force_necessary_refusals=force_refusals,region_scores=ranked,cpu_s=time.process_time()-started,all_input_tuples_retained=True,normalization='mean1500² position error²+2.5² unit-normal chord error²',seed_boundary_rule='same131 bank clipped legal before fitting yaw;uniform/Sobol definitions unchanged')
+    return ordered,dict(status='ranked',priority_rule='existing table-proven impossible last; conditional nominal public task pass first within each class; original FK cost next; unknown retained; no new rejection',table_priority_context_available=table_context is not None,table_priority_errors=table_priority_errors,all_existing_table_impossible_targets_retained_for_downstream=True,nominal_surface_task_cache_hits=priority_cache_hits,nominal_surface_task_cache_misses=priority_cache_misses,nominal_surface_task_cache_size=len(_SURFACE_TASK_PRIORITY_CACHE),nominal_surface_task_priority_errors=priority_errors,all_existing_force_surviving_targets_retained=True,nominal_surface_task_target_count_per_radius=len(target_rows),nominal_surface_task_radius_variants=len(priority_rows),approximation='fixed catalog center,upright+yaw;nominal finite RGB footprint task priority has no q/effort/covariance;necessary table/FCL/path and final robust task remain downstream',count=count,tuple_count=len(original),seed_count=len(configs),target_sets=len(sets),catalog_allocation=sets[0]['provenance']['catalog_allocation'] if sets else None,target_permutations=len(target_rows),existing_force_necessary_refusals=force_refusals,region_scores=ranked,cpu_s=time.process_time()-started,all_input_tuples_retained=True,normalization='mean1500² position error²+2.5² unit-normal chord error²',seed_boundary_rule='same131 bank clipped legal before fitting yaw;uniform/Sobol definitions unchanged')
 
 
 def _compile_source_rank_cell(vertices):

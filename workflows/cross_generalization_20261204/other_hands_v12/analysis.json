@@ -1,0 +1,180 @@
+{
+  "scope": "Same frozen v12 strategy; autonomous RGB/encoder planning with each hand URDF; no command replays or per-hand policy changes. One fixed initial scene per object, not a success-rate estimate.",
+  "strategy_sha256": "cff380547c1fc2a78b377aaf3ddd5522d6ad2121a515d81d81b06cd8d2b8c402",
+  "sources": {
+    "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/master_cross_trace/cross_v12",
+    "strategy_sha256": "cff380547c1fc2a78b377aaf3ddd5522d6ad2121a515d81d81b06cd8d2b8c402",
+    "hands": {
+      "wuji": {
+        "path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/master_cross_trace/cross_v12/robots/wuji/hand.urdf",
+        "sha256": "72013b7c572413f59fdbf26bf50b8d27f54d8502a5b3e647dd54add11e001c89"
+      },
+      "threefinger": {
+        "path": "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/urdf/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM.urdf",
+        "sha256": "03588dc287dff03e036b022f8ef19b5ed327e44e51b8635be998658f95733ecc"
+      }
+    }
+  },
+  "trials": {
+    "wuji_15836": {
+      "episode": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/other_hands_v12/wuji_15836/episode",
+      "trace_sha256": "9f977a2dc9f8d05ba27c01c5f70cda4fc1089b1657bcc844919e61bfa4220c46",
+      "result_sha256": "2aa971ca43b11304631ecae220d35da31ab04fb226b8674cbd44146ae5bd2dc1",
+      "result": {
+        "controller_completed": false,
+        "error": "RuntimeError: Traceback (most recent call last):\n  File \"/workspace/worker.py\", line 56, in main\n    module.main(ctx)\n  File \"/workspace/controller.py\", line 5698, in main\n    return policy_main(_S9Context(ctx))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 6161, in policy_main\n    if not s99_prepare_grasp(s):return\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 4257, in s99_prepare_grasp\n    if not s5_plan(s,axis):\n           ^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 4163, in s5_plan\n    candidates, rejected = s11_contact_candidates(s, robot, info, np.asarray(s['obs']['actual_q']), s['checker'], initial, [direction], heights, shift, 's5_current_rgb' if s['attempt'] > 1 else 's5_initial_rgb', retime=True)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 5725, in s11_contact_candidates\n    return rank_contact_candidates(s, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 4123, in rank_contact_candidates\n    return _rank_contact_candidates_search(s,robot,info,prior,checker,initial,axes,heights,shift,geometry_source,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 4055, in _rank_contact_candidates_search\n    contacts,goals,inward=rgb_contacts[(2,tuple(np.round(axis,10)),float(height))]\n                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: (2, (-1.0, 4.3e-08, 0.0), 0.6)\n",
+        "requested_control_steps": 2580,
+        "elapsed_s": 211.42224093500045,
+        "evaluator_and_adapter_unchanged": true,
+        "controller_sha256": "cff380547c1fc2a78b377aaf3ddd5522d6ad2121a515d81d81b06cd8d2b8c402",
+        "physics": {
+          "success": false,
+          "steps": 2580,
+          "required_hold_steps": 240,
+          "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+          "protocol": "final continuous 2 s at commanded 30mm lift, actual object lift >=28mm (2mm tolerance), clearance >=5mm; geometry valid throughout; speed/rotation/contact diagnostic only",
+          "geometry_passed": true,
+          "first_invalid_step": null,
+          "hold_physics_passed": false,
+          "hold_min_table_clearance_m": -4.635785416357849e-09,
+          "hold_min_lift_m": -0.00010000069596571848,
+          "hold_relative_translation_drift_m": 0.030864535404361425,
+          "hold_relative_rotation_drift_rad": 0.0001911678816251392,
+          "hold_max_linear_speed_m_s": 5.350436512087827e-07,
+          "hold_max_angular_speed_rad_s": 6.515265882140069e-05,
+          "hold_min_contact_force_n": 0.0,
+          "commanded_lift_m": 0.0,
+          "protocol_id": "lift30_no_drop_v1",
+          "target_lift_m": 0.03,
+          "lift_tolerance_m": 0.002,
+          "minimum_actual_lift_m": 0.027999999999999997,
+          "minimum_commanded_lift_m": 0.0295,
+          "legacy_strict": {
+            "success": false,
+            "steps": 2580,
+            "required_hold_steps": 240,
+            "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+            "protocol": "final continuous 2 s, actual lift >=10mm, clearance >=5mm, stable relative pose, contact; geometry valid throughout",
+            "geometry_passed": true,
+            "first_invalid_step": null,
+            "hold_physics_passed": false,
+            "hold_min_table_clearance_m": -4.635785416357849e-09,
+            "hold_min_lift_m": -0.00010000069596571848,
+            "hold_relative_translation_drift_m": 0.030864535404361425,
+            "hold_relative_rotation_drift_rad": 0.0001911678816251392,
+            "hold_max_linear_speed_m_s": 5.350436512087827e-07,
+            "hold_max_angular_speed_rad_s": 6.515265882140069e-05,
+            "hold_min_contact_force_n": 0.0,
+            "commanded_lift_m": 0.0
+          },
+          "continuous_physics_evidence": true,
+          "hold_checks": {
+            "actual_lift": false,
+            "table_clearance": false,
+            "completed_commanded_lift": false
+          },
+          "hold_start_step": 2340,
+          "hold_end_step": 2579,
+          "hold_start_time_s": 19.5,
+          "hold_end_time_s": 21.5,
+          "hold_duration_s": 2.0,
+          "failure": "actual_lift"
+        },
+        "success": false,
+        "success_protocol": "lift30_no_drop_v1",
+        "legacy_strict_success": false
+      },
+      "requested_physics_steps": 2580,
+      "phase_steps": {
+        "hand_initialization": 24,
+        "observe_retreat": 240,
+        "observe_open": 504,
+        "observe_reorient": 840,
+        "observe_translate": 360,
+        "observe_descend": 312,
+        "observe_settle": 60,
+        "observe_parallax": 240
+      },
+      "candidate_rejections": {},
+      "searches": [],
+      "events": [
+        {
+          "step": 2580,
+          "wall_s": 89.82647888500287,
+          "event": "initial_rgb_observation_result",
+          "data": {
+            "step": 2580,
+            "exposure_step": 2580,
+            "exposure_q": [
+              -0.08861053735017776,
+              0.08109233528375626,
+              0.2812241017818451,
+              -0.6318007111549377,
+              -0.07405707240104675,
+              2.915532112121582,
+              0.4363987445831299,
+              0.1288880705833435,
+              0.04200806841254234,
+              0.03679167851805687,
+              0.27127355337142944,
+              -0.1850229799747467,
+              0.028026923537254333,
+              0.04282527416944504,
+              0.26452940702438354,
+              -0.1849813014268875,
+              0.031701430678367615,
+              0.04246790334582329,
+              0.27289265394210815,
+              -0.18499188125133514,
+              0.02925913967192173,
+              0.03265029937028885,
+              0.2673628032207489,
+              -0.18500632047653198,
+              0.02921353466808796,
+              0.042148392647504807
+            ],
+            "map": {
+              "method": "occlusion_aware_rgb_visual_hull",
+              "step": 2580,
+              "usable_views": 7,
+              "voxel_m": 0.001,
+              "occupied_voxels": 8171,
+              "unknown_voxels": 44,
+              "fused_frames": 13,
+              "single_frame_center_world_m": [
+                -0.0013950421551224995,
+                -0.005899725068724535,
+                0.006938021896455506
+              ],
+              "valid": true,
+              "compute_s": 0.5064634320006007,
+              "accumulated_camera_count": 7,
+              "fusion_assumption": "static object before closure; per-exposure measured q; clear history at closure",
+              "truncated": false,
+              "center_world_m": [
+                -0.0012970042036250604,
+                -0.006151033588945305,
+                0.0060690857912130474
+              ],
+              "bounds_world_m": [
+                [
+                  -0.01699997813582424,
+                  -0.024021918425562526,
+                  0.0005
+                ],
+                [
+                  0.01800002186417579,
+                  0.019978081574437513,
+                  0.021500000000000002
+                ]
+              ],
+              "volume_mm3": 8171.0
+            },
+            "change_m": 0.00472361100027016,
+            "actual_closures": 0
+          }
+        }
+      ]
+    }
+  }
+}

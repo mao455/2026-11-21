@@ -1,0 +1,212 @@
+{
+  "attempts": [
+    {
+      "hand": "wuji",
+      "object_id": "abc_15836",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/runs/wuji_abc_15836_anatomical",
+      "contact_mode": "auto",
+      "return_code": -2,
+      "elapsed_s": 40.00584602355957,
+      "success": false,
+      "error": "Missing host result after interruption",
+      "physics": {
+        "success": false,
+        "steps": 0,
+        "required_hold_steps": 240,
+        "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+        "protocol": "final continuous 2 s at commanded 30mm lift, actual object lift >=28mm (2mm tolerance), clearance >=5mm; geometry valid throughout; speed/rotation/contact diagnostic only",
+        "failure": "no_physical_steps",
+        "hold_physics_passed": false,
+        "protocol_id": "lift30_no_drop_v1",
+        "target_lift_m": 0.03,
+        "lift_tolerance_m": 0.002,
+        "minimum_actual_lift_m": 0.027999999999999997,
+        "minimum_commanded_lift_m": 0.0295,
+        "legacy_strict": {
+          "success": false,
+          "steps": 0,
+          "required_hold_steps": 240,
+          "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+          "protocol": "final continuous 2 s, actual lift >=10mm, clearance >=5mm, stable relative pose, contact; geometry valid throughout",
+          "failure": "no_physical_steps"
+        }
+      }
+    },
+    {
+      "hand": "threefinger",
+      "object_id": "abc_15836",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/runs/threefinger_abc_15836_anatomical",
+      "contact_mode": "auto",
+      "return_code": 1,
+      "elapsed_s": 82.01433181762695,
+      "success": false,
+      "error": "KeyboardInterrupt: ",
+      "physics": {
+        "success": false,
+        "steps": 0,
+        "required_hold_steps": 240,
+        "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+        "protocol": "final continuous 2 s at commanded 30mm lift, actual object lift >=28mm (2mm tolerance), clearance >=5mm; geometry valid throughout; speed/rotation/contact diagnostic only",
+        "failure": "no_physical_steps",
+        "hold_physics_passed": false,
+        "protocol_id": "lift30_no_drop_v1",
+        "target_lift_m": 0.03,
+        "lift_tolerance_m": 0.002,
+        "minimum_actual_lift_m": 0.027999999999999997,
+        "minimum_commanded_lift_m": 0.0295,
+        "legacy_strict": {
+          "success": false,
+          "steps": 0,
+          "required_hold_steps": 240,
+          "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+          "protocol": "final continuous 2 s, actual lift >=10mm, clearance >=5mm, stable relative pose, contact; geometry valid throughout",
+          "failure": "no_physical_steps"
+        }
+      }
+    },
+    {
+      "hand": "wuji",
+      "object_id": "abc_15836",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/runs/wuji_abc_15836_anatomical_retry1",
+      "contact_mode": "auto",
+      "return_code": 1,
+      "elapsed_s": 4.000965356826782,
+      "success": false,
+      "error": "Missing host result after interruption",
+      "physics": {}
+    },
+    {
+      "hand": "wuji",
+      "object_id": "abc_56856",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/runs/wuji_abc_56856_anatomical",
+      "contact_mode": "auto",
+      "return_code": 1,
+      "elapsed_s": 4.000888824462891,
+      "success": false,
+      "error": "Missing host result after interruption",
+      "physics": {}
+    },
+    {
+      "hand": "wuji",
+      "object_id": "abc_15836",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/runs/wuji_abc_15836_anatomical_retry2",
+      "contact_mode": "auto",
+      "return_code": 1,
+      "elapsed_s": 40.00644636154175,
+      "success": false,
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/workspace/worker.py\", line 56, in main\n    module.main(ctx)\n  File \"/workspace/controller.py\", line 6096, in main\n    return policy_main(_S9Context(ctx))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 6615, in policy_main\n    s = s5_init(ctx)\n        ^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 6106, in s5_init\n    return initialize_state(ctx)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 3120, in initialize_state\n    info = _S3_ESTIMATE(obs)\n           ^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 6069, in call\n    return fn(*a, **kw)\n           ^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 255, in _S3_ESTIMATE\n    info = _R13_ESTIMATE(observation)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 1702, in _R13_ESTIMATE\n    raise RuntimeError('No confident RGB foreground in initial overhead')\nRuntimeError: No confident RGB foreground in initial overhead\n",
+      "physics": {
+        "success": false,
+        "steps": 0,
+        "required_hold_steps": 240,
+        "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+        "protocol": "final continuous 2 s at commanded 30mm lift, actual object lift >=28mm (2mm tolerance), clearance >=5mm; geometry valid throughout; speed/rotation/contact diagnostic only",
+        "failure": "no_physical_steps",
+        "hold_physics_passed": false,
+        "protocol_id": "lift30_no_drop_v1",
+        "target_lift_m": 0.03,
+        "lift_tolerance_m": 0.002,
+        "minimum_actual_lift_m": 0.027999999999999997,
+        "minimum_commanded_lift_m": 0.0295,
+        "legacy_strict": {
+          "success": false,
+          "steps": 0,
+          "required_hold_steps": 240,
+          "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+          "protocol": "final continuous 2 s, actual lift >=10mm, clearance >=5mm, stable relative pose, contact; geometry valid throughout",
+          "failure": "no_physical_steps"
+        }
+      }
+    },
+    {
+      "hand": "wuji",
+      "object_id": "abc_56856",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/runs/wuji_abc_56856_anatomical_retry1",
+      "contact_mode": "auto",
+      "return_code": 1,
+      "elapsed_s": 40.00682520866394,
+      "success": false,
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/workspace/worker.py\", line 56, in main\n    module.main(ctx)\n  File \"/workspace/controller.py\", line 6096, in main\n    return policy_main(_S9Context(ctx))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 6615, in policy_main\n    s = s5_init(ctx)\n        ^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 6106, in s5_init\n    return initialize_state(ctx)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 3120, in initialize_state\n    info = _S3_ESTIMATE(obs)\n           ^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 6069, in call\n    return fn(*a, **kw)\n           ^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 255, in _S3_ESTIMATE\n    info = _R13_ESTIMATE(observation)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/controller.py\", line 1702, in _R13_ESTIMATE\n    raise RuntimeError('No confident RGB foreground in initial overhead')\nRuntimeError: No confident RGB foreground in initial overhead\n",
+      "physics": {
+        "success": false,
+        "steps": 0,
+        "required_hold_steps": 240,
+        "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+        "protocol": "final continuous 2 s at commanded 30mm lift, actual object lift >=28mm (2mm tolerance), clearance >=5mm; geometry valid throughout; speed/rotation/contact diagnostic only",
+        "failure": "no_physical_steps",
+        "hold_physics_passed": false,
+        "protocol_id": "lift30_no_drop_v1",
+        "target_lift_m": 0.03,
+        "lift_tolerance_m": 0.002,
+        "minimum_actual_lift_m": 0.027999999999999997,
+        "minimum_commanded_lift_m": 0.0295,
+        "legacy_strict": {
+          "success": false,
+          "steps": 0,
+          "required_hold_steps": 240,
+          "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+          "protocol": "final continuous 2 s, actual lift >=10mm, clearance >=5mm, stable relative pose, contact; geometry valid throughout",
+          "failure": "no_physical_steps"
+        }
+      }
+    }
+  ],
+  "active": {
+    "threefinger_abc_15836_anatomical_retry1": {
+      "hand": "threefinger",
+      "object": "abc_15836",
+      "status": "recording",
+      "reserved_unix": 1796448362.8416383,
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/runs/threefinger_abc_15836_anatomical_retry1",
+      "pid": 301523,
+      "started_unix": 1796448362.9082296,
+      "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/snapshots/threefinger_abc_15836_anatomical_retry1"
+    },
+    "wuji_abc_253893_anatomical": {
+      "hand": "wuji",
+      "object": "abc_253893",
+      "status": "recording",
+      "reserved_unix": 1796448535.9691236,
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/runs/wuji_abc_253893_anatomical",
+      "pid": 303956,
+      "started_unix": 1796448536.0208273,
+      "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/snapshots/wuji_abc_253893_anatomical"
+    },
+    "wuji_abc_15836_anatomical_retry3": {
+      "hand": "wuji",
+      "object": "abc_15836",
+      "status": "recording",
+      "reserved_unix": 1796448628.2583523,
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/runs/wuji_abc_15836_anatomical_retry3",
+      "pid": 304806,
+      "started_unix": 1796448628.3088665,
+      "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/snapshots/wuji_abc_15836_anatomical_retry3"
+    },
+    "wuji_abc_56856_anatomical_retry2": {
+      "hand": "wuji",
+      "object": "abc_56856",
+      "status": "recording",
+      "reserved_unix": 1796448703.726776,
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/runs/wuji_abc_56856_anatomical_retry2",
+      "pid": 305561,
+      "started_unix": 1796448703.7770743,
+      "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/anatomical_corrected/snapshots/wuji_abc_56856_anatomical_retry2"
+    }
+  },
+  "counts": {
+    "wuji": 0,
+    "threefinger": 0
+  },
+  "preferred_counts": {
+    "wuji": 0,
+    "threefinger": 0
+  },
+  "status": "running",
+  "source_for_new_runs": "/home/CNS2025331827/docs/fingereye_cross_generalization_20261204/FingerEyeLab/experiments/rax_dexbin_tinyobj",
+  "maximum_parallel_recordings": 4,
+  "host_memory_headroom_mib": 5000,
+  "gpu_free_mib": 5842,
+  "host_available_mib": 17658,
+  "startup_reservation_mib": 0,
+  "finished_unix": 1796448336.6189525
+}

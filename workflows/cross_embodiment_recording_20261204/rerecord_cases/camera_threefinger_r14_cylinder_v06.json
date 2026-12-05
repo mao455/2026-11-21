@@ -1,0 +1,10 @@
+{
+  "object_id": "r14_cylinder",
+  "dx": 0.0039000000000000003,
+  "dy": -0.0031,
+  "yaw": 0.31769908169872413,
+  "mass_kg": 0.007,
+  "friction": 0.82,
+  "noise_seed": 39006,
+  "rgb_noise_std": 0
+}

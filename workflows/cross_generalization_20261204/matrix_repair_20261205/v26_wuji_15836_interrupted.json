@@ -1,0 +1,11 @@
+{
+  "label": "v26_wuji_15836",
+  "pid": 165108,
+  "command": "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python /home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v26/run_grasp.py --robot-urdf /home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v26/robots/wuji/hand.urdf --objects /home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cases/objects.json --case-file /home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cases/15836.json --output /home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v26_wuji_15836 ",
+  "step": 2820,
+  "actual_closures": 0,
+  "status": "interrupted",
+  "reason": "Superseded before closure by v27; release simulator slot for the other hand",
+  "time_unix": 1796414013.9241095,
+  "not_a_grasp_failure": true
+}

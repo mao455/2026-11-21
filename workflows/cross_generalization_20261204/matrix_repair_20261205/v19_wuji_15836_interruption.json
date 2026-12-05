@@ -1,0 +1,20 @@
+{
+  "reason": "superseded before any closure by frozen v20; not scored as grasp failure",
+  "step": 3468,
+  "actual_closures": 0,
+  "host_pid": 146673,
+  "descendant_pids": [
+    146673,
+    146698,
+    146988,
+    147101,
+    147103,
+    147104
+  ],
+  "process_groups": [
+    146673,
+    146698,
+    147101,
+    147103
+  ]
+}

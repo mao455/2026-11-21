@@ -1,0 +1,47 @@
+[
+  {
+    "step": 2063,
+    "translation_from_observation_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_from_observation_deg": 0.0
+  },
+  {
+    "step": 7290,
+    "translation_from_observation_mm": [
+      -0.0004093162715435028,
+      2.6659108698368073e-05,
+      -0.0011129304766654968
+    ],
+    "rotation_from_observation_deg": 0.008776361505995625
+  },
+  {
+    "step": 7530,
+    "translation_from_observation_mm": [
+      -0.00040978193283081055,
+      2.6659108698368073e-05,
+      -0.0011119991540908813
+    ],
+    "rotation_from_observation_deg": 0.008778006912475298
+  },
+  {
+    "step": 8094,
+    "translation_from_observation_mm": [
+      2.005948219448328,
+      -0.8408615831285715,
+      1.997796818614006
+    ],
+    "rotation_from_observation_deg": 15.286654133146776
+  },
+  {
+    "step": 8370,
+    "translation_from_observation_mm": [
+      2.027935814112425,
+      -0.7214146899059415,
+      2.073420211672783
+    ],
+    "rotation_from_observation_deg": 16.22727634338856
+  }
+]

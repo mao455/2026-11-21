@@ -1,0 +1,25 @@
+{
+  "source_commit": "493eb86146c",
+  "runtime": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/parallel_source/FingerEyeLab/experiments/rax_dexbin_tinyobj",
+  "collection_workers": 4,
+  "shared_simulator_limit": 5,
+  "slot_order": [
+    2,
+    3,
+    4,
+    0,
+    1
+  ],
+  "gpu_total_mib": 24564,
+  "measured_gpu_per_simulator_mib": 3423,
+  "unchanged": [
+    "physics",
+    "controller",
+    "evaluator",
+    "collision_audit"
+  ],
+  "changes": [
+    "generic high-resolution recorder",
+    "resource queue capacity"
+  ]
+}

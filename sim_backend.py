@@ -55,7 +55,6 @@ def main():
         protocol.flush()
         if _request_start is not None:_active_requests.append(dict(start_wall_s=_request_start,end_wall_s=time.perf_counter()))
     out = args.output.resolve()
-    globals()['_REPORT_OUTPUT'] = out
     out.mkdir(parents=True, exist_ok=True)
     public = out / 'public'
     public.mkdir(exist_ok=True)
@@ -84,10 +83,6 @@ def main():
         mesh_path=create(case['object_id'])
     payload = {'object_mesh_path': str(mesh_path), 'object_pose_env': object_pose,
                'object_scale': np.ones(3), 'q_start': q_start}
-    if 'object_id' in case:
-        from objects import collision_asset
-        collider=collision_asset(case['object_id'])
-        if collider is not None:payload['source_candidate']={'object_collision_mesh_path':str(collider)}
     sys.argv = [str(HERE / 'simulator.py'), '--motion_pkl', str(out / 'scene.pkl'),
                 '--device', 'cpu', '--headless', '--save_video', '--video_width', '320',
                 '--video_height', '240', '--camera-fps', '5',
@@ -101,11 +96,26 @@ def main():
         import trimesh
         import imageio.v2 as imageio
         from geometry import matrix, usd_collision_meshes
-        from convex_geometry import Audit
+        from object_geometry import make_audit, collision_approximation
         from diagnostics import Contacts
         from gravity import set_world_gravity_force, world_to_body
+        object_mesh = trimesh.load(mesh_path, force='mesh', process=True)
+        approximation = collision_approximation(object_mesh)
+        # Concave audits are too costly for the fixed 60 s finish RPC. Audit
+        # every physical state inline so finish never loses an unscored tail.
+        evaluation_mode = 'inline' if approximation == 'convexDecomposition' else _S16_MODE
         sample = backend._motion_sample_for_dynamic_env(payload, q_start, parameters['mass_kg'],
                                                        parameters['friction'], parameters['friction'])
+        if approximation == 'convexDecomposition':
+            # Same master path: retain cavities in physics as well as the audit.
+            # This private scene choice never reaches the observation sandbox.
+            sample['object_collision_mesh_path'] = str(mesh_path)
+            sample['object_collision_approximation'] = approximation
+        save(out / 'object_geometry.json', dict(
+            mesh_sha256=hashlib.sha256(mesh_path.read_bytes()).hexdigest(),
+            physics_approximation=approximation,
+            audit='original_convex' if approximation == 'convexHull' else 'authored_nonconvex_triangles',
+            audit_scope='authored triangles; not a certification of cooked PhysX parts'))
         sample_path = out / 'scene.pkl'
         sample_path.write_bytes(pickle.dumps({'format': 'fingereye.combined_motion_static_gravity_batch_samples.v1', 'batch_samples': [sample]}))
         cfg = backend.parse_env_cfg(backend.args_cli.task, device='cpu', num_envs=1)
@@ -130,15 +140,6 @@ def main():
         if os.environ.get('FINGEREYE_HAND_DESCRIPTION'):
             from hand_runtime import configure_physics as configure, audit_runtime, audit_cameras, capture_cameras
         configure(cfg)
-        # Cap public streams in calibrated URDF declaration order.
-        # The rule is independent of object identity or simulation truth.
-        camera_limit = case.get('max_live_fingereye_cameras')
-        if camera_limit is not None:
-            finger_names = list(cfg.xhand_camera_configs)[:camera_limit]
-            cfg.xhand_camera_configs = {n: cfg.xhand_camera_configs[n] for n in finger_names}
-            cfg.xhand_camera_metadata = {n: cfg.xhand_camera_metadata[n] for n in finger_names}
-            cfg.recording_only_camera_names = list(finger_names)
-            cfg.camera_name_list = ['third_view', *finger_names]
         env = backend.gym.make(backend.args_cli.task, cfg=cfg).unwrapped
         from lighting import configure_lights
         configure_lights(env, out)
@@ -159,12 +160,7 @@ def main():
         env.sim.forward()
         env.scene.update(dt=0.)
         meshes, manifest = usd_collision_meshes(env.sim.stage, '/World/envs/env_0/Robot', env.hand.body_names)
-        object_mesh = trimesh.load(mesh_path, force='mesh', process=True)
-        if object_mesh.is_convex:
-            audit = Audit(meshes, object_mesh)
-        else:
-            from object_geometry import ConcaveAudit
-            audit = ConcaveAudit(meshes, object_mesh)
+        audit = make_audit(meshes, object_mesh)
         contacts = Contacts(env)
         from self_contacts import NativeSelfContacts
         self_contacts = NativeSelfContacts(env, out)
@@ -179,7 +175,9 @@ def main():
                              'action': 'declared joint-name order position targets; meters/radians'}
         if os.environ.get('FINGEREYE_HAND_DESCRIPTION'):
             hand = __import__('hand_runtime').selected()
-            robot_description.update({key: hand[key] for key in ('source_urdf_path','base_joint_names','palm_link','root_link','finger_chains','source_to_runtime_joint_names','pads')})
+            robot_description.update({key: hand[key] for key in ('source_urdf_path','base_joint_names','palm_link','root_link','finger_chains','source_to_runtime_joint_names','pads','initial_q','task_frame')})
+            robot_description['initialization'] = {key: hand['initialization'][key]
+                for key in ('version','source','opening_goal')}
             robot_description['contact_mode'] = hand.get('contact_mode','auto')
             robot_description['action'] = 'declared joint-name order position targets; six palm coordinates plus hand joints; meters/radians'
         save(out / 'scene.json', {'robot_description': robot_description, 'mesh': str(mesh_path),
@@ -196,25 +194,14 @@ def main():
         def _s16_finalize():
             nonlocal _s16_finalized
             if _s16_finalized:return
-            # Persist PRIVATE measured states before the expensive offline audit.
-            # A resource preemption can then finish the unchanged evaluator on
-            # CPU without rerunning physics. Never included in worker inputs.
-            snapshot=out/'private_motion.pkl'
-            temporary=out/'private_motion.pkl.tmp'
-            with temporary.open('wb') as handle:
-                pickle.dump(dict(records=records,body_names=list(env.hand.body_names),
-                    initial_object_z=float(initial_object_z),
-                    hand_meshes={name:dict(vertices=np.asarray(mesh.vertices),faces=np.asarray(mesh.faces)) for name,mesh in meshes.items()},
-                    object_mesh=dict(vertices=np.asarray(object_mesh.vertices),faces=np.asarray(object_mesh.faces))),handle,protocol=5)
-            temporary.replace(snapshot)
             _marks['private_finalize_start']=time.perf_counter()
-            if _S16_MODE == 'deferred':
+            if evaluation_mode == 'deferred':
                 details=_s16_finalize_records(records,audit,env.hand.body_names,stream,out,_measure)
             else:
                 stream.flush();details=dict(states=len(records),elapsed_s=0.,private_evaluator_only=True)
             _marks['private_finalize_done']=time.perf_counter()
             _s16_finalized=True
-            save(out/'stage16_evaluation_placement.json',dict(mode=_S16_MODE,**details))
+            save(out/'stage16_evaluation_placement.json',dict(mode=evaluation_mode,**details))
         observation_index = 0
         sensor_cache = None
         overhead_initial = None
@@ -286,7 +273,7 @@ def main():
                     save(out / 'summary.json', summary)
                     _measure('video_finalize',recorder.close)
                     recorder = None
-                    _dump()
+                    _dump(out)
                     respond({'ok': True, 'summary': summary})
                     break
                 if op == 'step':
@@ -312,7 +299,9 @@ def main():
                         _measure('physics',env.scene.update,dt=env.physics_dt)
                         obj = backend._object_pose_batch(env, ids)[0]
                         bodies = np.c_[env.hand.data.body_pos_w[0].cpu().numpy(), env.hand.data.body_quat_w[0].cpu().numpy()]
-                        check = None  # private evaluation reconstructed after the last command
+                        check = (_measure('inline_strict_geometry', audit.check,
+                            dict(zip(env.hand.body_names, bodies)), obj)
+                            if evaluation_mode == 'inline' else None)
                         rec = clean({'step': len(records), 'time_s': (len(records) + 1) * env.physics_dt,
                            'phase': request.get('phase', ''), 'target_q': target,
                            'actual_q': backend._env_to_canonical_q(env, env.hand.data.joint_pos[0].cpu().numpy()),
@@ -324,7 +313,9 @@ def main():
                         if len(records) % 4 == 0:
                             capture_sensor(request.get('phase',''))
                         _measure('contact_diagnostic',self_contacts.record,env.physics_dt,len(records)-1,request.get('phase','')) if FULL or len(records)<=12 else None
-                        pass  # private JSON serialization deferred; actual state remains in records
+                        if evaluation_mode == 'inline':
+                            _measure('inline_log_serialize_write', stream.write,
+                                json.dumps(rec, allow_nan=False) + '\n')
                         if check is not None and not check['passed'] and not (out / 'first_failure.json').exists():
                             save(out / 'first_failure.json', rec)
                 elif op != 'observe':
@@ -404,8 +395,9 @@ FULL=False
 
 def _measure_idle(seconds):_idle[0]+=seconds
 
-def _dump():
-    output=_REPORT_OUTPUT
+def _dump(output):
+    # Isaac replaces sys.argv during setup; retain the parsed episode directory.
+    output=Path(output)
     save(output/'backend_timing.json',dict(marks=_marks,categories=dict(TIMES),stdin_idle_s=_idle[0]))
 
 if __name__=='__main__':

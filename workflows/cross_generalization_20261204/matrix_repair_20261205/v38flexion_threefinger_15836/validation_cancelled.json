@@ -1,0 +1,8 @@
+{
+  "reason": "superseded by v40 functional-face integration; stop only this owned controller, host finalizes backend",
+  "time_unix": 1796448686.0240347,
+  "host_pid": 301473,
+  "worker_pid": 302538,
+  "owned_processes_stopped": [],
+  "cleanup_unix": 1796448719.1912186
+}

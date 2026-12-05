@@ -1,0 +1,8 @@
+{
+  "collection": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/initial_corrected",
+  "collector_pid": 287056,
+  "status": "running",
+  "initialization": "urdf_open_down_v1",
+  "started_unix": 1796442283.0182805,
+  "restarted_unix": 1796446190.557919
+}

@@ -1,0 +1,278 @@
+{
+  "original": {
+    "final": {
+      "step": 1752,
+      "valid": true,
+      "truncated": false,
+      "occupied_voxels": 16009,
+      "bounds_world_m": [
+        [
+          -0.02883450054877916,
+          -0.015009397080392568,
+          0.0005
+        ],
+        [
+          0.012165499451220876,
+          0.012990602919607457,
+          0.025500000000000002
+        ]
+      ],
+      "usable_views": 8
+    },
+    "history": [
+      {
+        "step": 1272,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 19299,
+        "bounds_world_m": [
+          [
+            -0.02983450054877916,
+            -0.01600939708039257,
+            0.0005
+          ],
+          [
+            0.012165499451220876,
+            0.014990602919607458,
+            0.0285
+          ]
+        ],
+        "usable_views": 8
+      },
+      {
+        "step": 1392,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 17787,
+        "bounds_world_m": [
+          [
+            -0.02983450054877916,
+            -0.015009397080392568,
+            0.0005
+          ],
+          [
+            0.012165499451220876,
+            0.013990602919607457,
+            0.026500000000000003
+          ]
+        ],
+        "usable_views": 8
+      },
+      {
+        "step": 1512,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 16290,
+        "bounds_world_m": [
+          [
+            -0.02883450054877916,
+            -0.015009397080392568,
+            0.0005
+          ],
+          [
+            0.012165499451220876,
+            0.012990602919607457,
+            0.026500000000000003
+          ]
+        ],
+        "usable_views": 8
+      },
+      {
+        "step": 1632,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 16104,
+        "bounds_world_m": [
+          [
+            -0.02883450054877916,
+            -0.015009397080392568,
+            0.0005
+          ],
+          [
+            0.012165499451220876,
+            0.012990602919607457,
+            0.025500000000000002
+          ]
+        ],
+        "usable_views": 8
+      },
+      {
+        "step": 1752,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 16009,
+        "bounds_world_m": [
+          [
+            -0.02883450054877916,
+            -0.015009397080392568,
+            0.0005
+          ],
+          [
+            0.012165499451220876,
+            0.012990602919607457,
+            0.025500000000000002
+          ]
+        ],
+        "usable_views": 8
+      }
+    ],
+    "wall_s": 3.3331436709995614
+  },
+  "include_background": {
+    "final": {
+      "step": 1752,
+      "valid": true,
+      "truncated": false,
+      "occupied_voxels": 16009,
+      "bounds_world_m": [
+        [
+          -0.02883450054877916,
+          -0.015009397080392568,
+          0.0005
+        ],
+        [
+          0.012165499451220876,
+          0.012990602919607457,
+          0.025500000000000002
+        ]
+      ],
+      "usable_views": 12
+    },
+    "history": [
+      {
+        "step": 1272,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 19299,
+        "bounds_world_m": [
+          [
+            -0.02983450054877916,
+            -0.01600939708039257,
+            0.0005
+          ],
+          [
+            0.012165499451220876,
+            0.014990602919607458,
+            0.0285
+          ]
+        ],
+        "usable_views": 12
+      },
+      {
+        "step": 1392,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 17787,
+        "bounds_world_m": [
+          [
+            -0.02983450054877916,
+            -0.015009397080392568,
+            0.0005
+          ],
+          [
+            0.012165499451220876,
+            0.013990602919607457,
+            0.026500000000000003
+          ]
+        ],
+        "usable_views": 12
+      },
+      {
+        "step": 1512,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 16290,
+        "bounds_world_m": [
+          [
+            -0.02883450054877916,
+            -0.015009397080392568,
+            0.0005
+          ],
+          [
+            0.012165499451220876,
+            0.012990602919607457,
+            0.026500000000000003
+          ]
+        ],
+        "usable_views": 12
+      },
+      {
+        "step": 1632,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 16104,
+        "bounds_world_m": [
+          [
+            -0.02883450054877916,
+            -0.015009397080392568,
+            0.0005
+          ],
+          [
+            0.012165499451220876,
+            0.012990602919607457,
+            0.025500000000000002
+          ]
+        ],
+        "usable_views": 12
+      },
+      {
+        "step": 1752,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 16009,
+        "bounds_world_m": [
+          [
+            -0.02883450054877916,
+            -0.015009397080392568,
+            0.0005
+          ],
+          [
+            0.012165499451220876,
+            0.012990602919607457,
+            0.025500000000000002
+          ]
+        ],
+        "usable_views": 12
+      }
+    ],
+    "wall_s": 4.591574714999297
+  },
+  "parallax_clearance": {
+    "low_m": 0.045649999999999996,
+    "required_m": 0.045649999999999996,
+    "direct_comparison": true,
+    "same_tolerance_as_observation_route": true
+  },
+  "extra_cameras": {
+    "1272": [
+      "thumb_fingereye_camera_back_joint",
+      "index_fingereye_camera_back_joint",
+      "middle_fingereye_camera_back_joint",
+      "ring_fingereye_camera_back_joint"
+    ],
+    "1392": [
+      "thumb_fingereye_camera_back_joint",
+      "index_fingereye_camera_back_joint",
+      "middle_fingereye_camera_back_joint",
+      "ring_fingereye_camera_back_joint"
+    ],
+    "1512": [
+      "thumb_fingereye_camera_back_joint",
+      "index_fingereye_camera_back_joint",
+      "middle_fingereye_camera_back_joint",
+      "ring_fingereye_camera_back_joint"
+    ],
+    "1632": [
+      "thumb_fingereye_camera_back_joint",
+      "index_fingereye_camera_back_joint",
+      "middle_fingereye_camera_back_joint",
+      "ring_fingereye_camera_back_joint"
+    ],
+    "1752": [
+      "thumb_fingereye_camera_back_joint",
+      "index_fingereye_camera_back_joint",
+      "middle_fingereye_camera_back_joint",
+      "ring_fingereye_camera_back_joint"
+    ]
+  }
+}

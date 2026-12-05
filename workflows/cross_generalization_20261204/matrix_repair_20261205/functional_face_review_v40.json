@@ -1,0 +1,251 @@
+{
+  "updated_unix": 1796448870.1534119,
+  "status": "physical_validation_in_progress",
+  "baseline": {
+    "v35init_parallel_threefinger_box": {
+      "success": false,
+      "geometry_passed": true,
+      "hold_min_lift_m": -0.00010000558540923521,
+      "first_invalid_step": null
+    },
+    "v35init_parallel_wuji_56856": {
+      "success": false,
+      "geometry_passed": true,
+      "hold_min_lift_m": -0.0020034994740854017,
+      "first_invalid_step": null
+    },
+    "v35init_parallel_wuji_box": {
+      "success": true,
+      "geometry_passed": true,
+      "hold_min_lift_m": 0.03133196925773518,
+      "first_invalid_step": null
+    },
+    "v35init_parallel_xhand_56856": {
+      "success": true,
+      "geometry_passed": true,
+      "hold_min_lift_m": 0.030111698266409803,
+      "first_invalid_step": null
+    },
+    "v35init_parallel_xhand_box": {
+      "success": true,
+      "geometry_passed": true,
+      "hold_min_lift_m": 0.03400652280106442,
+      "first_invalid_step": null
+    },
+    "v35init_threefinger_15836": {
+      "success": true,
+      "geometry_passed": true,
+      "hold_min_lift_m": 0.03087146936013596,
+      "first_invalid_step": null
+    },
+    "v35init_threefinger_56856": {
+      "success": false,
+      "geometry_passed": true,
+      "hold_min_lift_m": -0.0020034994740854017,
+      "first_invalid_step": null
+    },
+    "v35init_threefinger_cylinder": {
+      "success": false,
+      "geometry_passed": true,
+      "hold_min_lift_m": -0.00010000372276408598,
+      "first_invalid_step": null
+    },
+    "v35init_wuji_15836": {
+      "success": false,
+      "geometry_passed": true,
+      "hold_min_lift_m": -0.00010000069596571848,
+      "first_invalid_step": null
+    },
+    "v35init_wuji_cylinder": {
+      "success": false,
+      "geometry_passed": false,
+      "hold_min_lift_m": 0.030169311743520666,
+      "first_invalid_step": 9786
+    },
+    "v35init_xhand_15836": {
+      "success": true,
+      "geometry_passed": true,
+      "hold_min_lift_m": 0.031867934223555494,
+      "first_invalid_step": null
+    },
+    "v35init_xhand_cylinder": {
+      "success": true,
+      "geometry_passed": true,
+      "hold_min_lift_m": 0.03196806257619755,
+      "first_invalid_step": null
+    }
+  },
+  "findings": [
+    {
+      "module": "hand_runtime._build_pad_catalog",
+      "issue": "neutral neighbor-facing surface can be lateral or dorsal relative to closing articulation",
+      "evidence": "posture_v35_audit.json"
+    },
+    {
+      "module": "static pad exemption",
+      "issue": "three-finger unvalidated geometry was treated as established calibration and excluded from default correction"
+    },
+    {
+      "module": "orientation gate",
+      "issue": "palmar-normal replacement plus a 20 degree cone rejects all four archived XHand successes",
+      "evidence": "orientation_alternatives_v39.json"
+    }
+  ],
+  "change": "Infer terminal closing velocity from legal URDF articulation that reduces root-to-tip reach; rank supported closing faces; preserve static defaults compatible with closing; retain all source regions and original endpoint/path/physics gates",
+  "integration": [
+    {
+      "case": "v35init_wuji_cylinder",
+      "defaults": [
+        {
+          "finger": "left_finger1_joint1",
+          "closing_cosine": 0.9942710174173548,
+          "point": [
+            0.010695460837835572,
+            -0.0036115285067016773,
+            0.061819053968660616
+          ]
+        },
+        {
+          "finger": "left_finger2_joint1",
+          "closing_cosine": 0.9899680197806416,
+          "point": [
+            0.01758190061393592,
+            -0.006593995889727302,
+            0.05711189333229559
+          ]
+        },
+        {
+          "finger": "left_finger3_joint1",
+          "closing_cosine": 0.9899685022968835,
+          "point": [
+            0.017581900674225295,
+            -0.0065939959424317985,
+            0.05711201974730049
+          ]
+        },
+        {
+          "finger": "left_finger4_joint1",
+          "closing_cosine": 0.956958429542809,
+          "point": [
+            0.00699680428853216,
+            0.0007262197908930201,
+            0.014069583090125369
+          ]
+        },
+        {
+          "finger": "left_finger5_joint1",
+          "closing_cosine": 0.95264351238166,
+          "point": [
+            0.007374684912898764,
+            -9.595553419124735e-05,
+            0.015991290360072342
+          ]
+        }
+      ]
+    },
+    {
+      "case": "v35init_threefinger_15836",
+      "defaults": [
+        {
+          "finger": "hand_joint_1",
+          "closing_cosine": 0.9957821096241799,
+          "point": [
+            0.05106429381609351,
+            -0.013204142414595572,
+            0.006599999985068784
+          ]
+        },
+        {
+          "finger": "hand_joint_5",
+          "closing_cosine": 0.9957821078913373,
+          "point": [
+            0.05106429381195948,
+            -0.013204142403423168,
+            0.006599999990936474
+          ]
+        },
+        {
+          "finger": "hand_joint_8",
+          "closing_cosine": 0.9957821073589816,
+          "point": [
+            0.05106429381871974,
+            -0.0132041424892708,
+            -0.006599999977369535
+          ]
+        }
+      ]
+    },
+    {
+      "case": "v35init_xhand_15836",
+      "defaults": [
+        {
+          "finger": "left_hand_thumb_joint1",
+          "closing_cosine": 0.9889963862800693,
+          "point": [
+            -0.004921725769802298,
+            -0.06288127811822372,
+            0.014160353456777665
+          ]
+        },
+        {
+          "finger": "left_hand_index_spread_joint",
+          "closing_cosine": 0.985015376409414,
+          "point": [
+            0.014045697334830359,
+            -0.0066130116137382705,
+            0.06212280944282746
+          ]
+        },
+        {
+          "finger": "left_hand_middle_joint1",
+          "closing_cosine": 0.9796514727508905,
+          "point": [
+            0.014342890868650858,
+            -0.005666264541438922,
+            0.061004712014926035
+          ]
+        },
+        {
+          "finger": "left_hand_ring_joint1",
+          "closing_cosine": 0.9770138061948789,
+          "point": [
+            0.01323273109785919,
+            0.003028971559485842,
+            0.06031376149823378
+          ]
+        },
+        {
+          "finger": "left_hand_pinky_joint1",
+          "closing_cosine": 0.99533887256065,
+          "point": [
+            0.014445078335535998,
+            0.005912788291006295,
+            0.024852075812036176
+          ]
+        }
+      ]
+    }
+  ],
+  "tests": "181 run, 180 passed, 1 skipped",
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v40functional",
+  "hashes": {
+    "hand_runtime.py": "640a541ccece2b0756331fc4b128b3d1b7222a0131b01c15d752c00e61edc360",
+    "contact_affordance.py": "fe93d2626ead7f407d0307926ca7babe6991addb719c9107dbb9e7ff76e0dd07",
+    "test_contact_affordance.py": "ab70b92cbd51836c850ffea7cf09be0f73fe7acc740f42a1198418cf692a7d03",
+    "strategy.py": "031035a7efdeaecc4a8b08b8bf34eb1bda5735d5cd0e3e349e892a150318db2f",
+    "test_observation_clearance.py": "c0be0baa3c2a5787e3a61538984a9684af88df16df4a1792eab6a77d24d933df"
+  },
+  "limits": [
+    "Static geometry and offline IK are not grasp success",
+    "Current frozen test isolates closing-face correction from concurrent recording/anatomical edits",
+    "No video script, video snapshot, or recorder process was edited or signalled by this task"
+  ],
+  "cancelled_validation": "v38flexion_threefinger_15836 was superseded and its owned controller was terminated; not a success/failure benchmark",
+  "physical_runs": {
+    "v40functional_wuji_15836": {
+      "completed": false,
+      "elapsed_s": 158.52980485399894,
+      "last_note": "planning_progress"
+    }
+  }
+}

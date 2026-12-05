@@ -1,0 +1,117 @@
+"""RGB shape, pose evidence and bounded stationary retry regressions."""
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+import numpy as np
+from scipy.ndimage import distance_transform_edt
+import strategy as s
+
+
+class OrthoVolume:
+    def __init__(self, hole=.006, shift=0., observed_hole=None):
+        axis=np.arange(-.010,.0101,.0005)
+        xy=np.stack(np.meshgrid(axis,axis),-1).reshape(-1,2)
+        keep=(np.linalg.norm(xy,axis=1)<=.010)&(np.linalg.norm(xy,axis=1)>=hole)
+        xy=xy[keep]
+        self.points=np.concatenate([np.c_[xy,np.full(len(xy),z)] for z in [.010,.012]])
+        self.boundary=self.points.copy()
+        yy,xx=np.indices((100,100));r=np.hypot((xx-50)*.0005-shift,(yy-50)*.0005)
+        mask=(r<=.0105)&(r>=(hole if observed_hole is None else observed_hole)-.0005)
+        frame=dict(mask=mask,reliable=np.ones_like(mask),camera=np.eye(4),
+            sdf=distance_transform_edt(~mask)-distance_transform_edt(mask),
+            robot_depth=np.full(mask.shape,np.inf))
+        self.frame_set={'view_a':frame,'view_b':frame}
+
+    def frames(self,obs):return {},self.frame_set
+    def project(self,name,world,camera):
+        uv=world[:,:2]/.0005+50
+        return uv,np.full(len(uv),.1),np.all((uv>=0)&(uv<100),axis=1)
+
+
+def register(volume):
+    previous=dict(collision_points=volume.points.copy(),center=np.array([0.,0.,.011]),axes=np.eye(2))
+    with patch.object(s,'s9_exposure',side_effect=lambda obs:obs):
+        return s.register_rgb_rigid(volume,dict(image_state=dict(step=4)),previous)
+
+
+class RGBRegistrationTests(unittest.TestCase):
+    def test_unchanged_notch_is_not_a_background_contradiction(self):
+        volume=OrthoVolume();original=volume.points.copy()
+        refined,report=register(volume)
+        self.assertTrue(report['valid'],report)
+        self.assertTrue(report['pose_ambiguous_within_envelope'])
+        np.testing.assert_array_equal(volume.points,original)
+        np.testing.assert_array_equal(refined['rgb_boundary_points'],original)
+
+    def test_translated_concavity_retains_all_observed_points(self):
+        volume=OrthoVolume(shift=.003);original=volume.points.copy()
+        refined,report=register(volume)
+        self.assertTrue(report['valid'],report)
+        self.assertGreater(report['parameters'][0],.001)
+        self.assertEqual(volume.points.shape,original.shape)
+        np.testing.assert_allclose(np.linalg.norm(volume.points[0]-volume.points,axis=1),
+                                   np.linalg.norm(original[0]-original,axis=1),atol=1e-10)
+        # Recovery creates a new volume; the carried RGB shape must survive.
+        fresh=OrthoVolume(shift=.003);fresh.points=fresh.boundary=None
+        with patch.object(s,'s9_exposure',side_effect=lambda obs:obs):
+            again,check=s.register_rgb_rigid(fresh,dict(image_state=dict(step=8)),refined)
+        self.assertTrue(check['valid']);self.assertEqual(fresh.points.shape,original.shape)
+
+    def test_true_background_contradiction_is_still_rejected(self):
+        volume=OrthoVolume(hole=.002,observed_hole=.008)
+        original=volume.points.copy();refined,report=register(volume)
+        self.assertIsNone(refined);self.assertFalse(report['valid'])
+        np.testing.assert_array_equal(volume.points,original)
+
+    def test_convex_shape_and_occluded_background(self):
+        self.assertTrue(register(OrthoVolume(hole=0))[1]['valid'])
+        volume=OrthoVolume(hole=.002,observed_hole=.008)
+        for frame in volume.frame_set.values():frame['robot_depth'][:]=.05
+        self.assertTrue(register(volume)[1]['valid'])
+
+
+class StationaryRetryTests(unittest.TestCase):
+    def run_case(self,*,duplicate=False,moving=False,valid_after=None,unstable=False):
+        robot=SimpleNamespace(base_indices=list(range(6)),lo=np.full(7,-1.))
+        obs=dict(step=0,actual_q=np.zeros(7),actual_qvel=np.zeros(7),image_state=dict(step=0))
+        if unstable:obs['actual_qvel'][0]=1.
+        state=dict(robot=robot,obs=obs,hand={},volume=object(),info={},last=np.zeros(7),
+                   ctx=None,initial_observation_complete=True)
+        calls=[]
+        def expose(obs):return dict(step=obs['image_state']['step'],actual_q=obs['actual_q'],actual_qvel=obs['actual_qvel'])
+        def registration(*args):
+            calls.append(obs['step']);valid=len(calls)==valid_after
+            return ({} if valid else None),dict(valid=valid,evidence_signature='same',
+                reason=None if valid else 'fresh_pixels_not_explained_by_bounded_rigid_registration')
+        def step(state,q,n,*args,**kwargs):
+            obs['step']+=n
+            if not duplicate:obs['image_state']['step']=obs['step']
+            if moving:obs['actual_q'][0]+=.001
+        with patch.object(s,'s9_exposure',side_effect=expose), \
+             patch.object(s,'stable_joint_response',return_value=(True,0.)), \
+             patch.object(s,'register_rgb_rigid',side_effect=registration), \
+             patch.object(s,'s5_step',side_effect=step), patch.object(s,'s5_note'):
+            result=s.s5_stationary_rgb(state,'test',max_wait_steps=24)
+        return result,state,calls
+
+    def test_three_distinct_settled_failures_return_invalid_early(self):
+        result,state,calls=self.run_case()
+        self.assertIsNone(result);self.assertEqual(calls,[0,6,12])
+        self.assertEqual(state['stationary_rgb_state']['retry_stop'],'unchanged_settled_evidence')
+
+    def test_stale_exposure_and_moving_camera_cannot_short_circuit(self):
+        for flags in [dict(duplicate=True),dict(moving=True)]:
+            result,state,calls=self.run_case(**flags)
+            self.assertIsNone(result);self.assertEqual(len(calls),5)
+            self.assertEqual(state['stationary_rgb_state']['retry_stop'],'step_budget')
+
+    def test_transient_failure_can_become_valid(self):
+        result,state,calls=self.run_case(valid_after=3)
+        self.assertTrue(result['valid']);self.assertEqual(len(calls),3)
+
+    def test_joint_instability_remains_terminal(self):
+        with self.assertRaisesRegex(RuntimeError,'joint instability'):
+            self.run_case(unstable=True)
+
+
+if __name__=='__main__':unittest.main()

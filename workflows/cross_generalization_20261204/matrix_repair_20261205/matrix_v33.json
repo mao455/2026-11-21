@@ -1,0 +1,137 @@
+{
+  "version": "v33",
+  "expected": 12,
+  "required_cases": 12,
+  "required_successful": 0,
+  "completed": 1,
+  "successful": 0,
+  "all_targets_successful": false,
+  "cases": [
+    {
+      "hand": "xhand",
+      "object": "cylinder",
+      "label": "v33_xhand_cylinder",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "box",
+      "label": "v33_xhand_box",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "56856",
+      "label": "v33_xhand_56856",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "xhand",
+      "object": "15836",
+      "label": "v33_xhand_15836",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "cylinder",
+      "label": "v33_wuji_cylinder",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "box",
+      "label": "v33_wuji_box",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "56856",
+      "label": "v33_wuji_56856",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "wuji",
+      "object": "15836",
+      "label": "v33_wuji_15836",
+      "status": "completed",
+      "success": false,
+      "required": true,
+      "controller_completed": true,
+      "error": null,
+      "geometry_passed": true,
+      "hold_min_lift_m": -9.99990661512129e-05,
+      "commanded_lift_m": 0.13907021284103394,
+      "failure": "actual_lift",
+      "steps": 16476,
+      "runtime_modules_checked": [
+        "hand_description.py",
+        "initial_rgb_geometry.py",
+        "contact_regions.py",
+        "kinematic_candidates.py",
+        "contact_intent.py",
+        "grasp_mechanics.py",
+        "motor_feedback.py",
+        "worker.py",
+        "joint_path.py",
+        "strategy.py",
+        "surface_repair.py",
+        "closure_task.py"
+      ],
+      "runtime_source_matches": true,
+      "runtime_source_mismatches": [],
+      "receipt": {
+        "label": "wuji_15836",
+        "version": "v33",
+        "return_code": 0,
+        "elapsed_s": 1184.7139973640442,
+        "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v33_wuji_15836"
+      }
+    },
+    {
+      "hand": "threefinger",
+      "object": "cylinder",
+      "label": "v33_threefinger_cylinder",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "box",
+      "label": "v33_threefinger_box",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "56856",
+      "label": "v33_threefinger_56856",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    },
+    {
+      "hand": "threefinger",
+      "object": "15836",
+      "label": "v33_threefinger_15836",
+      "status": "not_run_superseded",
+      "success": null,
+      "required": true
+    }
+  ]
+}

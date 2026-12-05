@@ -1,0 +1,345 @@
+[
+  {
+    "case": "v35init_xhand_15836",
+    "selected": [
+      "left_hand_thumb_joint1",
+      "left_hand_index_spread_joint"
+    ],
+    "task_tilt_deg": 41.68628741335907,
+    "normal_to_other_finger_cos": [
+      0.9923066486022112,
+      0.9928887375086428
+    ],
+    "body_centers_separation_along_contact_axis_m": 0.07491575611926513,
+    "contact_separation_m": 0.04766739171712703,
+    "body_centers": [
+      [
+        -0.016656205893457544,
+        0.03768299966482619,
+        0.035662159163593395
+      ],
+      [
+        -0.020119477667985677,
+        -0.0372293000928259,
+        0.0310834724856034
+      ]
+    ],
+    "contact_points": [
+      [
+        2.9065237597540594e-05,
+        0.023811775973305107,
+        0.004496283416652674
+      ],
+      [
+        -2.910589204674352e-05,
+        -0.02385557967055667,
+        0.004503710078400162
+      ]
+    ],
+    "selected_patches": [
+      {
+        "finger": "left_hand_thumb_joint1",
+        "link": "left_hand_thumb_link3",
+        "surface_link": "left_hand_thumb_camera_component3_link",
+        "point_m": [
+          -0.004921725769802298,
+          -0.06288127811822372,
+          0.014160353456777665
+        ],
+        "outward_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_radius_m": 0.0012,
+        "source": "c559413a0e0 tested XHand static contact frame; no grasp pose or trajectory",
+        "geometry_class": "legacy_static_contact_surface",
+        "contact_model": {
+          "friction_coefficient": 0.3,
+          "normal_force_limit_n": 1.0,
+          "support_radius_m": 0.0012,
+          "compliance_m_per_n": null,
+          "source": "explicit conservative simulation assumptions, not hardware measurements",
+          "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+          "friction_source": "shared planning assumption; environment material is separately configured",
+          "support_radius_source": "static calibration",
+          "compliance_source": "unknown; online motor tracking is only a contact proxy"
+        }
+      },
+      {
+        "finger": "left_hand_index_spread_joint",
+        "link": "left_hand_index_link2",
+        "surface_link": "left_hand_index_camera_component3_link",
+        "point_m": [
+          0.014045697334830359,
+          -0.0066130116137382705,
+          0.06212280944282746
+        ],
+        "outward_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "support_radius_m": 0.0012,
+        "source": "c559413a0e0 tested XHand static contact frame; no grasp pose or trajectory",
+        "geometry_class": "legacy_static_contact_surface",
+        "contact_model": {
+          "friction_coefficient": 0.3,
+          "normal_force_limit_n": 1.0,
+          "support_radius_m": 0.0012,
+          "compliance_m_per_n": null,
+          "source": "explicit conservative simulation assumptions, not hardware measurements",
+          "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+          "friction_source": "shared planning assumption; environment material is separately configured",
+          "support_radius_source": "static calibration",
+          "compliance_source": "unknown; online motor tracking is only a contact proxy"
+        }
+      }
+    ],
+    "joint_fractions": [
+      0.6573042366707647,
+      0.4779364579768957,
+      5.211047420531527e-07,
+      2.873563218473436e-06,
+      0.5801211507352342,
+      5.211047420531527e-07,
+      2.013072065733385e-05,
+      1.0422094841063052e-06,
+      1.0422094841063052e-06,
+      1.0422094841063052e-06,
+      1.0422094841063052e-06,
+      1.0422094841063052e-06
+    ]
+  },
+  {
+    "case": "v35init_wuji_cylinder",
+    "selected": [
+      "left_finger2_joint1",
+      "left_finger5_joint1"
+    ],
+    "task_tilt_deg": 38.45234041536572,
+    "normal_to_other_finger_cos": [
+      0.9913458378984566,
+      0.9921749382179945
+    ],
+    "body_centers_separation_along_contact_axis_m": 0.0522043588290915,
+    "contact_separation_m": 0.03262858131759331,
+    "body_centers": [
+      [
+        0.004460857939217567,
+        -0.027716611507285546,
+        0.022010601639531092
+      ],
+      [
+        0.002699553357205259,
+        0.024482563455800268,
+        0.017287825145636048
+      ]
+    ],
+    "contact_points": [
+      [
+        1.6810730640595684e-05,
+        -0.015836886130553847,
+        0.01651180045689263
+      ],
+      [
+        -1.6735841229202977e-05,
+        0.016791669415531202,
+        0.01648821227431109
+      ]
+    ],
+    "selected_patches": [
+      {
+        "finger": "left_finger2_joint1",
+        "link": "left_finger2_link4",
+        "surface_link": "left_finger2_fingereye_link",
+        "point_m": [
+          0.00241693576289176,
+          0.010989988270272694,
+          0.0367994690322956
+        ],
+        "outward_normal": [
+          -2.9490299091605727e-17,
+          1.0,
+          -4.1633363423443364e-17
+        ],
+        "support_radius_m": 0.0008791992079999999,
+        "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad",
+        "geometry_class": "fixed_assembly_exterior_patch",
+        "contact_model": {
+          "friction_coefficient": 0.3,
+          "normal_force_limit_n": 1.0,
+          "support_radius_m": 0.0008791992079999999,
+          "compliance_m_per_n": null,
+          "source": "explicit conservative simulation assumptions, not hardware measurements",
+          "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+          "friction_source": "shared planning assumption; environment material is separately configured",
+          "support_radius_source": "13-ray collision-mesh patch disc",
+          "compliance_source": "unknown; online motor tracking is only a contact proxy"
+        }
+      },
+      {
+        "finger": "left_finger5_joint1",
+        "link": "left_finger5_link4",
+        "surface_link": "left_finger5_link4",
+        "point_m": [
+          0.000545901750661181,
+          -0.006770750255043388,
+          0.016878693725936807
+        ],
+        "outward_normal": [
+          0.0018065039177882134,
+          -0.993846772735975,
+          0.11074894521340782
+        ],
+        "support_radius_m": 0.0006635660320000001,
+        "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance",
+        "geometry_class": "fixed_assembly_exterior_patch",
+        "contact_model": {
+          "friction_coefficient": 0.3,
+          "normal_force_limit_n": 1.0,
+          "support_radius_m": 0.0006635660320000001,
+          "compliance_m_per_n": null,
+          "source": "explicit conservative simulation assumptions, not hardware measurements",
+          "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+          "friction_source": "shared planning assumption; environment material is separately configured",
+          "support_radius_source": "13-ray collision-mesh patch disc",
+          "compliance_source": "unknown; online motor tracking is only a contact proxy"
+        }
+      }
+    ],
+    "joint_fractions": [
+      0.2499595271053054,
+      0.2497862054012609,
+      0.2497680830390794,
+      0.2500081374912621,
+      0.11641791545630435,
+      0.9815892099245428,
+      0.6539255674262202,
+      0.49769528971236343,
+      0.7108471376249944,
+      0.4340260145452605,
+      0.3879299383171116,
+      0.327620674639396,
+      0.19869188519855838,
+      0.21501336015652786,
+      0.2154091414084989,
+      0.23804943969491124,
+      0.3251482515175641,
+      0.5779765149802882,
+      0.27766021305660077,
+      0.6512792089320159
+    ]
+  },
+  {
+    "case": "v35init_threefinger_15836",
+    "selected": [
+      "hand_joint_1",
+      "hand_joint_5"
+    ],
+    "task_tilt_deg": 38.52736486393969,
+    "normal_to_other_finger_cos": [
+      0.9630243544232687,
+      0.946098614714355
+    ],
+    "body_centers_separation_along_contact_axis_m": 0.061229194767287214,
+    "contact_separation_m": 0.045285030759799325,
+    "body_centers": [
+      [
+        -0.009935389027011372,
+        0.03157954671058589,
+        0.022086210591464026
+      ],
+      [
+        0.01008327736430779,
+        -0.029666355338895167,
+        0.020653726018630764
+      ]
+    ],
+    "contact_points": [
+      [
+        0.002521684223211862,
+        0.022616022085094868,
+        0.005695816516216978
+      ],
+      [
+        0.0024733463263658453,
+        -0.022668697995187885,
+        0.005535187707668414
+      ]
+    ],
+    "selected_patches": [
+      {
+        "finger": "hand_joint_1",
+        "link": "Empty_Link4",
+        "surface_link": "Empty_Link4",
+        "point_m": [
+          0.052221234643007465,
+          -0.004099218421502823,
+          -0.010000000734931215
+        ],
+        "outward_normal": [
+          -9.795936034996008e-18,
+          -2.7570498916653874e-17,
+          -1.0
+        ],
+        "support_radius_m": 0.000879999996,
+        "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance",
+        "geometry_class": "fixed_assembly_exterior_patch",
+        "contact_model": {
+          "friction_coefficient": 0.3,
+          "normal_force_limit_n": 1.0,
+          "support_radius_m": 0.0012,
+          "compliance_m_per_n": null,
+          "source": "explicit conservative simulation assumptions, not hardware measurements",
+          "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+          "friction_source": "shared planning assumption; environment material is separately configured",
+          "support_radius_source": "static calibration",
+          "compliance_source": "unknown; online motor tracking is only a contact proxy"
+        }
+      },
+      {
+        "finger": "hand_joint_5",
+        "link": "Empty_Link7",
+        "surface_link": "Empty_Link7",
+        "point_m": [
+          0.03838436023695949,
+          0.010803096016576832,
+          0.00949999967093647
+        ],
+        "outward_normal": [
+          -0.03334051925258086,
+          0.08411890274529504,
+          0.9958977959494116
+        ],
+        "support_radius_m": 0.00043999999799999997,
+        "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad",
+        "geometry_class": "fixed_assembly_exterior_patch",
+        "contact_model": {
+          "friction_coefficient": 0.3,
+          "normal_force_limit_n": 1.0,
+          "support_radius_m": 0.0012,
+          "compliance_m_per_n": null,
+          "source": "explicit conservative simulation assumptions, not hardware measurements",
+          "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+          "friction_source": "shared planning assumption; environment material is separately configured",
+          "support_radius_source": "static calibration",
+          "compliance_source": "unknown; online motor tracking is only a contact proxy"
+        }
+      }
+    ],
+    "joint_fractions": [
+      0.845384934082766,
+      0.572246998831158,
+      0.31828582303023956,
+      0.288150384891593,
+      0.4855603922998109,
+      0.21389342685449858,
+      0.27638859227545376,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "original_source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/parallel_three/source",
+  "new_source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/parallel_three/source_fast_audit",
+  "modified_file": "geometry_acceleration.py",
+  "purpose": "Exact hull extrema and conservative separated-mesh rejection; surviving triangles use original adaptive reference audit",
+  "validation": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/parallel_three/acceleration_equivalence.json",
+  "gpu_max_jobs": 4,
+  "host_memory_gate_mib": 5000,
+  "policy_and_success_conditions_changed": false,
+  "default_mode_fallback": "Existing auto mode after first three prioritized objects; three joint contacts preferred"
+}

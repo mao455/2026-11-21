@@ -1,0 +1,338 @@
+[
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/DELIVERY.md",
+    "sha256": "2f02841b856891149824acb8e4dd57b263420b77a35e4c346c95255176256e21"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/PUBLIC_INDEX.md",
+    "sha256": "a6f653f5011104a8af812c6f68e8286cc3a1d615486580706f5e1cb12bbe9250"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/PUBLIC_ROOT_README.md",
+    "sha256": "5012dd7776c41c13a4186a3710c5c32db9b34273720ab1ecf248c448c704bc8f"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/README.md",
+    "sha256": "20700cbba29277e7350bbf466a5c2b33cc33f8228e0fe1540a5ea609b27da1f9"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/REPORT.md",
+    "sha256": "52952665085d835c032f3cd3f6ef77b2600ffa47c34ca452fb10dd7cd1c0531c"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/STAGE17_ARCHIVE.md",
+    "sha256": "90b0629ac7d4aecd1539308386a2bc83118a03f2d2460dcb2cf1cfc79a892a60"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/checks.txt",
+    "sha256": "5ae4a9eefd123e177df3a0c037e5b2d6371746bcbd9180c42a057cdd07ef9cfe"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/deletions.json",
+    "sha256": "3a5667a0e3b327189f9ec829cd8d97370f549cb931e22ec4ad22622ef3ee0f68"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/extraction.json",
+    "sha256": "fdbafd2e0774b80f98f2794dd7e19e2a7720770050546846c8723c895a9b6be4"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/final_source_check.json",
+    "sha256": "165fd315ed0a098b32662ae16df894a202980dd88219d86521cfa36c6e56c612"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/fresh_comparison.json",
+    "sha256": "99a860d9892d98c44ccc387fba15a44ac67470ecc98f7b45fa6eff8e6516c2fa"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/physical/episodes.csv",
+    "sha256": "242546f4507a0966d9fcc8598bce3ba308935ce4dea11d13b7246e493705d28c"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/physical/readout.json",
+    "sha256": "6cb8f1fdb9ca2b2297dffc9230e0d247e7b155aa20b96b8232110ba1ffc917cd"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/physical/video_index.json",
+    "sha256": "3d5d9759f2ef3f4491e2e4350286a6ad2ffe17c15c2a639fa4df300fbd879147"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/publish_receipt.json",
+    "sha256": "292f0a2c50907cd03ac1da129c31985fd8163024fbf4c52100d31ae204342aeb"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/release_readback.json",
+    "sha256": "907d41e339677009b0c4c4590e30abc332ae3f9e81db739098128bea0418a87b"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/replay_comparison.json",
+    "sha256": "05f781a5231daf8bd4b040c8c986bcad443a9b5bd81f5f4d574f3205e6f26997"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/runtime_bindings.json",
+    "sha256": "6a777b15f06ef1789bcf44fa999d589399f4c4b6d3006f5b9c7d2048b703ab7e"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/runtime_freeze.json",
+    "sha256": "977a53f0152d5fa9b15b001aa24bdf844736c74b3b9c5ac99322e34c9dd30736"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/trace_A.json",
+    "sha256": "63ca3911313d95431b69e418f132b43cea546fe54998f2685e4f1df988a9662f"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/trace_B.json",
+    "sha256": "c7c6379d9633db60169d193ca45b780c1be58e47de13e15ed6938777acf4d4db"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/user_worktree_preserved.json",
+    "sha256": "9ef34080eb9c24d6852e87ac7845f71a9bde044f3731b3eb8138747b94dcec54"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/publish.json",
+    "sha256": "9d4ba9e401ceda0856857fd2ef8da1dc223a315f829d1ae94cd9d8ff1cf9a2ca"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/strategy.py",
+    "sha256": "20016ea28e2d164bddbf957c5ce49d4a6a6b08785f5d6849aa345e5df81a8edd"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/tools/collect_validation.py",
+    "sha256": "e4932d771452db1ab3fce66f8a7c3cd00c51fa93d110eb606a3a5b6bf3e27b76"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/tools/replay.py",
+    "sha256": "4b8a360875896623cdf815b0ac088707829efd3480173537c5bf099307ad46ab"
+  },
+  {
+    "label": "single_before_cross",
+    "commit": "c559413a0e0bcba0cded4896739316326eea9b86",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/tools/verify_release.py",
+    "sha256": "0db2ac13ebd320f7cdc0c37405d30d1dab7c08e21afd0553e1f0ffa28de9dba1"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/DELIVERY.md",
+    "sha256": "2f02841b856891149824acb8e4dd57b263420b77a35e4c346c95255176256e21"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/PUBLIC_INDEX.md",
+    "sha256": "a6f653f5011104a8af812c6f68e8286cc3a1d615486580706f5e1cb12bbe9250"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/PUBLIC_ROOT_README.md",
+    "sha256": "5012dd7776c41c13a4186a3710c5c32db9b34273720ab1ecf248c448c704bc8f"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/README.md",
+    "sha256": "20700cbba29277e7350bbf466a5c2b33cc33f8228e0fe1540a5ea609b27da1f9"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/REPORT.md",
+    "sha256": "52952665085d835c032f3cd3f6ef77b2600ffa47c34ca452fb10dd7cd1c0531c"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/STAGE17_ARCHIVE.md",
+    "sha256": "90b0629ac7d4aecd1539308386a2bc83118a03f2d2460dcb2cf1cfc79a892a60"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/checks.txt",
+    "sha256": "5ae4a9eefd123e177df3a0c037e5b2d6371746bcbd9180c42a057cdd07ef9cfe"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/deletions.json",
+    "sha256": "3a5667a0e3b327189f9ec829cd8d97370f549cb931e22ec4ad22622ef3ee0f68"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/extraction.json",
+    "sha256": "fdbafd2e0774b80f98f2794dd7e19e2a7720770050546846c8723c895a9b6be4"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/final_source_check.json",
+    "sha256": "165fd315ed0a098b32662ae16df894a202980dd88219d86521cfa36c6e56c612"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/fresh_comparison.json",
+    "sha256": "99a860d9892d98c44ccc387fba15a44ac67470ecc98f7b45fa6eff8e6516c2fa"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/physical/episodes.csv",
+    "sha256": "242546f4507a0966d9fcc8598bce3ba308935ce4dea11d13b7246e493705d28c"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/physical/readout.json",
+    "sha256": "6cb8f1fdb9ca2b2297dffc9230e0d247e7b155aa20b96b8232110ba1ffc917cd"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/physical/video_index.json",
+    "sha256": "3d5d9759f2ef3f4491e2e4350286a6ad2ffe17c15c2a639fa4df300fbd879147"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/publish_receipt.json",
+    "sha256": "292f0a2c50907cd03ac1da129c31985fd8163024fbf4c52100d31ae204342aeb"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/release_readback.json",
+    "sha256": "907d41e339677009b0c4c4590e30abc332ae3f9e81db739098128bea0418a87b"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/replay_comparison.json",
+    "sha256": "05f781a5231daf8bd4b040c8c986bcad443a9b5bd81f5f4d574f3205e6f26997"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/runtime_bindings.json",
+    "sha256": "6a777b15f06ef1789bcf44fa999d589399f4c4b6d3006f5b9c7d2048b703ab7e"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/runtime_freeze.json",
+    "sha256": "977a53f0152d5fa9b15b001aa24bdf844736c74b3b9c5ac99322e34c9dd30736"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/trace_A.json",
+    "sha256": "63ca3911313d95431b69e418f132b43cea546fe54998f2685e4f1df988a9662f"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/trace_B.json",
+    "sha256": "c7c6379d9633db60169d193ca45b780c1be58e47de13e15ed6938777acf4d4db"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/evidence/user_worktree_preserved.json",
+    "sha256": "9ef34080eb9c24d6852e87ac7845f71a9bde044f3731b3eb8138747b94dcec54"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/hand_description.py",
+    "sha256": "c481dd822db569ba92b45a68a7fec924b7db9ed0290f9867897a85b48cc5250d"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/joint_path.py",
+    "sha256": "0b8e0a3da135878d141adeb64ed0636c1e3e6bcd17ab89854ccc4d900191847a"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/publish.json",
+    "sha256": "9d4ba9e401ceda0856857fd2ef8da1dc223a315f829d1ae94cd9d8ff1cf9a2ca"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/strategy.py",
+    "sha256": "855d66722acf946af0881e5929d26009d8833be8993a09c33de4568a3320a03b"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/tools/collect_validation.py",
+    "sha256": "e4932d771452db1ab3fce66f8a7c3cd00c51fa93d110eb606a3a5b6bf3e27b76"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/tools/replay.py",
+    "sha256": "4b8a360875896623cdf815b0ac088707829efd3480173537c5bf099307ad46ab"
+  },
+  {
+    "label": "first_cross",
+    "commit": "ac44cacc7e8fd47a116ea95e4d02ccb816ca47a3",
+    "path": "FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/tools/verify_release.py",
+    "sha256": "0db2ac13ebd320f7cdc0c37405d30d1dab7c08e21afd0553e1f0ffa28de9dba1"
+  }
+]

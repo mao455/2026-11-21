@@ -1,0 +1,26 @@
+{
+  "collection_status": "superseded_by_three_finger_priority",
+  "active": {
+    "wuji": {
+      "object": "abc_15836",
+      "status": "recording",
+      "pid": 234901,
+      "started_unix": 1796438367.2190924
+    },
+    "threefinger": {
+      "object": "abc_15836",
+      "status": "waiting_for_slot"
+    }
+  },
+  "preference": "Three physically contacting fingers during successful lifted hold, for either hand",
+  "counts": {
+    "wuji": 0,
+    "threefinger": 0
+  },
+  "selected": {
+    "wuji": [],
+    "threefinger": []
+  },
+  "attempts": [],
+  "updated_unix": 1796438746.373652
+}

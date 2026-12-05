@@ -1,0 +1,24 @@
+{
+  "pid": 294430,
+  "command": [
+    "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+    "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/run_matrix.py",
+    "v37coupling",
+    "wuji_cylinder",
+    "xhand_15836"
+  ],
+  "start_unix": 1796447154.3050597,
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v37coupling",
+  "workers": 1,
+  "tests": {
+    "total": 176,
+    "passed": 175,
+    "skipped": 1
+  },
+  "source_changes": [
+    "strategy.py",
+    "motor_feedback.py",
+    "test_observation_clearance.py",
+    "test_coupled_probe_feedback.py"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "reason": "Wuji15836 revealed the shared joint-region fallback cache key regression; preserve its result and rerun other scenes after patch",
+  "stopped_pids": [
+    96233,
+    96379,
+    97215,
+    97442
+  ],
+  "unix_time": 1796392389.9434924
+}

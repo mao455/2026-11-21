@@ -1,0 +1,7 @@
+{
+  "base_commit": "55bd3b4f9354924fd1971c79e8f9248ad07ed152",
+  "changes": "private concave audit and master convex-decomposition scene path only; shared policy unchanged",
+  "policy_sha256": "86b9a394775859b658782f3a0f8554b2f5881772e2983b258b9cf7d0ee66a821",
+  "native_dimensions_preserved": true,
+  "closed_loop": true
+}

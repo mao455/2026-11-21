@@ -1,0 +1,17 @@
+{
+  "source_revision": "fb561aae0d74bca478f3d955352f6a1c7f33bf22",
+  "snapshot_id": "05eb6c04b5bf4cb341f66122c91dcd82633ceede256aa3a74f4f994c5f2124fc",
+  "push_requested": true,
+  "repositories": {
+    "research": {
+      "remote": "https://github.com/mao455/2026-11-21.git",
+      "branch": "main",
+      "commit": "acf176266127d5b9e298429722240e2f8835e12e",
+      "files": 75,
+      "bytes": 1735850,
+      "pushed": true,
+      "worktree": "/tmp/fingereye-clean-publish-final/research"
+    }
+  },
+  "original_index_unchanged": true
+}

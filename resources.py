@@ -1,14 +1,16 @@
-"""Two process-lifetime leases, restricted to this experiment's simulators."""
+"""Shared simulator leases; two by default, explicit bounded pool expansion."""
 import fcntl,json,os,time
 from contextlib import contextmanager
 from pathlib import Path
 
 @contextmanager
 def _slot(output,kind):
+    slots=int(os.environ.get("FINGEREYE_RESOURCE_SLOTS", "2"))
+    if not 1 <= slots <= 5:raise ValueError("FINGEREYE_RESOURCE_SLOTS must be 1..5")
     started=time.perf_counter()
     while True:
         lease=None
-        for number in range(2):
+        for number in range(slots):
             candidate=open('/tmp/fingereye_stage14_'+kind+'_'+str(number)+'.lock','a+')
             try:fcntl.flock(candidate,fcntl.LOCK_EX|fcntl.LOCK_NB)
             except BlockingIOError:

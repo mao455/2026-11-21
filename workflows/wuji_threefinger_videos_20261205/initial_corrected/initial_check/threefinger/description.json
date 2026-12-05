@@ -1,0 +1,3958 @@
+{
+  "schema": "fingereye.hand.v1",
+  "source_urdf_path": "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/urdf/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM.urdf",
+  "source_sha256": {
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/urdf/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM.urdf": "03588dc287dff03e036b022f8ef19b5ed327e44e51b8635be998658f95733ecc",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/base_link.STL": "6045288255174c45382c8ed8b181149f86d0b69cec0177cf8971245ebeddc324",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_Link1.STL": "0901e64f005a59e4a31a8ff3b5a73a4fc86e8175281eb54ce682d59954bfbfa3",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_Link2.STL": "33d89d59bde86a626a14162d4870a29630db77c0659404e8454d32728d9dd8f9",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_Link3.STL": "b8b018c7ee787300e844bbf2396ec8a5c7baa95011a173c08d11b3c1eb7d44d8",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_Link4.STL": "eac7e89027ac68f28930fd8eadb76797d812acd62082786f2ef00bab8686bc74",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_LinkCAM3.STL": "ccac5cca3b93badc475aad4deffa565819072431bc78f2ebb316c0acc372c7a7",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_LinkCAM4.STL": "5d2048adf17c3b71ecefeb4b1ee42c14880dd2dfeb79c75ddd7afe643de61df0",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_Link5.STL": "e22c681c713c0f6039e9828143d894659fccbbea44a3930d4104f9600470615b",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_Link6.STL": "d65441bc3e57664a6062d91f7122ea046613dbae0c362f9d3c9b394026961322",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_Link7.STL": "8c176567009de3255a2c216f9be37b50816359a7158836539ee5cd0982750360",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_LinkCAM5.STL": "40e399dbc19ec8aa33ed043afc426814f205f03a849ac3e414a839471480fe06",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_LinkCAM6.STL": "3321a6b7e50d54acbb303db429c3ce5582c07c39366688b7801decb68f0fe912",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_Link8.STL": "6c0374136731f204cacafa16c65308d751ed1a2e6fadfdb545b8115b9c3530bc",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_Link9.STL": "dfaf380960b273bcc30184b4362e568e525afef6c964c8d2b999f60f95c55dc6",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_Link10.STL": "f69ea1c867a46d288a8bb9f89f125051d303da89150564231b61a701abc376d0",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_Link11.STL": "9ee5abc4cdf6c1fa6bc2d4d32b719356bef319b52671ecd68e360b93aa34dbba",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_LinkCAM7.STL": "94457e6241d8463d1b1bb613921f2b1866d9896e956ce895f36b11fde39aca5a",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_LinkCAM8.STL": "11ea28d07f3f491308c040d963e8e40efc88e5bca8fd79d28d9a860a282d2cb4",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_LinkCAM1.STL": "7a5097aaf62f1b47a9249f1e720503a94cb77da9dca71eeb85f79178b6a46b7a",
+    "/home/CNS2025331827/docs/urdf_整手总装-1113-带相机-修正零位与限位.SLDASM/meshes/Empty_LinkCAM2.STL": "a52eda6c4dc14fe2e0af1a11c623e38fe14ce227202f700cdbd877b0aa81872b"
+  },
+  "urdf_path": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/initial_corrected/initial_check/threefinger/hand.urdf",
+  "runtime_urdf_sha256": "9989b3d84dc825a75e6179cba5ee6ddd9ce8e208d59950a467b6b051655075ca",
+  "joint_names": [
+    "base_x",
+    "base_y",
+    "base_z",
+    "base_yaw",
+    "base_pitch",
+    "base_roll",
+    "hand_joint_1",
+    "hand_joint_2",
+    "hand_joint_3",
+    "hand_joint_4",
+    "hand_joint_5",
+    "hand_joint_6",
+    "hand_joint_7",
+    "hand_joint_8",
+    "hand_joint_9",
+    "hand_joint_10",
+    "hand_joint_11"
+  ],
+  "joint_limits": [
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    [
+      0.0,
+      3.1416
+    ],
+    [
+      0.0,
+      2.30383
+    ],
+    [
+      0.0,
+      1.5708
+    ],
+    [
+      0.0,
+      1.5708
+    ],
+    [
+      0.0,
+      2.30383
+    ],
+    [
+      0.0,
+      1.5708
+    ],
+    [
+      0.0,
+      1.5708
+    ],
+    [
+      -3.1416,
+      0.0
+    ],
+    [
+      0.0,
+      2.30383
+    ],
+    [
+      -1.5708,
+      0.0
+    ],
+    [
+      -1.5708,
+      0.0
+    ]
+  ],
+  "base_joint_names": [
+    "base_x",
+    "base_y",
+    "base_z",
+    "base_yaw",
+    "base_pitch",
+    "base_roll"
+  ],
+  "palm_link": "base_link",
+  "root_link": "__runtime_world__",
+  "source_to_runtime_joint_names": {
+    "1": "hand_joint_1",
+    "2": "hand_joint_2",
+    "3": "hand_joint_3",
+    "4": "hand_joint_4",
+    "5": "hand_joint_5",
+    "6": "hand_joint_6",
+    "7": "hand_joint_7",
+    "8": "hand_joint_8",
+    "9": "hand_joint_9",
+    "10": "hand_joint_10",
+    "11": "hand_joint_11",
+    "base_x": "base_x",
+    "base_y": "base_y",
+    "base_z": "base_z",
+    "base_yaw": "base_yaw",
+    "base_pitch": "base_pitch",
+    "base_roll": "base_roll"
+  },
+  "finger_chains": [
+    {
+      "finger": "hand_joint_1",
+      "joint_names": [
+        "hand_joint_1",
+        "hand_joint_2",
+        "hand_joint_3",
+        "hand_joint_4"
+      ],
+      "terminal_link": "Empty_Link4",
+      "links": [
+        "Empty_Link1",
+        "Empty_Link2",
+        "Empty_Link3",
+        "Empty_Link4",
+        "Empty_LinkCAM3",
+        "Empty_LinkCAM4",
+        "__optical_CAM3",
+        "__optical_CAM4"
+      ],
+      "shared_joint_names": [],
+      "discovery_source": "maximal active joint-tree paths; fixed descendants retain digit ownership"
+    },
+    {
+      "finger": "hand_joint_5",
+      "joint_names": [
+        "hand_joint_5",
+        "hand_joint_6",
+        "hand_joint_7"
+      ],
+      "terminal_link": "Empty_Link7",
+      "links": [
+        "Empty_Link5",
+        "Empty_Link6",
+        "Empty_Link7",
+        "Empty_LinkCAM5",
+        "Empty_LinkCAM6",
+        "__optical_CAM5",
+        "__optical_CAM6"
+      ],
+      "shared_joint_names": [],
+      "discovery_source": "maximal active joint-tree paths; fixed descendants retain digit ownership"
+    },
+    {
+      "finger": "hand_joint_8",
+      "joint_names": [
+        "hand_joint_8",
+        "hand_joint_9",
+        "hand_joint_10",
+        "hand_joint_11"
+      ],
+      "terminal_link": "Empty_Link11",
+      "links": [
+        "Empty_Link8",
+        "Empty_Link9",
+        "Empty_Link10",
+        "Empty_Link11",
+        "Empty_LinkCAM7",
+        "Empty_LinkCAM8",
+        "__optical_CAM7",
+        "__optical_CAM8"
+      ],
+      "shared_joint_names": [],
+      "discovery_source": "maximal active joint-tree paths; fixed descendants retain digit ownership"
+    }
+  ],
+  "virtual_palm_mapping": null,
+  "camera_mounts": [
+    {
+      "name": "CAM3",
+      "camera_link": "__optical_CAM3",
+      "parent_link": "Empty_Link4",
+      "finger": "hand_joint_1",
+      "joint_name": "CAM3",
+      "translation": [
+        0.04442,
+        -0.010550999999998652,
+        -7.346410206610088e-10
+      ],
+      "rpy": [
+        -1.570792653589793,
+        0.0,
+        0.0
+      ],
+      "optics_profile": "front1",
+      "mechanical_camera_link": "Empty_LinkCAM3",
+      "optical_transform_source": "simulation optical convention inferred from read-only CAM1-8 STL: each closed marker disc occupies z=-1.5mm..0 with outward +Z front normal; OpenGL -Z must face outward. Place optical centre 0.2mm outside front face. This is static CAD-derived simulation calibration, not measured hardware optics."
+    },
+    {
+      "name": "CAM4",
+      "camera_link": "__optical_CAM4",
+      "parent_link": "Empty_Link4",
+      "finger": "hand_joint_1",
+      "joint_name": "CAM4",
+      "translation": [
+        0.05363158243397491,
+        -0.009820329499780024,
+        -7.346410206721111e-10
+      ],
+      "rpy": [
+        -1.570792653589793,
+        0.0,
+        0.20943999999999985
+      ],
+      "optics_profile": "front1",
+      "mechanical_camera_link": "Empty_LinkCAM4",
+      "optical_transform_source": "simulation optical convention inferred from read-only CAM1-8 STL: each closed marker disc occupies z=-1.5mm..0 with outward +Z front normal; OpenGL -Z must face outward. Place optical centre 0.2mm outside front face. This is static CAD-derived simulation calibration, not measured hardware optics."
+    },
+    {
+      "name": "CAM5",
+      "camera_link": "__optical_CAM5",
+      "parent_link": "Empty_Link7",
+      "finger": "hand_joint_5",
+      "joint_name": "CAM5",
+      "translation": [
+        0.04442,
+        -0.010550999999998652,
+        -7.346410206610088e-10
+      ],
+      "rpy": [
+        -1.570792653589793,
+        0.0,
+        0.0
+      ],
+      "optics_profile": "front1",
+      "mechanical_camera_link": "Empty_LinkCAM5",
+      "optical_transform_source": "simulation optical convention inferred from read-only CAM1-8 STL: each closed marker disc occupies z=-1.5mm..0 with outward +Z front normal; OpenGL -Z must face outward. Place optical centre 0.2mm outside front face. This is static CAD-derived simulation calibration, not measured hardware optics."
+    },
+    {
+      "name": "CAM6",
+      "camera_link": "__optical_CAM6",
+      "parent_link": "Empty_Link7",
+      "finger": "hand_joint_5",
+      "joint_name": "CAM6",
+      "translation": [
+        0.05363158243397491,
+        -0.009820329499780024,
+        -7.346410206721111e-10
+      ],
+      "rpy": [
+        -1.570792653589793,
+        0.0,
+        0.20943999999999985
+      ],
+      "optics_profile": "front1",
+      "mechanical_camera_link": "Empty_LinkCAM6",
+      "optical_transform_source": "simulation optical convention inferred from read-only CAM1-8 STL: each closed marker disc occupies z=-1.5mm..0 with outward +Z front normal; OpenGL -Z must face outward. Place optical centre 0.2mm outside front face. This is static CAD-derived simulation calibration, not measured hardware optics."
+    },
+    {
+      "name": "CAM7",
+      "camera_link": "__optical_CAM7",
+      "parent_link": "Empty_Link11",
+      "finger": "hand_joint_8",
+      "joint_name": "CAM7",
+      "translation": [
+        0.0444200000000005,
+        -0.0105512517511188,
+        5.3401727484470034e-18
+      ],
+      "rpy": [
+        -1.5707963267949232,
+        0.0,
+        0.0
+      ],
+      "optics_profile": "front1",
+      "mechanical_camera_link": "Empty_LinkCAM7",
+      "optical_transform_source": "simulation optical convention inferred from read-only CAM1-8 STL: each closed marker disc occupies z=-1.5mm..0 with outward +Z front normal; OpenGL -Z must face outward. Place optical centre 0.2mm outside front face. This is static CAD-derived simulation calibration, not measured hardware optics."
+    },
+    {
+      "name": "CAM8",
+      "camera_link": "__optical_CAM8",
+      "parent_link": "Empty_Link11",
+      "finger": "hand_joint_8",
+      "joint_name": "CAM8",
+      "translation": [
+        0.05363176022560986,
+        -0.00982034613558205,
+        5.3401727484470034e-18
+      ],
+      "rpy": [
+        -1.5707963267949232,
+        -2.220446049250313e-16,
+        0.2094395102393518
+      ],
+      "optics_profile": "front1",
+      "mechanical_camera_link": "Empty_LinkCAM8",
+      "optical_transform_source": "simulation optical convention inferred from read-only CAM1-8 STL: each closed marker disc occupies z=-1.5mm..0 with outward +Z front normal; OpenGL -Z must face outward. Place optical centre 0.2mm outside front face. This is static CAD-derived simulation calibration, not measured hardware optics."
+    },
+    {
+      "name": "CAM1",
+      "camera_link": "__optical_CAM1",
+      "parent_link": "base_link",
+      "finger": "palm",
+      "joint_name": "CAM1",
+      "translation": [
+        0.029625,
+        0.0,
+        0.16265000000000002
+      ],
+      "rpy": [
+        3.1415926535897927,
+        0.0,
+        -3.1415853071795863
+      ],
+      "optics_profile": "front1",
+      "mechanical_camera_link": "Empty_LinkCAM1",
+      "optical_transform_source": "simulation optical convention inferred from read-only CAM1-8 STL: each closed marker disc occupies z=-1.5mm..0 with outward +Z front normal; OpenGL -Z must face outward. Place optical centre 0.2mm outside front face. This is static CAD-derived simulation calibration, not measured hardware optics."
+    },
+    {
+      "name": "CAM2",
+      "camera_link": "__optical_CAM2",
+      "parent_link": "base_link",
+      "finger": "palm",
+      "joint_name": "CAM2",
+      "translation": [
+        0.0196250000001572,
+        0.0,
+        0.162646109598121
+      ],
+      "rpy": [
+        3.141592653589793,
+        0.0,
+        3.1415926535897905
+      ],
+      "optics_profile": "front1",
+      "mechanical_camera_link": "Empty_LinkCAM2",
+      "optical_transform_source": "simulation optical convention inferred from read-only CAM1-8 STL: each closed marker disc occupies z=-1.5mm..0 with outward +Z front normal; OpenGL -Z must face outward. Place optical centre 0.2mm outside front face. This is static CAD-derived simulation calibration, not measured hardware optics."
+    }
+  ],
+  "initial_q": [
+    -0.18,
+    0.0,
+    0.3,
+    3.131141175672707,
+    0.06017431472494983,
+    3.1412781005484254,
+    1.1640753986411754,
+    2.167783374182627,
+    0.004943625104191856,
+    1e-06,
+    1.8466125377980462,
+    0.004948869338085799,
+    1e-06,
+    -1.1640494611640981,
+    2.166990637902331,
+    -0.004900387585070387,
+    -9.999999999177334e-07
+  ],
+  "collision_primitive_derivatives": [],
+  "runtime_derivative": "source geometry unchanged; declared six-axis palm interface and USD-safe joint names",
+  "authored_collision_cache_valid": false,
+  "pads": [
+    {
+      "finger": "hand_joint_1",
+      "link": "Empty_Link4",
+      "surface_link": "Empty_Link4",
+      "point_m": [
+        0.03838436026126146,
+        0.0013984134420752525,
+        0.009999999776482582
+      ],
+      "outward_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joint_names": [
+        "hand_joint_1",
+        "hand_joint_2",
+        "hand_joint_3",
+        "hand_joint_4"
+      ],
+      "support_radius_m": 0.0012,
+      "distal_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "regions": [
+        {
+          "point": [
+            0.06374422740191221,
+            -0.012812401257863967,
+            0.0
+          ],
+          "normal": [
+            -0.3746071754131969,
+            -0.9271836194244085,
+            0.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 8.514550106025985e-07,
+          "surface_link": "Empty_Link4",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.06374422740191221,
+            -0.007477497808832771,
+            0.0
+          ],
+          "normal": [
+            0.707280675012977,
+            0.7069138587407909,
+            -0.005181030147828667
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 0.04603781826311318,
+          "surface_link": "Empty_Link4",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05106429383158684,
+            0.0023455806737312096,
+            0.0
+          ],
+          "normal": [
+            0.5591929736252063,
+            0.8290375252350597,
+            5.719208945118779e-07
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 5.26873537184985e-06,
+          "surface_link": "Empty_Link4",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03838436026126146,
+            0.0013984134420752525,
+            -0.010000000707805157
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link4",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03838436026126146,
+            0.0013984134420752525,
+            0.009999999776482582
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.008373045667882686,
+            0.0013984134420752525,
+            0.0
+          ],
+          "normal": [
+            -0.9879421448864313,
+            0.15482350712084197,
+            0.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 0.1036325711841684,
+          "surface_link": "Empty_Link4",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05246852697328166,
+            0.0013984134420752525,
+            0.0
+          ],
+          "normal": [
+            0.5591930652161192,
+            0.8290374634559029,
+            8.963707439300483e-07
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 7.470402575850749e-06,
+          "surface_link": "Empty_Link4",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.0356850083960935,
+            -0.013204142414595568,
+            -3.493121574328975e-11
+          ],
+          "normal": [
+            -2.220446049250313e-16,
+            -0.9999999999999998,
+            2.757049891665387e-17
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.00034455957609351787,
+            0.008481706180699624,
+            1.5068783806198357e-11
+          ],
+          "normal": [
+            0.05144929439086402,
+            0.9986756080463175,
+            -2.803797876662823e-17
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.11959896813940697,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.0637442273760935,
+            -0.008992697559054982,
+            0.006599999985068783
+          ],
+          "normal": [
+            0.667765699751208,
+            0.6699660337791457,
+            0.3243986495317449
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.06692477989257826,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.038384360256093514,
+            0.010803096005404422,
+            -0.009499999734931215
+          ],
+          "normal": [
+            -0.0346232805339317,
+            0.08358799087892264,
+            -0.9958987278965136
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 0.10575115246723271,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.009311386040138387,
+            0.010155811483335952,
+            0.005999999665068786
+          ],
+          "normal": [
+            -0.9612617022631316,
+            -0.27563733375975435,
+            3.575888019381644e-09
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 1.731358474287728e-07,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.01725113765609351,
+            -0.008006269134595562,
+            0.00960000046506878
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.009496786403906488,
+            -0.0007520714145955597,
+            -0.0038749999349312184
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.04186079278181335,
+            0.013338102231976165,
+            2.9910121936583657e-05
+          ],
+          "normal": [
+            -0.3821872200932188,
+            0.922679709916799,
+            0.050941944459044125
+          ],
+          "radius_m": 0.000219999999,
+          "normal_variation_rad": 0.17652759247944733,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.0003445595760935144,
+            -0.0029639487578157005,
+            -0.006599999954931216
+          ],
+          "normal": [
+            0.09983658722403153,
+            -0.9950038471540991,
+            2.6454759667629614e-17
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 0.168298631215326,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.052046366038820804,
+            -0.004110952051643937,
+            0.009999999765068782
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            -0.0026329029918938616,
+            0.0013984134354044354,
+            -0.006599999954931216
+          ],
+          "normal": [
+            -0.8704620655162566,
+            0.492235505116374,
+            -5.044187745861823e-18
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 0.1682987426945156,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.06377885533035463,
+            -0.012826391851296567,
+            0.00020619894292620716
+          ],
+          "normal": [
+            -0.37460667913853674,
+            -0.927183819932594,
+            2.923254357011396e-17
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 2.2364155977676452e-06,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.05106429381609351,
+            0.0013984134354044302,
+            -0.00906776845344278
+          ],
+          "normal": [
+            0.35520601448796096,
+            0.7022306889317903,
+            -0.6170095192085461
+          ],
+          "radius_m": 0.000219999999,
+          "normal_variation_rad": 0.13268174459075233,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.010049614643906486,
+            -0.0007520714145955595,
+            0.0038749999650687867
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.01725113765609351,
+            -0.008006269134595564,
+            -0.010000000734931215
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.0001099999995,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.017251137656093513,
+            0.013756445122289379,
+            0.006599999985068782
+          ],
+          "normal": [
+            0.20565591185268214,
+            0.9286580535835706,
+            0.30870676285824317
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.07035634022353544,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.017251137656093513,
+            0.013751804487165648,
+            -0.006599999954931216
+          ],
+          "normal": [
+            0.2074679026604674,
+            0.9297238720454476,
+            -0.3042541554596858
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.05253003549379386,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.0398917225960935,
+            -0.008928441464595569,
+            -0.010465233584931212
+          ],
+          "normal": [
+            5.747907738880083e-17,
+            0.30093467235204485,
+            -0.9536447572216645
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.0637442273760935,
+            -0.008992763605632647,
+            -0.006599999954931212
+          ],
+          "normal": [
+            0.667989942855954,
+            0.6700493894736226,
+            -0.32376419182689814
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.06625121456169322,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.038384360256093514,
+            0.010803096005404423,
+            0.00949999966506878
+          ],
+          "normal": [
+            -0.03334051869015724,
+            0.0841189029779692,
+            0.9958977959485874
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 0.10576318711794781,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05106429381609351,
+            0.0013984134354044302,
+            0.009067756726954125
+          ],
+          "normal": [
+            0.35165120499303604,
+            0.7141591565806674,
+            0.6052422069708419
+          ],
+          "radius_m": 0.0001099999995,
+          "normal_variation_rad": 0.14597190094873239,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.015979885938745365,
+            -0.013204142414595565,
+            -0.00021194961884342874
+          ],
+          "normal": [
+            -2.220446049250313e-16,
+            -0.9999999999999998,
+            2.757049891665387e-17
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.01136869846543033,
+            -0.005146906302934634,
+            -0.00600000063493123
+          ],
+          "normal": [
+            -0.9966801609252337,
+            0.0814165635362299,
+            3.2131591952365364e-08
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 2.799674008496999e-07,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.017251137656093513,
+            0.010803096005404427,
+            0.009983570053583184
+          ],
+          "normal": [
+            -0.0005598768238896782,
+            0.13704663893479757,
+            0.9905644377296297
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.24883008194453807,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.017251137656093513,
+            0.010803096005404429,
+            -0.009971423190606836
+          ],
+          "normal": [
+            0.01857616106493505,
+            0.10964088245247039,
+            -0.9937976671008708
+          ],
+          "radius_m": 0.000219999999,
+          "normal_variation_rad": 0.028059772149572896,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.04941466469003505,
+            0.003458269603283396,
+            -9.084931230972457e-09
+          ],
+          "normal": [
+            0.5591928816628754,
+            0.8290375872646353,
+            3.748161546289252e-08
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 4.819529445562871e-06,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.05106429381609351,
+            -0.013204142414595572,
+            0.006599999985068784
+          ],
+          "normal": [
+            -2.220446049250313e-16,
+            -0.9999999999999998,
+            2.757049891665387e-17
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03838436025609351,
+            -0.008006269134595567,
+            0.010174230446712632
+          ],
+          "normal": [
+            7.616275703235864e-17,
+            0.30093464293871575,
+            0.9536447665034123
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.00034455957609351787,
+            0.010803096005404432,
+            0.0038749999650687867
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.052221234643007465,
+            -0.004099218421502823,
+            -0.010000000734931215
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.00034455957609351787,
+            0.01080309600540443,
+            -0.003874999934931219
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.0003445595760935144,
+            -0.002955433995875438,
+            0.006599999985068784
+          ],
+          "normal": [
+            0.06824236572504838,
+            -0.9976687724491773,
+            2.6837727960470068e-17
+          ],
+          "radius_m": 0.0001099999995,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.0026280591432804833,
+            0.0013984134354044354,
+            0.006599999985068784
+          ],
+          "normal": [
+            -0.8544193468528027,
+            0.5195840449086458,
+            -5.9553540784313484e-18
+          ],
+          "radius_m": 0.0001099999995,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05106429381609351,
+            -0.013204142414595572,
+            -0.006599999954931216
+          ],
+          "normal": [
+            -2.220446049250313e-16,
+            -0.9999999999999998,
+            2.757049891665387e-17
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.0003445595760935144,
+            -0.008006269134595559,
+            0.0038749999650687867
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.0003445595760935144,
+            -0.008006269134595559,
+            -0.0038749999349312184
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.027437125876093506,
+            -0.008928441464595567,
+            -0.010465233584931212
+          ],
+          "normal": [
+            5.747907738880083e-17,
+            0.30093467235204485,
+            -0.9536447572216645
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.009311386355134555,
+            0.010155811573659641,
+            -0.006000000634931217
+          ],
+          "normal": [
+            -0.9612617022631316,
+            -0.27563733375975435,
+            3.575888019381644e-09
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 2.3371558102008936e-07,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.011368698807447494,
+            -0.005146906330873249,
+            0.005999999665068781
+          ],
+          "normal": [
+            -0.9966801609252337,
+            0.0814165635362299,
+            3.2131591952365364e-08
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 1.3508377264772348e-06,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.033312444096093505,
+            0.0004346636354044301,
+            -0.010000000734931215
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.009487596936093513,
+            -0.0007520714145955638,
+            0.0038749999650687867
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.027508678276093504,
+            -0.008928441464595566,
+            0.010465233565068788
+          ],
+          "normal": [
+            7.616275703235866e-17,
+            0.3009346429387158,
+            0.9536447665034122
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.0003445595760935144,
+            0.0013984134354044372,
+            -0.007900000534931215
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03326244324609351,
+            0.0025846634854044307,
+            0.009999999765068782
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.0003445595760935144,
+            0.0013984134354044372,
+            0.006899999465068787
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.000439999998,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.017251137656093513,
+            0.0013984134354044337,
+            0.009999999765068782
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.017251137656093513,
+            0.0013984134354044328,
+            -0.010000000734931215
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.000879999996,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link4",
+          "surface_links": [
+            "Empty_Link4"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        }
+      ],
+      "source": "source URDF terminal collision mesh; no camera housing meshes sampled; physical contact validation pending",
+      "contact_model": {
+        "friction_coefficient": 0.3,
+        "normal_force_limit_n": 1.0,
+        "support_radius_m": 0.0012,
+        "compliance_m_per_n": null,
+        "source": "explicit conservative simulation assumptions, not hardware measurements",
+        "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+        "friction_source": "shared planning assumption; environment material is separately configured",
+        "support_radius_source": "static calibration",
+        "compliance_source": "unknown; online motor tracking is only a contact proxy"
+      },
+      "geometry_class": "legacy_static_contact_surface",
+      "physical_pad_validation": "legacy contact location retained; surface identity and load require offline contact-point verification",
+      "selection_source": "static FK: mesh-supported patch facing the other finger chains",
+      "additional_region_source": "exposed collision surfaces of complete fixed terminal assembly"
+    },
+    {
+      "finger": "hand_joint_5",
+      "link": "Empty_Link7",
+      "surface_link": "Empty_Link7",
+      "point_m": [
+        0.05246852697328166,
+        0.0013984134420752525,
+        0.0
+      ],
+      "outward_normal": [
+        0.5591930652161192,
+        0.829037463455903,
+        8.963707439300149e-07
+      ],
+      "joint_names": [
+        "hand_joint_5",
+        "hand_joint_6",
+        "hand_joint_7"
+      ],
+      "support_radius_m": 0.0012,
+      "distal_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "regions": [
+        {
+          "point": [
+            0.06374422740191221,
+            -0.012812401257863967,
+            0.0
+          ],
+          "normal": [
+            -0.3746071754131969,
+            -0.9271836194244085,
+            0.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 8.514550106025985e-07,
+          "surface_link": "Empty_Link7",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.06374422740191221,
+            -0.00747749780883275,
+            0.0
+          ],
+          "normal": [
+            0.7072806750129769,
+            0.7069138587407909,
+            -0.005181030147836816
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 0.046037818263118,
+          "surface_link": "Empty_Link7",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05106429383158684,
+            0.0023455806737312096,
+            0.0
+          ],
+          "normal": [
+            0.5591929736252063,
+            0.8290375252350597,
+            5.719208945118445e-07
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 5.26873537184985e-06,
+          "surface_link": "Empty_Link7",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03838436026126146,
+            0.0013984134420752525,
+            -0.010000000707805157
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link7",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03838436026126146,
+            0.0013984134420752525,
+            0.009999999776482582
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.008373045667882686,
+            0.0013984134420752525,
+            0.0
+          ],
+          "normal": [
+            -0.9879421448863475,
+            0.1548235071213773,
+            0.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 0.10363257118362641,
+          "surface_link": "Empty_Link7",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05246852697328166,
+            0.0013984134420752525,
+            0.0
+          ],
+          "normal": [
+            0.5591930652161192,
+            0.829037463455903,
+            8.963707439300149e-07
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 7.4703877142135385e-06,
+          "surface_link": "Empty_Link7",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.035685008411959485,
+            -0.013204142403423155,
+            -2.9063526264187355e-11
+          ],
+          "normal": [
+            -2.7755575615628914e-16,
+            -0.9999999999999998,
+            2.756711078486485e-17
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.00034455951195949686,
+            0.00848170614767612,
+            2.0936472113007153e-11
+          ],
+          "normal": [
+            0.05144927217773175,
+            0.9986756091906827,
+            -2.507120738802021e-17
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.11959883258600836,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.06374422738695948,
+            -0.008992697599148175,
+            0.006599999990936474
+          ],
+          "normal": [
+            0.6677656919354643,
+            0.669966014058898,
+            0.32439870634757917
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.06692483974046427,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03838436023695949,
+            0.010803096016576832,
+            -0.009499999729063525
+          ],
+          "normal": [
+            -0.03462328053393162,
+            0.08358799087892264,
+            -0.9958987278965136
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.10575115246723271,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.009311386056004348,
+            0.010155811494508355,
+            0.0059999996709364746
+          ],
+          "normal": [
+            -0.9612617017524985,
+            -0.2756373355405438,
+            3.803856043769581e-09
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.7120130796843874e-07,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.017251137611959486,
+            -0.008006269123423154,
+            0.009600000470936476
+          ],
+          "normal": [
+            -4.7802304378296396e-17,
+            2.756711078486487e-17,
+            1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.009496786488040507,
+            -0.0007520714034231488,
+            -0.0038749999290635245
+          ],
+          "normal": [
+            4.7802304378296396e-17,
+            -2.756711078486487e-17,
+            -1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.04186079340439518,
+            0.013338104426932024,
+            2.987505527876075e-05
+          ],
+          "normal": [
+            -0.38218724723960285,
+            0.9226797028092849,
+            0.050941869529727436
+          ],
+          "radius_m": 0.00021999999899999998,
+          "normal_variation_rad": 0.1765276206556088,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.0003445595119594934,
+            -0.002963948842153907,
+            -0.006599999949063527
+          ],
+          "normal": [
+            0.09983662966611113,
+            -0.9950038428955494,
+            3.2201802127870596e-17
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.16829879598422323,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05204636605616318,
+            -0.004110936008655581,
+            0.009999999770936473
+          ],
+          "normal": [
+            -4.780230437829639e-17,
+            2.7567110784864866e-17,
+            0.9999999999999999
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 2.1073424255447017e-08,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            -0.0026329029760278726,
+            0.0013984134465768487,
+            -0.006599999949063527
+          ],
+          "normal": [
+            -0.8704620655162567,
+            0.49223550511637376,
+            -5.517960330735572e-17
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.1682987426945156,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.06377885523004619,
+            -0.012826391793186634,
+            0.00020620188977515846
+          ],
+          "normal": [
+            -0.3746066791385368,
+            -0.927183819932594,
+            7.652716583692856e-18
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 2.2364155977676452e-06,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.05106429381195948,
+            0.001398413446576834,
+            -0.009067768457400937
+          ],
+          "normal": [
+            0.3552060493878798,
+            0.7022306752768822,
+            -0.6170095146579418
+          ],
+          "radius_m": 0.00021999999899999998,
+          "normal_variation_rad": 0.13268177665649072,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.010049614728040505,
+            -0.0007520714034231484,
+            0.003874999970936474
+          ],
+          "normal": [
+            -4.7802304378296396e-17,
+            2.756711078486487e-17,
+            1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.017251137611959486,
+            -0.008006269123423154,
+            -0.010000000729063525
+          ],
+          "normal": [
+            4.7802304378296396e-17,
+            -2.756711078486487e-17,
+            -1.0
+          ],
+          "radius_m": 0.00010999999949999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.01725113761195949,
+            0.013756445148073945,
+            0.0065999999909364705
+          ],
+          "normal": [
+            0.2056559115144146,
+            0.9286580519868474,
+            0.3087067678868876
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.07035633502526557,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.017251137611959497,
+            0.013751804503115823,
+            -0.006599999949063533
+          ],
+          "normal": [
+            0.20746789240306338,
+            0.9297238685735186,
+            -0.3042541730634453
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.05253000103963899,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03989172261195949,
+            -0.008928441453423162,
+            -0.010465233579063529
+          ],
+          "normal": [
+            1.2911256749179355e-16,
+            0.30093467235204496,
+            -0.9536447572216644
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.06374422738695948,
+            -0.00899276358943947,
+            -0.0065999999490635244
+          ],
+          "normal": [
+            0.6679899549200303,
+            0.6700493947262928,
+            -0.32376415606559045
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.06625120652231266,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03838436023695949,
+            0.010803096016576832,
+            0.00949999967093647
+          ],
+          "normal": [
+            -0.03334051925258086,
+            0.08411890274529504,
+            0.9958977959494116
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.10576318710730687,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05106429381195948,
+            0.0013984134465768417,
+            0.009067756743709247
+          ],
+          "normal": [
+            0.35165122261910964,
+            0.7141591379691039,
+            0.6052422186907582
+          ],
+          "radius_m": 0.00010999999949999999,
+          "normal_variation_rad": 0.14597189982265343,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.0159798852412952,
+            -0.013204142403423158,
+            -0.00021194684394973615
+          ],
+          "normal": [
+            -2.7755575615628914e-16,
+            -0.9999999999999998,
+            2.756711078486485e-17
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.011368698464858717,
+            -0.005146906344503856,
+            -0.006000000629063545
+          ],
+          "normal": [
+            -0.9966801619747182,
+            0.081416550688714,
+            3.3570024360166e-08
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 1.99920056238752e-07,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.01725113761195949,
+            0.010803096016576839,
+            0.009983570051314951
+          ],
+          "normal": [
+            -0.0005598723586460652,
+            0.1370466552289118,
+            0.9905644354778288
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.2488300698841244,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.01725113761195949,
+            0.010803096016576839,
+            -0.009971423224956448
+          ],
+          "normal": [
+            0.01857614142774948,
+            0.10964073665007945,
+            -0.9937976835535914
+          ],
+          "radius_m": 0.00021999999899999998,
+          "normal_variation_rad": 0.028059704844914775,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.04941466470590104,
+            0.0034582696144558073,
+            -9.079063538870941e-09
+          ],
+          "normal": [
+            0.5591928828739988,
+            0.8290375864477223,
+            3.684390934598371e-08
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 4.819068705107766e-06,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.05106429381195948,
+            -0.013204142403423168,
+            0.006599999990936474
+          ],
+          "normal": [
+            -2.7755575615628914e-16,
+            -0.9999999999999998,
+            2.756711078486485e-17
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.038384360236959486,
+            -0.008006269123423159,
+            0.010174230452580322
+          ],
+          "normal": [
+            3.7939724977312644e-17,
+            0.3009346429387158,
+            0.9536447665034123
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.00034455951195949686,
+            0.010803096016576842,
+            0.003874999970936474
+          ],
+          "normal": [
+            -4.7802304378296396e-17,
+            2.756711078486487e-17,
+            1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05222123495781669,
+            -0.0040992311924360056,
+            -0.010000000729063523
+          ],
+          "normal": [
+            4.7802304378296396e-17,
+            -2.756711078486487e-17,
+            -1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.00034455951195949686,
+            0.010803096016576842,
+            -0.0038749999290635245
+          ],
+          "normal": [
+            4.7802304378296396e-17,
+            -2.756711078486487e-17,
+            -1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.0003445595119594934,
+            -0.002955434020555262,
+            0.006599999990936471
+          ],
+          "normal": [
+            0.0682424792207386,
+            -0.9976687646858584,
+            3.0764993125933654e-17
+          ],
+          "radius_m": 0.00010999999949999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.002628059127414494,
+            0.0013984134465768426,
+            0.006599999990936471
+          ],
+          "normal": [
+            -0.8544193468528045,
+            0.519584044908643,
+            -5.516664461300777e-17
+          ],
+          "radius_m": 0.00010999999949999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05106429381195948,
+            -0.013204142403423168,
+            -0.0065999999490635244
+          ],
+          "normal": [
+            -2.7755575615628914e-16,
+            -0.9999999999999998,
+            2.756711078486485e-17
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.0003445595119594934,
+            -0.008006269123423148,
+            0.003874999970936474
+          ],
+          "normal": [
+            -4.7802304378296396e-17,
+            2.756711078486487e-17,
+            1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.0003445595119594934,
+            -0.008006269123423148,
+            -0.003874999929063524
+          ],
+          "normal": [
+            4.7802304378296396e-17,
+            -2.756711078486487e-17,
+            -1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.02743712589195949,
+            -0.008928441453423159,
+            -0.010465233579063522
+          ],
+          "normal": [
+            1.2911256749179355e-16,
+            0.30093467235204496,
+            -0.9536447572216644
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.009311386371000558,
+            0.010155811584832058,
+            -0.006000000629063529
+          ],
+          "normal": [
+            -0.9612617017524985,
+            -0.2756373355405438,
+            3.803856043769581e-09
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 2.3228611451566115e-07,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.011368698808012653,
+            -0.005146906372535326,
+            0.005999999670936467
+          ],
+          "normal": [
+            -0.9966801619747182,
+            0.081416550688714,
+            3.3570024360166e-08
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.3379550085506872e-06,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.03331244411195949,
+            0.000434663646576839,
+            -0.010000000729063525
+          ],
+          "normal": [
+            4.7802304378296396e-17,
+            -2.756711078486487e-17,
+            -1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.009487596851959493,
+            -0.0007520714034231538,
+            0.003874999970936475
+          ],
+          "normal": [
+            -4.7802304378296396e-17,
+            2.756711078486487e-17,
+            1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.027508678291959486,
+            -0.008928441453423157,
+            0.010465233570936478
+          ],
+          "normal": [
+            3.7939724977312656e-17,
+            0.30093464293871586,
+            0.9536447665034123
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.0003445595119594934,
+            0.001398413446576847,
+            -0.007900000529063526
+          ],
+          "normal": [
+            4.7802304378296396e-17,
+            -2.756711078486487e-17,
+            -1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.033262443261959485,
+            0.0025846634965768396,
+            0.009999999770936472
+          ],
+          "normal": [
+            -4.7802304378296396e-17,
+            2.756711078486487e-17,
+            1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.0003445595119594934,
+            0.0013984134465768478,
+            0.006899999470936474
+          ],
+          "normal": [
+            -4.7802304378296396e-17,
+            2.756711078486487e-17,
+            1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.01725113761195949,
+            0.0013984134465768435,
+            0.009999999770936472
+          ],
+          "normal": [
+            -4.7802304378296396e-17,
+            2.756711078486487e-17,
+            1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.01725113761195949,
+            0.0013984134465768426,
+            -0.010000000729063525
+          ],
+          "normal": [
+            4.7802304378296396e-17,
+            -2.756711078486487e-17,
+            -1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link7",
+          "surface_links": [
+            "Empty_Link7"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        }
+      ],
+      "source": "source URDF terminal collision mesh; no camera housing meshes sampled; physical contact validation pending",
+      "contact_model": {
+        "friction_coefficient": 0.3,
+        "normal_force_limit_n": 1.0,
+        "support_radius_m": 0.0012,
+        "compliance_m_per_n": null,
+        "source": "explicit conservative simulation assumptions, not hardware measurements",
+        "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+        "friction_source": "shared planning assumption; environment material is separately configured",
+        "support_radius_source": "static calibration",
+        "compliance_source": "unknown; online motor tracking is only a contact proxy"
+      },
+      "geometry_class": "legacy_static_contact_surface",
+      "physical_pad_validation": "legacy contact location retained; surface identity and load require offline contact-point verification",
+      "selection_source": "static FK: mesh-supported patch facing the other finger chains",
+      "additional_region_source": "exposed collision surfaces of complete fixed terminal assembly"
+    },
+    {
+      "finger": "hand_joint_8",
+      "link": "Empty_Link11",
+      "surface_link": "Empty_Link11",
+      "point_m": [
+        0.03838436026126146,
+        0.0013984134420752525,
+        -0.010000000707805157
+      ],
+      "outward_normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "joint_names": [
+        "hand_joint_8",
+        "hand_joint_9",
+        "hand_joint_10",
+        "hand_joint_11"
+      ],
+      "support_radius_m": 0.0012,
+      "distal_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "regions": [
+        {
+          "point": [
+            0.06374422740191221,
+            -0.012812401257863967,
+            0.0
+          ],
+          "normal": [
+            -0.3746071754131969,
+            -0.9271836194244085,
+            0.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 8.514550106025985e-07,
+          "surface_link": "Empty_Link11",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.06374422740191221,
+            -0.007477497808832778,
+            0.0
+          ],
+          "normal": [
+            0.707280675012977,
+            0.7069138587407909,
+            -0.005181030147826024
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 0.046037818263118,
+          "surface_link": "Empty_Link11",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05106429383158684,
+            0.0023455806737312096,
+            0.0
+          ],
+          "normal": [
+            0.5591929736252063,
+            0.8290375252350597,
+            5.719208945118711e-07
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 5.26873537184985e-06,
+          "surface_link": "Empty_Link11",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03838436026126146,
+            0.0013984134420752525,
+            -0.010000000707805157
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link11",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03838436026126146,
+            0.0013984134420752525,
+            0.009999999776482582
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.008373045667882686,
+            0.0013984134420752525,
+            0.0
+          ],
+          "normal": [
+            -0.9879421448864328,
+            0.15482350712083204,
+            0.0
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 0.10363257118417912,
+          "surface_link": "Empty_Link11",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05246852697328166,
+            0.0013984134420752525,
+            0.0
+          ],
+          "normal": [
+            0.5591930652161192,
+            0.829037463455903,
+            8.963707439300415e-07
+          ],
+          "radius_m": 0.0012,
+          "normal_variation_rad": 7.4703877142135385e-06,
+          "surface_link": "Empty_Link11",
+          "geometry_class": "terminal_body_mesh_patch",
+          "camera_clearance_check": "13 outward rays: no camera mesh within 10 mm",
+          "source": "13 static collision-mesh rays over a 1.2 mm disc; all three local normal axes; not a measured soft pad"
+        },
+        {
+          "point": [
+            0.035685008398719735,
+            -0.013204142489270796,
+            -7.369534439616819e-12
+          ],
+          "normal": [
+            -2.220446049250313e-16,
+            -0.9999999999999998,
+            2.757049891665387e-17
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.00034455957871975043,
+            0.008481706160937352,
+            -7.36953555770031e-12
+          ],
+          "normal": [
+            0.051449276670585596,
+            0.9986756089592221,
+            -2.803797861821075e-17
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.11959883708481914,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.06374422737871974,
+            -0.008992697527073313,
+            0.0065999999626304645
+          ],
+          "normal": [
+            0.6677656932616961,
+            0.6699660294613451,
+            0.32439867180758664
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.06692468625356832,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.038384360258719746,
+            0.010803096030729202,
+            -0.009499999657369538
+          ],
+          "normal": [
+            -0.03462325375154311,
+            0.08358792351486233,
+            -0.9958987344816388
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.10575106742579525,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.00931138636188723,
+            0.010155811550167659,
+            -0.006000000657369535
+          ],
+          "normal": [
+            -0.9612617022766673,
+            -0.27563733371255,
+            3.5043270455852688e-09
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 2.2988391847225347e-07,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.01725113765871974,
+            -0.008006269109270792,
+            0.009600000442630463
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.009496786421280257,
+            -0.000752071389270787,
+            -0.003874999957369537
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.041860793937463545,
+            0.013338103741799879,
+            2.9891791328289878e-05
+          ],
+          "normal": [
+            -0.38218724723960246,
+            0.9226797028092851,
+            0.05094186952972797
+          ],
+          "radius_m": 0.00021999999899999998,
+          "normal_variation_rad": 0.17652762065560818,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.00034455957871974696,
+            -0.002963948815009954,
+            -0.006599999977369535
+          ],
+          "normal": [
+            0.0998366143667941,
+            -0.9950038444306512,
+            2.6454759326654034e-17
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.1682987806080865,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.0520463664477998,
+            -0.004110944607930695,
+            0.009999999742630465
+          ],
+          "normal": [
+            9.795936034996007e-18,
+            2.757049891665387e-17,
+            0.9999999999999999
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 2.1073424255447017e-08,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            -0.0026280591406542576,
+            0.001398413460729215,
+            0.006599999962630464
+          ],
+          "normal": [
+            -0.8544193468528043,
+            0.5195840449086432,
+            -5.955354078431259e-18
+          ],
+          "radius_m": 0.00010999999949999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.06377885530052563,
+            -0.01282639181285902,
+            0.00020619975565125656
+          ],
+          "normal": [
+            -0.37460667913853674,
+            -0.927183819932594,
+            2.923254357011396e-17
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 2.2364155977676452e-06,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.05106429381871974,
+            0.001398413460729196,
+            -0.009067768471531597
+          ],
+          "normal": [
+            0.35520605143759587,
+            0.7022307079275928,
+            -0.6170094763175228
+          ],
+          "radius_m": 0.00021999999899999998,
+          "normal_variation_rad": 0.13268182025235972,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.010049614641280253,
+            -0.0007520713892707868,
+            0.003874999942630468
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.01725113765871974,
+            -0.008006269109270792,
+            -0.010000000757369532
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.00010999999949999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.017251137658719745,
+            0.013756445166824487,
+            0.006599999962630464
+          ],
+          "normal": [
+            0.2056559130980025,
+            0.9286580512060806,
+            0.30870676918064377
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.07035646443161551,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.01725113765871975,
+            0.0137518044504857,
+            -0.0065999999773695365
+          ],
+          "normal": [
+            0.20746787286374765,
+            0.9297238722423072,
+            -0.3042541751762187
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.052529941156478105,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03989172259871973,
+            -0.008928441439270794,
+            -0.010465233557369532
+          ],
+          "normal": [
+            5.747907076680642e-17,
+            0.3009346429387159,
+            -0.9536447665034121
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.06374422737871972,
+            -0.008992763580307876,
+            -0.00659999997736953
+          ],
+          "normal": [
+            0.6679899352491138,
+            0.6700493928241692,
+            -0.3237642005871659
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.06625117277041494,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.038384360258719746,
+            0.010803096030729204,
+            0.009499999742630464
+          ],
+          "normal": [
+            -0.03334055647955154,
+            0.08411900122243132,
+            0.9958977863852166
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.10576331060688121,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05106429381871974,
+            0.0013984134607292029,
+            0.009067756701034482
+          ],
+          "normal": [
+            0.35165121518996917,
+            0.714159120396643,
+            0.6052422437418847
+          ],
+          "radius_m": 0.00010999999949999999,
+          "normal_variation_rad": 0.14597186228821127,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.011368698802850484,
+            -0.005146906404958426,
+            0.00599999964263046
+          ],
+          "normal": [
+            -0.9966801609168762,
+            0.08141656363853947,
+            3.2027062425446405e-08
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.35124860270004e-06,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.015979885393733097,
+            -0.013204142489270793,
+            -0.0002119474929248565
+          ],
+          "normal": [
+            -2.220446049250313e-16,
+            -0.9999999999999998,
+            2.757049891665387e-17
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.017251137658719745,
+            0.010803096030729207,
+            0.009983570021772767
+          ],
+          "normal": [
+            -0.0005598363303272427,
+            0.13704667501236445,
+            0.9905644327611095
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.2488300213012204,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.017251137658719745,
+            0.010803096030729206,
+            -0.00997142321281739
+          ],
+          "normal": [
+            0.018576159947784027,
+            0.10964088219804534,
+            -0.9937976671498222
+          ],
+          "radius_m": 0.00021999999899999998,
+          "normal_variation_rad": 0.028059771002769518,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.049414664692661286,
+            0.0034582696286081615,
+            -9.107369550282146e-09
+          ],
+          "normal": [
+            0.559192881581287,
+            0.8290375873196673,
+            3.8054331968751344e-08
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 4.820105309199241e-06,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.05106429381871974,
+            -0.0132041424892708,
+            -0.006599999977369535
+          ],
+          "normal": [
+            -2.220446049250313e-16,
+            -0.9999999999999998,
+            2.757049891665387e-17
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03838436025871974,
+            -0.008006269109270797,
+            0.010174230442999378
+          ],
+          "normal": [
+            7.616276347250643e-17,
+            0.3009346723520455,
+            0.9536447572216643
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.00034455957871975043,
+            0.010803096030729212,
+            0.003874999942630468
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05222123461918551,
+            -0.004099225981992563,
+            -0.010000000757369532
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.00034455957871975043,
+            0.01080309603072921,
+            -0.0038749999573695374
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.00034455957871974696,
+            -0.002955434003161385,
+            0.006599999962630464
+          ],
+          "normal": [
+            0.0682424875540808,
+            -0.9976687641158416,
+            2.6837726537286435e-17
+          ],
+          "radius_m": 0.00010999999949999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            -0.002632902989267622,
+            0.001398413460729215,
+            -0.006599999977369535
+          ],
+          "normal": [
+            -0.8704620655162567,
+            0.49223550511637365,
+            -5.044187745861812e-18
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.1682987426945156,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.05106429381871974,
+            -0.0132041424892708,
+            0.006599999962630464
+          ],
+          "normal": [
+            -2.220446049250313e-16,
+            -0.9999999999999998,
+            2.757049891665387e-17
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.00034455957871974696,
+            -0.008006269109270788,
+            0.003874999942630468
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.00034455957871974696,
+            -0.008006269109270788,
+            -0.003874999957369537
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.027437125878719736,
+            -0.00892844143927079,
+            -0.010465233557369532
+          ],
+          "normal": [
+            5.747907076680642e-17,
+            0.3009346429387159,
+            -0.9536447665034121
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.00931138604689102,
+            0.010155811459843957,
+            0.005999999642630468
+          ],
+          "normal": [
+            -0.9612617022766673,
+            -0.27563733371255,
+            3.5043270455852688e-09
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.7504900879369298e-07,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.011368698468056528,
+            -0.005146906377609859,
+            -0.00600000065736955
+          ],
+          "normal": [
+            -0.9966801609168762,
+            0.08141656363853947,
+            3.2027062425446405e-08
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 2.799674008496999e-07,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.03331244409871974,
+            0.00043466361072920295,
+            -0.010000000757369532
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.009487596938719738,
+            -0.0007520713892707912,
+            0.003874999942630468
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.027508678278719736,
+            -0.008928441439270796,
+            0.010465233592630461
+          ],
+          "normal": [
+            7.616276347250643e-17,
+            0.3009346723520455,
+            0.9536447572216644
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.00034455957871974696,
+            0.0013984134607292116,
+            -0.007900000557369538
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.03326244324871974,
+            0.0025846634107292046,
+            0.009999999742630465
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 1.4901161193847656e-08,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 first hits in actual surface-normal direction against complete rigid assembly",
+          "source": "source surface-plane area and motion-chain coordinates; adaptive geometric support, not measured compliance"
+        },
+        {
+          "point": [
+            0.00034455957871974696,
+            0.0013984134607292116,
+            0.006899999442630468
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.00043999999799999997,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.017251137658719745,
+            0.001398413460729208,
+            0.009999999742630465
+          ],
+          "normal": [
+            9.795936034996008e-18,
+            2.7570498916653874e-17,
+            1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        },
+        {
+          "point": [
+            0.017251137658719745,
+            0.0013984134607292072,
+            -0.010000000757369532
+          ],
+          "normal": [
+            -9.795936034996008e-18,
+            -2.7570498916653874e-17,
+            -1.0
+          ],
+          "radius_m": 0.0008799999959999999,
+          "normal_variation_rad": 0.0,
+          "surface_link": "Empty_Link11",
+          "surface_links": [
+            "Empty_Link11"
+          ],
+          "geometry_class": "fixed_assembly_exterior_patch",
+          "exposure_check": "13 nearest incoming rays against complete fixed assembly; continuous depth and normals across component seams",
+          "source": "motion-chain physical frame; scale/curvature adaptive exposed collision support, not a measured soft pad"
+        }
+      ],
+      "source": "source URDF terminal collision mesh; no camera housing meshes sampled; physical contact validation pending",
+      "contact_model": {
+        "friction_coefficient": 0.3,
+        "normal_force_limit_n": 1.0,
+        "support_radius_m": 0.0012,
+        "compliance_m_per_n": null,
+        "source": "explicit conservative simulation assumptions, not hardware measurements",
+        "force_limit_source": "shared task-model cap; URDF effort and Jacobian additionally bound force",
+        "friction_source": "shared planning assumption; environment material is separately configured",
+        "support_radius_source": "static calibration",
+        "compliance_source": "unknown; online motor tracking is only a contact proxy"
+      },
+      "geometry_class": "legacy_static_contact_surface",
+      "physical_pad_validation": "legacy contact location retained; surface identity and load require offline contact-point verification",
+      "selection_source": "static FK: mesh-supported patch facing the other finger chains",
+      "additional_region_source": "exposed collision surfaces of complete fixed terminal assembly"
+    }
+  ],
+  "initialization": {
+    "version": "urdf_open_down_v1",
+    "source": "URDF terminal rigid assembly centroids, joint limits, FK and authored collision triangles only",
+    "task_forward_axis_in_palm": [
+      0.060138006620093415,
+      -0.00031398371788342896,
+      0.9981900227782216
+    ],
+    "desired_world_forward": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "old_forward_world": [
+      0.060138006620093415,
+      -0.00031398371788342896,
+      0.9981900227782216
+    ],
+    "neutral_rms_aperture_m": 0.05037047381315637,
+    "selected": {
+      "origin": "geometry_open",
+      "score": -5.833093961390767,
+      "self_collisions": [],
+      "rms_aperture_m": 0.3139416181536226,
+      "minimum_terminal_pair_distance_m": 0.29070453153412174,
+      "minimum_world_z_m": 0.10901808317158554,
+      "q": [
+        -0.18,
+        0.0,
+        0.3,
+        3.131141175672707,
+        0.06017431472494983,
+        3.1412781005484254,
+        1.1640753986411754,
+        2.167783374182627,
+        0.004943625104191856,
+        1e-06,
+        1.8466125377980462,
+        0.004948869338085799,
+        1e-06,
+        -1.1640494611640981,
+        2.166990637902331,
+        -0.004900387585070387,
+        -9.999999999177334e-07
+      ]
+    },
+    "candidates_checked": [
+      {
+        "origin": "geometry_open",
+        "score": -5.833093961390767,
+        "self_collisions": [],
+        "rms_aperture_m": 0.3139416181536226,
+        "minimum_terminal_pair_distance_m": 0.29070453153412174,
+        "minimum_world_z_m": 0.10901808317158554,
+        "q": [
+          -0.18,
+          0.0,
+          0.3,
+          3.131141175672707,
+          0.06017431472494983,
+          3.1412781005484254,
+          1.1640753986411754,
+          2.167783374182627,
+          0.004943625104191856,
+          1e-06,
+          1.8466125377980462,
+          0.004948869338085799,
+          1e-06,
+          -1.1640494611640981,
+          2.166990637902331,
+          -0.004900387585070387,
+          -9.999999999177334e-07
+        ]
+      }
+    ],
+    "planning_wall_s": 21.611269907007227
+  },
+  "task_frame": {
+    "forward_axis_in_palm": [
+      0.060138006620093415,
+      -0.00031398371788342896,
+      0.9981900227782216
+    ],
+    "source": "URDF terminal rigid assembly centroids and finger roots; shared by reset and policy"
+  }
+}

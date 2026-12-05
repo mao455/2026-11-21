@@ -1,0 +1,34 @@
+{
+  "pid": 261791,
+  "command": [
+    "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+    "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/run_matrix.py",
+    "v35init",
+    "wuji_15836",
+    "threefinger_cylinder",
+    "xhand_15836",
+    "wuji_cylinder",
+    "xhand_cylinder",
+    "threefinger_15836",
+    "threefinger_56856",
+    "xhand_56856",
+    "wuji_56856",
+    "xhand_box",
+    "wuji_box",
+    "threefinger_box"
+  ],
+  "start_unix": 1796442334.553729,
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v35init",
+  "workers": 1,
+  "maximum_total_backends": 5,
+  "free_memory_reserve_mib": 6144,
+  "changed_files": [
+    "strategy.py",
+    "observation_guard.py",
+    "sim_backend.py",
+    "test_open_hand_initialization.py",
+    "hand_runtime.py",
+    "open_hand_initialization.py"
+  ],
+  "initialization": "URDF open downward posture, same reset and public declaration"
+}

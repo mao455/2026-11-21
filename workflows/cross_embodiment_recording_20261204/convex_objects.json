@@ -1,0 +1,164 @@
+{
+  "objects": [
+    {
+      "object_id": "abc_78128",
+      "asset": "assets/objects/video_selection_convex_20261204/abc_78128_rounded_barrel.obj",
+      "sha256": "47675513bf6adae782477523a79718eaed98b2c6c9452b44f056166c45164734",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_78128_native.obj",
+      "source_sha256": "25b3bf5a3de08faa7276bc2e52a9333df4a2858adb84a21fd01b7274964525b8",
+      "uniform_scale": 0.7888358407429013,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.028,
+        0.027991295669798907,
+        0.027167047647144126
+      ],
+      "label": "rounded_barrel",
+      "original_geometry_audit_preflight": "passed"
+    },
+    {
+      "object_id": "abc_199784",
+      "asset": "assets/objects/video_selection_convex_20261204/abc_199784_beveled_wheel.obj",
+      "sha256": "8b5cf3348087a394889b33f172c10cdb3a165d8f2b860783362dc1ad17a89767",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_199784_native.obj",
+      "source_sha256": "4208374fdf80b3cc4607a747e5747f3aa5326dc629609da5143182501b454bac",
+      "uniform_scale": 0.66055308430589,
+      "translation_m": [
+        -0.0,
+        0.014,
+        0.008389024038574186
+      ],
+      "extents_m": [
+        0.02799129628833995,
+        0.028,
+        0.016778048077148375
+      ],
+      "label": "beveled_wheel",
+      "original_geometry_audit_preflight": "passed"
+    },
+    {
+      "object_id": "abc_699849",
+      "asset": "assets/objects/video_selection_convex_20261204/abc_699849_pointed_cone.obj",
+      "sha256": "9316b61352621abc246e246959f6f719f9329ede2159f68cfc81c1a032e12a33",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_699849_native.obj",
+      "source_sha256": "0fbceadf3d6dd2f432d5ec08904d44987d496facda04c5391c048df4e0809fbc",
+      "uniform_scale": 0.5505409424577478,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.016726502101511123,
+        0.028,
+        0.016731703171902708
+      ],
+      "label": "pointed_cone",
+      "original_geometry_audit_preflight": "passed"
+    },
+    {
+      "object_id": "abc_781904",
+      "asset": "assets/objects/video_selection_convex_20261204/abc_781904_pyramid.obj",
+      "sha256": "8aef2434db7db350a76e02dcb0564525c3aa4b9f30584a4d206206e3b7ea12a1",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_781904_native.obj",
+      "source_sha256": "194c7817577a3ada108d09f6a333920bb8c8256a7a13cb932aa7a107aac069e6",
+      "uniform_scale": 0.9333333675555567,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.025200001670666727,
+        0.025200001670666727,
+        0.028
+      ],
+      "label": "pyramid",
+      "original_geometry_audit_preflight": "passed"
+    },
+    {
+      "object_id": "abc_328629",
+      "asset": "assets/objects/video_selection_convex_20261204/abc_328629_asymmetric_wedge.obj",
+      "sha256": "21e863fce78dd0c3fec2365951dce8d8f7b31265eac89627e50caa3b51a89b07",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_328629_native.obj",
+      "source_sha256": "0e1143edda7b8d4b2e7724f740c5a853e5d3818ecd81688af3a77f479f797bf8",
+      "uniform_scale": 0.9003215607779079,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.028,
+        0.022508039379576322,
+        0.011254019689788161
+      ],
+      "label": "asymmetric_wedge",
+      "original_geometry_audit_preflight": "passed"
+    },
+    {
+      "object_id": "abc_83992",
+      "asset": "assets/objects/video_selection_convex_20261204/abc_83992_slanted_prism.obj",
+      "sha256": "fb0d2b3b5be40a202fc32ed703d6970565a4dd5ff9eeb15bbbeb9e3c54083d7e",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_83992_native.obj",
+      "source_sha256": "0c2aabf9dcaa7406971a5962666df8b3dc387fef2c5e039334c7993ec7652850",
+      "uniform_scale": 0.9052972404299502,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.022738406916307966,
+        0.02299454954480184,
+        0.028
+      ],
+      "label": "slanted_prism",
+      "original_geometry_audit_preflight": "passed"
+    },
+    {
+      "object_id": "abc_805600",
+      "asset": "assets/objects/video_selection_convex_20261204/abc_805600_hexagonal_prism.obj",
+      "sha256": "1000d66b47bd9de19b71aeea9db6d2b98fcd14cdbcb4569ce46b0ebd0da8bc2f",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_805600_native.obj",
+      "source_sha256": "7c1973ad51f940c336ac02e857344a2f8d1e0acf0294b034a7d05e52bbf4ede4",
+      "uniform_scale": 1.1023622177444357,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.02527797456627529,
+        0.021891368904228766,
+        0.027999999999999997
+      ],
+      "label": "hexagonal_prism",
+      "original_geometry_audit_preflight": "passed"
+    },
+    {
+      "object_id": "abc_181508",
+      "asset": "assets/objects/video_selection_convex_20261204/abc_181508_thin_rounded_pin.obj",
+      "sha256": "8a2f6cbe2fcad9ff6937f7ab5470eaae6d59f0d737eeb6c7918ed37e6d8dea01",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_181508_native.obj",
+      "source_sha256": "5b09970b5cec17c893884b91e38e3628c8e034d926a6d69682eebe1b7208b64c",
+      "uniform_scale": 0.9333333551111116,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.011200000354666674,
+        0.011200000354666674,
+        0.028
+      ],
+      "label": "thin_rounded_pin",
+      "original_geometry_audit_preflight": "passed"
+    }
+  ]
+}

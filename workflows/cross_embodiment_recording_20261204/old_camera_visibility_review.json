@@ -1,0 +1,62 @@
+[
+  {
+    "video": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/exports/cross_embodiment_success20_20261204/threefinger_r14_cylinder_slender_cylinder_p00.mp4",
+    "hand": "threefinger",
+    "minimum_sampled_pixels": 8540,
+    "final_sampled_pixels": [
+      9508,
+      9505,
+      9505,
+      9506
+    ],
+    "occluded": false
+  },
+  {
+    "video": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/exports/cross_embodiment_success20_20261204/threefinger_r14_cylinder_slender_cylinder_b00.mp4",
+    "hand": "threefinger",
+    "minimum_sampled_pixels": 8512,
+    "final_sampled_pixels": [
+      9492,
+      9488,
+      9488,
+      9486
+    ],
+    "occluded": false
+  },
+  {
+    "video": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/exports/cross_embodiment_success20_20261204/wuji_d107_cylinder_28_slender_cylinder_p00.mp4",
+    "hand": "wuji",
+    "minimum_sampled_pixels": 14,
+    "final_sampled_pixels": [
+      1286,
+      1293,
+      1293,
+      1291
+    ],
+    "occluded": true
+  },
+  {
+    "video": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/exports/cross_embodiment_success20_20261204/wuji_d107_cylinder_28_slender_cylinder_b00.mp4",
+    "hand": "wuji",
+    "minimum_sampled_pixels": 0,
+    "final_sampled_pixels": [
+      1685,
+      1690,
+      1690,
+      1690
+    ],
+    "occluded": true
+  },
+  {
+    "video": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/exports/cross_embodiment_success20_20261204/wuji_video_abc_199784_beveled_wheel_a00.mp4",
+    "hand": "wuji",
+    "minimum_sampled_pixels": 0,
+    "final_sampled_pixels": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "occluded": true
+  }
+]

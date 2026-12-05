@@ -1,0 +1,21 @@
+{
+  "pid": 291423,
+  "command": [
+    "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+    "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/run_matrix.py",
+    "v36views",
+    "threefinger_cylinder",
+    "threefinger_56856"
+  ],
+  "started_at": "2026-12-05T12:59:49.931359+08:00",
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v36views",
+  "workers": 2,
+  "changes": [
+    "consistent observation clearance roundoff",
+    "bounded alternate observations ranked by ray triangulation information"
+  ],
+  "tests": {
+    "passed": 33
+  },
+  "recording_scripts_modified": false
+}

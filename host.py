@@ -22,7 +22,7 @@ import time
 HERE = Path(__file__).resolve().parent
 LAB = HERE
 PYTHON = Path(sys.executable).absolute()
-POLICY_MODULES=['worker.py', 'initial_rgb_geometry.py', 'grasp_mechanics.py', 'hand_description.py', 'contact_regions.py', 'contact_intent.py', 'kinematic_candidates.py', 'joint_path.py', 'motor_feedback.py', 'surface_repair.py', 'observed_surface.py', 'surface_observation.py', 'rgb_surface.py', 'digit_motion.py', 'two_stage.py', 'rgb_local.py']
+POLICY_MODULES=['worker.py', 'initial_rgb_geometry.py', 'grasp_mechanics.py', 'hand_description.py', 'contact_regions.py', 'contact_intent.py', 'kinematic_candidates.py', 'joint_path.py', 'motor_feedback.py', 'surface_repair.py', 'closure_task.py', 'anatomical_grasp.py']
 
 
 def write_json(path, data):
@@ -130,6 +130,7 @@ class EpisodePeer(Peer):
         super().close()
         elapsed = time.perf_counter() - start
         if self.is_backend:
+            (self.out / 'rpc_timing.json').write_text(json.dumps(self.rpc))
             (self.out / 'host_backend_lifecycle.json').write_text(json.dumps(dict(spawn_process_s=self.spawn_s,
                 close_process_s=elapsed, public_response_log_write_s=self.public_log_s,
                 note='close includes the original 15s graceful shutdown timeout if Kit does not exit; host public log is outside Peer.call inclusive')))
@@ -168,13 +169,9 @@ CASE_PARAMETER_RANGES = {
 def validate_case(case):
     """Validate without importing Isaac; retain omitted defaults for pilot compatibility."""
     required = {'dx', 'dy', 'yaw'}
-    allowed = required | set(CASE_PARAMETER_RANGES) | {'noise_seed', 'collision_audit', 'object_id', 'initial_overhead_reference', 'initial_rgb_geometry_reference', 'max_live_fingereye_cameras'}
+    allowed = required | set(CASE_PARAMETER_RANGES) | {'noise_seed', 'collision_audit', 'object_id', 'initial_overhead_reference', 'initial_rgb_geometry_reference'}
     if not isinstance(case, dict) or not required <= set(case) or set(case) - allowed:
         raise ValueError('case requires dx,dy,yaw and only documented optional parameters')
-    if 'max_live_fingereye_cameras' in case:
-        count = case['max_live_fingereye_cameras']
-        if isinstance(count, bool) or not isinstance(count, int) or count < 1:
-            raise ValueError('max_live_fingereye_cameras must be a positive integer')
     if 'object_id' in case:
         from objects import OBJECTS
         if case['object_id'] not in OBJECTS:raise ValueError('Unknown private object fixture')
@@ -319,7 +316,7 @@ def main():
                 worker.close()
             if backend is not None:
                 try:
-                    result = backend.call({'op': 'finish'}, timeout=360)
+                    result = backend.call({'op': 'finish'}, timeout=60)
                     write_json(out / 'backend_final.json', result)
                 except Exception as exc:
                     write_json(out / 'backend_finish_error.json', {'error': str(exc)})

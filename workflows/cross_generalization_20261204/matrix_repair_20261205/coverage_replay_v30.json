@@ -1,0 +1,868 @@
+{
+  "scope": "fixed recorded public candidate FK geometry, exactly reconstructed public voxel cloud, conservative checked FK travel and declared uncertainty; ranking only, not physics; v27 previews use minimum travel across contacts",
+  "cases": {
+    "v27_xhand_cylinder": {
+      "original_order": [
+        "1-direct-1-load-repair",
+        "1-direct-1"
+      ],
+      "new_order": [
+        "1-direct-1-load-repair",
+        "1-direct-1"
+      ],
+      "voxel_encoding": {
+        "voxels": 26830,
+        "maximum_corner_reconstruction_error_m": 3.903127820947816e-18,
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source": "validated ordered eight-corner blocks in recorded public collision_points"
+      },
+      "candidates": [
+        {
+          "candidate_id": "1-direct-1-load-repair",
+          "coverage": {
+            "available": true,
+            "all_budgeted": true,
+            "minimum_fraction": 1.0,
+            "fraction_per_contact": [
+              1.0,
+              1.0
+            ],
+            "achievable_travel_m": [
+              0.005499814899389757,
+              0.005499814899389757
+            ],
+            "visual_entry_m": [
+              0.0003026700662283537,
+              0.0003026698542234713
+            ],
+            "required_travel_m": [
+              0.0018026700662283537,
+              0.0018026698542234713
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              0.001825645926624174,
+              0.017780070046499275,
+              0.01900016534760783
+            ],
+            [
+              -0.0018254157216320982,
+              -0.017825269873952568,
+              0.01870940659767939
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "1-direct-1",
+          "coverage": {
+            "available": true,
+            "all_budgeted": true,
+            "minimum_fraction": 1.0,
+            "fraction_per_contact": [
+              1.0,
+              1.0
+            ],
+            "achievable_travel_m": [
+              0.005499814906513776,
+              0.005499814906513776
+            ],
+            "visual_entry_m": [
+              0.0023620357571083116,
+              0.00036178770982739095
+            ],
+            "required_travel_m": [
+              0.0038620357571083116,
+              0.001861787709827391
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              2.97697030833613e-05,
+              0.01783943573737919,
+              0.017496817624169214
+            ],
+            [
+              -3.0040864764470376e-05,
+              -0.017884387729556486,
+              0.017503280527357536
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "v27_xhand_15836": {
+      "original_order": [
+        "1-direct-20",
+        "1-direct-0"
+      ],
+      "new_order": [
+        "1-direct-20",
+        "1-direct-0"
+      ],
+      "voxel_encoding": {
+        "voxels": 7878,
+        "maximum_corner_reconstruction_error_m": 3.903127820947816e-18,
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source": "validated ordered eight-corner blocks in recorded public collision_points"
+      },
+      "candidates": [
+        {
+          "candidate_id": "1-direct-20",
+          "coverage": {
+            "available": true,
+            "all_budgeted": true,
+            "minimum_fraction": 1.0,
+            "fraction_per_contact": [
+              1.0,
+              1.0
+            ],
+            "achievable_travel_m": [
+              0.005499819100053839,
+              0.005499819100053839
+            ],
+            "visual_entry_m": [
+              0.003334067157726571,
+              0.0013334106445935816
+            ],
+            "required_travel_m": [
+              0.004834067157726571,
+              0.0028334106445935814
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              -2.761940672964605e-05,
+              -0.023855985583289094,
+              0.00548865045028199
+            ],
+            [
+              2.651593933996471e-05,
+              0.023811492219031092,
+              0.00551181616445489
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "1-direct-0",
+          "coverage": {
+            "available": true,
+            "all_budgeted": true,
+            "minimum_fraction": 1.0,
+            "fraction_per_contact": [
+              1.0,
+              1.0
+            ],
+            "achievable_travel_m": [
+              0.005499819098512868,
+              0.005499819098512868
+            ],
+            "visual_entry_m": [
+              0.0013338276858652057,
+              0.0033336105120012373
+            ],
+            "required_travel_m": [
+              0.0028338276858652055,
+              0.004833610512001237
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              2.9098784415336476e-05,
+              0.023811909260302716,
+              0.005498773891307256
+            ],
+            [
+              -2.9566231058895942e-05,
+              -0.02385552893756376,
+              0.005501175750064216
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "v27_wuji_cylinder": {
+      "original_order": [
+        "1-direct-26"
+      ],
+      "new_order": [
+        "1-direct-26"
+      ],
+      "voxel_encoding": {
+        "voxels": 25476,
+        "maximum_corner_reconstruction_error_m": 3.903127820947816e-18,
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source": "validated ordered eight-corner blocks in recorded public collision_points"
+      },
+      "candidates": [
+        {
+          "candidate_id": "1-direct-26",
+          "coverage": {
+            "available": true,
+            "all_budgeted": true,
+            "minimum_fraction": 1.0,
+            "fraction_per_contact": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "achievable_travel_m": [
+              0.0033476807925623907,
+              0.0033476807925623907,
+              0.0033476807925623907
+            ],
+            "visual_entry_m": [
+              0.00034267627369514373,
+              0.0003422073365730065,
+              0.0003060489118167049
+            ],
+            "required_travel_m": [
+              0.0018426762736951437,
+              0.0018422073365730067,
+              0.0018060489118167048
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              0.0025540187103955878,
+              -0.015853112650092392,
+              0.025147252714378045
+            ],
+            [
+              0.008605226456420395,
+              0.014802483489804877,
+              0.022485779032917062
+            ],
+            [
+              -0.0076839882600244725,
+              0.013721332045649341,
+              0.02550440562075667
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "v27_wuji_15836": {
+      "original_order": [
+        "1-joint-regions-57-broad-1",
+        "1-joint-regions-57",
+        "1-joint-regions-57-broad-0",
+        "1-joint-regions-57-load-repair"
+      ],
+      "new_order": [
+        "1-joint-regions-57-broad-1",
+        "1-joint-regions-57",
+        "1-joint-regions-57-load-repair",
+        "1-joint-regions-57-broad-0"
+      ],
+      "voxel_encoding": {
+        "voxels": 7051,
+        "maximum_corner_reconstruction_error_m": 3.903127820947816e-18,
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source": "validated ordered eight-corner blocks in recorded public collision_points"
+      },
+      "candidates": [
+        {
+          "candidate_id": "1-joint-regions-57-broad-1",
+          "coverage": {
+            "available": true,
+            "all_budgeted": true,
+            "minimum_fraction": 1.0,
+            "fraction_per_contact": [
+              1.0,
+              1.0
+            ],
+            "achievable_travel_m": [
+              0.00549702613640919,
+              0.00549702613640919
+            ],
+            "visual_entry_m": [
+              0.0032985133340918305,
+              0.00040887472285812713
+            ],
+            "required_travel_m": [
+              0.0047985133340918305,
+              0.0019088747228581272
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              -0.0045004479183610585,
+              0.020776594908529337,
+              0.005874291119196726
+            ],
+            [
+              0.007514605942662076,
+              -0.01984359602071603,
+              0.008225914190240578
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "1-joint-regions-57",
+          "coverage": {
+            "available": true,
+            "all_budgeted": true,
+            "minimum_fraction": 1.0,
+            "fraction_per_contact": [
+              1.0,
+              1.0
+            ],
+            "achievable_travel_m": [
+              0.005494676772804729,
+              0.005494676772804729
+            ],
+            "visual_entry_m": [
+              0.003290002730885974,
+              0.0003080497720057845
+            ],
+            "required_travel_m": [
+              0.004790002730885974,
+              0.0018080497720057845
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              -0.004500492449312263,
+              0.02076808430532348,
+              0.005754114172992458
+            ],
+            [
+              -0.010710644080247677,
+              -0.02080443911511924,
+              0.007073197269061797
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "1-joint-regions-57-broad-0",
+          "coverage": {
+            "available": true,
+            "all_budgeted": false,
+            "minimum_fraction": 0.0,
+            "fraction_per_contact": [
+              0.0,
+              0.5586125628539645
+            ],
+            "achievable_travel_m": [
+              0.0011631595791689788,
+              0.0011631595791689788
+            ],
+            "visual_entry_m": [
+              0.0032908093662690455,
+              0.000325240734888032
+            ],
+            "required_travel_m": [
+              0.0047908093662690455,
+              0.001825240734888032
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              -0.00450037793152612,
+              0.020768890940706553,
+              0.0058930307714058355
+            ],
+            [
+              -0.0035380840574415883,
+              -0.020794193154560152,
+              0.007175818888405863
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "1-joint-regions-57-load-repair",
+          "coverage": {
+            "available": true,
+            "all_budgeted": false,
+            "minimum_fraction": 0.5385139667484562,
+            "fraction_per_contact": [
+              0.5385139667484562,
+              0.6562529196126876
+            ],
+            "achievable_travel_m": [
+              0.0021587525792173615,
+              0.0021587525792173615
+            ],
+            "visual_entry_m": [
+              0.0013509816290946772,
+              0.00117437319979833
+            ],
+            "required_travel_m": [
+              0.0028509816290946772,
+              0.00267437319979833
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              0.0010718720588166614,
+              0.020829063203532186,
+              0.0072800305560747035
+            ],
+            [
+              -0.011535879772113247,
+              -0.020841489543989372,
+              0.007140570260004529
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "v27_threefinger_cylinder": {
+      "original_order": [
+        "1-direct-11",
+        "1-direct-3",
+        "1-direct-7"
+      ],
+      "new_order": [
+        "1-direct-3",
+        "1-direct-7",
+        "1-direct-11"
+      ],
+      "voxel_encoding": {
+        "voxels": 26088,
+        "maximum_corner_reconstruction_error_m": 3.903127820947816e-18,
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source": "validated ordered eight-corner blocks in recorded public collision_points"
+      },
+      "candidates": [
+        {
+          "candidate_id": "1-direct-11",
+          "coverage": {
+            "available": true,
+            "all_budgeted": false,
+            "minimum_fraction": 0.1681659624655389,
+            "fraction_per_contact": [
+              0.1681659624655389,
+              1.0
+            ],
+            "achievable_travel_m": [
+              0.0024994015185718596,
+              0.0024994015185718596
+            ],
+            "visual_entry_m": [
+              0.002247152574873551,
+              0.00024816205317886573
+            ],
+            "required_travel_m": [
+              0.0037471525748735512,
+              0.0017481620531788658
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              0.017747175076748493,
+              0.0004806858033450205,
+              0.016516615927190413
+            ],
+            [
+              -0.0157481395513039,
+              0.0004753303491982254,
+              0.016509241790851545
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "1-direct-3",
+          "coverage": {
+            "available": true,
+            "all_budgeted": false,
+            "minimum_fraction": 0.6439838928088698,
+            "fraction_per_contact": [
+              1.0,
+              0.6439838928088698
+            ],
+            "achievable_travel_m": [
+              0.003199050769874924,
+              0.003199050769874924
+            ],
+            "visual_entry_m": [
+              0.001233074904417827,
+              0.002233074930661619
+            ],
+            "required_travel_m": [
+              0.0027330749044178274,
+              0.0037330749306616192
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              0.0009968124266423219,
+              0.01771047488468873,
+              0.0165259917484964
+            ],
+            [
+              0.0010031790806643293,
+              -0.016755674950390674,
+              0.016493588357275674
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "1-direct-7",
+          "coverage": {
+            "available": true,
+            "all_budgeted": false,
+            "minimum_fraction": 0.6408150335716096,
+            "fraction_per_contact": [
+              0.6408150335716096,
+              1.0
+            ],
+            "achievable_travel_m": [
+              0.0031991274204843357,
+              0.0031991274204843357
+            ],
+            "visual_entry_m": [
+              0.0022379048701269212,
+              0.0012379259700784743
+            ],
+            "required_travel_m": [
+              0.0037379048701269213,
+              0.0027379259700784746
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              0.001003054010774558,
+              -0.016760504889855976,
+              0.016523836031443688
+            ],
+            [
+              0.0009981832380506553,
+              0.017715325950349376,
+              0.01649587112200677
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "v27_threefinger_15836": {
+      "original_order": [
+        "1-joint-regions-32",
+        "1-joint-regions-31"
+      ],
+      "new_order": [
+        "1-joint-regions-32",
+        "1-joint-regions-31"
+      ],
+      "voxel_encoding": {
+        "voxels": 8313,
+        "maximum_corner_reconstruction_error_m": 3.903127820947816e-18,
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source": "validated ordered eight-corner blocks in recorded public collision_points"
+      },
+      "candidates": [
+        {
+          "candidate_id": "1-joint-regions-32",
+          "coverage": {
+            "available": true,
+            "all_budgeted": false,
+            "minimum_fraction": 0.23767459465796198,
+            "fraction_per_contact": [
+              0.23767459465796198,
+              0.23783389131121674
+            ],
+            "achievable_travel_m": [
+              0.0014192980255735197,
+              0.0014192980255735197
+            ],
+            "visual_entry_m": [
+              0.0010627861335865767,
+              0.0010625471886066946
+            ],
+            "required_travel_m": [
+              0.0025627861335865768,
+              0.0025625471886066946
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              0.017562807997762366,
+              -0.013773737576735534,
+              0.00621487022915513
+            ],
+            [
+              -0.017562525324430932,
+              -0.013277244028288126,
+              0.005241743443718291
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "1-joint-regions-31",
+          "coverage": {
+            "available": true,
+            "all_budgeted": false,
+            "minimum_fraction": 0.0,
+            "fraction_per_contact": [
+              0.0,
+              0.0
+            ],
+            "achievable_travel_m": [
+              0.00012499996664704094,
+              0.00012499996664704094
+            ],
+            "visual_entry_m": [
+              0.0013148477158882157,
+              0.0013147840107129627
+            ],
+            "required_travel_m": [
+              0.0028148477158882156,
+              0.0028147840107129625
+            ],
+            "uncertainty_m": [
+              0.0015,
+              0.0015
+            ],
+            "contact_confirmed": false,
+            "source": "commanded FK reserve after exact rays into public occupied voxels"
+          },
+          "actual_fk_points_m": [
+            [
+              -0.017814825851712453,
+              -0.013483606278813134,
+              0.006147949825864044
+            ],
+            [
+              0.01781480587488875,
+              -0.013447759822085181,
+              0.005969873461366251
+            ]
+          ],
+          "cached_points_difference_m": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  }
+}

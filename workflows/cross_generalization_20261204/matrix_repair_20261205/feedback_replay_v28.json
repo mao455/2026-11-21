@@ -1,0 +1,271 @@
+{
+  "wuji_15836": {
+    "windows": [
+      {
+        "step": 7170,
+        "old_settled": [
+          false,
+          true
+        ],
+        "window": {
+          "available": true,
+          "steps": [
+            7140,
+            7168
+          ],
+          "sample_count": 6,
+          "pad_motion_bound_m": [
+            3.712796123954247e-05,
+            7.664001245651407e-06
+          ],
+          "resolution_m": 5e-05,
+          "stable": [
+            true,
+            true
+          ],
+          "contact_confirmed": false,
+          "source": "fixed-command public encoder window in palm coordinates"
+        }
+      },
+      {
+        "step": 7254,
+        "old_settled": [
+          false,
+          true
+        ],
+        "window": {
+          "available": true,
+          "steps": [
+            7224,
+            7252
+          ],
+          "sample_count": 6,
+          "pad_motion_bound_m": [
+            1.2442437183697283e-05,
+            1.1533705930807794e-06
+          ],
+          "resolution_m": 5e-05,
+          "stable": [
+            true,
+            true
+          ],
+          "contact_confirmed": false,
+          "source": "fixed-command public encoder window in palm coordinates"
+        }
+      },
+      {
+        "step": 7338,
+        "old_settled": [
+          false,
+          true
+        ],
+        "window": {
+          "available": true,
+          "steps": [
+            7308,
+            7336
+          ],
+          "sample_count": 6,
+          "pad_motion_bound_m": [
+            1.9912075127333833e-05,
+            1.7524852255642686e-06
+          ],
+          "resolution_m": 5e-05,
+          "stable": [
+            true,
+            true
+          ],
+          "contact_confirmed": false,
+          "source": "fixed-command public encoder window in palm coordinates"
+        }
+      },
+      {
+        "step": 7422,
+        "old_settled": [
+          false,
+          true
+        ],
+        "window": {
+          "available": true,
+          "steps": [
+            7392,
+            7420
+          ],
+          "sample_count": 6,
+          "pad_motion_bound_m": [
+            7.988304601244913e-06,
+            7.017580115979228e-07
+          ],
+          "resolution_m": 5e-05,
+          "stable": [
+            true,
+            true
+          ],
+          "contact_confirmed": false,
+          "source": "fixed-command public encoder window in palm coordinates"
+        }
+      }
+    ]
+  },
+  "threefinger_15836": {
+    "windows": [
+      {
+        "step": 8604,
+        "old_settled": [
+          true,
+          true
+        ],
+        "window": {
+          "available": true,
+          "steps": [
+            8580,
+            8604
+          ],
+          "sample_count": 5,
+          "pad_motion_bound_m": [
+            1.3091483621367297e-05,
+            8.643039409171099e-05
+          ],
+          "resolution_m": 5e-05,
+          "stable": [
+            true,
+            false
+          ],
+          "contact_confirmed": false,
+          "source": "fixed-command public encoder window in palm coordinates"
+        }
+      },
+      {
+        "step": 8676,
+        "old_settled": [
+          true,
+          true
+        ],
+        "window": {
+          "available": true,
+          "steps": [
+            8652,
+            8676
+          ],
+          "sample_count": 5,
+          "pad_motion_bound_m": [
+            4.4206070232503654e-05,
+            0.00010266555546106992
+          ],
+          "resolution_m": 5e-05,
+          "stable": [
+            true,
+            false
+          ],
+          "contact_confirmed": false,
+          "source": "fixed-command public encoder window in palm coordinates"
+        }
+      },
+      {
+        "step": 8724,
+        "old_settled": [
+          true,
+          true
+        ],
+        "window": {
+          "available": true,
+          "steps": [
+            8700,
+            8724
+          ],
+          "sample_count": 5,
+          "pad_motion_bound_m": [
+            9.350894818500658e-05,
+            0.00014482416497088883
+          ],
+          "resolution_m": 5e-05,
+          "stable": [
+            false,
+            false
+          ],
+          "contact_confirmed": false,
+          "source": "fixed-command public encoder window in palm coordinates"
+        }
+      },
+      {
+        "step": 8772,
+        "old_settled": [
+          true,
+          true
+        ],
+        "window": {
+          "available": true,
+          "steps": [
+            8748,
+            8772
+          ],
+          "sample_count": 5,
+          "pad_motion_bound_m": [
+            8.107929426567296e-05,
+            0.00014459595798986852
+          ],
+          "resolution_m": 5e-05,
+          "stable": [
+            false,
+            false
+          ],
+          "contact_confirmed": false,
+          "source": "fixed-command public encoder window in palm coordinates"
+        }
+      }
+    ],
+    "retime": {
+      "original_steps": 6,
+      "new_steps": 12,
+      "audit": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 1,
+        "checked_nodes": 1,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.000983784350108794,
+        "commanded_peak_translation_m_s": 0.006267982848462972,
+        "commanded_peak_joint_rad_s": 0.37980798778595115,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained",
+        "measured_connection_passed": true,
+        "max_selected_pad_delta_m": 0.0,
+        "max_selected_normal_delta": 0.0,
+        "retimed": true,
+        "original_steps": 6,
+        "original_rejection": {
+          "node": 0,
+          "phase": "s5_preload_adjust",
+          "steps": 6,
+          "object_guard_enabled": false,
+          "commanded_q": [
+            0.017628407031640644,
+            -0.1148653199402304,
+            0.2327505796873555,
+            1.8365290834669779,
+            2.652523788285696,
+            0.04345228461232913,
+            0.006276676870793312,
+            0.6349160836756161,
+            0.8850020117765902,
+            0.18556805645328586,
+            1.871861875,
+            0.490875,
+            0.490875,
+            -0.3433682811610276,
+            0.2898223891352416,
+            -0.08419905165242804,
+            -0.6705784849841083
+          ],
+          "gate": "commanded_velocity",
+          "peak_translation_m_s": 0.021160353962954848,
+          "peak_joint_rad_s": 1.5054891388798448,
+          "translation_threshold_m_s": 0.15,
+          "joint_threshold_rad_s": 1.5,
+          "comparison": "<"
+        }
+      }
+    }
+  }
+}

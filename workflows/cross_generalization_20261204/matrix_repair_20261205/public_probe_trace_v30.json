@@ -1,0 +1,400 @@
+{
+  "scope": "public same-input ranking replay; no solver rerun, physical contact or success claim",
+  "source_sha256": {
+    "strategy.py": "5602e53c8f1a0a7be6cbd1182c57decb16b4597987d1d20620f6c239de6edd37",
+    "closure_task.py": "5e928e1bf594acd798608fa8d60a4138d33638019cb20f6a310948267dfce8f0",
+    "contact_intent.py": "c8c5cf8167797ae5d36be74c7fddfa971d7f4c2ddd0e967707dd867a30607c15",
+    "contact_regions.py": "42d60fea8e89a9dc645e9ea13520462b393cc7e6e8b8b3ea76b0cb2a89af252c"
+  },
+  "cases": [
+    {
+      "episode": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v27_xhand_15836/episode",
+      "plans": [
+        {
+          "step": 2904,
+          "attempt": 1,
+          "previous_order": [
+            "1-direct-20",
+            "1-direct-0"
+          ],
+          "new_order": [
+            "1-direct-20",
+            "1-direct-0"
+          ],
+          "voxel_encoding": {
+            "source": "validated ordered public voxel-corner blocks",
+            "count": 7878,
+            "voxel_m": 0.0010000000000001225,
+            "maximum_reconstruction_error_m": 6.429318882839041e-17
+          },
+          "candidates": [
+            {
+              "candidate_id": "1-direct-20",
+              "coverage": {
+                "available": true,
+                "all_budgeted": true,
+                "minimum_fraction": 1.0,
+                "fraction_per_contact": [
+                  1.0,
+                  1.0
+                ],
+                "achievable_travel_m": [
+                  0.005499819100053839,
+                  0.005499819100053839
+                ],
+                "visual_entry_m": [
+                  0.00333406715772651,
+                  0.0013334106445935204
+                ],
+                "required_travel_m": [
+                  0.00483406715772651,
+                  0.0028334106445935207
+                ],
+                "uncertainty_m": [
+                  0.0015,
+                  0.0015
+                ],
+                "contact_confirmed": false,
+                "source": "commanded FK reserve after exact rays into public occupied voxels"
+              },
+              "actual_fk_points_m": [
+                [
+                  -2.761940672964605e-05,
+                  -0.023855985583289094,
+                  0.00548865045028199
+                ],
+                [
+                  2.651593933996471e-05,
+                  0.023811492219031092,
+                  0.00551181616445489
+                ]
+              ],
+              "conservative_minimum_travel_used": true
+            },
+            {
+              "candidate_id": "1-direct-0",
+              "coverage": {
+                "available": true,
+                "all_budgeted": true,
+                "minimum_fraction": 1.0,
+                "fraction_per_contact": [
+                  1.0,
+                  1.0
+                ],
+                "achievable_travel_m": [
+                  0.005499819098512868,
+                  0.005499819098512868
+                ],
+                "visual_entry_m": [
+                  0.0013338276858651445,
+                  0.003333610512001176
+                ],
+                "required_travel_m": [
+                  0.0028338276858651448,
+                  0.004833610512001176
+                ],
+                "uncertainty_m": [
+                  0.0015,
+                  0.0015
+                ],
+                "contact_confirmed": false,
+                "source": "commanded FK reserve after exact rays into public occupied voxels"
+              },
+              "actual_fk_points_m": [
+                [
+                  2.9098784415336476e-05,
+                  0.023811909260302716,
+                  0.005498773891307256
+                ],
+                [
+                  -2.9566231058895942e-05,
+                  -0.02385552893756376,
+                  0.005501175750064216
+                ]
+              ],
+              "conservative_minimum_travel_used": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "episode": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v27_threefinger_cylinder/episode",
+      "plans": [
+        {
+          "step": 4080,
+          "attempt": 1,
+          "previous_order": [
+            "1-direct-11",
+            "1-direct-3",
+            "1-direct-7"
+          ],
+          "new_order": [
+            "1-direct-3",
+            "1-direct-7",
+            "1-direct-11"
+          ],
+          "voxel_encoding": {
+            "source": "validated ordered public voxel-corner blocks",
+            "count": 26088,
+            "voxel_m": 0.0010000000000003411,
+            "maximum_reconstruction_error_m": 1.7358076781492926e-16
+          },
+          "candidates": [
+            {
+              "candidate_id": "1-direct-11",
+              "coverage": {
+                "available": true,
+                "all_budgeted": false,
+                "minimum_fraction": 0.16816596246565252,
+                "fraction_per_contact": [
+                  0.16816596246565252,
+                  1.0
+                ],
+                "achievable_travel_m": [
+                  0.0024994015185718596,
+                  0.0024994015185718596
+                ],
+                "visual_entry_m": [
+                  0.0022471525748733808,
+                  0.0002481620531786952
+                ],
+                "required_travel_m": [
+                  0.003747152574873381,
+                  0.001748162053178695
+                ],
+                "uncertainty_m": [
+                  0.0015,
+                  0.0015
+                ],
+                "contact_confirmed": false,
+                "source": "commanded FK reserve after exact rays into public occupied voxels"
+              },
+              "actual_fk_points_m": [
+                [
+                  0.017747175076748493,
+                  0.0004806858033450205,
+                  0.016516615927190413
+                ],
+                [
+                  -0.0157481395513039,
+                  0.0004753303491982254,
+                  0.016509241790851545
+                ]
+              ],
+              "conservative_minimum_travel_used": true
+            },
+            {
+              "candidate_id": "1-direct-3",
+              "coverage": {
+                "available": true,
+                "all_budgeted": false,
+                "minimum_fraction": 0.6439838928089835,
+                "fraction_per_contact": [
+                  1.0,
+                  0.6439838928089835
+                ],
+                "achievable_travel_m": [
+                  0.003199050769874924,
+                  0.003199050769874924
+                ],
+                "visual_entry_m": [
+                  0.0012330749044176567,
+                  0.0022330749306614488
+                ],
+                "required_travel_m": [
+                  0.0027330749044176565,
+                  0.003733074930661449
+                ],
+                "uncertainty_m": [
+                  0.0015,
+                  0.0015
+                ],
+                "contact_confirmed": false,
+                "source": "commanded FK reserve after exact rays into public occupied voxels"
+              },
+              "actual_fk_points_m": [
+                [
+                  0.0009968124266423219,
+                  0.01771047488468873,
+                  0.0165259917484964
+                ],
+                [
+                  0.0010031790806643293,
+                  -0.016755674950390674,
+                  0.016493588357275674
+                ]
+              ],
+              "conservative_minimum_travel_used": true
+            },
+            {
+              "candidate_id": "1-direct-7",
+              "coverage": {
+                "available": true,
+                "all_budgeted": false,
+                "minimum_fraction": 0.6408150335717232,
+                "fraction_per_contact": [
+                  0.6408150335717232,
+                  1.0
+                ],
+                "achievable_travel_m": [
+                  0.0031991274204843357,
+                  0.0031991274204843357
+                ],
+                "visual_entry_m": [
+                  0.002237904870126751,
+                  0.0012379259700783039
+                ],
+                "required_travel_m": [
+                  0.003737904870126751,
+                  0.0027379259700783037
+                ],
+                "uncertainty_m": [
+                  0.0015,
+                  0.0015
+                ],
+                "contact_confirmed": false,
+                "source": "commanded FK reserve after exact rays into public occupied voxels"
+              },
+              "actual_fk_points_m": [
+                [
+                  0.001003054010774558,
+                  -0.016760504889855976,
+                  0.016523836031443688
+                ],
+                [
+                  0.0009981832380506553,
+                  0.017715325950349376,
+                  0.01649587112200677
+                ]
+              ],
+              "conservative_minimum_travel_used": true
+            }
+          ]
+        },
+        {
+          "step": 12024,
+          "attempt": 2,
+          "previous_order": [
+            "2-direct-3"
+          ],
+          "new_order": [
+            "2-direct-3"
+          ],
+          "voxel_encoding": {
+            "source": "validated ordered public voxel-corner blocks",
+            "count": 25518,
+            "voxel_m": 0.0010000000000003216,
+            "maximum_reconstruction_error_m": 1.6382294826255972e-16
+          },
+          "candidates": [
+            {
+              "candidate_id": "2-direct-3",
+              "coverage": {
+                "available": true,
+                "all_budgeted": false,
+                "minimum_fraction": 0.6193608658376567,
+                "fraction_per_contact": [
+                  1.0,
+                  0.6193608658376567
+                ],
+                "achievable_travel_m": [
+                  0.0031997857587674917,
+                  0.0031997857587674917
+                ],
+                "visual_entry_m": [
+                  0.0012707417115169176,
+                  0.0022707444600110066
+                ],
+                "required_travel_m": [
+                  0.0027707417115169176,
+                  0.0037707444600110066
+                ],
+                "uncertainty_m": [
+                  0.0015,
+                  0.0015
+                ],
+                "contact_confirmed": false,
+                "source": "commanded FK reserve after exact rays into public occupied voxels"
+              },
+              "actual_fk_points_m": [
+                [
+                  0.000999147734239831,
+                  0.01774814169178798,
+                  0.016506076563846346
+                ],
+                [
+                  0.001000854478564392,
+                  -0.01679334447974022,
+                  0.016498704874468976
+                ]
+              ],
+              "conservative_minimum_travel_used": true
+            }
+          ]
+        },
+        {
+          "step": 16158,
+          "attempt": 3,
+          "previous_order": [
+            "3-direct-3"
+          ],
+          "new_order": [
+            "3-direct-3"
+          ],
+          "voxel_encoding": {
+            "source": "validated ordered public voxel-corner blocks",
+            "count": 25518,
+            "voxel_m": 0.0010000000000003949,
+            "maximum_reconstruction_error_m": 2.7538735181131813e-16
+          },
+          "candidates": [
+            {
+              "candidate_id": "3-direct-3",
+              "coverage": {
+                "available": true,
+                "all_budgeted": false,
+                "minimum_fraction": 0.6178792482700176,
+                "fraction_per_contact": [
+                  0.6178792482700176,
+                  1.0
+                ],
+                "achievable_travel_m": [
+                  0.003199780841540693,
+                  0.003199780841540693
+                ],
+                "visual_entry_m": [
+                  0.0022729619691356667,
+                  0.0012729640041979308
+                ],
+                "required_travel_m": [
+                  0.0037729619691356667,
+                  0.002772964004197931
+                ],
+                "uncertainty_m": [
+                  0.0015,
+                  0.0015
+                ],
+                "contact_confirmed": false,
+                "source": "commanded FK reserve after exact rays into public occupied voxels"
+              },
+              "actual_fk_points_m": [
+                [
+                  0.009494198825400178,
+                  -0.013999585649676079,
+                  0.016505590602226443
+                ],
+                [
+                  -0.010013121215657849,
+                  0.01451156073847529,
+                  0.01649873823551813
+                ]
+              ],
+              "conservative_minimum_travel_used": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

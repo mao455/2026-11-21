@@ -1,0 +1,47 @@
+{
+  "scope": "Offline native pose replay with original URDF fixed-body mesh reconstruction; CPU audit only, not end-to-end episode speed",
+  "cases": [
+    {
+      "case": "v33_wuji_15836",
+      "samples": 80,
+      "reference_failures": 0,
+      "seconds": {
+        "reference": 0.6094013980327873,
+        "accelerated": 0.4145449170609936
+      },
+      "speedup": 1.4700491381085337,
+      "max_metric_error_m": 0.0,
+      "input_vertices": 66299,
+      "support_vertices": 13112,
+      "mismatches": 0
+    },
+    {
+      "case": "v32_xhand_15836",
+      "samples": 80,
+      "reference_failures": 0,
+      "seconds": {
+        "reference": 0.6047716450266307,
+        "accelerated": 0.17910687101539224
+      },
+      "speedup": 3.3765965627005863,
+      "max_metric_error_m": 0.0,
+      "input_vertices": 122081,
+      "support_vertices": 10962,
+      "mismatches": 0
+    },
+    {
+      "case": "v27_wuji_56856",
+      "samples": 80,
+      "reference_failures": 0,
+      "seconds": {
+        "reference": 0.3652254719781922,
+        "accelerated": 0.14307029405608773
+      },
+      "speedup": 2.5527694228056395,
+      "max_metric_error_m": 0.0,
+      "input_vertices": 66299,
+      "support_vertices": 13112,
+      "mismatches": 0
+    }
+  ]
+}

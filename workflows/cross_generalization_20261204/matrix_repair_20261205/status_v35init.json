@@ -1,0 +1,147 @@
+{
+  "version": "v35init",
+  "checked_at": "2026-12-05T12:51:52.121988+08:00",
+  "cases": [
+    {
+      "case": "xhand_cylinder",
+      "state": "completed",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_xhand_cylinder",
+      "success": true,
+      "elapsed_s": 213.19200587800879,
+      "hold_min_lift_mm": 31.968062576197553,
+      "geometry_passed": true,
+      "failure": null,
+      "error": null
+    },
+    {
+      "case": "xhand_box",
+      "state": "started",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_parallel_xhand_box"
+    },
+    {
+      "case": "xhand_56856",
+      "state": "completed",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_parallel_xhand_56856",
+      "success": true,
+      "elapsed_s": 371.6608319149964,
+      "hold_min_lift_mm": 30.111698266409803,
+      "geometry_passed": true,
+      "failure": null,
+      "error": null
+    },
+    {
+      "case": "xhand_15836",
+      "state": "completed",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_xhand_15836",
+      "success": true,
+      "elapsed_s": 268.31567867500416,
+      "hold_min_lift_mm": 31.867934223555494,
+      "geometry_passed": true,
+      "failure": null,
+      "error": null
+    },
+    {
+      "case": "wuji_cylinder",
+      "state": "completed",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_wuji_cylinder",
+      "success": false,
+      "elapsed_s": 722.4191996039881,
+      "hold_min_lift_mm": 30.169311743520666,
+      "geometry_passed": false,
+      "failure": "invalid_episode_geometry",
+      "error": null
+    },
+    {
+      "case": "wuji_box",
+      "state": "pending",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_wuji_box"
+    },
+    {
+      "case": "wuji_56856",
+      "state": "started",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_parallel_wuji_56856"
+    },
+    {
+      "case": "wuji_15836",
+      "state": "completed",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_wuji_15836",
+      "success": false,
+      "elapsed_s": 626.631913589008,
+      "hold_min_lift_mm": -0.10000069596571848,
+      "geometry_passed": true,
+      "failure": "actual_lift",
+      "error": null
+    },
+    {
+      "case": "threefinger_cylinder",
+      "state": "completed",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_threefinger_cylinder",
+      "success": false,
+      "elapsed_s": 143.2040115790005,
+      "hold_min_lift_mm": -0.10000372276408598,
+      "geometry_passed": true,
+      "failure": "actual_lift",
+      "error": null
+    },
+    {
+      "case": "threefinger_box",
+      "state": "pending",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_threefinger_box"
+    },
+    {
+      "case": "threefinger_56856",
+      "state": "completed",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_threefinger_56856",
+      "success": false,
+      "elapsed_s": 172.5139839550102,
+      "hold_min_lift_mm": -2.0034994740854017,
+      "geometry_passed": true,
+      "failure": "actual_lift",
+      "error": null
+    },
+    {
+      "case": "threefinger_15836",
+      "state": "completed",
+      "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_threefinger_15836",
+      "success": true,
+      "elapsed_s": 1129.1021590419987,
+      "hold_min_lift_mm": 30.87146936013596,
+      "geometry_passed": true,
+      "failure": null,
+      "error": null
+    }
+  ],
+  "completed": 8,
+  "successful": 4,
+  "same_frozen_source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v35init",
+  "parallel_dispatcher": {
+    "pid": 282124,
+    "command": [
+      "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+      "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/run_matrix.py",
+      "v35init_parallel",
+      "xhand_56856",
+      "wuji_56856",
+      "xhand_box",
+      "wuji_box",
+      "threefinger_box"
+    ],
+    "started_at": "2026-12-05T12:38:32.516450+08:00",
+    "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/source_v35init",
+    "workers": 2,
+    "active_original_cases": [
+      "threefinger_56856"
+    ],
+    "remaining_cases": [
+      "xhand_56856",
+      "wuji_56856",
+      "xhand_box",
+      "wuji_box",
+      "threefinger_box"
+    ],
+    "maximum_total_backends": 5,
+    "minimum_free_memory_before_start_mib": 6144,
+    "algorithm_changed": false,
+    "recording_processes_modified": false
+  }
+}

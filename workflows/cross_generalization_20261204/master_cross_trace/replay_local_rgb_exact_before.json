@@ -1,0 +1,278 @@
+[
+  {
+    "checkpoint": "early",
+    "rgb_step": 8076,
+    "actual_step": 8100,
+    "passed": true,
+    "cpu_s": 1.4937990340000002,
+    "previous_cpu_s": 1.4845409749999874,
+    "repair": {
+      "passed": true,
+      "cpu_s": 1.4804510419999994,
+      "ik_target_error_m": [
+        4.652725637414382e-05,
+        4.6527641504414704e-05
+      ],
+      "visual_update": {
+        "material": true,
+        "extent_change_m": 0.0025495097652329566,
+        "visual_target_change_m": [
+          0.0022360680159764397,
+          0.002
+        ],
+        "visual_normal_change_rad": [
+          0.0,
+          0.0
+        ],
+        "previous_targets_m": [
+          [
+            2.3511772855626102e-08,
+            0.02377808172500115,
+            0.0082
+          ],
+          [
+            2.146410650621258e-08,
+            -0.023821918576126214,
+            0.0082
+          ]
+        ],
+        "updated_targets_m": [
+          [
+            2.3468754651579186e-08,
+            0.022778081638964748,
+            0.006200000000000001
+          ],
+          [
+            2.146410650621258e-08,
+            -0.023821918576126214,
+            0.006200000000000001
+          ]
+        ],
+        "previous_normals": [
+          [
+            4.301820034578919e-08,
+            0.9999999999999991,
+            -0.0
+          ],
+          [
+            -4.301820034578919e-08,
+            -0.9999999999999991,
+            0.0
+          ]
+        ],
+        "updated_normals": [
+          [
+            4.301820034578919e-08,
+            0.9999999999999991,
+            -0.0
+          ],
+          [
+            -4.301820034578919e-08,
+            -0.9999999999999991,
+            0.0
+          ]
+        ],
+        "ik_target_error_m": [
+          4.4651135062942896e-05,
+          4.473036499253529e-05
+        ],
+        "command_actual_joint_error": [
+          8.150671586271141e-08,
+          1.1085703147117876e-07,
+          -1.8943641097945996e-05,
+          7.640629678506983e-06,
+          -9.008613015115685e-06,
+          8.300364330970922e-06,
+          1.7490778033257826e-05,
+          6.391391822901937e-06,
+          4.1884543219850023e-07,
+          1.3972534934625358e-07,
+          1.1510413654769458e-05,
+          1.4427391517718435e-06,
+          -3.2750667742220685e-06,
+          -2.769678525917698e-06,
+          -6.889679520507344e-06,
+          -1.6975964172161184e-06,
+          1.3103078281819761e-06,
+          -1.0569109235802898e-05
+        ],
+        "thresholds": {
+          "position_m": 0.0008,
+          "normal_rad": 0.15
+        },
+        "source": "fresh public RGB selected facets; independent of whole-object center displacement"
+      },
+      "command_actual_joint_error": [
+        0.0,
+        0.0,
+        3.3527612686157227e-06,
+        -1.4901161193847656e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        9.499320985373316e-08,
+        0.0,
+        -3.427267074584961e-07,
+        5.12180122314021e-07,
+        3.714480953931343e-07,
+        1.0156200005440041e-06,
+        2.487331585143693e-07,
+        -1.93977086837549e-07,
+        1.5812183846719563e-06
+      ],
+      "path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 64,
+        "checked_nodes": 64,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.0035911042422809084,
+        "commanded_peak_translation_m_s": 0.029181803358040992,
+        "commanded_peak_joint_rad_s": 0.002900166852538577,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained"
+      },
+      "measured_start_q": [
+        -0.0944768488407135,
+        0.04883306100964546,
+        0.19315770268440247,
+        0.42257532477378845,
+        0.5502094626426697,
+        2.0519986152648926,
+        1.202465295791626,
+        0.36917129158973694,
+        0.10022088885307312,
+        -0.17399999499320984,
+        0.9968685507774353,
+        0.11612816154956818,
+        2.9255270419525914e-05,
+        4.398230430524563e-06,
+        7.874059519963339e-06,
+        9.543354281049687e-06,
+        8.836692586555728e-07,
+        1.4711686162627302e-05
+      ],
+      "previous_solution_seed": [
+        -0.09527954275095765,
+        0.04838438898958921,
+        0.14789388801934222,
+        0.4225814752873476,
+        0.5502004540296546,
+        2.0520069156292235,
+        1.2041584600358504,
+        0.4696135991811718,
+        1.0000000000000002e-06,
+        -0.17399899999999996,
+        1.1132421308733225,
+        1.0000000000000002e-06,
+        2.6492383767617866e-05,
+        2e-06,
+        2e-06,
+        8.094491022347938e-06,
+        2e-06,
+        5.72379531149636e-06
+      ],
+      "local_route_trials": [
+        {
+          "opening_m": 0.006,
+          "palm_rise_m": 0.0,
+          "passed": true,
+          "first_rejection": null
+        }
+      ]
+    },
+    "scope": "archived public RGB, measured q and commands; no private object geometry or pose"
+  },
+  {
+    "checkpoint": "near",
+    "rgb_step": 8448,
+    "actual_step": 8448,
+    "passed": false,
+    "cpu_s": 0.401047782,
+    "previous_cpu_s": null,
+    "repair": {
+      "passed": false,
+      "cpu_s": 0.4000746889999993,
+      "first_rejection": "approach_close_path",
+      "ik_target_error_m": [
+        4.6527826556692336e-05,
+        4.6528810293193334e-05
+      ],
+      "path": {
+        "passed": false,
+        "audit_complete": false,
+        "total_nodes": 64,
+        "checked_nodes": 2,
+        "first_rejection": {
+          "node": 1,
+          "phase": "s5_local_rgb_sync",
+          "steps": 6,
+          "object_guard_enabled": true,
+          "commanded_q": [
+            -0.09395635158642231,
+            0.04834996357256749,
+            0.1469453148836557,
+            0.4233239446702216,
+            0.5532958476592005,
+            2.053984843430187,
+            1.202178987426155,
+            0.37374864684144593,
+            0.1000489515157815,
+            -0.17400003730271155,
+            1.0008648761509842,
+            0.1162378536155722,
+            2.8645021207266833e-05,
+            3.90499165749337e-06,
+            6.7493983095502985e-06,
+            9.114320818989653e-06,
+            1.2437730513622578e-06,
+            1.2524708793844176e-05
+          ],
+          "gate": "joint_limits",
+          "joints": [
+            {
+              "index": 9,
+              "name": "left_hand_index_spread_joint",
+              "value": -0.17400003730271155,
+              "lower": -0.174,
+              "upper": 0.174
+            }
+          ]
+        },
+        "failed_path_nodes": [
+          1
+        ],
+        "min_table_clearance_m": 0.004016958167069103,
+        "commanded_peak_translation_m_s": 0.001794129087614449,
+        "commanded_peak_joint_rad_s": 0.00042369329210867335,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained"
+      },
+      "local_route_trials": [
+        {
+          "opening_m": 0.006,
+          "palm_rise_m": 0.0,
+          "passed": false,
+          "first_rejection": "approach_close_path"
+        },
+        {
+          "opening_m": 0.003,
+          "palm_rise_m": 0.0,
+          "passed": false,
+          "first_rejection": "approach_close_path"
+        },
+        {
+          "opening_m": 0.0015,
+          "palm_rise_m": 0.0,
+          "passed": false,
+          "first_rejection": "approach_close_path"
+        }
+      ],
+      "fallback": "full approach from measured state"
+    },
+    "scope": "archived public RGB, measured q and commands; no private object geometry or pose"
+  }
+]

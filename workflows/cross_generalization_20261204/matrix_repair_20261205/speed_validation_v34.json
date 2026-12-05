@@ -1,0 +1,99 @@
+{
+  "unix": 1796440752.9941525,
+  "v34_initial_queue_s": 389.31180906295776,
+  "timings": [
+    {
+      "case": "v32_xhand_15836",
+      "controller_total_wall_s": 534.9945011030068,
+      "compute_before_dispatch_s": 204.16114132090297,
+      "backend_rpc_s": 330.81083302434126,
+      "recorded_components_s": {
+        "vision": 0.7490748719283147,
+        "path_checks": 8.902465306804515,
+        "ik": 64.60566507592011,
+        "fsm": 0.0008658759979880415
+      },
+      "terminal_or_unattributed_controller_s": 0.022526757762534544
+    },
+    {
+      "case": "v32_threefinger_cylinder",
+      "controller_total_wall_s": 735.7618787149986,
+      "compute_before_dispatch_s": 458.2469702908638,
+      "backend_rpc_s": 277.49627826318465,
+      "recorded_components_s": {
+        "vision": 0.6104741590097547,
+        "path_checks": 101.26485189964296,
+        "ik": 202.87202171891113,
+        "fsm": 0.0009368409955641255
+      },
+      "terminal_or_unattributed_controller_s": 0.018630160950124264
+    },
+    {
+      "case": "v33_wuji_15836",
+      "controller_total_wall_s": 1136.1226382370078,
+      "compute_before_dispatch_s": 354.86636557972815,
+      "backend_rpc_s": 619.2039146219613,
+      "recorded_components_s": {
+        "vision": 0.6216884369932814,
+        "path_checks": 10.789876867842395,
+        "ik": 216.95665169389395,
+        "fsm": 0.0018338749796384946
+      },
+      "terminal_or_unattributed_controller_s": 162.05235803531832
+    }
+  ],
+  "tests": {
+    "total": 159,
+    "passed": 158,
+    "optional_skips": 1
+  },
+  "audit_replay": {
+    "scope": "Offline native pose replay with original URDF fixed-body mesh reconstruction; CPU audit only, not end-to-end episode speed",
+    "cases": [
+      {
+        "case": "v33_wuji_15836",
+        "samples": 80,
+        "reference_failures": 0,
+        "seconds": {
+          "reference": 0.6094013980327873,
+          "accelerated": 0.4145449170609936
+        },
+        "speedup": 1.4700491381085337,
+        "max_metric_error_m": 0.0,
+        "input_vertices": 66299,
+        "support_vertices": 13112,
+        "mismatches": 0
+      },
+      {
+        "case": "v32_xhand_15836",
+        "samples": 80,
+        "reference_failures": 0,
+        "seconds": {
+          "reference": 0.6047716450266307,
+          "accelerated": 0.17910687101539224
+        },
+        "speedup": 3.3765965627005863,
+        "max_metric_error_m": 0.0,
+        "input_vertices": 122081,
+        "support_vertices": 10962,
+        "mismatches": 0
+      },
+      {
+        "case": "v27_wuji_56856",
+        "samples": 80,
+        "reference_failures": 0,
+        "seconds": {
+          "reference": 0.3652254719781922,
+          "accelerated": 0.14307029405608773
+        },
+        "speedup": 2.5527694228056395,
+        "max_metric_error_m": 0.0,
+        "input_vertices": 66299,
+        "support_vertices": 13112,
+        "mismatches": 0
+      }
+    ]
+  },
+  "dispatch": "one validation worker; no blanket recording wait; total backends below five, GPU utilization below 85 percent, at least 6144 MiB free before starting",
+  "policy_identical_to_v34": true
+}

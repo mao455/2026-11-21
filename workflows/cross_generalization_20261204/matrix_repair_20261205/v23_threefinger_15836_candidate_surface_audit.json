@@ -1,0 +1,98 @@
+[
+  {
+    "candidate": "1-joint-regions-32",
+    "points_mm": [
+      [
+        17.56280799776241,
+        -13.773737576735543,
+        6.214870229155141
+      ],
+      [
+        -17.562525324430894,
+        -13.277244028288125,
+        5.2417434437182795
+      ]
+    ],
+    "distance_mm": [
+      1.6955399163722193,
+      1.6875248244308945
+    ],
+    "forward_ray_hit_mm": [
+      null,
+      1.6875248244308958
+    ],
+    "scope": "offline initial true mesh diagnostic only; not policy input or a physical contact certificate"
+  },
+  {
+    "candidate": "1-joint-regions-33",
+    "points_mm": [
+      [
+        -17.692944682592298,
+        -13.323662890002462,
+        6.2381672834536435
+      ],
+      [
+        17.690636773353717,
+        -13.715328458397078,
+        5.245634535603472
+      ]
+    ],
+    "distance_mm": [
+      1.827337305563971,
+      1.815636273353717
+    ],
+    "forward_ray_hit_mm": [
+      null,
+      1.8156362733537186
+    ],
+    "scope": "offline initial true mesh diagnostic only; not policy input or a physical contact certificate"
+  },
+  {
+    "candidate": "1-joint-regions-31",
+    "points_mm": [
+      [
+        -17.80548904087948,
+        -13.503153662252153,
+        6.19846036004644
+      ],
+      [
+        17.80699641171952,
+        -13.495774687926614,
+        6.052743398478229
+      ]
+    ],
+    "distance_mm": [
+      1.9359515280227697,
+      1.9319959494429026
+    ],
+    "forward_ray_hit_mm": [
+      null,
+      1.9319959117195231
+    ],
+    "scope": "offline initial true mesh diagnostic only; not policy input or a physical contact certificate"
+  },
+  {
+    "candidate": "1-joint-regions-31-load-repair",
+    "points_mm": [
+      [
+        -17.802289559541254,
+        -16.59251037436297,
+        5.74738925312495
+      ],
+      [
+        17.79308042390575,
+        -13.520828400175128,
+        6.327631608722233
+      ]
+    ],
+    "distance_mm": [
+      1.973605348349429,
+      1.9376233818255078
+    ],
+    "forward_ray_hit_mm": [
+      1.9938068975310692,
+      null
+    ],
+    "scope": "offline initial true mesh diagnostic only; not policy input or a physical contact certificate"
+  }
+]

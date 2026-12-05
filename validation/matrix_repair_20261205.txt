@@ -1,0 +1,521 @@
+Cross-embodiment 15836 contact mismatch investigation (ongoing)
+
+Scope: one shared policy, original URDF/assets/evaluator, at most two concurrent
+simulators. Target matrix: XHand, Wuji and threefinger on cylinder, box, 56856,
+15836; additional native irregular assets 128816 and 124373 prepared.
+
+Reproduced evidence (native geometry/contacts are OFFLINE diagnostics only):
+- v17 Wuji15836: planned pad points z=8.79/9.02 mm, true top about6.35 mm.
+  Nearest true surface distances10.40/7.32 mm; the first inward ray misses
+  entirely, the second requires10.99 mm, beyond the bounded closure range.
+  Actual encoder/FK tracking during probes was0.002--0.037 mm. Thus accurate
+  IK/servo tracking did not imply accurate physical contact targets.
+- RGB occupied samples already excluded parts of the notch, but contact
+  optimization used their global convex hull. Conv(V) can contain empty
+  regions even when V is a valid multiview occupancy estimate.
+- v18 added occupied-voxel support residual and admission check plus four
+  separated observation translations. Original phantom targets are refused.
+  Four observations reduced the outer height21.5->18.5 mm; this remains an
+  uncertain outer envelope, NOT proof of a measured surface.
+- v18 Wuji15836 completed14016 steps in810.76 s and FAILED actual lift;
+  geometry passed, commanded lift32.001 mm, actual final minimum lift-0.100 mm.
+  Candidate targets moved to the ends, with nearest native surface gaps
+  about2.89/1.47 mm. Positive native contacts on both selected fingers were
+  observed during closure, but did not support lift. Near closure end their
+  summed normal forces were about0.094/0.046 N. Force data never enters policy.
+
+Changes after v18:
+- v19 starts finite-face searches at locally RGB-supported points; it does
+  not fill a notch by taking a facet centroid. Cached face projections keep
+  this seed preparation bounded (v17 replay:705 supported sets,0.37 CPU s).
+- v19 uses the SAME per-pad physical increment schedule in closure preview
+  and online closure. Previous equal-increment preview did not represent the
+  live asymmetric path. Feedback-specific holds still require fresh checks.
+- Registered voxel support rotates with the observed rigid model; translation,
+  rotation, finger permutation and physical-unit feedback regressions pass.
+- Small meaningful probes use the feedback model's0.05 mm evidence threshold;
+  a separate0.1 mm contact-registration requirement had excluded small pads.
+- v20 separates geometric support radius from bilateral preload travel.
+  Radius continues to bound each spatial increment. The existing shared
+ 1.05 mm total bilateral preload allowance now applies to every hand instead
+  of min(1.05 mm,pad_radius), which implicitly treated geometric radius as
+  unknown compliance. IK, whole-path, measured-state and total travel gates
+  remain. This change still needs physical validation.
+
+Validation state at report creation:
+82 CPU tests:81 pass,1 skipped for an optional legacy asset. diff --check passed.
+v18 threefinger15836 and v19 Wuji15836 were interrupted before first closure
+at4032/3468 steps to avoid running superseded code; these are not grasp
+failures. Remaining v19 launches were stopped before simulation. Frozen v20
+is running Wuji/threefinger15836 with the remaining full12-case matrix queued
+under the same global two-simulator limit. No new-source physical
+success is claimed yet. Earlier v17 successes remain evidence only for v17.
+
+Evidence root:
+/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205
+Sources source_v18/source_v19/source_v20 are immutable. Run receipts, per-step
+physical records and source hashes are kept separately for each case/version.
+
+
+Continuation v21 (2026-12-05, physical verification still pending):
+- v20 Wuji15836 completed12732 steps in836.245 s, geometry passed, but
+  final minimum lift was-0.1000007 mm: FAILED. Temporary1.61 mm proof motion
+  was not maintained and is not a successful grasp. v20 threefinger/XHand
+  runs are allowed to finish; remaining v20 launches are stopped explicitly.
+- Volume height quantiles supplement the original .85/.6/.4 proposals.
+  The observed v18 cloud had median5.5 mm and maximum18.5 mm; using only
+  fractions of the maximum omitted the volume's lower, substantial regions.
+  Quantiles are still hypotheses, not true surface or height measurements.
+- Finite contact regions now preserve the proposed height within the existing
+ 1.5 mm uncertainty. Tangential motion remains possible. The physical facet
+  boundary used to estimate support radius remains unchanged: a search slab
+  is not falsely treated as a physical object edge. Expanded surface IK also
+  penalizes and reports height-hypothesis error in its contact residual.
+- Joint source-region fallback now searches BOTH precontact opposition and
+  finite surface intent, as fixed-patch IK already did. Previously it forced
+  the new hands onto convex-hull normals, losing the original approach family.
+  Pair enumeration is round-robin so the first pair cannot consume all55 CPU s.
+- CPU suite:85 tests,84 passed,1 skipped (optional legacy asset). diff --check
+  passes. Regression test exercises both fallback families after direct IK
+  failure; new tests cover upper-tail geometry, translation, digit permutation,
+  preserved contact height and unchanged physical support radius.
+- Frozen source_v21 has the12 required hand/object cases queued under the
+  same two-simulator leases. No v21 physical success is claimed yet.
+- CPU replay from v18 public RGB/q alone found that its old fixed source pads
+  could NOT realize the lower horizontal targets within existing IK gates
+  (2.18/0.64 mm residual at5.5 mm height). This motivates source-region search;
+  the replay is not a physics trial or evidence of success.
+
+
+v22 scheduling correction and completed v20 controls:
+- v20 XHand15836 PASSED:11700 steps,862.138 s, minimum held object lift
+ 31.580819 mm, geometry passed. v20 threefinger15836 FAILED before any closure:
+ 4176 steps,1386.592 s. Default patch solves failed; preferred static expansion
+  consumed the generic joint-region admission window. Its log contains no
+  joint_region_schedule. This was a search omission, not physical infeasibility.
+- Preferred static expansion now requires an already accepted direct candidate;
+  otherwise generic joint-region search runs before unrestricted expansion.
+  The regression fixture explicitly includes a legacy static surface and still
+  must reach both generic region families.85 tests:84 pass,1 optional skip.
+- v21 was superseded while entirely queued; no v21 physical trial was launched.
+  Frozen v22 queues12 required cases plus3 hands on each of128816 and124373.
+- Public-only CPU replay for threefinger15836 found a low opposition candidate
+  using digits hand_joint_1/hand_joint_8, regions30/31: position errors
+ 0.795/0.428 mm, normal errors0.315/0.265 rad, full endpoint geometry passed.
+  Actual FK contact heights6.216/5.241 mm. This is only endpoint feasibility;
+  complete path, closure, lift and hold remain to be verified in simulation.
+- Native mesh ray diagnostics concern selected contact CENTERS only. The
+  successful v20 XHand trial is a counterexample to treating a center-ray miss
+  as proof that the finite hand surface cannot contact the object. Maintain
+  that distinction when comparing hands with different exposed surface sizes.
+
+
+v23 bounded opposition support correction:
+- v22 Wuji15836 FAILED after12600 steps/766.349 s. No sustained object lift.
+  Lower targets alone were insufficient: the global center chord passed
+  through the notch; native center-ray travel was13.72 mm per pad, beyond
+  the common first closure cap5.5 mm. Native information stayed offline.
+- The precontact family now intersects each finite inward probe ray with
+  individual public occupied voxel boxes, including the registered voxel
+  rotation. A backed original center chord stays unchanged; otherwise parallel
+  chords are searched and ranked by remaining bilateral probe travel. No
+  candidate is claimed physically contacted from this visual test.
+- Public replay moved the low X-axis chord tangentially13 mm onto the wide
+  observed region. Visual backing is0.3 mm from either target, leaving5.2 mm
+  of the original first-attempt probe budget. All IK/path/source gates remain.
+- Fresh RGB that removes this support forces guarded replanning instead of
+  reusing stale opposition targets.91 tests:90 pass,1 optional-asset skip;
+  tests cover concavities, bounded travel, retained legacy center, rotated
+  voxel boxes, scene translation, digit assignment, and fresh support loss.
+- v23 is frozen and running under two simulator leases.18 total tests queued:
+  the12 required cases plus128816 and124373 on all3 hands. No v23 physical
+  success claimed yet. v22 queued tests were superseded without launching.
+- Further sensing diagnostic: translating a v22 candidate to the backed
+  chord is refused by existing RGB collision gate. Offline original native
+  mesh has1.53 mm clearance, but29 observed voxel boxes intersect that finger.
+  Thus this false positive is already in visual occupancy, not merely its
+  convexification. A20 mm lower observation path was previewed and passed
+  public geometry, but is NOT implemented and no new images were acquired.
+
+
+v24 closure redundancy correction (physical verification pending):
+- v23 Wuji15836 reached physically loaded contact on both selected fingers
+  (offline normal sums about0.348/0.480 N at step8111), but did not maintain
+  lift on its first attempt. It stopped closure at round4 because the second
+  commanded pad target residual was103.494 micrometres, over the unchanged
+ 100 micrometre gate. Squeeze remained1.167/1.629 mm. Recovery is ongoing.
+- The closure solver limited every wrist translation coordinate to the
+  minimum selected footprint radius, about0.500 mm here. That is a geometric
+  sampling scale, not a kinematic bound on redundant palm compensation.
+- v24 retains the original accurate solution. Only when that solve misses
+  the original target threshold, it retries with translation bounded by the
+  maximum requested physical pad displacement from the SAME original grasp
+  reference. Bounds do not accumulate with rounds. Rotation, joint limits,
+  command targets, contact thresholds, source geometry and complete path/
+  measured-state gates are unchanged. No hand/object identity is used.
+- Exact public q/URDF replay:original error0.103494 mm; warm-start and tighter
+  numerical tolerances alone still fail. New bounded compensation reaches
+ 0.034536 mm maximum error and passes original whole-hand geometry.
+-94 CPU tests:93 passed,1 skipped for optional legacy asset; diff --check pass.
+  Tests ensure an accurate original solution is retained, an unsafe retry
+  cannot replace it, and wrist compensation scales with requested travel.
+- source_v24 is frozen;18-case queue waits under the same global2-simulator
+  leases. Running v23 cases finish normally; unlaunched v23 cases superseded.
+
+
+Post-v24 preview/dispatch cap consistency (not yet frozen or physically run):
+- Fixed nominal preview using7.5 mm while the first online attempt allowed
+  only5.5 mm. Candidate completion now receives the same attempt-derived
+  cap used at dispatch; its metadata records that cap. Retry caps retain
+  the original6.5/7.5 mm schedule. No threshold or actual cap was increased.
+-95 CPU tests:94 passed,1 optional asset skipped; git diff --check passed.
+- v23 Wuji15836 completed FAILED after15984 steps/1114.706 s, final minimum
+  held lift approximately-0.100 mm; complete geometry passed. v23 threefinger
+  still active; v24 queue remains unchanged and does not include this cap fix.
+- Runtime audit on prior v20 threefinger: observation motion RPC761.59 s,
+  including opening243.30 s and reorientation156.46 s. Sensor/physics runtime,
+  as well as planning, accounts for delay; increasing GPU concurrency alone
+  is not a justified correction. Shared global2-simulator leases retained.
+
+
+v25 frozen verification:
+- v24 dispatcher was superseded while entirely queued: no process receipts,
+  no child processes, no physical episodes. Cancellation receipt preserved.
+- v25 combines the v24 wrist-compensation fix with identical preview/online
+  attempt caps. All18 cases use this frozen source and global2-simulator leases.
+- Public replay of both v23 Wuji candidates now completes the entire5.5 mm
+  nominal closure and lift preview:199 checked nodes each, no squeeze stop,
+  minimum table clearance0.6576/0.6533 mm above the original0.650 mm gate.
+  Achieved minimum commanded squeeze5.4967/5.4998 mm. This is kinematic/path
+  verification only; feedback-driven execution and physical success pending.
+- Offline native geometry comparison of v23 threefinger15836: true upper
+  surface6.3500 mm; live fused upper envelope20.5 mm, median5.5 mm. Largest
+  pairwise viewing-ray angle63.56 degrees. Thus insufficient camera count
+  alone cannot explain all excess occupancy. Native data remains diagnostic.
+
+
+v26 bounded wrist rotation correction:
+- v23 threefinger found full candidates and is approaching; physical result
+  pending. Public replay of its selected candidate under v25 reaches only
+ 0.6372 mm minimum nominal squeeze before IK misses the unchanged100 um gate.
+- Its contact Jacobian has full row rank6. The constrained solve saturates
+  a source joint and wrist translation bounds; this is NOT rank deficiency.
+  Translation-only retry leaves152.35 um maximum target error at the failing
+  proposal. A bounded coupled palm rotation gives0.0668 um maximum error,
+  table clearance0.7159 mm and original vertical posture gate passed.
+- Retain accurate original closure first, then translation compensation.
+  Only if those fail, enable wrist rotation bounded by atan2(requested pad
+  travel, contact diameter), always about the SAME original grasp reference.
+  Require actual SO(3) rotation within that bound, original target tolerance,
+  original source geometry and original task posture. Each live command still
+  undergoes the complete measured-state/path checks. No hand/object branch.
+- Actual implementation nominal preview increases minimum achievable squeeze
+  from0.6372 to1.5998 mm,136 checked nodes, minimum table clearance0.7201 mm.
+  It still stops on an asymmetric free-motion request5.15/1.67 mm. This is
+  NOT full-cap reach or physical success; live feedback may hold the first
+  digit and every resulting asymmetric path must be checked independently.
+-101 CPU tests:100 passed,1 optional asset skipped. New tests cover geometric
+  scale/frame/digit permutation, degenerate contacts, mandatory geometry,
+  posture and geodesic rotation gates, and preservation of accurate old IK.
+- v25 was superseded while entirely queued, with no child or process receipts.
+  v26 is the consistent frozen source for18 physical cases, max2 simulators.
+
+
+v27 selected-task stability and equivalent wrist coordinates:
+- v23 threefinger15836 completed FAILED before any closure:8244 steps,
+ 2209.039 s. Near RGB changed envelope extent only0.5 mm, yet the revalidation
+  code reranked all parallel chords and rescaled the selected height by the
+  new upper-hull height. This moved the task4.03583 mm, causing a1.2313 mm
+  local IK residual and a failed full restart. The selected chord was STILL
+  backed by fresh public occupancy; the change was ranking jitter, not proof
+  of a moving/lost contact surface.
+- Revalidate the selected world height and tangent line first. The SAME
+  bounded voxel-ray support test remains mandatory. A lost chord still searches
+  alternatives or refuses; fresh geometry/remaining paths still get checked.
+  Public replay from all7403 fresh voxels changes false4.03583 mm displacement
+  to numerical zero(4.3e-11 m), below the unchanged0.8 mm material-change gate.
+  Near full replanning also retains observed height quantiles, previously
+  omitted there despite being added to initial planning.
+- Threefinger Euler coordinates also requested a6.241 rad roll sweep to an
+  equivalent endpoint. A legal alternative ZYX representation preserves palm,
+  pads and normals to1e-15, while the public approach replay uses2904 instead
+  of3624 physics steps; orientation696 instead of1416. Both full paths pass.
+  The actual candidate wrapper checks the shorter branch, its complete close/
+  lift preview, and falls back to original coordinates on any refusal. Explicit
+  local prefixes retain their original endpoint. No coordinate teleportation.
+- Actual wrapper replay selected that equivalent branch,492 approach nodes,
+ 324 nominal close/lift nodes, minimum clearance0.7544 mm. Nominal minimum
+  squeeze1.4193 mm is NOT physical contact or full-cap success.
+-108 CPU tests:107 pass,1 optional asset skip; git diff --check pass. New tests
+  cover supported-chord retention despite ranking/height changes, continued
+  refusal on lost support, equivalent SO(3) pose and original joint limits,
+  fallback to old route, and retained observed heights in near replanning.
+- v26 Wuji15836 is running and allowed to finish; stop_v26 prevents queued
+  launches. v27 frozen queue has all18 cases, max2simulator global leases.
+  No v27 physical successes are claimed at this point.
+
+
+v27 completed physical matrix (2026-12-05):
+- All18 cases completed; required7/12, all9/18. XHand4/4 required,
+  Wuji2/4(box,56856), threefinger1/4(box). Goal NOT achieved.
+- All18 runtime module sets match frozen v27 source hashes.
+- v27_xhand_cylinder: success=True, geometry=True, min held lift=0.031643284m, steps=11250, wall=442.810s, controller_completed=True.
+- v27_xhand_box: success=True, geometry=True, min held lift=0.031569322m, steps=12180, wall=525.319s, controller_completed=True.
+- v27_xhand_56856: success=True, geometry=True, min held lift=0.028615573m, steps=12024, wall=637.139s, controller_completed=True.
+- v27_xhand_15836: success=True, geometry=True, min held lift=0.031204762m, steps=11196, wall=540.085s, controller_completed=True.
+- v27_xhand_128816: success=False, geometry=True, min held lift=-0.000100013m, steps=16620, wall=944.024s, controller_completed=True.
+- v27_xhand_124373: success=True, geometry=True, min held lift=0.031788176m, steps=14064, wall=833.386s, controller_completed=True.
+- v27_wuji_cylinder: success=False, geometry=True, min held lift=-0.000100003m, steps=18864, wall=883.863s, controller_completed=True.
+- v27_wuji_box: success=True, geometry=True, min held lift=0.032113151m, steps=12516, wall=668.878s, controller_completed=True.
+- v27_wuji_56856: success=True, geometry=True, min held lift=0.028988303m, steps=14934, wall=998.031s, controller_completed=True.
+- v27_wuji_15836: success=False, geometry=True, min held lift=-0.000099999m, steps=11274, wall=769.584s, controller_completed=True.
+- v27_wuji_128816: success=False, geometry=True, min held lift=-0.000100002m, steps=3372, wall=141.992s, controller_completed=True.
+- v27_wuji_124373: success=True, geometry=True, min held lift=0.030604420m, steps=11598, wall=908.968s, controller_completed=True.
+- v27_threefinger_cylinder: success=False, geometry=True, min held lift=-0.000100002m, steps=18264, wall=1048.765s, controller_completed=True.
+- v27_threefinger_box: success=True, geometry=True, min held lift=0.031829158m, steps=13296, wall=542.459s, controller_completed=True.
+- v27_threefinger_56856: success=False, geometry=True, min held lift=-0.002003499m, steps=8124, wall=2392.760s, controller_completed=False.
+- v27_threefinger_15836: success=False, geometry=True, min held lift=-0.000100001m, steps=9252, wall=2390.883s, controller_completed=False.
+- v27_threefinger_128816: success=False, geometry=True, min held lift=-0.000100002m, steps=9072, wall=2396.537s, controller_completed=False.
+- v27_threefinger_124373: success=False, geometry=False, min held lift=-0.000100001m, steps=6906, wall=1932.245s, controller_completed=True.
+
+
+v28 encoder window and measured connection correction:
+- v27 Wuji15836 has real bilateral contacts, but instantaneous FK pad speed
+ 6.07--9.50 mm/s repeatedly labels one digit unsettled. Same fixed-command
+ public encoder windows show only37.13/12.44/19.91/7.99 um pad motion
+ bounds over0.233s. Add a fresh contiguous >=0.2s fixed-command position
+ window within the existing50um resolution. Preserve instantaneous speed
+ diagnostics and independent native speed guards. This supplies bounded
+ position stability, never contact force or success evidence.
+- v27 threefinger15836 stopped on a fresh measured path connection at
+1.505489rad/s versus original1.5rad/s limit. Keep identical endpoint and
+ all geometry/velocity gates; retry only velocity refusals with6..24step
+ duration. Public replay6->12steps passes full original path checks.
+-118 CPU tests:117 pass,1 optional asset skip. git diff --check passed.
+- Physical v28 focused verification starts with Wuji15836/cylinder, then
+ threefinger15836/cylinder and XHand15836/cylinder controls. No physical
+ success is claimed from these CPU replays. Maximum2 global simulators.
+
+v28 completed focused cases and v29-v31 numerical correction (2026-12-05):
+- v28 Wuji15836 FAILED actual_lift:13368steps,785.851s,geometry valid,
+  final held lift -0.100mm. Native contacts existed, then were lost at
+  steps9705/9751 during lift. This is contact loss, not initial empty closure.
+- v28 Wuji cylinder FAILED invalid_episode_geometry:13200steps,789.323s.
+  Held lift30.901mm does NOT override intrusion of left_finger4_link4 from
+  step8810. Original0.5mm tolerance retained. Threefinger15836 still active.
+- v29 closure_task.py isolates the commanded-FK target gate and bounded probe
+  backtracking. A refused350um increment does not imply no remaining motion.
+  Fixed threefinger cylinder replay:2.85mm requested squeeze fails by654.855um;
+  half increment to2.675mm achieves2.674347mm,0.653um max target residual,
+  original complete path passes4nodes.100um gate and50um progress retained.
+- v30 candidate budget uses c_i=clip((s_i-d_i)/sigma_i,0,1), where s_i is
+  checked commanded-FK travel, d_i exact ray entry into public occupied voxels,
+  and sigma_i the existing position uncertainty. Approach travel cannot also
+  count as surface-search reserve. No ray uses a convex fill of empty space.
+  Threefinger cylinder original best candidate coverage0.1682; alternatives
+ 0.6440/0.6408 now precede it. Direct search continues within its existing CPU
+  budget when all accepted candidates lack reserve. Incomplete hypotheses
+  remain fallbacks, and no force model alone certifies reachability/contact.
+  XHand cylinder and15836 recorded candidate orders stay identical; both
+  candidates in each case have coverage1. This is fixed-input ranking evidence.
+- New trace_probe_coverage.py replays ALL recorded plans using actual commanded
+  FK, preserving recorded occupied points. Old corner-only traces are decoded
+  only after all eight ordered blocks validate the same rigid voxel frame.
+  s5_plan now logs occupied points, voxel size and pose directly.
+- Corrected the isolated single-hand comparison: joint-name order matches,
+  but legacy solve_close_ik clamps index_spread>=0 while the cross-planned
+  states use -0.173999rad (URDF lower -0.174). Even zero requested motion gives
+  legacy6.092/7.506mm pad error on those out-of-domain tasks. Those numbers
+  CANNOT establish poor master performance or preservation. In a common
+  feasible historical seed/contact frame test, FK delta0, legacy max error
+ 0.108um, shared max0.020um. Whole-policy baseline caveats remain unchanged.
+- v31 separates tangential tracking from normal squeeze. Public pre-proof
+  Wuji15836 encoders show tangent errors about1.5005/0.4801mm at step9300,
+  despite stable0.2s fixed-command windows. The two pads do not keep their
+  commanded height under load. J K^-1 J^T generally has nonzero normal/tangent
+  coupling; equal commanded normal travel is not equivalent loaded behavior
+  across URDF kinematics. J J^T is only a geometric illustration, not calibrated
+  compliance or a force estimate. Native contacts are used OFFLINE only.
+- The deployed proposal uses e_t=(I-n n^T)(p_command-p_measured), with measured
+  points aligned by actual/commanded palm frames. Correct only stable errors
+  >0.3mm; per-step travel<=min(0.35mm,pad_radius/3), cumulative tangent offset
+  <=the original contact uncertainty. At most4 rounds before proof, unchanged
+  normal-squeeze request,100um IK gate,50um progress, whole path and each fresh
+  measured connection. Stop on worsening tangent error or current RGB motion.
+  Preserve2400step/600s recovery reserves; no hand/object branch or force claim.
+- Exact public-window replay of the runtime module: Wuji corrections are
+ 0.293066/0.230444mm, commanded normal additions0, max IK error0.007829um,
+  all4 original path nodes pass. XHand15836 tangent errors0.234/0.256mm remain
+  within the existing0.3mm band, so no correction is proposed. These are
+  numerical/path results only; no new physical success claimed.
+- CPU regression146tests:145passed,1optional asset skip; git diff --check pass.
+  Tests cover rigid frame/contact permutation, no squeeze from normal-only
+  resistance, settled window, cumulative correction bound, exact old request,
+  saturated solver refusal, incremental backtracking and no send on bad path.
+- v29 and v30 were entirely queued and superseded without running children.
+  v31 frozen physical queue covers all12 required cases, global maximum2
+  simulators; active v28 and unrelated experiments are allowed to finish.
+  Latest COMPLETE required matrix is still v27:7/12, not v31 success evidence.
+
+Artifacts below are under outputs/cross_generalization_20261204/matrix_repair_20261205:
+ coverage_replay_v30.json, public_probe_trace_v30.json,
+ closure_actual_backtrack_v29.json, reference_domains_v30.json,
+ cartesian_compliance_v30.json, tangent_module_replay_v31.json,
+ lift_contact_trace_v30.json (explicitly private OFFLINE diagnosis only).
+
+Validation scheduling update after v31 freeze:
+- The owned v28 threefinger15836 run remained before its first closure after
+  over25minutes. Sent SIGINT only to its verified launcher so host finally
+  could finish the backend and release its slot for v31. The interruption
+  record preserves exact steps/phase/time. This is INTERRUPTED, not completed
+  failure/success evidence. No unrelated process was stopped.
+- Recomputed all three original threefinger cylinder candidate previews with
+  current backtracking: original best travel2.740021mm/coverage0.328579;
+  alternatives3.199051/3.199127mm and coverage0.643984/0.640815. All are still
+  incomplete relative to the declared uncertainty. Candidate ordering changes
+  remain supported; no claim that every geometric uncertainty is now covered.
+
+
+v32 Cartesian feedback reference correction before physical closure:
+- Mathematical audit of repeated updates found e=P(command-measured) would
+  integrate a constant loaded deflection again after the measured pad reached
+  the intended task. Correct to e=P(original_nominal-measured); the commanded
+  offset remains bounded relative to that same original task. Constant-load
+  synthetic feedback now converges without repeated drift; XHand control is
+  still inactive and Wuji first correction/path replay still passes.
+-148CPU tests:147pass,1optional skip; diff check pass. v31 active episodes
+  were explicitly interrupted BEFORE their first closure and queued cases
+  superseded. No v31 success/failure rate is claimed. Frozen v32 is the
+  physical validation version, all12 required cases, maximum2 global slots.
+
+Additional fixed-public-state regression of tangential proposal:
+- v27_xhand_cylinder: active=[False, False], IK=None, whole_path=None.
+- v27_xhand_box: active=[False, False], IK=None, whole_path=None.
+- v27_xhand_56856: active=[True, False], IK=True, whole_path=True.
+- v27_xhand_15836: active=[False, False], IK=None, whole_path=None.
+- v27_wuji_box: active=[True, True], IK=True, whole_path=True.
+- v27_wuji_56856: active=[True, True], IK=True, whole_path=True.
+- v27_threefinger_box: active=[False, False], IK=None, whole_path=None.
+- v28_wuji_cylinder: active=[True, True], IK=True, whole_path=True.
+- v28_wuji_15836: active=[True, True], IK=True, whole_path=True.
+These are local public-state proposals; runtime RGB veto/recovery budgets may further refuse them. XHand56856, Wuji box and56856 can change, so physical preservation is required; no unchanged-behavior claim for those cases.
+
+
+v32 completed physical evidence and v33 local wrist-coordinate repair:
+- v32 threefinger cylinder: FAILED invalid_episode_geometry,12900steps,
+ 825.057s host wall. Final held lift31.564342mm but Empty_Link11 intrudes
+ beyond original0.5mm tolerance from step9953 during s5_preload_adjust.
+ Table minimum there1.349864mm. This is NOT a success.
+- v32 Wuji15836: FAILED actual_lift,12444steps,1006.888s host wall,
+ geometry valid. A three-digit candidate was selected; one tangential
+ correction passed and executed, but grasp still failed and recovery ended.
+ These cases do not establish physical effectiveness of the new feedback.
+- During threefinger near RGB repair, direct Euler interpolation left the
+ unchanged45deg posture cone even though the endpoint was valid. Replayed
+ public exposures3696,3792,3888,3984,4080,6408 recreate25422occupied voxels
+ matching the near-map report. Re-solving the same updated target reproduces
+ the gate failure at45.638deg. Equivalent ZYX endpoint preserves physical
+ palm/pad pose while shortening the local prefix912->240physics steps.
+ The alternate full prefix passes; the unchanged original path is fallback.
+- The actual shared local-repair function now chooses the equivalent endpoint
+ BEFORE constructing its explicit local prefix. Complete prefix, measured
+ connection, closure and lift preview remain mandatory. Full public replay
+ passes64prefix nodes, minimum prefix clearance10.653785mm, plus servo
+ close/lift preview. This is a planning replay, not physical grasp evidence.
+-150CPU tests:149pass,1optional skip; git diff --check passes. Behavioral
+ tests verify that accepted local prefix and command endpoint agree and that
+ an invalid alternate falls back to the original checked endpoint.
+- Pending v32 cases superseded; already active XHand control may finish.
+ Frozen v33 full12-case physical queue runs under the same global2-slot cap.
+ No v33 physical outcome is claimed yet. Native intrusion records remain
+ offline diagnosis only; object mesh, physics and all evaluator thresholds
+ are unchanged.
+
+
+Follow-up penetration diagnosis (v32, offline only):
+- XHand15836 finished PASS, held minimum lift31.831296mm, geometry valid;
+  launcher563.895s. This is one control case, not a new full matrix.
+- Threefinger cylinder first invalid9953 in s5_preload_adjust, Empty_Link11
+  selected contact chain, table clearance1.349864mm. Native minimum
+  separation is-0.145985mm while authored triangles intersect the object
+  interior eroded by0.5mm. These are different geometry tests; do not infer
+  exact authored penetration depth or blame excessive preload from this alone.
+- At9852 hand_joint_8 public FK tracking error0.503352mm but incremental
+  drive deficit0.019957: classified following_command, no contact proxy.
+  Preload continues. Selected closure chains are exempt from object checking;
+  passing that path does not certify bounded physical intrusion. Both gaps
+  need an exact geometry/command replay before a causal repair claim.
+- Reproducible extracted evidence: matrix_repair_20261205/intrusion_trace_v32.json.
+  Source steps and public agent trace remain intact; evaluator/physics unchanged.
+- v33 dispatcher still queued at inspection. Two global leases were held by
+  a separate A-recovery episode and Wuji recording episode; no third simulator
+  was launched. No v33 matrix physical outcome claimed.
+
+
+v34 contact-count ranking repair and exact intrusion replay:
+- Reconstructed the selected Empty_Link11 main body and both fixed camera
+  collision descendants from the recorded URDF in measured native body poses.
+  All six sampled intrusion classifications match the independent evaluator.
+  At9952 main-body interior erosion depth is[0.498779,0.498871]mm; at9953
+  [0.500610,0.500702]mm. Camera pieces do not intrude. At11000 the main-body
+  interval is[0.508209,0.508301]mm. This depth is not PhysX separation.
+  Offline script/report: trace_selected_intrusion.py,selected_intrusion_v32.json.
+- Public encoder decomposition corrects the earlier broad tracking-error
+  interpretation: threefinger9852's0.503mm total error is0.502mm tangent and
+  only0.037mm normal. XHand15836 succeeds with1.329mm normal error and0.091mm
+  tangent error. A blanket total-error stop would remove useful preload.
+  Offline evidence: trace_closure_frames.py,closure_frames_v32.json.
+- Wuji15836 v32 selected a third contact at14.905mm height while the offline
+  true mesh top is6.350mm+0.100mm initial pose. The public visual hull top is
+  18.5mm. Visual occupancy/ray budget is a hypothesis, not contact proof.
+  All five accepted candidates have zero nominal/robust task margin. The
+  third digit wins on normal balance/excess travel despite no modeled load
+  gain; this contradicts the existing stated ranking rule.
+- Shared ranking now breaks tied common load/torque margins in favor of fewer
+  contact hypotheses, after required visual-entry/uncertainty coverage and
+  before unused travel/normal balance. Genuine extra load or torque reserve
+  still wins. No hand/object branch and no threshold/physics/mesh changes.
+- Fixed-bank replay24banks across v27/v32 changes only Wuji15836 first plan:
+  1-third-2 ->1-joint-regions-57 (two contacts5.754/7.073mm). This is not a
+  guarantee those remaining contacts are correct or that the new grasp works.
+  Other23banks, including successful XHand controls, retain first choice.
+-154CPU tests:153pass,1optional asset skip. Physical v34 results pending.
+  Recording scripts/frozen sources are separate and untouched. New matrix
+  dispatcher is limited to one worker, retaining the global two-simulator cap.
+
+Additional same-state closure continuity experiment, not deployed:
+- v32 threefinger9953 follows the9948 proposal. Replaying its identical
+  original IK reproduces the recorded command exactly: pad travel71.392um
+  while palm translates690.123um. A solve anchored to the same grasp bounds
+  but initialized/regularized at the previous command reduces palm movement
+  to324.347um, with unchanged16.572um target error and checked path passing.
+  The initial recorded RGB envelope was used for this offline path check;
+  this is not a physical penetration result or an exact near-map replay.
+- Compared successful v17 cylinder against v32: same selected source patches;
+  v17 final preload forces0.593/0.577N, v32 adds another command after already
+  reaching0.609/0.560N and transiently reaches1.374/0.725N. Native forces are
+  diagnostic only. A universal position-error cutoff is not justified.
+- Other recording workers now run outside the shared lease namespace. Our
+  v34 dispatcher explicitly waits while those recording backends are active
+  or2backends already exist, rechecks after admission, and uses one worker.
+  No recording script/source/process was changed. Already-active v33 finishes.
+
+2026-12-05 v34speed: reduce waiting without changing the grasp policy
+- v33 Wuji15836 completed failure: 1181.214 host seconds, valid geometry, no lift.
+- v34 Wuji15836 remains active; do not interrupt or overwrite its frozen source.
+- Dispatch previously waited for every recorder to stop. The successor now checks actual GPU capacity, keeps one validation worker and <=5 total backend processes, requires 6144 MiB free and utilization <85% at admission. All recorder scripts and processes are untouched. The current v34 trial finishes before the successor starts; stop_v34 prevents duplicate pending trials.
+- CPU timing: v32 XHand15836 IK 64.606s, controller backend RPC 330.811s, pre-dispatch compute 204.161s; full launcher 563.895s. v33 Wuji15836 recorded IK 216.957s, backend RPC 619.199s, pre-dispatch compute 354.871s, additional terminal/recovery search. These component times must not be added to the enclosing compute totals.
+- Fixed sim_backend._dump: Isaac setup replaces sys.argv, so looking up --output at finish raised ValueError and suppressed the successful finish RPC and timing file. Pass the already parsed episode directory instead; host also persists RPC timings on close. No evaluator predicate changes.
+- Concave private audit uses exact support vertices only for separated-body rejection and linear table extrema; surviving original triangles and containment witnesses still use the original reference audit. 240 recorded-pose comparisons across Wuji15836, XHand15836, Wuji56856 match all audit fields (0 metric error); audit-only speedups 1.47x, 3.38x, 2.55x. This is NOT a measured whole-episode speedup. Synthetic regressions cover cavity, wall, containment, rotated frames and table boundary.
+- 159 CPU tests: 158 pass, one existing optional skip. Frozen source_v34speed differs from source_v34 only in private backend/audit/resource/timing files and their tests; strategy.py and every policy module are byte identical. Physical success is not yet established for these pending runs.
+- Evidence: matrix_repair_20261205/speed_validation_v34.json, concave_speed_equivalence.json, dispatcher_v34speed_waiting.json, /tmp/cross_v34speed_tests.log.
+- v34 initial admission queue was 389.312s (6.49min). At host elapsed 451.075s the new ranking selected 1-joint-regions-57, two fingers, contacts at z=6.899/7.120mm; first planning CPU was 339.301s, so the current generalized search is explicitly NOT a one-minute solve. Physical execution then began. No completed v34 receipt at this update.
+
+2026-12-05 v35init: user-identified initial hand orientation and open posture
+- Confirmed measured zero-reset forward directions are 153.0 / 166.4 / 175.7 degrees from down for XHand / Wuji / threefinger. The initial state reused clipped zero angles and zero wrist rotation across incompatible URDF charts. The policy also did not receive task_frame from the runtime description. These are verified initialization defects; they do not establish that all later grasp failures have the same cause.
+- open_hand_initialization.py now derives terminal rigid assembly centroids from all authored URDF collision meshes and topology. It aligns the anatomical forward direction to world down, solves a bounded object-independent open posture in normalized joint coordinates, retains 95 percent neutral finger extension, respects a common 45 degree working cone (or the neutral anatomical thumb direction), and fully checks non-excluded authored self-collision pairs before reset. A common 50mm floor clearance sets the minimum initialization height. No hand-name or object-ID branch.
+- The open objective seeks a modest extra pair separation of 15 percent mean finger reach, instead of maximizing spread to joint limits. Measured RMS planar terminal separation changes XHand 120.96->122.14mm, Wuji 106.56->124.36mm, threefinger 50.37->73.16mm. This metric is not an opposing-contact aperture or proof of grasp quality.
+- Runtime reset, configured articulation start, public initial_q/task_frame and policy now share the same declaration. The host validates static declaration shape/limits/axis; the policy checks actual reset agreement and down orientation before moving. Object state and native contact information remain unavailable to the policy.
+- All three URDF offline posture checks passed full authored self-collision and table clearance; all three declared directions match [0,0,-1] within 1e-10. 165 unit tests:164 pass,1 existing optional skip.
+- Cancelled only our old v34speed trial and stopped its pending queue; recorder processes/scripts untouched. Frozen source_v35init launched one resource-aware worker for all 12 required hand/object combinations, beginning Wuji15836 then threefinger cylinder and XHand15836. Initial queue 0.096s; full physical outcomes pending.
+- Evidence: initial_posture_v35.json, initial_postures_v35.png, initialization_validation_v35.json, dispatcher_v35init_process.json, /tmp/cross_v35_tests.log.

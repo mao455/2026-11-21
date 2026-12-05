@@ -68,71 +68,129 @@ def matched_extra_effort(loaded,empty,configuration):
         uncertainty='sampled implicit force-PD proxy; no fingertip force without a matched contact Jacobian and identifiable normal')
 
 
-def surface_interval_feedback(robot, before, after, command_before, command_after, inward):
-    """Selected surface motion, including palm response, in one measured frame.
+def pad_hold_stability(robot, samples, command, terminal):
+    """Bound sampled pad motion during a fresh, unchanged encoder command.
 
-    Joint-space tracking can look normal while a compliant palm backs away from
-    a resisted pad. Preserve both raw signals; neither certifies object contact.
+    Some implicit actuators report nonzero instantaneous qvel while measured
+    positions remain stationary. Require a contiguous 0.2 s position window
+    within the existing 50 um motion resolution; do not infer force/contact.
+    The native velocity safety guards remain independent of this estimator.
     """
-    q0=np.asarray(before['actual_q'],float);q1=np.asarray(after['actual_q'],float)
-    u0=np.asarray(command_before,float);u1=np.asarray(command_after,float)
-    p0=robot.tips(q0)[0];p1=robot.tips(q1)[0]
-    t0=robot.tips(u0)[0];t1=robot.tips(u1)[0]
-    palm=robot.fk(q0)[robot.palm_link];R=palm[:3,:3]
-    directions=np.asarray(inward,float)@R
-    measured=(p1-p0)@R;command=(t1-t0)@R;error=(t1-p1)@R
-    base=np.asarray(robot.base_indices,dtype=int);velocity=np.asarray(after['actual_qvel'])
-    palm_settled=bool(np.max(abs(velocity[base[:3]]))<.005 and np.max(abs(velocity[base[3:]]))<.05)
-    rows={}
-    for k,finger in enumerate(robot.finger_names):
-        dc=float(command[k]@directions[k]);dq=float(measured[k]@directions[k])
-        deficit=1.-dq/dc if dc>1e-6 else None
-        residual=float(error[k]@directions[k])
-        rows[finger]=dict(command_increment_palm_m=command[k].tolist(),
-            measured_increment_palm_m=measured[k].tolist(),
-            command_inward_m=dc,measured_inward_m=dq,
-            absolute_tracking_inward_m=residual,drive_deficit=deficit,
-            command_valid=bool(dc>1e-6),palm_settled=palm_settled,
-            raw_actual_q_before=q0.tolist(),raw_actual_q_after=q1.tolist(),
-            frame='measured palm at interval start, same frame for both commands and measurements',
-            contact_confirmed=False,force_observable=False)
-    return dict(interval_steps=[before['step'],after['step']],fingers=rows,
-        source='URDF FK of the selected actual contact surfaces, not object truth')
+    command = np.asarray(command, float)
+    end = int(terminal['step'])
+    window = [terminal]
+    previous = end
+    covered = False
+    for row in reversed(samples or []):
+        step = int(row['step'])
+        if step > end:
+            continue
+        target = np.asarray(row['target_q'], float)
+        if target.shape != command.shape or not np.allclose(target, command, rtol=0., atol=1e-12):
+            break
+        if step == end:
+            continue
+        if not 0 < previous-step <= 6:
+            break
+        window.append(row)
+        previous = step
+        if end-step >= 24:
+            covered = True
+            break
+    if not covered:
+        return dict(available=False, reason='insufficient_contiguous_fixed_command_window')
+    points, normals = [], []
+    for row in reversed(window):
+        q = np.asarray(row['actual_q'], float)
+        if q.shape != command.shape or not np.isfinite(q).all():
+            return dict(available=False, reason='invalid_encoder_window')
+        p, n, _, poses = robot.tips(q)
+        palm = poses[robot.palm_link]
+        points.append((p-palm[:3, 3]) @ palm[:3, :3])
+        normals.append(n @ palm[:3, :3])
+    radius = np.array([p['support_radius_m'] for p in robot.selected_patches])
+    span = (np.linalg.norm(np.ptp(points, axis=0), axis=1)
+            + radius*np.linalg.norm(np.ptp(normals, axis=0), axis=1))
+    return dict(available=True, steps=[previous, end], sample_count=len(window),
+        pad_motion_bound_m=span.tolist(), resolution_m=.00005,
+        stable=(span <= .00005).tolist(), contact_confirmed=False,
+        source='fixed-command public encoder window in palm coordinates')
 
 
-class ClosureTravel:
-    """Separate nominal squeeze accounting from dispatched and measured FK travel.
+def held_pad_coupling_guard(motors, fingers, increments, resistance_seen):
+    """Stop further probing when it displaces a previously held digit.
 
-    Both motions use the measured palm at closure entry and each selected
-    inward axis. A held digit keeps its accumulated travel; no counter is
-    reset by settling or by a new camera exposure. Diagnostic output only.
+    Compare palm-local physical distances, not joint angles or hand IDs.
+    This detects loss of tracking under coupled motion; it certifies neither
+    contact nor force. Thresholds match the existing pad feedback bands.
     """
-    def __init__(self, robot, actual_q, command_q, inward):
-        self.robot=robot
-        self.rotation=robot.fk(np.asarray(actual_q))[robot.palm_link][:3,:3].copy()
-        self.directions=np.asarray(inward)@self.rotation
-        self.actual_start=robot.tips(np.asarray(actual_q))[0].copy()
-        self.command_start=robot.tips(np.asarray(command_q))[0].copy()
-        self.previous_command=self.command_start.copy()
-        self.positive_command=np.zeros(len(self.directions))
-        self.dispatches=0
+    delta=np.asarray(increments,float)
+    seen=np.asarray(resistance_seen,bool)
+    if delta.shape!=(len(fingers),) or seen.shape!=delta.shape:
+        raise ValueError('Coupling evidence must match the selected fingers')
+    witnesses=[]
+    if np.any(delta>1e-7):
+        for k,finger in enumerate(fingers):
+            row=motors.get(finger,{})
+            moved=np.asarray(row.get('measured_pad_increment_m',[]),float)
+            command=row.get('commanded_pad_increment_m')
+            error=row.get('pad_tracking_error_m')
+            if (not seen[k] or delta[k]>=1e-7 or moved.shape!=(3,)
+                    or command is None or error is None):continue
+            if (np.isfinite(np.r_[moved,command,error]).all()
+                    and command<.00005 and np.linalg.norm(moved)>.00005 and error>.0003):
+                witnesses.append(dict(finger=finger,commanded_pad_increment_m=float(command),
+                    measured_pad_increment_m=float(np.linalg.norm(moved)),
+                    pad_tracking_error_m=float(error)))
+    return dict(hold_all=bool(witnesses),witnesses=witnesses,
+                frame='palm local',contact_confirmed=False,force_observable=False,
+                reason='other_digit_probe_displaced_previously_held_pad' if witnesses else None)
 
-    def record(self, command_q):
-        points=self.robot.tips(np.asarray(command_q))[0]
-        increment=np.sum(((points-self.previous_command)@self.rotation)*self.directions,axis=1)
-        self.positive_command+=np.maximum(increment,0.)
-        self.previous_command=points.copy()
-        self.dispatches+=1
 
-    def report(self, actual_q, command_q, squeeze, cap):
-        actual=self.robot.tips(np.asarray(actual_q))[0]
-        command=self.robot.tips(np.asarray(command_q))[0]
-        return dict(finger_order=list(self.robot.finger_names),
-            committed_nominal_target_offset_m=np.asarray(squeeze).tolist(),
-            nominal_target_offset_limit_m=float(cap),
-            positive_dispatched_surface_advance_m=self.positive_command.tolist(),
-            commanded_net_surface_advance_m=np.sum(((command-self.command_start)@self.rotation)*self.directions,axis=1).tolist(),
-            measured_net_surface_advance_m=np.sum(((actual-self.actual_start)@self.rotation)*self.directions,axis=1).tolist(),
-            dispatches=self.dispatches,frame='measured palm at closure entry; fixed selected inward axes',
-            limit_definition='per-digit target offset from nominal grasp FK; not measured travel or force',
-            contact_confirmed=False)
+def pad_interval_feedback(robot, before, after, command_before, command_after,
+                          *, hold_samples=None):
+    """Encoder/FK evidence in metres in the palm frame, independent of DOF units.
+
+    Removing rigid palm motion prevents wrist compensation from masquerading
+    as digit closure. A small/zero commanded pad displacement cannot identify
+    resistance. These are kinematic proxies, never contact or force measurements.
+    """
+    def pads(q):
+        points, normals, _, poses = robot.tips(np.asarray(q, float))
+        palm = poses[robot.palm_link]
+        return ((points-palm[:3, 3]) @ palm[:3, :3], normals @ palm[:3, :3])
+    q0, q1 = (np.asarray(row['actual_q'], float) for row in (before, after))
+    velocity = np.asarray(after['actual_qvel'], float)
+    if not np.isfinite(np.r_[q0, q1, velocity, command_before, command_after]).all():
+        raise ValueError('Nonfinite closure feedback')
+    p0, _ = pads(q0); p1, _ = pads(q1)
+    c0, _ = pads(command_before); c1, _ = pads(command_after)
+    dt = 1e-5
+    pp, nn = pads(q1+dt*velocity); pm, nm = pads(q1-dt*velocity)
+    radius = np.array([p['support_radius_m'] for p in robot.selected_patches])
+    speed = np.linalg.norm((pp-pm)/(2*dt), axis=1) + radius*np.linalg.norm((nn-nm)/(2*dt), axis=1)
+    window = (pad_hold_stability(robot, hold_samples, command_after, after)
+              if hold_samples is not None else dict(available=False))
+    rows = {}
+    for k, finger in enumerate(robot.finger_names):
+        command = c1[k]-c0[k]; distance = float(np.linalg.norm(command))
+        ratio = None if distance < .00005 else float((p1[k]-p0[k]) @ command / (distance*distance))
+        error = float(np.linalg.norm(c1[k]-p1[k]))
+        instantaneous_settled = bool(speed[k] < .002)
+        window_stable = bool(window.get('available') and window['stable'][k])
+        settled = instantaneous_settled or window_stable
+        deficit = None if ratio is None else 1.-ratio
+        state = ('information_insufficient_small_pad_command' if ratio is None else
+                 'settled_resistance_proxy' if settled and deficit >= .45 and error >= .00005 else
+                 'suspected_lag' if deficit >= .45 and error >= .00005 else 'following_command')
+        rows[finger] = dict(tracking_ratio=ratio, drive_deficit=deficit,
+            settled=settled, instantaneous_settled=instantaneous_settled,
+            position_window_stable=window_stable,
+            evidence_state=state, pad_speed_m_s=float(speed[k]),
+            pad_tracking_error_m=error, commanded_pad_increment_m=distance,
+            measured_pad_increment_m=(p1[k]-p0[k]).tolist(),
+            contact_confirmed=False, force_observable=False)
+    return dict(fingers=rows, hold_window=window, frame='current palm local coordinates',
+        source='URDF FK and measured encoders; no native contacts',
+        thresholds=dict(min_command_m=.00005, settled_pad_speed_m_s=.002,
+                        tracking_band_m=.0003, resistance_deficit=.45))

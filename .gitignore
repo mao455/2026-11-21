@@ -2,9 +2,8 @@ outputs/
 __pycache__/
 *.py[cod]
 .pytest_cache/
-*.log
+.venv/
 *.mp4
 *.avi
-*.pkl
-*.prof
-.venv/
+*.mkv
+*.log

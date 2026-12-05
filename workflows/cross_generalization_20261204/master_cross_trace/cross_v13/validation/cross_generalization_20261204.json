@@ -1,0 +1,570 @@
+{
+  "local_master": "3cbb5062452 (older BC/offline synthesis lineage)",
+  "cross_hand_base": "55bd3b4f9354924fd1971c79e8f9248ad07ed152",
+  "single_hand_controller": "image_based_scripted_grasping/FingerEyeLab/experiments/rax_dexbin_tinyobj/versions/mask_adaptive_grasp_v4/controller.py",
+  "findings": [
+    {
+      "kind": "input/backend",
+      "detail": "Current cross release rejects both native nonconvex meshes before policy execution; master has independent concave audit and decomposition path, though its generic launcher currently allowlists only abc_268985."
+    },
+    {
+      "kind": "closure_policy",
+      "detail": "The first nominal closure and un-repaired later increments bypass idle-digit RGB object collision checks. Reproduced: old audit accepts an idle collision, fixed audit rejects it before any command."
+    },
+    {
+      "kind": "latent_runtime_error",
+      "detail": "RGBVolume.support referenced undefined digit instead of the selected patch finger."
+    },
+    {
+      "kind": "rgb_shape",
+      "detail": "Background registration sampled convex-hull triangles across real notches and overwrote 13504 observed occupied samples with 115 hull vertices. Fixed registration preserves the full RGB-supported geometry; synthetic hole/translation/occlusion/contradiction regressions pass."
+    },
+    {
+      "kind": "precontact_fusion",
+      "detail": "Initial outer visual hull was treated as exact rigid shape. Public replay of 56856 high-clearance exposure 7530 fails old rigid registration even though private diagnostics show <0.002mm translation and 0.009deg rotation; fusing a new untouched-object view removes erroneous volume and passes the original image admission thresholds."
+    },
+    {
+      "kind": "stale_pose_fallback",
+      "detail": "After real object motion (56856 +15.3deg and ~3mm by step8094), failed registration was re-labelled unknown_occluded and allowed a stale pose. Explicit visible contradictions now block this fallback."
+    },
+    {
+      "kind": "retry_cost",
+      "detail": "Stationary failure formerly repeats up to41 full optimizations per checkpoint. Identical segmentation with three distinct fresh settled exposures and bounded unchanged camera q now returns invalid early."
+    },
+    {
+      "kind": "private_audit_completion",
+      "detail": "Baseline 56856 deferred concave audit exceeded60s finish timeout and produced only8647/12528 scored frames; new concave path evaluates every frame inline with unchanged tolerances."
+    },
+    {
+      "kind": "stale_initial_overhead_clipping",
+      "detail": "Initial overhead mask was used as permanent free-space during every current RGB carve. Native56856 settles by ~29deg before first finger observation; the old mask cuts up to7.7856mm off actual geometry. Removed stale mask clipping, kept calibrated current-camera background carving, widened bounded XY search, and retained truncation refusal. Public replay now produces a valid full volume."
+    },
+    {
+      "kind": "approach_idle_endpoint",
+      "detail": "Coupled opening replaced every idle-digit state, including the verified closed endpoint, by the raised-open solution. A table-safe endpoint could become invalid during descent. Idle joints now rejoin the verified endpoint; every interpolated path node remains audited."
+    },
+    {
+      "kind": "approach_search_order",
+      "detail": "56856 spent 350+ seconds on six preferred RRT searches before discovering their descent/contact suffixes were geometrically invalid. Exact suffix preflight now runs before the independent high-palm route search. No collision threshold or acceptance gate removed."
+    },
+    {
+      "kind": "premature_precontact_shape_freeze",
+      "detail": "Matched original cylinder policy succeeds while v4 fails. Height-only fusion gating froze an uncertain hull even though the hand remained separated and private diagnostic motion was negligible. Full public source-mesh separation with a 3mm buffer now permits untouched-object near views; fusion stays permanently disabled after any possible approach within the buffer or after closure. Archived public RGB/command/encoder replay passes original registration thresholds for both cylinder and56856."
+    },
+    {
+      "kind": "insufficient_contact_search_range",
+      "detail": "v6 cylinder reached near observation and executed closure, but both fingers exhausted4.5mm with nearly zero tracking error and no contact proxy. RGB then confirmed the empty lift. Restored the RGB single-hand controller bounds:5.5mm first attempt, +1mm per retry,7.5mm maximum,28 rounds. Existing motion vetoes, resistance holds and per-increment full-hand geometry checks remain active."
+    },
+    {
+      "kind": "discarded_global_route_during_local_rgb_repair",
+      "detail": "Local RGB correction computed a full raised RRT approach and discarded its global prefix. Final v10 rechecks the local bridge, original opening/stand-off and coupled close route through the same path and closure/lift gates. The intermediate zero-opening shortcut was removed after v8 lost near-view registration. Empty prefixes refuse; failed local bridges retain full-replan fallback."
+    },
+    {
+      "kind": "region_ranking_exceeds_group_allocation",
+      "detail": "Preferred-static ranking allowed90 CPU seconds inside a9 second group budget on a five-digit hand. A recorded three-digit group spent90.01 seconds ranking and admitted no IK. Ranking now receives at most half of its group allocation, capped by the global deadline; no feasibility guard changed."
+    }
+  ],
+  "cpu_tests": {
+    "total": 50,
+    "passed": 49,
+    "skipped": 1,
+    "skip_reason": "optional native DAgger268985 asset absent",
+    "log": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cpu_tests_v10.log"
+  },
+  "full_closed_loop_status": "Final native trials completed: v10 56856 failed after near RGB shape update invalidated the approach and the planning CPU reserve was reached; v9 15836 failed with no admitted grasp candidate. Both have complete geometry scoring. Matched original and fixed v7 cylinder succeeded. Intermediate v8 cylinder was superseded before completion and is not scored.",
+  "policy_boundary": "RGB, own q/qvel, static URDF only",
+  "physics_changes": "Concave objects use the same convexDecomposition path as master; original convex scenes/evaluator tolerances unchanged",
+  "baseline_56856": {
+    "controller_completed": false,
+    "success": false,
+    "requested_steps": 12528,
+    "cpu_budget_exhausted": true,
+    "missing_final_physics": true
+  },
+  "baseline_15836": "aborted before completion to prioritize latest fixed validation; not scored",
+  "source_worktree": "/home/CNS2025331827/docs/fingereye_cross_generalization_20261204",
+  "fixed_v2_private_audit": {
+    "scored_frames": 7710,
+    "requested_frames": 7710,
+    "geometry_passed": true,
+    "summary_completed": true,
+    "run_superseded": true
+  },
+  "requested_single_hand_reference": "local master 3cbb5062452",
+  "additional_rgb_controller_reference": "origin/master 8a222451b744a16a127ed9c14802abbac0e0ff6e",
+  "local_master_comparison": {
+    "pipeline": "FingerEyeLab/scripts/run_dataset_grasp_pipeline_6dof_synthesis.py",
+    "synthesis": "FingerEyeLab/scripts/synthesize_final_grasp_6dof_obj_pose.py",
+    "planner": "FingerEyeLab/scripts/plan_synth_grasp_motion.py",
+    "evidence": "Local master reads original object meshes and saved joint seeds, optimizes object pose/scale and surface triangle contacts, then plans and rolls out synthesized candidates. It is not the same observation contract as the shared RGB/encoder controller.",
+    "transfer_limit": "Do not insert object mesh, pose, stored grasp q, or rescaled easy fixtures into the online policy and report them as cross-embodiment generalization."
+  },
+  "native_generalization_recovered": false,
+  "full_closed_loop_results": {
+    "fixed_v3_xhand_56856": {
+      "success": false,
+      "controller_completed": true,
+      "error": null,
+      "elapsed_s": 830.6019356329998,
+      "physics": {
+        "steps": 7806,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.002003498542762827
+      }
+    },
+    "fixed_v3_xhand_15836": {
+      "success": false,
+      "controller_completed": true,
+      "error": null,
+      "elapsed_s": 639.2759124869999,
+      "physics": {
+        "steps": 2424,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.00010000046313507482
+      }
+    },
+    "fixed_v4_xhand_56856": {
+      "success": false,
+      "controller_completed": true,
+      "error": null,
+      "elapsed_s": 639.6220262739989,
+      "physics": {
+        "steps": 2304,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.002003498542762827
+      }
+    },
+    "fixed_v4_xhand_15836": {
+      "success": false,
+      "controller_completed": true,
+      "error": null,
+      "elapsed_s": 644.059007281,
+      "physics": {
+        "steps": 2664,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.00010000069596571848
+      }
+    },
+    "fixed_v4_xhand_cylinder": {
+      "success": false,
+      "controller_completed": false,
+      "error": "RuntimeError: process exited without response: 137",
+      "elapsed_s": 968.8020215889992,
+      "physics": {
+        "steps": 16380,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.00010000372276408598
+      },
+      "limitation": "600 CPU second worker budget exhausted; no grasp executed. Matched original cylinder later succeeded, as did frozen v7 after repairs."
+    },
+    "fixed_v5_xhand_56856": {
+      "success": false,
+      "controller_completed": false,
+      "error": "RuntimeError: process exited without response: 137",
+      "elapsed_s": 1127.4359603149987,
+      "physics": {
+        "steps": 7716,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.002003498542762827
+      },
+      "limitation": "Reached approach and near RGB registration after suffix preflight freed planning budget; no executed closure, worker exhausted 600 CPU seconds."
+    },
+    "compat_xhand_cylinder": {
+      "success": true,
+      "controller_completed": true,
+      "error": null,
+      "elapsed_s": 964.585236036999,
+      "physics": {
+        "steps": 10644,
+        "geometry_passed": true,
+        "hold_physics_passed": true,
+        "hold_min_lift_m": 0.02965604683413403
+      }
+    },
+    "fixed_v6_xhand_cylinder": {
+      "success": false,
+      "controller_completed": true,
+      "error": null,
+      "elapsed_s": 959.2813220259995,
+      "physics": {
+        "steps": 18066,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.00010000372276408598
+      }
+    },
+    "fixed_v6_xhand_56856": {
+      "status": "superseded_before_first_grasp",
+      "replacement": "fixed_v7_xhand_56856",
+      "scored_as_completed_trial": false
+    },
+    "fixed_v7_xhand_cylinder": {
+      "success": true,
+      "controller_completed": true,
+      "error": null,
+      "elapsed_s": 746.0205054130001,
+      "controller_sha256": "1a12730b6b592b05ff5625432b34830a249f9acfe230ab4962ac514179db2639",
+      "physics": {
+        "steps": 14844,
+        "geometry_passed": true,
+        "hold_physics_passed": true,
+        "hold_min_lift_m": 0.02963200008525746,
+        "commanded_lift_m": 0.08904973417520523,
+        "hold_min_table_clearance_m": 0.029671600548480566,
+        "continuous_physics_evidence": true
+      },
+      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v7_xhand_cylinder/episode/result.json"
+    },
+    "fixed_v7_xhand_56856": {
+      "success": false,
+      "controller_completed": false,
+      "error": "RuntimeError: process exited without response: 137",
+      "elapsed_s": 1139.2533403910002,
+      "controller_sha256": "1a12730b6b592b05ff5625432b34830a249f9acfe230ab4962ac514179db2639",
+      "physics": {
+        "steps": 7314,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.002003498542762827,
+        "commanded_lift_m": -0.041869863867759705,
+        "hold_min_table_clearance_m": 2.572577376973805e-05,
+        "continuous_physics_evidence": true
+      },
+      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v7_xhand_56856/episode/result.json",
+      "limitation": "600 CPU second worker budget exhausted during repeated local RGB repair; no grasp executed. This exposed the discarded-global-route defect."
+    },
+    "fixed_v7_xhand_15836": {
+      "success": false,
+      "controller_completed": true,
+      "error": null,
+      "elapsed_s": 628.8443988100007,
+      "controller_sha256": "1a12730b6b592b05ff5625432b34830a249f9acfe230ab4962ac514179db2639",
+      "physics": {
+        "steps": 2664,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.00010000069596571848,
+        "commanded_lift_m": 0.0,
+        "hold_min_table_clearance_m": -4.507469256160565e-09,
+        "continuous_physics_evidence": true
+      },
+      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v7_xhand_15836/episode/result.json",
+      "limitation": "Completed with no admitted grasp candidate. Forty-two direct and additional expanded candidates failed original endpoint gates; completion is not grasp success."
+    },
+    "fixed_v8_xhand_cylinder": {
+      "status": "superseded_before_completion",
+      "scored_as_completed_trial": false,
+      "reason": "Intermediate v8 superseded by v10 preserving stand-off and coupled close route; prioritize final native validation within two simulator slots",
+      "parent_pid": 76586,
+      "child_pids": [
+        76651,
+        79133,
+        79135,
+        79136,
+        79102
+      ],
+      "time": 1796387750.4491596
+    },
+    "fixed_v8_xhand_56856": {
+      "success": false,
+      "controller_completed": true,
+      "error": null,
+      "elapsed_s": 715.0125052929998,
+      "controller_sha256": "2d0b5c287580179aeba457997397a9a02878fd22da349e52c575eaa444d1bc4c",
+      "physics": {
+        "steps": 9540,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.0020034994740854017,
+        "commanded_lift_m": -0.0130925253033638,
+        "hold_min_table_clearance_m": 2.5724865780501083e-05,
+        "continuous_physics_evidence": true
+      },
+      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v8_xhand_56856/episode/result.json",
+      "limitation": "Intermediate direct local shortcut passed geometry but reached near observation after the static-fusion buffer closed; near RGB became invalid. Final v10 preserves the previous stand-off and coupled descent."
+    },
+    "fixed_v9_xhand_15836": {
+      "success": false,
+      "controller_completed": true,
+      "error": null,
+      "elapsed_s": 982.3221430970007,
+      "controller_sha256": "e1dcb5f45f76dd896d93c3ef1a78deef438d52ee2b8026f19ca1c56be6398a8e",
+      "physics": {
+        "steps": 2664,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.00010000069596571848,
+        "commanded_lift_m": 0.0,
+        "hold_min_table_clearance_m": -4.507469256160565e-09,
+        "continuous_physics_evidence": true
+      },
+      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v9_xhand_15836/episode/result.json",
+      "diagnostic": {
+        "accepted_candidates": 0,
+        "rejections": {
+          "per_finger_position": 64
+        },
+        "executed_phases": {
+          "hand_initialization": 24,
+          "observe_retreat": 240,
+          "observe_open": 120,
+          "observe_reorient": 792,
+          "observe_translate": 936,
+          "observe_descend": 312,
+          "observe_parallax": 240
+        },
+        "local_rgb_repair_calls": 0,
+        "reason": "No candidate passed original endpoint gates; no physical grasp executed",
+        "version": "v9 ranking-budget repair; v10 differs only in local RGB repair, which this run never reached"
+      }
+    },
+    "fixed_v10_xhand_56856": {
+      "success": false,
+      "controller_completed": true,
+      "error": null,
+      "elapsed_s": 825.9345745579994,
+      "controller_sha256": "3f502bc873f0c2ef4ea807939b0c4d01e3b8bd731c91a95aab0397cca1cc8b4b",
+      "physics": {
+        "steps": 9252,
+        "geometry_passed": true,
+        "hold_physics_passed": false,
+        "hold_min_lift_m": -0.002003498542762827,
+        "commanded_lift_m": -0.03625301271677017,
+        "hold_min_table_clearance_m": 2.5725465039974724e-05,
+        "continuous_physics_evidence": true
+      },
+      "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v10_xhand_56856/episode/result.json",
+      "diagnostic": {
+        "reason": "near_rgb_no_full_approach_from_actual, then planning_cpu_reserve",
+        "near_rgb_extent_change_m": 0.0035286616638459823,
+        "local_repair_cpu_s": [
+          50.838789872999996,
+          21.09040111799993
+        ],
+        "executed_grasps": 0,
+        "scope": "Fresh near RGB is valid; the revised full-hand approach cannot be certified within the original budget. No contact/velocity/collision threshold relaxed."
+      }
+    }
+  },
+  "video_delivery": {
+    "folder": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/exports/cross_embodiment_success20_20261204",
+    "count": 20,
+    "hands": {
+      "threefinger": 10,
+      "wuji": 10
+    },
+    "objects": {
+      "threefinger": {
+        "r14_cylinder": 10
+      },
+      "wuji": {
+        "video_abc_199784": 8,
+        "d107_cylinder_28": 2
+      }
+    },
+    "scope": "Fresh physical command executions, mostly repeated validated pregrasp-to-lift trajectories. Not 20 independent perception/planning successes, nor 20 distinct difficult objects."
+  },
+  "approach_preflight_replay": {
+    "scope": "CPU diagnostic using the archived public envelope, actual legal command seed, identical contact binding, and live direct-candidate surface mode",
+    "elapsed_s": 142.02012485999876,
+    "variants": 9,
+    "rrt_searches": 0,
+    "selected": false,
+    "meaning": "All six raised suffixes were rejected before high-palm RRT. This is faster rejection, not grasp success."
+  },
+  "review_status": "Audit and confirmed logic repairs complete. The user-reported native grasp failures remain unresolved; do not describe this patch as a recovered cross-embodiment success rate.",
+  "source_branch": "fix/cross-embodiment-generalization-20261204",
+  "reproduction": {
+    "python": "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+    "tests": "python -m unittest test_region_search_budget test_local_rgb_repair test_approach_preflight test_object_geometry test_nonconvex_object_audit test_closure_idle_collision test_strategy_support test_rgb_registration",
+    "native_scene_manifest": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cases/objects.json",
+    "native_cases": [
+      "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cases/56856.json",
+      "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cases/15836.json"
+    ],
+    "latest_policy_snapshot": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v10",
+    "simulator_concurrency_limit": 2
+  },
+  "precontact_rgb_replay": [
+    {
+      "case": "fixed_v4_xhand_cylinder",
+      "phase": "s5_early_rgb_settle",
+      "step": 8484,
+      "allowed": true,
+      "first_closed": null,
+      "carve": {
+        "valid": true,
+        "reason": null,
+        "occupied_voxels": 25156,
+        "fused_frames": 4
+      },
+      "height_m": 0.036000000000000004,
+      "registration_valid": true
+    },
+    {
+      "case": "fixed_v4_xhand_cylinder",
+      "phase": "s5_near_rgb_settle",
+      "step": 9960,
+      "allowed": true,
+      "first_closed": null,
+      "carve": {
+        "valid": true,
+        "reason": null,
+        "occupied_voxels": 23701,
+        "fused_frames": 5
+      },
+      "height_m": 0.036000000000000004,
+      "registration_valid": true
+    },
+    {
+      "case": "fixed_v5_xhand_56856",
+      "phase": "s5_early_rgb_settle",
+      "step": 7500,
+      "allowed": true,
+      "first_closed": null,
+      "carve": {
+        "valid": true,
+        "reason": null,
+        "occupied_voxels": 15880,
+        "fused_frames": 4
+      },
+      "height_m": 0.029,
+      "registration_valid": true
+    },
+    {
+      "case": "fixed_v5_xhand_56856",
+      "phase": "s5_near_rgb_settle",
+      "step": 7662,
+      "allowed": true,
+      "first_closed": null,
+      "carve": {
+        "valid": true,
+        "reason": null,
+        "occupied_voxels": 14152,
+        "fused_frames": 5
+      },
+      "height_m": 0.027,
+      "registration_valid": true
+    }
+  ],
+  "current_snapshot": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v10",
+  "final_guard_validation": "Nested-solid and precontact separation regressions pass. Frozen v7 cylinder completes the original physical lift and final2s protocol; later full trial outcomes are recorded individually.",
+  "local_rgb_repair_replay": [
+    {
+      "checkpoint": "early",
+      "rgb_step": 7104,
+      "actual_step": 7128,
+      "passed": true,
+      "cpu_s": 19.489240766,
+      "previous_cpu_s": 248.74828782400004,
+      "scope": "archived public RGB, measured q and commands; no private object geometry or pose"
+    },
+    {
+      "checkpoint": "near",
+      "rgb_step": 7314,
+      "actual_step": 7314,
+      "passed": true,
+      "cpu_s": 19.950368940999997,
+      "previous_cpu_s": null,
+      "scope": "archived public RGB, measured q and commands; no private object geometry or pose"
+    }
+  ],
+  "native_15836_seed_diagnostic": {
+    "candidates": 11,
+    "endpoint_passes": 0,
+    "cpu_s": 43.92436441499999,
+    "scope": "Public RGB envelope only. Whole-hand FK seeds and extra sampled heights did not pass original gates; no seed-bank change promoted.",
+    "evidence": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/probe_15836_seeds.json"
+  },
+  "snapshot_scope": {
+    "v8": "local RGB repair, tested on56856 and cylinder",
+    "v9": "v8 plus ranking-budget repair, tested on15836; other v8 physics results retain their v8 hash",
+    "v10": "local repair preserves the previous opening, stand-off and coupled close route; tested on56856"
+  },
+  "region_budget_replay": {
+    "cpu_s": 63.5040138,
+    "accepted": 0,
+    "rejected": 3,
+    "events": [
+      {
+        "stage": "cross_region_reachability",
+        "group": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "cpu_s": 4.3971045250000005,
+        "accepted": null
+      },
+      {
+        "stage": "cross_region_search",
+        "group": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "cpu_s": 21.452277725,
+        "accepted": 0
+      },
+      {
+        "stage": "cross_region_reachability",
+        "group": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint",
+          "left_hand_middle_joint1"
+        ],
+        "cpu_s": 4.324749473000001,
+        "accepted": null
+      },
+      {
+        "stage": "cross_region_search",
+        "group": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint",
+          "left_hand_middle_joint1"
+        ],
+        "cpu_s": 20.683661827,
+        "accepted": 0
+      },
+      {
+        "stage": "cross_region_reachability",
+        "group": [
+          "left_hand_thumb_joint1",
+          "left_hand_middle_joint1"
+        ],
+        "cpu_s": 4.497868212999997,
+        "accepted": null
+      },
+      {
+        "stage": "cross_region_search",
+        "group": [
+          "left_hand_thumb_joint1",
+          "left_hand_middle_joint1"
+        ],
+        "cpu_s": 21.35207044199999,
+        "accepted": 0
+      }
+    ],
+    "scope": "Public RGB replay. Former90s ranking now4.3s and an IK solve is admitted. Per-solve costs can still exceed the nominal9s group slice; this is not a hard real-time bound."
+  },
+  "final_native_results": {
+    "abc_56856_native": {
+      "snapshot": "v10",
+      "success": false,
+      "geometry_passed": true,
+      "executed_grasps": 0
+    },
+    "abc_15836_native": {
+      "snapshot": "v9",
+      "success": false,
+      "geometry_passed": true,
+      "executed_grasps": 0,
+      "version_scope": "v10 differs only in local RGB repair, which the v9 15836 trial never reached; no separate v10 15836 run claimed"
+    }
+  },
+  "code_commit": "b3b44ad6e24"
+}

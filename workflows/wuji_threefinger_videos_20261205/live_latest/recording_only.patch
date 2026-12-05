@@ -1,0 +1,239 @@
+--- recording.py
++++ recording.py
+@@ -1,5 +1,68 @@
+-"""Minimal recorder: RGB sensor arrays are persisted by the backend at 30 Hz."""
++"""Private presentation RGB recorder for all admitted cross-embodiment hands."""
++import hashlib,json,queue,threading,time
++import numpy as np
++import imageio.v2 as imageio
+ class Recorder:
+-    def __init__(self,*args,**kwargs):pass
+-    def capture(self,*args,**kwargs):pass
+-    def close(self):pass
++    def __init__(self,env,cfg,out,case,enabled=False):
++        self.enabled=enabled;self.env=env;self.out=out;self.last=-1;self.count=0;self.error=None;self.encode_s=0.
++        if not enabled:return
++        from isaaclab.sensors import Camera,CameraCfg
++        import isaaclab.sim as sim_utils
++        import torch
++        camera_cfg=CameraCfg(prim_path='/World/RecordingExternalCamera',update_period=0.,height=720,width=960,data_types=['rgb'],spawn=sim_utils.PinholeCameraCfg(focal_length=25.,horizontal_aperture=20.955,clipping_range=(.005,5.)))
++        self.camera=Camera(camera_cfg);self.camera._initialize_impl()
++        self.eye=[.30,0.,.37];self.target=[0.,0.,.07]
++        self.frame_scene()
++        self.q=queue.Queue(maxsize=120);self.stream=(out/'recording_frames.jsonl').open('w',buffering=1048576)
++        self.worker=threading.Thread(target=self.encode,daemon=True);self.worker.start()
++    def frame_scene(self):
++        if not self.enabled:return
++        import torch
++        bodies=self.env.hand.data.body_pos_w[0].detach().cpu().numpy()
++        obj=self.env.object.data.body_link_pos_w[0].detach().cpu().numpy().reshape(-1,3)
++        points=np.vstack([bodies,obj])
++        target=(points.min(0)+points.max(0))/2
++        forward=np.array([-1.,0.,-1.])/np.sqrt(2.)
++        right=np.array([0.,1.,0.]);up=np.array([-1.,0.,1.])/np.sqrt(2.)
++        local=points-target;depth=local@forward
++        margin=.055
++        distance=max(.4243,float(np.max((np.abs(local@right)+margin)/(20.955/50)-depth)),float(np.max((np.abs(local@up)+margin)/(20.955/50*.75)-depth)))*1.08
++        if hasattr(self,'frame_target'):
++            target=.85*self.frame_target+.15*target
++            distance=max(distance,.85*self.frame_distance+.15*distance)
++        self.frame_target=target;self.frame_distance=distance
++        self.target=target.tolist();self.eye=(target-forward*distance).tolist()
++        self.camera.set_world_poses_from_view(torch.tensor([self.eye],dtype=torch.float32,device=self.env.device),torch.tensor([self.target],dtype=torch.float32,device=self.env.device))
++    def encode(self):
++        writers=[]
++        try:
++            writers=[imageio.get_writer(self.out/n,fps=30,codec='libx264',quality=8,macro_block_size=2,ffmpeg_params=['-preset','veryfast','-threads','1']) for n in ('external_30fps.mp4',)]
++            while True:
++                item=self.q.get()
++                if item is None:break
++                start=time.perf_counter()
++                for writer,frame in zip(writers,item):writer.append_data(frame)
++                self.encode_s+=time.perf_counter()-start
++        except BaseException as exc:self.error=repr(exc)
++        finally:
++            for writer in writers:writer.close()
++    def capture(self,step,phase,frames):
++        if not self.enabled or step==self.last:return
++        if self.error:raise RuntimeError(self.error)
++        from sim_env.camera_recorder import to_uint8_batch
++        self.camera.update(0.,force_recompute=True)
++        external=to_uint8_batch(self.camera.data.output['rgb'])[0][...,:3].copy()
++        names=[n for n in frames if n!='third_view']
++        if not names:raise RuntimeError('No FingerEye RGB available')
++        self.q.put((external,))
++        if self.count==0:
++            (self.out/'recording_camera.json').write_text(json.dumps(dict(source='live private presentation camera; automatic framing at fixed 45-degree elevation',resolution=[960,720],eye=self.eye,target=self.target,fps=30,physics_hz=120,camera_names=names,policy_access=False,extra_render_products=1,scope='New physical execution; private external view plus exact post-noise policy RGB. No pose playback.'),indent=2))
++        self.stream.write(json.dumps(dict(frame=self.count,step=step,time_s=step/120,phase=phase,eye=self.eye,target=self.target,elevation_deg=45,external_rgb_sha256=hashlib.sha256(external.tobytes()).hexdigest(),sha256={n:hashlib.sha256(frames[n][0][...,:3].tobytes()).hexdigest() for n in names}))+'\n')
++        if self.count%300==0:imageio.imwrite(self.out/'preview_latest.jpg',external)
++        self.count+=1;self.last=step
++    def close(self):
++        if not self.enabled:return
++        if self.worker.is_alive():self.q.put(None)
++        self.worker.join();self.stream.close()
++        (self.out/'video_timing.json').write_text(json.dumps(dict(encode_worker_s=self.encode_s,frames=self.count,fps=30,duration_s=self.count/30,first_sample_s=0,last_sample_s=self.last/120,error=self.error)))
++        if self.error:raise RuntimeError(self.error)
+--- sim_backend.py
++++ sim_backend.py
+@@ -216,6 +216,7 @@
+             if capture_state is not None and capture_state['step']==len(records):return
+             start=time.perf_counter()
+             names=['third_view',*finger_names] if observation_index==0 or FULL else finger_names
++            recorder.frame_scene()
+             frames=_measure('policy_rgb_render_readback',capture_cameras,env,cfg,names)
+             done=time.perf_counter()
+             q=backend._env_to_canonical_q(env,env.hand.data.joint_pos[0].cpu().numpy())
+@@ -245,10 +246,9 @@
+                 actual_q=q,actual_qvel=qv,fingereye=observed,capture_start_wall_s=start,
+                 capture_done_wall_s=done,available_wall_s=time.perf_counter())
+             _measure('frame_log_write',frame_stream.write,json.dumps(clean(dict(frame_id=observation_index,**capture_state,sha256=hashes)))+'\n')
+-            if FULL or observation_index==0 or os.environ.get('FINGEREYE_HAND_DESCRIPTION'):
++            if observation_index==0:
+                 _measure('camera_diagnostic',audit_cameras,env,cfg,len(records),out)
+-            if FULL:
+-                _measure('extra_visualization',recorder.capture,len(records),phase,frames)
++            _measure('extra_visualization',recorder.capture,len(records),phase,frames)
+             observation_index+=1
+         def sensor_observation():
+             if capture_state is None:capture_sensor()
+@@ -259,7 +259,7 @@
+                 image_state={k:v for k,v in capture_state.items() if k!='fingereye'},
+                 **({'initial_rgb_geometry':initial_rgb_geometry} if initial_rgb_geometry is not None else {}))
+         from recording import Recorder
+-        recorder = Recorder(env, cfg, out, case, enabled=FULL)
++        recorder = Recorder(env, cfg, out, case, enabled=True)
+         capture_sensor()
+         _marks['ready']=time.perf_counter(); respond({'ok': True, 'observation': sensor_observation(), 'robot_description': robot_description})
+         for line in timed_requests(sys.stdin):
+--- contact_diagnostics.py
++++ contact_diagnostics.py
+@@ -54,63 +54,7 @@
+     if not self.names:raise RuntimeError('Selected hand has no physical contact bodies')
+     self.views={name:env.hand._physics_sim_view.create_rigid_contact_view(
+      '/World/envs/env_0/Robot/'+name,['/World/envs/env_0/Object'],max_contact_data_count=256) for name in self.names}
+-   paths=['/World/envs/env_0/Robot/'+n for n in env.hand.body_names]
+-   self.extra=env.hand._physics_sim_view.create_rigid_contact_view(paths,[['/World/envs/env_0/Object']]*len(paths),max_contact_data_count=16384)
+-   self.extra_names=[Path(x).name for x in self.extra.sensor_paths]
+-   self.extra_stream=(Path(out)/'all_hand_object_contacts.jsonl').open('w',buffering=1)
+-   self.extra_step=0
+-   self.extra_cadence_steps=1
+-   self.friction_capability=callable(getattr(self.extra,'get_friction_data',None))
+-   self.contact_env=env
+-   # Event reports expose articulation-internal contacts that tensor contact
+-   # queries can omit. This is a private sidecar, never a policy observation.
+-   from omni.physx import get_physx_simulation_interface
+-   from pxr import PhysicsSchemaTools
+-   self.report_stream=(Path(out)/'native_contact_events.jsonl').open('w',buffering=1)
+-   def contact_report(headers,data):
+-    # Private native diagnostics cover approach, closure and lift as well as initialization.
+-    for header in headers:
+-     names={key:str(PhysicsSchemaTools.intToSdfPath(getattr(header,key))) for key in ('actor0','actor1','collider0','collider1')}
+-     count=int(header.num_contact_data);offset=int(header.contact_data_offset)
+-     contacts=[]
+-     for row in data[offset:offset+count]:
+-      values={}
+-      for key in ('separation','impulse','position','point','normal'):
+-       if not hasattr(row,key):continue
+-       value=getattr(row,key)
+-       if np.isscalar(value):values[key]=float(value)
+-       elif all(hasattr(value,k) for k in ('x','y','z')):values[key]=[float(value.x),float(value.y),float(value.z)]
+-       else:
+-        try:values[key]=np.asarray(value,dtype=float).tolist()
+-        except (TypeError,ValueError):values[key+'_unavailable']=True
+-      contacts.append(values)
+-     self.report_stream.write(json.dumps(dict(step=self.extra_step+1,event=int(header.type),count=count,contacts=contacts,**names))+'\n')
+-   self.report_subscription=get_physx_simulation_interface().subscribe_contact_report_events(contact_report)
+-   (Path(out)/'all_hand_object_contact_manifest.json').write_text(json.dumps(dict(names=self.extra_names,body_pose_names=list(env.hand.body_names),filters=self.extra.filter_paths,schema=2,cadence_steps=self.extra_cadence_steps,physics_dt_s=float(env.cfg.sim.dt),normal_force_source='PhysX tensor get_contact_data(dt)',friction_api_available=self.friction_capability,friction_source='PhysX tensor get_friction_data(dt), aggregate forces on sensor body; raw solver anchor positions are NOT spatially calibrated',event_impulse_units='N s; native contact event vector is normal-only; independent friction API required',body_pose_convention='xyz wxyz at post-physics scene update',private_diagnostic_only=True,original_evaluator_contacts_unchanged=True),indent=2))
++   # The original per-body evaluator contact query already covers every digit.
+   def read(self,dt):
+-   result=super().read(dt)
+-   if self.extra_step%self.extra_cadence_steps==0:
+-    force,point,normal,separation,count,start=[diagnostics.array(x) for x in self.extra.get_contact_data(dt)]
+-    rows=[]
+-    for i,name in enumerate(self.extra_names):
+-     n=int(count[i,0]);a=int(start[i,0])
+-     if n:rows.append(dict(link=name,count=n,normal_force_sum_n=float(force[a:a+n].sum()),minimum_separation_m=float(separation[a:a+n].min()),points_world_m=np.asarray(point[a:a+n]).tolist(),normals_world=np.asarray(normal[a:a+n]).tolist(),normal_forces_n=np.asarray(force[a:a+n]).reshape(-1).tolist(),separations_m=np.asarray(separation[a:a+n]).reshape(-1).tolist()))
+-    # Friction counts/start buffers alias the normal API buffers: normal rows
+-    # are fully copied above before querying this independent anchor stream.
+-    friction_rows=[];friction_status='api_unavailable'
+-    if self.friction_capability:
+-     try:
+-      tangential,anchors,friction_count,friction_start=[diagnostics.array(x) for x in self.extra.get_friction_data(dt)]
+-      friction_status='available'
+-      for i,name in enumerate(self.extra_names):
+-       n=int(friction_count[i,0]);a=int(friction_start[i,0])
+-       if n:friction_rows.append(dict(link=name,count=n,points_world_m=np.asarray(anchors[a:a+n]).tolist(),forces_world_n=np.asarray(tangential[a:a+n]).tolist()))
+-     except Exception as exc:
+-      friction_status='query_failed:'+type(exc).__name__+':'+str(exc)
+-    env=self.contact_env
+-    positions=diagnostics.array(env.hand.data.body_pos_w[0]);quaternions=diagnostics.array(env.hand.data.body_quat_w[0])
+-    poses={name:np.r_[positions[i],quaternions[i]].tolist() for i,name in enumerate(env.hand.body_names)}
+-    self.extra_stream.write(json.dumps(dict(step=self.extra_step+1,time_s=(self.extra_step+1)*float(dt),contacts=rows,friction_contacts=friction_rows,friction_status=friction_status,physics_dt_s=float(dt),normal_api_status='available',body_poses_world_wxyz=poses,sample_phase='post_physics_scene_update',private_diagnostic_only=True))+'\n')
+-   self.extra_step+=1
+-   return result
++   return super().read(dt)
+  diagnostics.Contacts=AuditedContacts
+--- geometry_acceleration.py
++++ geometry_acceleration.py
+@@ -72,4 +72,50 @@
+     # verification so each reference truly uses the unchanged full vertex path.
+     convex.Audit.check=wrap(convex_check,old_convex)
+     if not verify:geometry.Audit.check=box_check
++    install_concave_extrema()
+     return stats
++
++
++def install_concave_extrema():
++    """Prune separated full CAD meshes using exact linear hull extrema.
++
++    All surviving triangles use the unchanged reference adaptive audit.
++    """
++    import copy
++    import nonconvex_object_audit as reference
++    original=reference.AuthoredMeshAudit.check
++    def supports(meshes, owner):
++        if not hasattr(owner, '_recording_support_vertices'):
++            hulls={}
++            for name, mesh in meshes.items():
++                vertices=np.asarray(mesh.vertices)
++                try:hulls[name]=vertices[ConvexHull(vertices).vertices]
++                except Exception:hulls[name]=vertices
++            owner._recording_support_vertices=hulls
++        return owner._recording_support_vertices
++    def triangles(self, matrices, obj):
++        hulls=supports(self.meshes,self);near={}
++        for name,mesh in self.meshes.items():
++            matrix=matrices[name]
++            world=hulls[name]@matrix[:3,:3].T+matrix[:3,3]
++            local=(world-obj[:3,3])@obj[:3,:3]
++            if np.any(local.max(0)<self.bounds[0]-1e-12) or np.any(local.min(0)>self.bounds[1]+1e-12):continue
++            near[name]=mesh
++        subset=copy.copy(self);subset.meshes=near
++        return original(subset,matrices,obj)
++    def measured(self, body_poses, object_pose):
++        obj=reference._pose_matrix(object_pose,'Object pose')
++        matrices={};table_min=float('inf');hulls=supports(self.meshes,self.audit)
++        for name,mesh in self.meshes.items():
++            if name not in body_poses:raise ValueError('Missing measured body pose for '+str(name))
++            transform=reference._pose_matrix(body_poses[name],'Body pose '+str(name));matrices[name]=transform
++            z=float((hulls[name]@transform[:3,:3].T+transform[:3,3])[:,2].min())
++            if abs(z+self.tolerance)<1e-12:
++                z=float((np.asarray(mesh.vertices)@transform[:3,:3].T+transform[:3,3])[:,2].min())
++            table_min=min(table_min,z)
++        object_world=self.vertices@obj[:3,:3].T+obj[:3,3];object_min=float(object_world[:,2].min())
++        result=self.audit.check(matrices,obj)
++        result.update(tolerance_m=self.tolerance,hand_table_min_z=table_min,object_min_z=object_min,passed=bool(result['passed'] and table_min>=-self.tolerance and object_min>=-self.tolerance))
++        return result
++    reference.AuthoredMeshAudit.check=triangles
++    reference.ConcaveAudit.check=measured
+--- resources.py
++++ resources.py
+@@ -8,7 +8,7 @@
+     started=time.perf_counter()
+     while True:
+         lease=None
+-        for number in range(2):
++        for number in range(2,6):
+             candidate=open('/tmp/fingereye_stage14_'+kind+'_'+str(number)+'.lock','a+')
+             try:fcntl.flock(candidate,fcntl.LOCK_EX|fcntl.LOCK_NB)
+             except BlockingIOError:

@@ -1,0 +1,189 @@
+{
+  "scope": "fixed public closure task; no native object data",
+  "reference": [
+    -0.0002464402087463976,
+    0.060910887043343416,
+    0.27019645734866865,
+    1.60375518365079,
+    -3.126579604560006,
+    0.0036984163437532303,
+    0.01664032840688496,
+    1.241693503851784,
+    0.8140928654693002,
+    0.569389220243171,
+    1.4975162744522084,
+    1.0207214355468757,
+    1.0210628509521482,
+    -0.0811418611956383,
+    1.1898753396433512,
+    -0.634549587171205,
+    -0.7856774945408597
+  ],
+  "last": [
+    -0.0017106093158693182,
+    0.05841088705286454,
+    0.26966190101532145,
+    1.60375518365079,
+    -3.126579604560006,
+    0.0036984163437532303,
+    1.0000000000000001e-07,
+    1.2315287904596852,
+    0.8288736806819583,
+    0.5822380936785762,
+    1.4975162744522084,
+    1.0207214355468757,
+    1.0210628509521482,
+    -0.008960241350248322,
+    1.1832276558151968,
+    -0.6483805216904258,
+    -0.7962492657647038
+  ],
+  "points": [
+    [
+      0.017747175076748493,
+      0.0004806858033450205,
+      0.016516615927190413
+    ],
+    [
+      -0.0157481395513039,
+      0.0004753303491982254,
+      0.016509241790851545
+    ]
+  ],
+  "targets": [
+    [
+      0.015072175076748547,
+      0.00048068526381237045,
+      0.016516615927190413
+    ],
+    [
+      -0.013073139551303953,
+      0.00047533088873087545,
+      0.016509241790851545
+    ]
+  ],
+  "rows": [
+    {
+      "label": "bounded_probe",
+      "error_m": [
+        6.532394200969255e-07,
+        6.531914296222311e-07
+      ],
+      "translation_limit_m": 0.0026750000000000007,
+      "rotation_limit_rad": 0.07969277529177618,
+      "actual_rotation_rad": 0.0,
+      "geometry": {
+        "table_clearance_m": 0.002394777709696261,
+        "table_clearance_link": "Empty_Link4",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "posture": {
+        "passed": true,
+        "forward_world": [
+          0.007160447462836096,
+          -0.09029398608358234,
+          -0.9958894135742532
+        ],
+        "angle_from_down_rad": 0.09070177142963193,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "near_limits": [
+        "hand_joint_1"
+      ],
+      "q": [
+        -0.0018781507252329582,
+        0.05823591738333069,
+        0.269224500012242,
+        1.60375518365079,
+        -3.126579604560006,
+        0.0036984163437532303,
+        1.0000000000000001e-07,
+        1.2358092628076467,
+        0.8342101388773964,
+        0.5927933015045759,
+        1.4975162744522084,
+        1.0207214355468757,
+        1.0210628509521482,
+        -0.002450701374977284,
+        1.1882204009732942,
+        -0.6555826371107922,
+        -0.8041731426588379
+      ],
+      "accepted_squeeze_m": [
+        0.0026750000000000003,
+        0.0026750000000000003
+      ],
+      "backtracking": {
+        "passed": true,
+        "threshold_m": 0.0001,
+        "requested_squeeze_m": [
+          0.0026750000000000003,
+          0.0026750000000000003
+        ],
+        "commanded_squeeze_m": [
+          0.0026743471062662273,
+          0.002674347121386854
+        ],
+        "target_error_m": [
+          6.532394200969255e-07,
+          6.531914296222311e-07
+        ],
+        "source": "actual commanded FK; not physical contact",
+        "probe_fraction": 0.5,
+        "progress_resolution_m": 5e-05,
+        "meaningful_progress": true,
+        "backtracking_refusals": [
+          {
+            "fraction": 1.0,
+            "requested_squeeze_m": [
+              0.00285,
+              0.00285
+            ],
+            "target_error_m": [
+              0.0006548549915659844,
+              5.922166890420945e-07
+            ],
+            "meaningful_progress": true
+          }
+        ]
+      },
+      "path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 4,
+        "checked_nodes": 4,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.0020971102789808377,
+        "commanded_peak_translation_m_s": 0.003468453266606275,
+        "commanded_peak_joint_rad_s": 0.08369949955773226,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained",
+        "measured_connection_passed": true,
+        "max_selected_pad_delta_m": 0.0,
+        "max_selected_normal_delta": 0.0,
+        "unused_repair": false,
+        "search_cpu_s": 0.0,
+        "idle_links": [
+          "Empty_Link5",
+          "Empty_Link6",
+          "Empty_Link7",
+          "Empty_LinkCAM5",
+          "Empty_LinkCAM6",
+          "__optical_CAM5",
+          "__optical_CAM6"
+        ]
+      },
+      "path_nodes": 4
+    }
+  ]
+}

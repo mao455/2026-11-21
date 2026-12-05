@@ -1,0 +1,125 @@
+{
+  "status": "running",
+  "target_per_hand": 2,
+  "preferred_counts": {
+    "wuji": 0,
+    "threefinger": 0
+  },
+  "counts": {
+    "wuji": 0,
+    "threefinger": 0
+  },
+  "active": {
+    "threefinger_abc_15836": {
+      "hand": "threefinger",
+      "object": "abc_15836",
+      "status": "recording",
+      "reserved_unix": 1796439355.3402393,
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/parallel_three/runs/threefinger_abc_15836",
+      "pid": 239588,
+      "started_unix": 1796439355.3411229
+    },
+    "threefinger_abc_56856": {
+      "hand": "threefinger",
+      "object": "abc_56856",
+      "status": "recording",
+      "reserved_unix": 1796439355.375792,
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/parallel_three/runs/threefinger_abc_56856",
+      "pid": 239596,
+      "started_unix": 1796439355.3766034
+    },
+    "wuji_abc_56856": {
+      "hand": "wuji",
+      "object": "abc_56856",
+      "status": "recording",
+      "reserved_unix": 1796439869.8677888,
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/parallel_three/runs/wuji_abc_56856",
+      "pid": 242406,
+      "started_unix": 1796439869.8712256
+    },
+    "threefinger_abc_124373": {
+      "hand": "threefinger",
+      "object": "abc_124373",
+      "status": "recording",
+      "reserved_unix": 1796439937.525852,
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/parallel_three/runs/threefinger_abc_124373",
+      "pid": 243200,
+      "started_unix": 1796439937.5265458
+    }
+  },
+  "attempts": [
+    {
+      "hand": "wuji",
+      "object_id": "abc_15836",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/parallel_three/runs/wuji_abc_15836",
+      "return_code": 0,
+      "elapsed_s": 582.1486260890961,
+      "success": false,
+      "error": null,
+      "physics": {
+        "success": false,
+        "steps": 2820,
+        "required_hold_steps": 240,
+        "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+        "protocol": "final continuous 2 s at commanded 30mm lift, actual object lift >=28mm (2mm tolerance), clearance >=5mm; geometry valid throughout; speed/rotation/contact diagnostic only",
+        "geometry_passed": true,
+        "first_invalid_step": null,
+        "hold_physics_passed": false,
+        "hold_min_table_clearance_m": -4.507469256160565e-09,
+        "hold_min_lift_m": -0.00010000069596571848,
+        "hold_relative_translation_drift_m": 0.061562229929338685,
+        "hold_relative_rotation_drift_rad": 0.00028579433162135133,
+        "hold_max_linear_speed_m_s": 5.00408577445908e-07,
+        "hold_max_angular_speed_rad_s": 6.276621737075658e-05,
+        "hold_min_contact_force_n": 0.0,
+        "commanded_lift_m": 0.0,
+        "protocol_id": "lift30_no_drop_v1",
+        "target_lift_m": 0.03,
+        "lift_tolerance_m": 0.002,
+        "minimum_actual_lift_m": 0.027999999999999997,
+        "minimum_commanded_lift_m": 0.0295,
+        "legacy_strict": {
+          "success": false,
+          "steps": 2820,
+          "required_hold_steps": 240,
+          "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+          "protocol": "final continuous 2 s, actual lift >=10mm, clearance >=5mm, stable relative pose, contact; geometry valid throughout",
+          "geometry_passed": true,
+          "first_invalid_step": null,
+          "hold_physics_passed": false,
+          "hold_min_table_clearance_m": -4.507469256160565e-09,
+          "hold_min_lift_m": -0.00010000069596571848,
+          "hold_relative_translation_drift_m": 0.061562229929338685,
+          "hold_relative_rotation_drift_rad": 0.00028579433162135133,
+          "hold_max_linear_speed_m_s": 5.00408577445908e-07,
+          "hold_max_angular_speed_rad_s": 6.276621737075658e-05,
+          "hold_min_contact_force_n": 0.0,
+          "commanded_lift_m": 0.0
+        },
+        "continuous_physics_evidence": true,
+        "hold_checks": {
+          "actual_lift": false,
+          "table_clearance": false,
+          "completed_commanded_lift": false
+        },
+        "hold_start_step": 2580,
+        "hold_end_step": 2819,
+        "hold_start_time_s": 21.5,
+        "hold_end_time_s": 23.5,
+        "hold_duration_s": 2.0,
+        "failure": "actual_lift"
+      }
+    }
+  ],
+  "started_unix": 1796439355.3217392,
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/parallel_three/source",
+  "maximum_parallel_recordings": 4,
+  "gpu_headroom_mib": 3072,
+  "contact_mode": "three",
+  "priority_objects": [
+    "abc_15836",
+    "abc_56856"
+  ],
+  "gpu_free_mib": 7306,
+  "startup_reservation_mib": 0
+}

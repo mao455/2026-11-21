@@ -1,0 +1,31 @@
+其他两只手：共享策略 v13 固定场景验证
+
+Same frozen v13 strategy; autonomous RGB/encoder planning with each hand URDF; no command replays or per-hand policy changes. One fixed initial scene per object, not a success-rate estimate.
+策略 SHA256: 61a36b4b56c9480d17c396b0f5cdc08f03c42a9b5395745e777599a27602d221
+
+threefinger / 15836: status=failed, success=False, geometry=True, lift_min=-0.1000 mm, elapsed=1395.35 s, error=None
+  result: /home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/other_hands_v13/threefinger_15836/episode/result.json
+  stop: finite_contact_search_exhausted
+threefinger / 56856: status=incomplete, success=False, geometry=True, lift_min=-2.0035 mm, elapsed=2416.62 s, error=TimeoutError: episode wall time exhausted
+  result: /home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/other_hands_v13/threefinger_56856/episode/result.json
+threefinger / cylinder: status=failed, success=False, geometry=True, lift_min=-0.1000 mm, elapsed=1216.12 s, error=None
+  result: /home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/other_hands_v13/threefinger_cylinder/episode/result.json
+wuji / 15836: status=failed, success=False, geometry=True, lift_min=-0.1000 mm, elapsed=831.23 s, error=None
+  result: /home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/other_hands_v13/wuji_15836/episode/result.json
+  stop: planning_cpu_reserve
+wuji / 56856: status=failed, success=False, geometry=True, lift_min=-0.0046 mm, elapsed=1091.26 s, error=None
+  result: /home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/other_hands_v13/wuji_56856/episode/result.json
+  stop: finite_contact_search_exhausted
+wuji / cylinder: status=success, success=True, geometry=True, lift_min=32.0795 mm, elapsed=1685.90 s, error=None
+  result: /home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/other_hands_v13/wuji_cylinder/episode/result.json
+
+v12 在 Wuji15836 后备搜索发生缓存键 KeyError；v13 仅补齐 surface 类型键，测试已覆盖直接候选全部拒绝后的真实后备调用。其余未完成的 v12 运行主动取消，不计抓取失败或成功。
+57 项 CPU 回归：56 通过、1 跳过。所有六例使用相同 v13 策略；每一物理步评分数量与命令步数一致。
+XHand 15836、56856、圆柱成功结果来自 v12；其轨迹均未进入本次修复的后备分支，不冒充另跑过 v13。
+每格仅一个固定初态；不据此声称整体成功率。历史成功录像不是本次自主规划成绩。
+超时行标记 incomplete；其中的低抬升值不是已经完成试抬的证据。宿主 2400 秒墙钟预算包括等待仿真名额，另列等待时间及扣除等待后的耗时。
+
+结论：仍为同一共享策略，没有按手型或物体 ID 特判；当前跨手效果尚未达到 XHand 回归表现。六项测试：1 成功、4 失败、1 超时未完成。
+Wuji15836 的近场目标移动约 3.101 mm，局部 IK 误差 1.979/2.256 mm 超过原 0.8 mm 门限；重规划耗尽预算，未闭合。Wuji56856 首次空抓，重试未通过新鲜、稳定、有效的早期 RGB 观测检查。
+三指手15836 未找到完整可执行候选；56856 已找到候选但在接近阶段超时，未闭合，等待仿真名额 524.45 秒，扣除等待后约 1892.17 秒。三指手圆柱实际尝试三次，前两次 RGB 确认空抓，最终仍未通过物理抬升评分。
+Wuji圆柱使用三指候选，物理评分成功；策略本身仍将承重观测标记为 unknown，未使用私有评分来控制运行。

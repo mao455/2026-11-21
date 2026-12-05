@@ -217,6 +217,11 @@ def prepare(source, destination):
     for mesh in root.findall('.//mesh'):
         path = resolve_mesh(source, mesh.get('filename')).resolve()
         if not path.is_file():
+            marker = '/assets/xhand3camFE_left/'
+            original = mesh.get('filename')
+            if marker in original:
+                path = HERE.parents[1] / 'assets/xhand3camFE_left' / original.split(marker, 1)[1]
+        if not path.is_file():
             raise FileNotFoundError('Source hand mesh is missing: ' + str(path))
         source_hashes[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
         # The Isaac importer derives USD prim names from mesh basenames.
@@ -330,7 +335,14 @@ def prepare(source, destination):
                   runtime_derivative='source geometry unchanged; declared six-axis palm interface and USD-safe joint names')
     result['authored_collision_cache_valid']=source_hashes[str(source)]==json.loads((HERE/'config/authored_collision.json').read_text())['source_sha256']
     result['pads']=pad_catalog(runtime,chains,source_hashes[str(source)])
-    result['task_frame']=calibration.get('task_frame',dict(forward_axis_in_palm=runtime.forward_axis_in_palm(palm,result['pads']).tolist(),source='neutral URDF finger roots to full fixed terminal assembly centroids; independent of selected contact regions'))
+    from anatomical_grasp import describe, restrict_contact_regions
+    frame=describe(runtime,palm,result['pads'])
+    restrict_contact_regions(result['pads'],frame)
+    from open_hand_initialization import derive_initial_posture
+    initial,initialization=derive_initial_posture(runtime,palm,task_frame=frame)
+    result['initial_q']=initial.tolist()
+    result['initialization']=initialization
+    result['task_frame']=frame
     path = destination / 'description.json'
     path.write_text(json.dumps(result, indent=2, ensure_ascii=False)+'\n')
     return result
@@ -903,6 +915,7 @@ def _build_pad_catalog(hand, chains, source_digest):
         if not regions:continue
         if chain['finger'] in calibrated:
             row=next(row for row in rows if row['finger']==chain['finger'])
+            row['assembly_centroid_local_m']=terminal_origin.tolist()
             # Each point is expressed in the same terminal link frame. Keep
             # calibrated locations first and preserve their selected defaults.
             existing=row.setdefault('regions',[])
@@ -946,7 +959,16 @@ def _build_pad_catalog(hand, chains, source_digest):
                 return float((pose[:3,:3]@region['normal'])@toward/max(np.linalg.norm(toward),1e-9))
             world_points=np.asarray([r['point']for r in row['regions']])
             length=max(float(np.ptp(world_points@np.asarray(row['distal_direction']))),1e-6)
-            best=max(row['regions'],key=lambda r:inward_score(r)+.2*float(np.asarray(r['point'])@row['distal_direction'])/length)
+            from contact_affordance import distal_closing_direction, preferred_closing_region
+            direction=distal_closing_direction(hand,next(c for c in chains if c['finger']==row['finger']),np.asarray(row['assembly_centroid_local_m']))
+            if direction is None:
+                best=max(row['regions'],key=lambda r:inward_score(r)+.2*float(np.asarray(r['point'])@row['distal_direction'])/length)
+                row['selection_source']='static FK: mesh-supported patch facing the other finger chains; distal closing direction ambiguous'
+            else:
+                best=row['regions'][preferred_closing_region(row['regions'],direction,row['distal_direction'])]
+                row['closing_direction_local']=direction.tolist()
+                row['selection_source']='URDF distal flexion reducing root-to-tip reach; prefer the exposed face advanced by closing'
+                for region in row['regions']:
+                    region['distal_closing_alignment']=float(np.dot(region['normal'],direction))
             row['point_m']=best['point'];row['outward_normal']=best['normal'];row['support_radius_m']=best['radius_m'];row['contact_model']['support_radius_m']=best['radius_m']
-            row['selection_source']='static FK: mesh-supported patch facing the other finger chains'
     return rows

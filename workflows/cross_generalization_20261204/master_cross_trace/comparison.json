@@ -1,0 +1,276 @@
+{
+  "reference_commit": "c559413a0e0",
+  "first_cross_commit": "ac44cacc7e8",
+  "reference_relationship": "direct parent lineage immediately before cross-hand refactor; not the unrelated Leap offline scripts",
+  "scopes": {
+    "paired": "same public RGB-derived map, same URDF, same targets and historical seed; original versus cross optimizer",
+    "ablation": "hold goals or seed fixed to separate task specification from basin initialization",
+    "live": "same current backend, physics, native mesh, case and scoring; original six-camera names are transport aliases only"
+  },
+  "cases": {
+    "15836": {
+      "initial_estimate_delta": {
+        "center": 0.0,
+        "half": 0.0,
+        "axes": 0.0,
+        "top_z": 0.0
+      },
+      "fk": [
+        {
+          "state": "initial",
+          "links": 47,
+          "max_transform_delta": 0.0,
+          "old_vertices": 10962,
+          "new_vertices": 10962,
+          "old_min_z_m": 0.3000000067318398,
+          "new_min_z_m": 0.3000000067318398
+        },
+        {
+          "state": "historical_seed",
+          "links": 47,
+          "max_transform_delta": 0.0,
+          "old_vertices": 10962,
+          "new_vertices": 10962,
+          "old_min_z_m": 0.009268230564873206,
+          "new_min_z_m": 0.009268230564873206
+        }
+      ],
+      "contact_point_delta_m": 0.0,
+      "contact_normal_delta": 0.0,
+      "modes": {
+        "single_unchanged": {
+          "endpoint_pass": 4,
+          "total": 4,
+          "position_error_mm": [
+            0.009428229863363963,
+            0.009427074824946183,
+            0.0072386205893820435,
+            0.0072386773503494714
+          ],
+          "normal_error_rad": [
+            0.2253907051521814,
+            0.22539100990058214,
+            0.2084828751994916,
+            0.20848284625973618
+          ],
+          "cpu_s": [
+            0.5196137859999999,
+            0.45172086600000005,
+            0.45771331900000023,
+            0.4279578340000003
+          ]
+        },
+        "cross_same_seed_targets": {
+          "endpoint_pass": 4,
+          "total": 4,
+          "position_error_mm": [
+            0.06894928409226464,
+            0.06891375103795969,
+            0.045021792038162214,
+            0.04474641650541149
+          ],
+          "normal_error_rad": [
+            0.1546828431015432,
+            0.1546830201654855,
+            0.12394295745502883,
+            0.12394431937411261
+          ],
+          "cpu_s": [
+            0.2177194629999999,
+            0.21557595800000007,
+            0.2196284700000004,
+            0.25094059899999976
+          ]
+        },
+        "cross_own_seeds_old_targets": {
+          "endpoint_pass": 4,
+          "total": 4,
+          "position_error_mm": [
+            0.06882572485011058,
+            0.06882080337638802,
+            0.044771055364963286,
+            0.04478111348423321
+          ],
+          "normal_error_rad": [
+            0.15486996698611294,
+            0.15486812754897072,
+            0.12372106796021867,
+            0.12371943684322247
+          ],
+          "cpu_s": [
+            1.6092227590000001,
+            1.5425275390000008,
+            1.5072896920000005,
+            1.5025370000000002
+          ]
+        },
+        "cross_old_seed_facet_targets": {
+          "endpoint_pass": 0,
+          "total": 4,
+          "position_error_mm": [
+            0.33664630539741364,
+            0.3775795884060993,
+            0.30150803392187925,
+            0.5160578776844017
+          ],
+          "normal_error_rad": [
+            0.8006863310951146,
+            0.7931929472754312,
+            0.666223316352563,
+            1.0389126699271745
+          ],
+          "cpu_s": [
+            1.0752931679999995,
+            0.48582989700000034,
+            0.5125876949999997,
+            1.2251252259999994
+          ]
+        }
+      }
+    },
+    "56856": {
+      "initial_estimate_delta": {
+        "center": 0.0,
+        "half": 0.0,
+        "axes": 0.0,
+        "top_z": 0.0
+      },
+      "fk": [
+        {
+          "state": "initial",
+          "links": 47,
+          "max_transform_delta": 0.0,
+          "old_vertices": 10962,
+          "new_vertices": 10962,
+          "old_min_z_m": 0.3000000067318398,
+          "new_min_z_m": 0.3000000067318398
+        },
+        {
+          "state": "historical_seed",
+          "links": 47,
+          "max_transform_delta": 0.0,
+          "old_vertices": 10962,
+          "new_vertices": 10962,
+          "old_min_z_m": 0.009268230564873206,
+          "new_min_z_m": 0.009268230564873206
+        }
+      ],
+      "contact_point_delta_m": 0.0,
+      "contact_normal_delta": 0.0,
+      "modes": {
+        "single_unchanged": {
+          "endpoint_pass": 4,
+          "total": 4,
+          "position_error_mm": [
+            0.011893187280138957,
+            0.011893330357089667,
+            0.007546946662946929,
+            0.007546146162568603
+          ],
+          "normal_error_rad": [
+            0.2509037796625654,
+            0.2509037599798615,
+            0.21035803182099336,
+            0.21035841539292233
+          ],
+          "cpu_s": [
+            0.505689158,
+            0.4793450560000001,
+            0.5046341059999997,
+            0.3194750430000002
+          ]
+        },
+        "cross_same_seed_targets": {
+          "endpoint_pass": 4,
+          "total": 4,
+          "position_error_mm": [
+            0.09360239678002312,
+            0.09354616054123427,
+            0.04839251289537416,
+            0.04839914861404567
+          ],
+          "normal_error_rad": [
+            0.19261938456055028,
+            0.1926186284808291,
+            0.12773144680611417,
+            0.12773372385405907
+          ],
+          "cpu_s": [
+            0.19358329499999982,
+            0.20743821099999993,
+            0.24029632299999992,
+            0.2646682340000006
+          ]
+        },
+        "cross_own_seeds_old_targets": {
+          "endpoint_pass": 4,
+          "total": 4,
+          "position_error_mm": [
+            0.09356438520330677,
+            0.09358591387810516,
+            0.04838393974670386,
+            0.048365356976445145
+          ],
+          "normal_error_rad": [
+            0.19278020541489915,
+            0.1927819615606027,
+            0.12751367672537745,
+            0.1275172610111812
+          ],
+          "cpu_s": [
+            1.7290129619999999,
+            1.5816109969999999,
+            1.549855965,
+            1.549798333
+          ]
+        },
+        "cross_old_seed_facet_targets": {
+          "endpoint_pass": 3,
+          "total": 4,
+          "position_error_mm": [
+            0.11356119333106733,
+            0.26436115497567525,
+            0.2474392190972479,
+            0.19593663637488817
+          ],
+          "normal_error_rad": [
+            0.2311800151730862,
+            0.5210308384505814,
+            0.140982211244936,
+            0.35310357375461504
+          ],
+          "cpu_s": [
+            0.4151066270000001,
+            0.4524339209999999,
+            1.4774885730000005,
+            0.4307605909999985
+          ]
+        }
+      }
+    }
+  },
+  "other_semantic_changes": {
+    "normal_weight": [
+      4,
+      12
+    ],
+    "table_squared_penalty_ratio_same_mesh": 9.122422915526363e-05,
+    "table_mesh_vertex_count": 10962,
+    "original_regularizer": "selected finger DOFs and Euler difference",
+    "cross_regularizer": "all finger DOFs normalized and relative SO(3) angle",
+    "historical_seed_angle_from_down_rad": 0.9406183692369136,
+    "cross_posture_limit_rad": 0.7853981633974483,
+    "interpretation": "objective/seed changes are real, but controlled ablation admits all original approach goals with current shared seeds; no gate relaxation is indicated by this evidence"
+  },
+  "posture_domain_difference": {
+    "single": "URDF limits; no shared 45-degree palm-forward cone",
+    "cross": "shared 45-degree down-facing palm-forward cone and bounded upright coordinates",
+    "historical_single_seed_angle_deg": 53.89,
+    "scope": "Historical seed is outside cross cone; controlled old-target solutions still pass it. This remaining domain difference prevents a proof that all single-hand feasible poses are retained; not relaxed in this fix."
+  },
+  "final_excitation_difference": {
+    "single_same_host_commanded_lift_m": 0.032,
+    "cross_v11_commanded_lift_m": 0.03,
+    "reason": "Single same-host runs ended RGB-unknown and requested the existing extra 2mm disambiguation lift; cross v11 had carrying evidence and did not request it. This is feedback-dependent, not a changed nominal lift target."
+  }
+}

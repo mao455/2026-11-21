@@ -1,0 +1,127 @@
+{
+  "scope": "public URDF/q nominal closure and lift preview, no executed physics or contact claim",
+  "rows": [
+    {
+      "candidate": "1-joint-regions-0",
+      "audit": {
+        "passed": true,
+        "min_table_clearance_m": 0.0006576030805533397,
+        "first_rejection": null,
+        "achievable_squeeze_m": 0.005496729132559101,
+        "closure_cap_m": 0.0055,
+        "squeeze_stop": null,
+        "checked_nodes": 199,
+        "initial_close": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 5,
+          "checked_nodes": 5,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.0007557856856636892,
+          "commanded_peak_translation_m_s": 0.005001787401076041,
+          "commanded_peak_joint_rad_s": 0.5173484751063784,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "task_space_resolution_m": 0.000250089371,
+          "task_space_segments": 2,
+          "task_space_start_points_world_m": [
+            [
+              0.017757730482765063,
+              -0.013419374694457007,
+              0.005698550323261123
+            ],
+            [
+              -0.0176375290672247,
+              -0.013450403619781831,
+              0.005985390917154339
+            ]
+          ],
+          "task_space_goal_points_world_m": [
+            [
+              0.017257730482765063,
+              -0.013419374672947907,
+              0.005698550323261123
+            ],
+            [
+              -0.0171375290672247,
+              -0.013450403641290931,
+              0.005985390917154339
+            ]
+          ],
+          "task_space_base": "same nominal q; original palm attitude and variables",
+          "initial_squeeze_m": 0.0005,
+          "backtracking_refusals": []
+        },
+        "source": "same _s5_motion_path and close_ik as actual servo",
+        "nominal_increment_source": "same per-pad physical schedule as online closure",
+        "uncertainty": "feedback may hold individual digits; every live proposal checked before send"
+      },
+      "nodes": 199
+    },
+    {
+      "candidate": "1-joint-regions-0-load-repair",
+      "audit": {
+        "passed": true,
+        "min_table_clearance_m": 0.0006533277414065442,
+        "first_rejection": null,
+        "achievable_squeeze_m": 0.00549982296205771,
+        "closure_cap_m": 0.0055,
+        "squeeze_stop": null,
+        "checked_nodes": 199,
+        "initial_close": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 5,
+          "checked_nodes": 5,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.0007199911880095902,
+          "commanded_peak_translation_m_s": 0.005001787419999931,
+          "commanded_peak_joint_rad_s": 0.5188254248007379,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "task_space_resolution_m": 0.000250089371,
+          "task_space_segments": 2,
+          "task_space_start_points_world_m": [
+            [
+              0.017603069727181626,
+              -0.013523700671378465,
+              0.006190748581952704
+            ],
+            [
+              -0.017602911529306074,
+              -0.012570203227356119,
+              0.006108246638559304
+            ]
+          ],
+          "task_space_goal_points_world_m": [
+            [
+              0.017103069727181626,
+              -0.013523700649869365,
+              0.006190748581952704
+            ],
+            [
+              -0.017102911529306073,
+              -0.012570203248865219,
+              0.006108246638559304
+            ]
+          ],
+          "task_space_base": "same nominal q; original palm attitude and variables",
+          "initial_squeeze_m": 0.0005,
+          "backtracking_refusals": []
+        },
+        "source": "same _s5_motion_path and close_ik as actual servo",
+        "nominal_increment_source": "same per-pad physical schedule as online closure",
+        "uncertainty": "feedback may hold individual digits; every live proposal checked before send"
+      },
+      "nodes": 199
+    }
+  ]
+}

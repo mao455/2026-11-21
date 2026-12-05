@@ -1,0 +1,734 @@
+{
+  "scope": "same public candidate/voxel cloud; current checked nominal closure preview, no physical feedback or success claim",
+  "candidates": [
+    {
+      "candidate": "1-direct-11",
+      "cpu_s": 2.6259450950000023,
+      "old_preview": {
+        "passed": true,
+        "min_table_clearance_m": 0.0007289451469387892,
+        "first_rejection": null,
+        "achievable_squeeze_m": 0.0024994015185718596,
+        "closure_cap_m": 0.0055,
+        "squeeze_stop": {
+          "squeeze_m": [
+            0.00285,
+            0.00285
+          ],
+          "audit": {
+            "passed": false,
+            "first_rejection": {
+              "gate": "closure_target_unreachable",
+              "passed": false,
+              "threshold_m": 0.0001,
+              "requested_squeeze_m": [
+                0.00285,
+                0.00285
+              ],
+              "commanded_squeeze_m": [
+                0.0021955067374699005,
+                0.002849407975564235
+              ],
+              "target_error_m": [
+                0.0006548549915659844,
+                5.922166890420945e-07
+              ],
+              "source": "actual commanded FK; not physical contact"
+            }
+          }
+        },
+        "checked_nodes": 98,
+        "initial_close": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 24,
+          "checked_nodes": 24,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.0007289451469387892,
+          "commanded_peak_translation_m_s": 0.023191720269947202,
+          "commanded_peak_joint_rad_s": 0.656701729628173,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "task_space_resolution_m": 0.0006,
+          "task_space_segments": 11,
+          "task_space_start_points_world_m": [
+            [
+              0.023746379935791012,
+              0.0004805632545497075,
+              0.016516614058464503
+            ],
+            [
+              -0.0217473444102794,
+              0.0004752091077606137,
+              0.016509246537448695
+            ]
+          ],
+          "task_space_goal_points_world_m": [
+            [
+              0.017247175076748503,
+              0.0004806857024977962,
+              0.016516615927190413
+            ],
+            [
+              -0.01524813955130391,
+              0.0004753304500454497,
+              0.016509241790851545
+            ]
+          ],
+          "task_space_base": "same nominal q; original palm attitude and variables",
+          "initial_squeeze_m": 0.0005,
+          "backtracking_refusals": []
+        },
+        "source": "same _s5_motion_path and close_ik as actual servo",
+        "nominal_increment_source": "same per-pad physical schedule as online closure",
+        "uncertainty": "feedback may hold individual digits; every live proposal checked before send"
+      },
+      "new_preview": {
+        "passed": true,
+        "min_table_clearance_m": 0.0011545766567183091,
+        "first_rejection": null,
+        "achievable_squeeze_m": 0.0027400205597590582,
+        "closure_cap_m": 0.0055,
+        "achievable_squeeze_per_contact_m": [
+          0.0027400205597590582,
+          0.0027400205636110135
+        ],
+        "squeeze_stop": {
+          "squeeze_m": [
+            0.00285,
+            0.00285
+          ],
+          "audit": {
+            "passed": false,
+            "first_rejection": {
+              "gate": "closure_target_unreachable",
+              "passed": false,
+              "threshold_m": 0.0001,
+              "requested_squeeze_m": [
+                0.00285,
+                0.00285
+              ],
+              "commanded_squeeze_m": [
+                0.0021955067374699005,
+                0.002849407975564235
+              ],
+              "target_error_m": [
+                0.0006548549915659844,
+                5.922166890420945e-07
+              ],
+              "source": "actual commanded FK; not physical contact",
+              "probe_fraction": 0.25,
+              "progress_resolution_m": 5e-05,
+              "meaningful_progress": false,
+              "backtracking_refusals": [
+                {
+                  "fraction": 1.0,
+                  "requested_squeeze_m": [
+                    0.0031125000000000002,
+                    0.0031125000000000002
+                  ],
+                  "target_error_m": [
+                    0.0009172055695315592,
+                    6.301028171472598e-07
+                  ],
+                  "meaningful_progress": true
+                },
+                {
+                  "fraction": 0.5,
+                  "requested_squeeze_m": [
+                    0.0029375,
+                    0.0029375
+                  ],
+                  "target_error_m": [
+                    0.0007423053422807851,
+                    6.048617457882586e-07
+                  ],
+                  "meaningful_progress": false
+                },
+                {
+                  "fraction": 0.25,
+                  "requested_squeeze_m": [
+                    0.00285,
+                    0.00285
+                  ],
+                  "target_error_m": [
+                    0.0006548549915659844,
+                    5.922166890420945e-07
+                  ],
+                  "meaningful_progress": false
+                }
+              ]
+            }
+          }
+        },
+        "checked_nodes": 84,
+        "initial_close": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 2,
+          "checked_nodes": 2,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.0011545766567183091,
+          "commanded_peak_translation_m_s": 0.011999999999999927,
+          "commanded_peak_joint_rad_s": 0.09534707175894663,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "task_space_resolution_m": 0.0006,
+          "task_space_segments": 1,
+          "task_space_start_points_world_m": [
+            [
+              0.017747175076748493,
+              0.0004806858033450205,
+              0.016516615927190413
+            ],
+            [
+              -0.0157481395513039,
+              0.0004753303491982254,
+              0.016509241790851545
+            ]
+          ],
+          "task_space_goal_points_world_m": [
+            [
+              0.017247175076748503,
+              0.0004806857024977962,
+              0.016516615927190413
+            ],
+            [
+              -0.01524813955130391,
+              0.0004753304500454497,
+              0.016509241790851545
+            ]
+          ],
+          "task_space_base": "same nominal q; original palm attitude and variables",
+          "initial_squeeze_m": 0.0005,
+          "backtracking_refusals": []
+        },
+        "source": "same _s5_motion_path and close_ik as actual servo",
+        "nominal_increment_source": "same per-pad physical schedule as online closure",
+        "uncertainty": "feedback may hold individual digits; every live proposal checked before send"
+      },
+      "coverage": {
+        "available": true,
+        "all_budgeted": false,
+        "minimum_fraction": 0.32857865659045166,
+        "fraction_per_contact": [
+          0.32857865659045166,
+          1.0
+        ],
+        "achievable_travel_m": [
+          0.0027400205597590582,
+          0.0027400205636110135
+        ],
+        "visual_entry_m": [
+          0.0022471525748733808,
+          0.0002481620531786952
+        ],
+        "required_travel_m": [
+          0.003747152574873381,
+          0.001748162053178695
+        ],
+        "uncertainty_m": [
+          0.0015,
+          0.0015
+        ],
+        "contact_confirmed": false,
+        "source": "commanded FK reserve after exact rays into public occupied voxels"
+      },
+      "nodes": 84
+    },
+    {
+      "candidate": "1-direct-3",
+      "cpu_s": 4.053230995,
+      "old_preview": {
+        "passed": true,
+        "min_table_clearance_m": 0.0007475716042942004,
+        "first_rejection": null,
+        "achievable_squeeze_m": 0.003199050769874924,
+        "closure_cap_m": 0.0055,
+        "squeeze_stop": {
+          "squeeze_m": [
+            0.00355,
+            0.00355
+          ],
+          "audit": {
+            "passed": false,
+            "first_rejection": {
+              "gate": "closure_target_unreachable",
+              "passed": false,
+              "threshold_m": 0.0001,
+              "requested_squeeze_m": [
+                0.00355,
+                0.00355
+              ],
+              "commanded_squeeze_m": [
+                0.003548043904599955,
+                0.0023912184557362296
+              ],
+              "target_error_m": [
+                2.171262060501219e-05,
+                0.001160332387337387
+              ],
+              "source": "actual commanded FK; not physical contact"
+            }
+          }
+        },
+        "checked_nodes": 106,
+        "initial_close": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 24,
+          "checked_nodes": 24,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.0007475716042942004,
+          "commanded_peak_translation_m_s": 0.022971956047571906,
+          "commanded_peak_joint_rad_s": 0.6567017296338107,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "task_space_resolution_m": 0.0006,
+          "task_space_segments": 11,
+          "task_space_start_points_world_m": [
+            [
+              0.0009969689471855323,
+              0.023709540693796424,
+              0.01652599310897195
+            ],
+            [
+              0.001003352126491549,
+              -0.022754740759603292,
+              0.01649358925654487
+            ]
+          ],
+          "task_space_goal_points_world_m": [
+            [
+              0.000996812527489546,
+              0.01721047488468874,
+              0.0165259917484964
+            ],
+            [
+              0.001003178979817105,
+              -0.016255674950390684,
+              0.016493588357275674
+            ]
+          ],
+          "task_space_base": "same nominal q; original palm attitude and variables",
+          "initial_squeeze_m": 0.0005,
+          "backtracking_refusals": []
+        },
+        "source": "same _s5_motion_path and close_ik as actual servo",
+        "nominal_increment_source": "same per-pad physical schedule as online closure",
+        "uncertainty": "feedback may hold individual digits; every live proposal checked before send"
+      },
+      "new_preview": {
+        "passed": true,
+        "min_table_clearance_m": 0.001046908394476978,
+        "first_rejection": null,
+        "achievable_squeeze_m": 0.003199050769874924,
+        "closure_cap_m": 0.0055,
+        "achievable_squeeze_per_contact_m": [
+          0.003199050769874924,
+          0.003199051410428019
+        ],
+        "squeeze_stop": {
+          "squeeze_m": [
+            0.0032875,
+            0.0032875
+          ],
+          "audit": {
+            "passed": false,
+            "first_rejection": {
+              "gate": "closure_target_unreachable",
+              "passed": false,
+              "threshold_m": 0.0001,
+              "requested_squeeze_m": [
+                0.0032875,
+                0.0032875
+              ],
+              "commanded_squeeze_m": [
+                0.003218165108747338,
+                0.0032181649925208593
+              ],
+              "target_error_m": [
+                6.94086573999596e-05,
+                6.94086577646668e-05
+              ],
+              "source": "actual commanded FK; not physical contact",
+              "probe_fraction": 0.25,
+              "progress_resolution_m": 5e-05,
+              "meaningful_progress": false,
+              "backtracking_refusals": [
+                {
+                  "fraction": 1.0,
+                  "requested_squeeze_m": [
+                    0.00355,
+                    0.00355
+                  ],
+                  "target_error_m": [
+                    2.171262060501219e-05,
+                    0.001160332387337387
+                  ],
+                  "meaningful_progress": true
+                },
+                {
+                  "fraction": 0.5,
+                  "requested_squeeze_m": [
+                    0.0033750000000000004,
+                    0.0033750000000000004
+                  ],
+                  "target_error_m": [
+                    2.2227394738973997e-05,
+                    0.0009854682783502493
+                  ],
+                  "meaningful_progress": false
+                },
+                {
+                  "fraction": 0.25,
+                  "requested_squeeze_m": [
+                    0.0032875,
+                    0.0032875
+                  ],
+                  "target_error_m": [
+                    6.94086573999596e-05,
+                    6.94086577646668e-05
+                  ],
+                  "meaningful_progress": false
+                }
+              ]
+            }
+          }
+        },
+        "checked_nodes": 84,
+        "initial_close": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 2,
+          "checked_nodes": 2,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.001148556121550362,
+          "commanded_peak_translation_m_s": 0.011999999999999927,
+          "commanded_peak_joint_rad_s": 0.09236618226564186,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "task_space_resolution_m": 0.0006,
+          "task_space_segments": 1,
+          "task_space_start_points_world_m": [
+            [
+              0.0009968124266423219,
+              0.01771047488468873,
+              0.0165259917484964
+            ],
+            [
+              0.0010031790806643293,
+              -0.016755674950390674,
+              0.016493588357275674
+            ]
+          ],
+          "task_space_goal_points_world_m": [
+            [
+              0.000996812527489546,
+              0.01721047488468874,
+              0.0165259917484964
+            ],
+            [
+              0.001003178979817105,
+              -0.016255674950390684,
+              0.016493588357275674
+            ]
+          ],
+          "task_space_base": "same nominal q; original palm attitude and variables",
+          "initial_squeeze_m": 0.0005,
+          "backtracking_refusals": []
+        },
+        "source": "same _s5_motion_path and close_ik as actual servo",
+        "nominal_increment_source": "same per-pad physical schedule as online closure",
+        "uncertainty": "feedback may hold individual digits; every live proposal checked before send"
+      },
+      "coverage": {
+        "available": true,
+        "all_budgeted": false,
+        "minimum_fraction": 0.6439843198443801,
+        "fraction_per_contact": [
+          1.0,
+          0.6439843198443801
+        ],
+        "achievable_travel_m": [
+          0.003199050769874924,
+          0.003199051410428019
+        ],
+        "visual_entry_m": [
+          0.0012330749044176567,
+          0.0022330749306614488
+        ],
+        "required_travel_m": [
+          0.0027330749044176565,
+          0.003733074930661449
+        ],
+        "uncertainty_m": [
+          0.0015,
+          0.0015
+        ],
+        "contact_confirmed": false,
+        "source": "commanded FK reserve after exact rays into public occupied voxels"
+      },
+      "nodes": 84
+    },
+    {
+      "candidate": "1-direct-7",
+      "cpu_s": 2.3855600039999985,
+      "old_preview": {
+        "passed": true,
+        "min_table_clearance_m": 0.0009943452404712685,
+        "first_rejection": null,
+        "achievable_squeeze_m": 0.0031991274204843357,
+        "closure_cap_m": 0.0055,
+        "squeeze_stop": {
+          "squeeze_m": [
+            0.00355,
+            0.00355
+          ],
+          "audit": {
+            "passed": false,
+            "first_rejection": {
+              "gate": "closure_target_unreachable",
+              "passed": false,
+              "threshold_m": 0.0001,
+              "requested_squeeze_m": [
+                0.00355,
+                0.00355
+              ],
+              "commanded_squeeze_m": [
+                0.0018382479208947453,
+                0.003549304118540594
+              ],
+              "target_error_m": [
+                0.0017136394959049123,
+                6.961455175684193e-07
+              ],
+              "source": "actual commanded FK; not physical contact"
+            }
+          }
+        },
+        "checked_nodes": 106,
+        "initial_close": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 24,
+          "checked_nodes": 24,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.0009943452404712685,
+          "commanded_peak_translation_m_s": 0.02214564199462088,
+          "commanded_peak_joint_rad_s": 0.6567008206365754,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "task_space_resolution_m": 0.0006,
+          "task_space_segments": 11,
+          "task_space_start_points_world_m": [
+            [
+              0.001005192539008562,
+              -0.022759736151582624,
+              0.016536480945428457
+            ],
+            [
+              0.0009980965422991157,
+              0.023714531408825183,
+              0.016494958876542058
+            ]
+          ],
+          "task_space_goal_points_world_m": [
+            [
+              0.0010030539099273338,
+              -0.016260504889855986,
+              0.016523836031443688
+            ],
+            [
+              0.0009981833388978795,
+              0.017215325950349386,
+              0.01649587112200677
+            ]
+          ],
+          "task_space_base": "same nominal q; original palm attitude and variables",
+          "initial_squeeze_m": 0.0005,
+          "backtracking_refusals": []
+        },
+        "source": "same _s5_motion_path and close_ik as actual servo",
+        "nominal_increment_source": "same per-pad physical schedule as online closure",
+        "uncertainty": "feedback may hold individual digits; every live proposal checked before send"
+      },
+      "new_preview": {
+        "passed": true,
+        "min_table_clearance_m": 0.0013005710945584587,
+        "first_rejection": null,
+        "achievable_squeeze_m": 0.0031991274204843357,
+        "closure_cap_m": 0.0055,
+        "achievable_squeeze_per_contact_m": [
+          0.0031991274204843357,
+          0.0031991275445167233
+        ],
+        "squeeze_stop": {
+          "squeeze_m": [
+            0.0032875,
+            0.0032875
+          ],
+          "audit": {
+            "passed": false,
+            "first_rejection": {
+              "gate": "closure_target_unreachable",
+              "passed": false,
+              "threshold_m": 0.0001,
+              "requested_squeeze_m": [
+                0.0032875,
+                0.0032875
+              ],
+              "commanded_squeeze_m": [
+                0.0032227737187066744,
+                0.0032227755810528315
+              ],
+              "target_error_m": [
+                6.479643113571909e-05,
+                6.479556604262605e-05
+              ],
+              "source": "actual commanded FK; not physical contact",
+              "probe_fraction": 0.25,
+              "progress_resolution_m": 5e-05,
+              "meaningful_progress": false,
+              "backtracking_refusals": [
+                {
+                  "fraction": 1.0,
+                  "requested_squeeze_m": [
+                    0.00355,
+                    0.00355
+                  ],
+                  "target_error_m": [
+                    0.0017136394959049123,
+                    6.961455175684193e-07
+                  ],
+                  "meaningful_progress": true
+                },
+                {
+                  "fraction": 0.5,
+                  "requested_squeeze_m": [
+                    0.0033750000000000004,
+                    0.0033750000000000004
+                  ],
+                  "target_error_m": [
+                    0.0015388267972651591,
+                    6.707981767187636e-07
+                  ],
+                  "meaningful_progress": false
+                },
+                {
+                  "fraction": 0.25,
+                  "requested_squeeze_m": [
+                    0.0032875,
+                    0.0032875
+                  ],
+                  "target_error_m": [
+                    6.479643113571909e-05,
+                    6.479556604262605e-05
+                  ],
+                  "meaningful_progress": false
+                }
+              ]
+            }
+          }
+        },
+        "checked_nodes": 84,
+        "initial_close": {
+          "passed": true,
+          "audit_complete": true,
+          "total_nodes": 2,
+          "checked_nodes": 2,
+          "first_rejection": null,
+          "failed_path_nodes": [],
+          "min_table_clearance_m": 0.0013005710945584587,
+          "commanded_peak_translation_m_s": 0.011999999999999927,
+          "commanded_peak_joint_rad_s": 0.10767089789249118,
+          "native_rate_hz": 120,
+          "object_guard_scope": "original close/probe exemption retained",
+          "measured_connection_passed": true,
+          "max_selected_pad_delta_m": 0.0,
+          "max_selected_normal_delta": 0.0,
+          "task_space_resolution_m": 0.0006,
+          "task_space_segments": 1,
+          "task_space_start_points_world_m": [
+            [
+              0.001003054010774558,
+              -0.016760504889855976,
+              0.016523836031443688
+            ],
+            [
+              0.0009981832380506553,
+              0.017715325950349376,
+              0.01649587112200677
+            ]
+          ],
+          "task_space_goal_points_world_m": [
+            [
+              0.0010030539099273338,
+              -0.016260504889855986,
+              0.016523836031443688
+            ],
+            [
+              0.0009981833388978795,
+              0.017215325950349386,
+              0.01649587112200677
+            ]
+          ],
+          "task_space_base": "same nominal q; original palm attitude and variables",
+          "initial_squeeze_m": 0.0005,
+          "backtracking_refusals": []
+        },
+        "source": "same _s5_motion_path and close_ik as actual servo",
+        "nominal_increment_source": "same per-pad physical schedule as online closure",
+        "uncertainty": "feedback may hold individual digits; every live proposal checked before send"
+      },
+      "coverage": {
+        "available": true,
+        "all_budgeted": false,
+        "minimum_fraction": 0.6408150335717232,
+        "fraction_per_contact": [
+          0.6408150335717232,
+          1.0
+        ],
+        "achievable_travel_m": [
+          0.0031991274204843357,
+          0.0031991275445167233
+        ],
+        "visual_entry_m": [
+          0.002237904870126751,
+          0.0012379259700783039
+        ],
+        "required_travel_m": [
+          0.003737904870126751,
+          0.0027379259700783037
+        ],
+        "uncertainty_m": [
+          0.0015,
+          0.0015
+        ],
+        "contact_confirmed": false,
+        "source": "commanded FK reserve after exact rays into public occupied voxels"
+      },
+      "nodes": 84
+    }
+  ]
+}

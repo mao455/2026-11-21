@@ -1,0 +1,866 @@
+[
+  {
+    "version": "original",
+    "step": 2064,
+    "cpu_s": 0.6219269419999999,
+    "report": {
+      "valid": true,
+      "method": "bidirectional_visible_rgb_rigid_registration",
+      "step": 2064,
+      "usable_views": 8,
+      "truth_inputs": false,
+      "current_pose_from_fresh_RGB": true,
+      "shape_preserved": true,
+      "pose_ambiguous_within_envelope": true,
+      "parameters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "views_before": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.4863299473228264,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 1.1687213108294707
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.3681383224749958,
+          "visible_support_count": 900,
+          "background_fraction": 0.0033333333333333335,
+          "background_p90_px": 1.2149479679814479
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9291666666666667,
+          "foreground_p90_px": 0.9957804272085968,
+          "visible_support_count": 900,
+          "background_fraction": 0.0044444444444444444,
+          "background_p90_px": 1.3569367799086236
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9583333333333334,
+          "foreground_p90_px": 0.6348110815371045,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 1.2675137714028635
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9541666666666667,
+          "foreground_p90_px": 0.45640682727443715,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 1.1004965407466616
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9666666666666667,
+          "foreground_p90_px": 0.6051488711852668,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.9874015893772243
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9916666666666667,
+          "foreground_p90_px": 0.17338548154472208,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 1.2136951246489218
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 767,
+          "background_fraction": 0.01955671447196871,
+          "background_p90_px": 1.4823603231509777
+        }
+      },
+      "views": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.4863299473228264,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 1.1687213108294707
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.3681383224749958,
+          "visible_support_count": 900,
+          "background_fraction": 0.0033333333333333335,
+          "background_p90_px": 1.2149479679814479
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9291666666666667,
+          "foreground_p90_px": 0.9957804272085968,
+          "visible_support_count": 900,
+          "background_fraction": 0.0044444444444444444,
+          "background_p90_px": 1.3569367799086236
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9583333333333334,
+          "foreground_p90_px": 0.6348110815371045,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 1.2675137714028635
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9541666666666667,
+          "foreground_p90_px": 0.45640682727443715,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 1.1004965407466616
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9666666666666667,
+          "foreground_p90_px": 0.6051488711852668,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.9874015893772243
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9916666666666667,
+          "foreground_p90_px": 0.17338548154472208,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 1.2136951246489218
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 767,
+          "background_fraction": 0.01955671447196871,
+          "background_p90_px": 1.4823603231509777
+        }
+      },
+      "termination": "prior envelope explains fresh pixels; pose remains within RGB uncertainty",
+      "background_used": true,
+      "occlusion_from_measured_q": true,
+      "pixel_uncertainty": 2.0,
+      "minimum_explained_fraction": 0.9,
+      "reason": null
+    },
+    "retained_points": 115
+  },
+  {
+    "version": "original",
+    "step": 7530,
+    "cpu_s": 1.529578401,
+    "report": {
+      "valid": false,
+      "method": "bidirectional_visible_rgb_rigid_registration",
+      "step": 7528,
+      "usable_views": 7,
+      "truth_inputs": false,
+      "current_pose_from_fresh_RGB": true,
+      "shape_preserved": true,
+      "pose_ambiguous_within_envelope": false,
+      "parameters": [
+        0.0052040059788615095,
+        -0.0007946293240256361,
+        0.10522991769581096
+      ],
+      "views_before": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 189,
+          "background_fraction": 0.5238095238095238,
+          "background_p90_px": 7.284596429924702
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 126,
+          "background_fraction": 0.9841269841269841,
+          "background_p90_px": 11.868473213134724
+        },
+        "thumb_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 78,
+          "background_fraction": 0.1794871794871795,
+          "background_p90_px": 3.3326927290294956
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9666666666666667,
+          "foreground_p90_px": 0.010101199562599583,
+          "visible_support_count": 876,
+          "background_fraction": 0.05365296803652968,
+          "background_p90_px": 1.8096914728442444
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.975,
+          "foreground_p90_px": 0.4133792736617005,
+          "visible_support_count": 700,
+          "background_fraction": 0.08285714285714285,
+          "background_p90_px": 1.866508610938021
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9612403100775194,
+          "foreground_p90_px": 0.4649631538786404,
+          "visible_support_count": 459,
+          "background_fraction": 0.004357298474945534,
+          "background_p90_px": 1.2289604008856085
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.07239206908807837,
+          "visible_support_count": 351,
+          "background_fraction": 0.0,
+          "background_p90_px": 1.1898544491088567
+        }
+      },
+      "views": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.7876712328767124,
+          "foreground_p90_px": 4.465753545717801,
+          "visible_support_count": 132,
+          "background_fraction": 0.3409090909090909,
+          "background_p90_px": 3.27542242928739
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 79,
+          "background_fraction": 0.7088607594936709,
+          "background_p90_px": 5.88203980899215
+        },
+        "thumb_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 95,
+          "background_fraction": 0.3473684210526316,
+          "background_p90_px": 6.05120698506623
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9458333333333333,
+          "foreground_p90_px": 0.8128184588550089,
+          "visible_support_count": 900,
+          "background_fraction": 0.31,
+          "background_p90_px": 2.6303204080851534
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9583333333333334,
+          "foreground_p90_px": 0.8581291118985614,
+          "visible_support_count": 731,
+          "background_fraction": 0.3433652530779754,
+          "background_p90_px": 2.82760880165733
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9457364341085271,
+          "foreground_p90_px": 0.8950033037018631,
+          "visible_support_count": 467,
+          "background_fraction": 0.25910064239828695,
+          "background_p90_px": 2.588470636514379
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 390,
+          "background_fraction": 0.2076923076923077,
+          "background_p90_px": 2.4508790733155044
+        }
+      },
+      "termination": "`xtol` termination condition is satisfied.",
+      "background_used": true,
+      "occlusion_from_measured_q": true,
+      "pixel_uncertainty": 2.0,
+      "minimum_explained_fraction": 0.9,
+      "reason": "fresh_pixels_not_explained_by_bounded_rigid_registration"
+    },
+    "retained_points": 13504
+  },
+  {
+    "version": "original",
+    "step": 8094,
+    "cpu_s": 3.1364261970000005,
+    "report": {
+      "valid": false,
+      "method": "bidirectional_visible_rgb_rigid_registration",
+      "step": 8092,
+      "usable_views": 9,
+      "truth_inputs": false,
+      "current_pose_from_fresh_RGB": true,
+      "shape_preserved": true,
+      "pose_ambiguous_within_envelope": false,
+      "parameters": [
+        -0.0022848790538208944,
+        -0.002440432131247456,
+        0.09362443339794903
+      ],
+      "views_before": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9916666666666667,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 592,
+          "background_fraction": 0.2939189189189189,
+          "background_p90_px": 10.321177002538207
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9791666666666666,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 606,
+          "background_fraction": 0.21122112211221122,
+          "background_p90_px": 6.014308388867777
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 563,
+          "background_fraction": 0.31616341030195383,
+          "background_p90_px": 4.78343157907223
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 589,
+          "background_fraction": 0.12393887945670629,
+          "background_p90_px": 2.5605590600777344
+        },
+        "index_fingereye_camera_back_joint": {
+          "explained_fraction": 0.0,
+          "foreground_p90_px": 10.843086039009336,
+          "visible_support_count": 0,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.8933333333333333,
+          "foreground_p90_px": 2.081070034720887,
+          "visible_support_count": 122,
+          "background_fraction": 0.09836065573770492,
+          "background_p90_px": 1.6624948658437098
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9166666666666666,
+          "foreground_p90_px": 1.75940062139056,
+          "visible_support_count": 236,
+          "background_fraction": 0.13983050847457626,
+          "background_p90_px": 2.0677895438733613
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.8518518518518519,
+          "foreground_p90_px": 2.187394436347429,
+          "visible_support_count": 45,
+          "background_fraction": 0.06666666666666667,
+          "background_p90_px": 1.5391141194477127
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9487179487179487,
+          "foreground_p90_px": 1.4785974241607118,
+          "visible_support_count": 74,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.7417303446588202
+        }
+      },
+      "views": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9541666666666667,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 613,
+          "background_fraction": 0.22838499184339314,
+          "background_p90_px": 6.361602673145112
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9666666666666667,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 644,
+          "background_fraction": 0.11490683229813664,
+          "background_p90_px": 2.5739310913460014
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9916666666666667,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 493,
+          "background_fraction": 0.028397565922920892,
+          "background_p90_px": 1.4665239240808192
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9916666666666667,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 518,
+          "background_fraction": 0.07142857142857142,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_back_joint": {
+          "explained_fraction": 0.05,
+          "foreground_p90_px": 4.893766099854612,
+          "visible_support_count": 0,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 168,
+          "background_fraction": 0.13690476190476192,
+          "background_p90_px": 2.1873199459919346
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 277,
+          "background_fraction": 0.06859205776173286,
+          "background_p90_px": 1.1974561100024057
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 113,
+          "background_fraction": 0.30973451327433627,
+          "background_p90_px": 6.689832956560782
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 146,
+          "background_fraction": 0.2328767123287671,
+          "background_p90_px": 5.061451574011817
+        }
+      },
+      "termination": "Both `ftol` and `xtol` termination conditions are satisfied.",
+      "background_used": true,
+      "occlusion_from_measured_q": true,
+      "pixel_uncertainty": 2.0,
+      "minimum_explained_fraction": 0.9,
+      "reason": "fresh_pixels_not_explained_by_bounded_rigid_registration"
+    },
+    "retained_points": 13504
+  },
+  {
+    "version": "fixed",
+    "step": 2064,
+    "cpu_s": 0.5886857019999994,
+    "report": {
+      "valid": true,
+      "method": "bidirectional_visible_rgb_rigid_registration",
+      "step": 2064,
+      "usable_views": 8,
+      "truth_inputs": false,
+      "current_pose_from_fresh_RGB": true,
+      "shape_preserved": true,
+      "pose_ambiguous_within_envelope": true,
+      "parameters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "views_before": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.4863299473228264,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.7228087827581712
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.3681383224749958,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.6981967060820268
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9291666666666667,
+          "foreground_p90_px": 0.9957804272085968,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9583333333333334,
+          "foreground_p90_px": 0.6348110815371045,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9541666666666667,
+          "foreground_p90_px": 0.45640682727443715,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9666666666666667,
+          "foreground_p90_px": 0.6051488711852668,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9916666666666667,
+          "foreground_p90_px": 0.17338548154472208,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 811,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.31526107764265215
+        }
+      },
+      "views": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.4863299473228264,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.7228087827581712
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.3681383224749958,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.6981967060820268
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9291666666666667,
+          "foreground_p90_px": 0.9957804272085968,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9583333333333334,
+          "foreground_p90_px": 0.6348110815371045,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9541666666666667,
+          "foreground_p90_px": 0.45640682727443715,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9666666666666667,
+          "foreground_p90_px": 0.6051488711852668,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9916666666666667,
+          "foreground_p90_px": 0.17338548154472208,
+          "visible_support_count": 900,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 811,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.31526107764265215
+        }
+      },
+      "termination": "prior envelope explains fresh pixels; pose remains within RGB uncertainty",
+      "background_used": true,
+      "background_geometry": "RGB_occupied_boundary",
+      "evidence_signature": "fd0a93444412e519230596c8a8bfb660629e82ed2b7ed45e1c866951650b5582",
+      "occlusion_from_measured_q": true,
+      "pixel_uncertainty": 2.0,
+      "minimum_explained_fraction": 0.9,
+      "reason": null
+    },
+    "retained_points": 13504
+  },
+  {
+    "version": "fixed",
+    "step": 7530,
+    "cpu_s": 1.3255808150000004,
+    "report": {
+      "valid": false,
+      "method": "bidirectional_visible_rgb_rigid_registration",
+      "step": 7528,
+      "usable_views": 7,
+      "truth_inputs": false,
+      "current_pose_from_fresh_RGB": true,
+      "shape_preserved": true,
+      "pose_ambiguous_within_envelope": false,
+      "parameters": [
+        0.004602577396675451,
+        -0.00042391189189968335,
+        0.1695000969252672
+      ],
+      "views_before": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 119,
+          "background_fraction": 0.19327731092436976,
+          "background_p90_px": 3.656687819912211
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 48,
+          "background_fraction": 0.7708333333333334,
+          "background_p90_px": 9.781214372791947
+        },
+        "thumb_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 96,
+          "background_fraction": 0.03125,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9666666666666667,
+          "foreground_p90_px": 0.010101199562599583,
+          "visible_support_count": 900,
+          "background_fraction": 0.005555555555555556,
+          "background_p90_px": 0.33389444271656915
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.975,
+          "foreground_p90_px": 0.4133792736617005,
+          "visible_support_count": 745,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.39856902386099063
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9612403100775194,
+          "foreground_p90_px": 0.4649631538786404,
+          "visible_support_count": 358,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.07239206908807837,
+          "visible_support_count": 213,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        }
+      },
+      "views": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.7876712328767124,
+          "foreground_p90_px": 4.3825200297777265,
+          "visible_support_count": 65,
+          "background_fraction": 0.1076923076923077,
+          "background_p90_px": 1.8875823068294046
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 19,
+          "background_fraction": 0.47368421052631576,
+          "background_p90_px": 4.446613841099745
+        },
+        "thumb_fingereye_camera_back_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 108,
+          "background_fraction": 0.08333333333333333,
+          "background_p90_px": 1.094548759687854
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9541666666666667,
+          "foreground_p90_px": 0.6083895539377309,
+          "visible_support_count": 900,
+          "background_fraction": 0.04666666666666667,
+          "background_p90_px": 1.4895988633458643
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.975,
+          "foreground_p90_px": 0.6363561336764706,
+          "visible_support_count": 802,
+          "background_fraction": 0.04987531172069826,
+          "background_p90_px": 1.5443864603086281
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9534883720930233,
+          "foreground_p90_px": 0.6903366169552341,
+          "visible_support_count": 404,
+          "background_fraction": 0.04950495049504951,
+          "background_p90_px": 1.579202822962405
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 260,
+          "background_fraction": 0.007692307692307693,
+          "background_p90_px": 1.3831820079999708
+        }
+      },
+      "termination": "`xtol` termination condition is satisfied.",
+      "background_used": true,
+      "background_geometry": "RGB_occupied_boundary",
+      "evidence_signature": "67281cdb7de225c71745378d04a8c70a8922d434d61b6ea2798d1b1c5a2228a1",
+      "occlusion_from_measured_q": true,
+      "pixel_uncertainty": 2.0,
+      "minimum_explained_fraction": 0.9,
+      "reason": "fresh_pixels_not_explained_by_bounded_rigid_registration"
+    },
+    "retained_points": 13504
+  },
+  {
+    "version": "fixed",
+    "step": 8094,
+    "cpu_s": 2.698540273999999,
+    "report": {
+      "valid": false,
+      "method": "bidirectional_visible_rgb_rigid_registration",
+      "step": 8092,
+      "usable_views": 9,
+      "truth_inputs": false,
+      "current_pose_from_fresh_RGB": true,
+      "shape_preserved": true,
+      "pose_ambiguous_within_envelope": false,
+      "parameters": [
+        -0.003580143795498922,
+        -0.002650790743715651,
+        0.1524080321592068
+      ],
+      "views_before": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9916666666666667,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 688,
+          "background_fraction": 0.17151162790697674,
+          "background_p90_px": 5.395590754187051
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9791666666666666,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 733,
+          "background_fraction": 0.0791268758526603,
+          "background_p90_px": 1.108173615904306
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 644,
+          "background_fraction": 0.055900621118012424,
+          "background_p90_px": 1.2007615259138198
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 662,
+          "background_fraction": 0.03625377643504532,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_back_joint": {
+          "explained_fraction": 0.0,
+          "foreground_p90_px": 10.843086039009336,
+          "visible_support_count": 0,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.8933333333333333,
+          "foreground_p90_px": 2.081070034720887,
+          "visible_support_count": 186,
+          "background_fraction": 0.010752688172043012,
+          "background_p90_px": 0.18212297458789803
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9166666666666666,
+          "foreground_p90_px": 1.75940062139056,
+          "visible_support_count": 312,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.07936950714914562
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.8518518518518519,
+          "foreground_p90_px": 2.187394436347429,
+          "visible_support_count": 55,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9487179487179487,
+          "foreground_p90_px": 1.4785974241607118,
+          "visible_support_count": 121,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.36984492828793236
+        }
+      },
+      "views": {
+        "thumb_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9375,
+          "foreground_p90_px": 0.007482789414591303,
+          "visible_support_count": 723,
+          "background_fraction": 0.10235131396957123,
+          "background_p90_px": 2.127545797872475
+        },
+        "thumb_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9625,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 779,
+          "background_fraction": 0.025673940949935817,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front1_joint": {
+          "explained_fraction": 0.9916666666666667,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 518,
+          "background_fraction": 0.015444015444015444,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_front2_joint": {
+          "explained_fraction": 0.9958333333333333,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 515,
+          "background_fraction": 0.021359223300970873,
+          "background_p90_px": 0.0
+        },
+        "index_fingereye_camera_back_joint": {
+          "explained_fraction": 0.55,
+          "foreground_p90_px": 2.9537258711276873,
+          "visible_support_count": 0,
+          "background_fraction": 0.0,
+          "background_p90_px": 0.0
+        },
+        "middle_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 281,
+          "background_fraction": 0.02491103202846975,
+          "background_p90_px": 1.1498466572029997
+        },
+        "middle_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 378,
+          "background_fraction": 0.026455026455026454,
+          "background_p90_px": 0.7517995954359573
+        },
+        "ring_fingereye_camera_front1_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 170,
+          "background_fraction": 0.09411764705882353,
+          "background_p90_px": 1.7973538634378277
+        },
+        "ring_fingereye_camera_front2_joint": {
+          "explained_fraction": 1.0,
+          "foreground_p90_px": 0.0,
+          "visible_support_count": 261,
+          "background_fraction": 0.09195402298850575,
+          "background_p90_px": 1.8729030357209417
+        }
+      },
+      "termination": "`xtol` termination condition is satisfied.",
+      "background_used": true,
+      "background_geometry": "RGB_occupied_boundary",
+      "evidence_signature": "7060b33809eee484add5329d7d221f914161496ad2af49011f00e542f6d17d2f",
+      "occlusion_from_measured_q": true,
+      "pixel_uncertainty": 2.0,
+      "minimum_explained_fraction": 0.9,
+      "reason": "fresh_pixels_not_explained_by_bounded_rigid_registration"
+    },
+    "retained_points": 13504
+  }
+]

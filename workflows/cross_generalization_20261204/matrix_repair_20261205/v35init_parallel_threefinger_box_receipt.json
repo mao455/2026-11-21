@@ -1,0 +1,8 @@
+{
+  "label": "threefinger_box",
+  "version": "v35init_parallel",
+  "return_code": 0,
+  "elapsed_s": 172.93402218818665,
+  "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/matrix_repair_20261205/v35init_parallel_threefinger_box",
+  "queue_s": 0.09706926345825195
+}

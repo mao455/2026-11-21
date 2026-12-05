@@ -1,0 +1,20 @@
+Publication snapshot: 2026-12-05 13:35 Asia/Shanghai
+
+Root runtime CPU regression: python -m unittest discover -p test_*.py
+........................................................s.................................................................................................................................
+----------------------------------------------------------------------
+Ran 186 tests in 1.084s
+
+OK (skipped=1)
+Warp 1.12.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.1
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090 D" (24 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     /home/CNS2025331827/.cache/warp/1.12.0
+Module nonconvex_object_audit 2fdb4e5 load on device 'cpu' took 0.76 ms  (cached)
+
+All copied Python files parsed successfully. Credential-pattern scan had no findings.
+No physical simulation was started for publication. Archived workflows retain original machine paths.
+Archived workflow files preserve original bytes, including historical whitespace.

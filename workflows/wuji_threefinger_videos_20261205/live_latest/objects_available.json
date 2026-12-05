@@ -1,0 +1,309 @@
+{
+  "objects": [
+    {
+      "object_id": "abc_56856",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_56856_native.obj",
+      "sha256": "39e2ea8e858a9b9748206a8c0056c06dd2d72bfddfd9d17093498e4512b30580"
+    },
+    {
+      "object_id": "abc_15836",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_15836_native.obj",
+      "sha256": "ced64d0c237f40db40bb16e0df33ee88df9dc47c8fad75ed15d649365ba55d6a"
+    },
+    {
+      "object_id": "abc_128816",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_128816_native.obj",
+      "sha256": "628eb900123a753f6bb2dcb4a4dc2a85f1465cc841af506310f11e4cd69dfe15"
+    },
+    {
+      "object_id": "abc_124373",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_124373_native.obj",
+      "sha256": "92c49107243dce40f84ff016b8c56b7b18a74c233daa785129fc93834e9d73f1"
+    },
+    {
+      "object_id": "abc_917706",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_917706_slotted_sleeve.obj",
+      "sha256": "943a1214228f432f41faf9edceb7ed4c2fe0771b3ced825d29699c0ef84f5d0d",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_917706_native.obj",
+      "source_sha256": "352d9516774281f84e1883b0a35e5c4c21d92cc42f89bd1e5517d1bc51aa07d9",
+      "uniform_scale": 0.9836065477022307,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.020577048191045427,
+        0.020570653961600127,
+        0.03
+      ],
+      "label": "slotted_sleeve"
+    },
+    {
+      "object_id": "abc_712698",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_712698_lobed_hub.obj",
+      "sha256": "ac13d99b8e7c855a90bedf2a3f9bddf94bfff92ea522ff83ccb5752f56107be6",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_712698_native.obj",
+      "source_sha256": "fe82d46a4e684710d9beb11f8a057950273f5f390062c2f680bd11ba197f8c68",
+      "uniform_scale": 0.9428428073363329,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.02986407676379741,
+        0.03,
+        0.029152698565712322
+      ],
+      "label": "lobed_hub"
+    },
+    {
+      "object_id": "abc_384833",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_384833_flanged_sleeve.obj",
+      "sha256": "881241e3ba28165b31f52d01b6d16a6a6d8381351ac434483b4e79f812432c9d",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_384833_native.obj",
+      "source_sha256": "7ff6ab5f41062bba006a46a6953364558541b7d1e46e1d2a9308ad2c4322e35a",
+      "uniform_scale": 1.0,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.01879999972,
+        0.01879415662,
+        0.0299999993
+      ],
+      "label": "flanged_sleeve"
+    },
+    {
+      "object_id": "abc_899222",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_899222_hex_collar.obj",
+      "sha256": "31c9d84965f77939aa32b0bad8f093093c9fa5550f3cbe0648586f4ab9da9b32",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_899222_native.obj",
+      "source_sha256": "7c0c4c3cc594e2b63ad52dac32001ec50b8653c9225651738a9ba2547a896137",
+      "uniform_scale": 0.9127553840884391,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.02829541635908838,
+        0.03,
+        0.026895101733524496
+      ],
+      "label": "hex_collar"
+    },
+    {
+      "object_id": "abc_300857",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_300857_splined_sleeve.obj",
+      "sha256": "eb81d7d3f0f21dea6e60df8772e4d1e7f2d421ab65b3b8d468d17ac5a1bd0af2",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_300857_native.obj",
+      "source_sha256": "a993a78d39151ce2196cf1195e134f0a6921ab08031c7a57bcecbc841e88f9ad",
+      "uniform_scale": 1.0,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.01899999938,
+        0.0289999992,
+        0.0189940948
+      ],
+      "label": "splined_sleeve"
+    },
+    {
+      "object_id": "abc_960932",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_960932_drilled_flange.obj",
+      "sha256": "ca61b8376c5d51f211d9751292db22bc350a1c7ff4dc21fd215416b73915b764",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_960932_native.obj",
+      "source_sha256": "78865747ad1f530fb71118a7ed7f606f1b49b6f48d6821fa247eff3852ce2612",
+      "uniform_scale": 1.0,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.0220190584,
+        0.0220259056,
+        0.0152500002
+      ],
+      "label": "drilled_flange"
+    },
+    {
+      "object_id": "abc_161250",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_161250_splined_nut.obj",
+      "sha256": "d2f8bdc3148d26b5dbf23a8d1007a7939825715ff496ab4341eebb5003ab5b9b",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_161250_native.obj",
+      "source_sha256": "7e0f90fd864545e7fa75faf64b15f07e024f2f56d85b1a66b77bfa54effb29eb",
+      "uniform_scale": 0.9705176347033347,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.03,
+        0.029990675848876353,
+        0.016984059577825995
+      ],
+      "label": "splined_nut"
+    },
+    {
+      "object_id": "abc_300071",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_300071_double_bore_housing.obj",
+      "sha256": "4fa8f750373f3093f9c354572d79ff12c166652f5321b9b0d026dfdfd5f551ff",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_300071_native.obj",
+      "source_sha256": "763c0cce76e2d8181b9803957fa0f90349398e51d09de897b0b0fb57ff2d5e51",
+      "uniform_scale": 0.7549281786998343,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.021515699199531533,
+        0.03,
+        0.019175175512497335
+      ],
+      "label": "double_bore_housing"
+    },
+    {
+      "object_id": "abc_480016",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_480016_toothed_pulley.obj",
+      "sha256": "004fc964a49ca1e534e7183b3d108d01358ac0e5bf18b51f9ec5ff2aea708364",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_480016_native.obj",
+      "source_sha256": "6d49675c94068d7e687c0cf29ef3e811a72078a2d2f19c6c11bec387741bde99",
+      "uniform_scale": 0.9292986979537087,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.018307183977968582,
+        0.029995336872063537,
+        0.03
+      ],
+      "label": "toothed_pulley"
+    },
+    {
+      "object_id": "abc_302686",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_302686_spool.obj",
+      "sha256": "8fd1445b2ba62a51dc90304d131871c9658bb7ba75c50e834ca0819e6691919a",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_302686_native.obj",
+      "source_sha256": "6467d4b701c7e7cf79b4c91755ac0d955ac6a42c1605796a61b6535e014e752e",
+      "uniform_scale": 0.9374999531250022,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.029990675062966245,
+        0.03,
+        0.013124999718750013
+      ],
+      "label": "spool"
+    },
+    {
+      "object_id": "abc_654832",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_654832_thin_flange.obj",
+      "sha256": "b5da1f9a31a4bafefe6c234fa897b7270dff147d6bec7ccba7a66383e386f5dc",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_654832_native.obj",
+      "source_sha256": "229a0625bf1876de637f9dcf9a46e7e58130e763cdc95067ec4b045e2a1caaa5",
+      "uniform_scale": 0.37500000843750014,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.03,
+        0.029990676524790216,
+        0.011249999990624999
+      ],
+      "label": "thin_flange"
+    },
+    {
+      "object_id": "abc_237551",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_237551_threaded_ring.obj",
+      "sha256": "16e480a75a3aed3dcb0720d7551a350217fdb8ed82e0ec22f2e05d33b0c56171",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_237551_native.obj",
+      "source_sha256": "76c57a483270e218b0db5926f856ea2ad7c628f4782bcb95f8af053c903814b1",
+      "uniform_scale": 0.34738304770727185,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.03,
+        0.029990674710514125,
+        0.009705882179249652
+      ],
+      "label": "threaded_ring"
+    },
+    {
+      "object_id": "abc_252028",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_252028_flanged_cap.obj",
+      "sha256": "a803925eee4a758c8c351720bc9d6b100ac051829d06dd72d759d228bf7edf7d",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_252028_native.obj",
+      "source_sha256": "0a43c2e10f29f06e120f857be53f2d005480c9564bb6685ed2eceff5f3f344d5",
+      "uniform_scale": 0.33803467756233263,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.027035104603794335,
+        0.030000000000000002,
+        0.012507283238823646
+      ],
+      "label": "flanged_cap"
+    },
+    {
+      "object_id": "abc_151730",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_151730_bearing_ring.obj",
+      "sha256": "a2ebc5d249b442fdf2407e97c04bb66cdb50c8b6f77325ab94b6f937a66aac41",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_151730_native.obj",
+      "source_sha256": "b04f79de40792df1005ff1d2e728b3011bc71a00ec9af8da073999df44b39ee8",
+      "uniform_scale": 0.6749156355455568,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.030000000000000002,
+        0.029990674555680538,
+        0.009299999730033745
+      ],
+      "label": "bearing_ring"
+    },
+    {
+      "object_id": "abc_253893",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/live_latest/assets/abc_253893_gear_bracket.obj",
+      "sha256": "c5c449b7229b4dcb6f8f572a6a9c627cbdc731834d4e79e48da337b4ecc779c3",
+      "source_asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_253893_native.obj",
+      "source_sha256": "6e260460d4237396ded3015a868ef4f1e317ed6965d5f0cdd6cc892f99e6a3f3",
+      "uniform_scale": 0.5769230857988167,
+      "translation_m": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "extents_m": [
+        0.024223590949593705,
+        0.03,
+        0.009230769834319535
+      ],
+      "label": "gear_bracket"
+    }
+  ]
+}

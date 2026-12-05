@@ -1,0 +1,74 @@
+{
+  "v35init_parallel_threefinger_box": {
+    "success": false,
+    "geometry_passed": true,
+    "hold_min_lift_m": -0.00010000558540923521,
+    "first_invalid_step": null
+  },
+  "v35init_parallel_wuji_56856": {
+    "success": false,
+    "geometry_passed": true,
+    "hold_min_lift_m": -0.0020034994740854017,
+    "first_invalid_step": null
+  },
+  "v35init_parallel_wuji_box": {
+    "success": true,
+    "geometry_passed": true,
+    "hold_min_lift_m": 0.03133196925773518,
+    "first_invalid_step": null
+  },
+  "v35init_parallel_xhand_56856": {
+    "success": true,
+    "geometry_passed": true,
+    "hold_min_lift_m": 0.030111698266409803,
+    "first_invalid_step": null
+  },
+  "v35init_parallel_xhand_box": {
+    "success": true,
+    "geometry_passed": true,
+    "hold_min_lift_m": 0.03400652280106442,
+    "first_invalid_step": null
+  },
+  "v35init_threefinger_15836": {
+    "success": true,
+    "geometry_passed": true,
+    "hold_min_lift_m": 0.03087146936013596,
+    "first_invalid_step": null
+  },
+  "v35init_threefinger_56856": {
+    "success": false,
+    "geometry_passed": true,
+    "hold_min_lift_m": -0.0020034994740854017,
+    "first_invalid_step": null
+  },
+  "v35init_threefinger_cylinder": {
+    "success": false,
+    "geometry_passed": true,
+    "hold_min_lift_m": -0.00010000372276408598,
+    "first_invalid_step": null
+  },
+  "v35init_wuji_15836": {
+    "success": false,
+    "geometry_passed": true,
+    "hold_min_lift_m": -0.00010000069596571848,
+    "first_invalid_step": null
+  },
+  "v35init_wuji_cylinder": {
+    "success": false,
+    "geometry_passed": false,
+    "hold_min_lift_m": 0.030169311743520666,
+    "first_invalid_step": 9786
+  },
+  "v35init_xhand_15836": {
+    "success": true,
+    "geometry_passed": true,
+    "hold_min_lift_m": 0.031867934223555494,
+    "first_invalid_step": null
+  },
+  "v35init_xhand_cylinder": {
+    "success": true,
+    "geometry_passed": true,
+    "hold_min_lift_m": 0.03196806257619755,
+    "first_invalid_step": null
+  }
+}

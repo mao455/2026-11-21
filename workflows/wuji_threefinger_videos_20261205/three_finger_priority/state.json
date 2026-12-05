@@ -1,0 +1,34 @@
+{
+  "status": "superseded_by_gpu_parallel_collection",
+  "target_per_hand": 2,
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/three_finger_priority/source_v33_recording",
+  "priority_objects": [
+    "abc_15836",
+    "abc_56856"
+  ],
+  "excluded": [
+    "box",
+    "cylinder"
+  ],
+  "counts": {
+    "wuji": 0,
+    "threefinger": 0
+  },
+  "preferred_counts": {
+    "wuji": 0,
+    "threefinger": 0
+  },
+  "contact_preference": "three fingers jointly holding the object",
+  "active": {
+    "wuji": {
+      "object": "abc_15836",
+      "status": "waiting_for_slot"
+    },
+    "threefinger": {
+      "object": "abc_15836",
+      "status": "waiting_for_slot"
+    }
+  },
+  "attempts": [],
+  "started_unix": 1796438778.5092452
+}

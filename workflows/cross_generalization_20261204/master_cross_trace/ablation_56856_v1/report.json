@@ -1,0 +1,3362 @@
+{
+  "reference": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/master_cross_trace/single_before_cross/strategy.py",
+  "reference_sha256": "20016ea28e2d164bddbf957c5ce49d4a6a6b08785f5d6849aa345e5df81a8edd",
+  "cross_sha256": "cb6de42dada11e6670412f3a8772639cde13041cba8e53b8edd780f0c79f90b0",
+  "episode": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/fixed_v10_xhand_56856/episode",
+  "scope": "public same-input numerical replay; no physical success claim",
+  "initial_estimate_delta": {
+    "center": 0.0,
+    "half": 0.0,
+    "axes": 0.0,
+    "top_z": 0.0
+  },
+  "contact_point_delta_m": 0.0,
+  "contact_normal_delta": 0.0,
+  "primitive_task_posture": {
+    "passed": false,
+    "forward_world": [
+      0.765431110824201,
+      -0.2585618444745864,
+      -0.589288543214892
+    ],
+    "angle_from_down_rad": 0.9406183692369136,
+    "maximum_angle_rad": 0.7853981633974483,
+    "measured_tracking_allowance_rad": 0.0,
+    "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+  },
+  "fk": [
+    {
+      "state": "initial",
+      "links": 47,
+      "max_transform_delta": 0.0,
+      "old_vertices": 10962,
+      "new_vertices": 10962,
+      "old_min_z_m": 0.3000000067318398,
+      "new_min_z_m": 0.3000000067318398
+    },
+    {
+      "state": "historical_seed",
+      "links": 47,
+      "max_transform_delta": 0.0,
+      "old_vertices": 10962,
+      "new_vertices": 10962,
+      "old_min_z_m": 0.009268230564873206,
+      "new_min_z_m": 0.009268230564873206
+    }
+  ],
+  "trials": [
+    {
+      "mode": "cross_own_seeds_old_targets",
+      "axis": [
+        0.005384993446579099,
+        0.999985500817677,
+        -0.0
+      ],
+      "height": 0.4,
+      "prior": [
+        -0.032123081386089325,
+        0.09798803925514221,
+        0.283406525850296,
+        -0.24441170692443848,
+        0.2937344014644623,
+        2.7674472332000732,
+        -2.0222746144327175e-08,
+        -2.990654502355028e-05,
+        -4.1244357104966434e-13,
+        2.291819873789791e-05,
+        0.00013068914995528758,
+        -6.948947657292592e-07,
+        3.3999593142652884e-05,
+        -3.500134084788442e-07,
+        -3.896327882557671e-07,
+        3.1555307941744104e-05,
+        -3.3099490792665165e-07,
+        5.283404607325792e-05
+      ],
+      "targets": [
+        [
+          -0.007903789965850574,
+          -0.01387634169581484,
+          0.011800000000000001
+        ],
+        [
+          -0.007770973023083736,
+          0.010787572633392643,
+          0.011800000000000001
+        ]
+      ],
+      "inward": [
+        [
+          0.005384993446579099,
+          0.999985500817677,
+          -0.0
+        ],
+        [
+          -0.005384993446579099,
+          -0.999985500817677,
+          0.0
+        ]
+      ],
+      "cpu_s": 1.7290129619999999,
+      "solver_calls": [
+        {
+          "evaluations": 2208,
+          "nfev": 120,
+          "first_x": [
+            -0.033189015359347956,
+            0.04452996574562857,
+            0.1743857159622896,
+            1.9847831759675456,
+            0.0,
+            0.0,
+            2e-06,
+            -2.990654502355028e-05,
+            2e-06,
+            2.291819873789791e-05,
+            0.00013068914995528758,
+            2e-06,
+            3.3999593142652884e-05,
+            2e-06,
+            2e-06,
+            3.1555307941744104e-05,
+            2e-06,
+            5.283404607325792e-05
+          ],
+          "first_cost": 25952.403232465265,
+          "final_x": [
+            0.06920693853746088,
+            -0.05031675605025493,
+            0.1595793817711568,
+            2.5660107726346197,
+            1.641023638716816,
+            0.10351323809799794,
+            1.1967436055342662,
+            0.5721378748137282,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.2101758824462685,
+            1.0000000000000002e-06,
+            3.3999593142652884e-05,
+            2e-06,
+            2e-06,
+            3.1555307941744104e-05,
+            2e-06,
+            5.283404607325792e-05
+          ],
+          "final_cost": 5.294175573192945,
+          "actual_residual_cost": 5.294175573192945,
+          "status": 0,
+          "message": "The maximum number of function evaluations is exceeded."
+        },
+        {
+          "evaluations": 90,
+          "nfev": 9,
+          "first_x": [
+            0.06920693853746088,
+            -0.05031675605025493,
+            0.1595793817711568,
+            1.1967436055342662,
+            0.5721378748137282,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.2101758824462685,
+            1.0000000000000002e-06
+          ],
+          "first_cost": 0.5625000000000004,
+          "final_x": [
+            0.06914599588631108,
+            -0.05031380447483669,
+            0.15946541890441093,
+            1.1964937644694533,
+            0.5765522695644852,
+            1.0000001428869001e-07,
+            -0.17345107673542992,
+            1.2145200080831646,
+            1.003877135533944e-07
+          ],
+          "final_cost": 1.905860999957114e-05,
+          "actual_residual_cost": 1.905860999957114e-05,
+          "status": 1,
+          "message": "`gtol` termination condition is satisfied."
+        }
+      ],
+      "meta": {
+        "seed": 0,
+        "normal_weight": 12.0,
+        "contact_objective_phase": "preferred_center",
+        "preferred_center": {
+          "cost": 5.294175573192945,
+          "error_m": [
+            9.356438520330678e-05,
+            9.350325700558512e-05
+          ],
+          "normal_error_rad": [
+            0.18948898101958375,
+            0.19278020541489915
+          ],
+          "nfev": 120
+        },
+        "finite_region_refined": false,
+        "seed_search": {
+          "source": "measured articulation and selected-digit limit fractions; unused digits measured",
+          "selected": [
+            {
+              "rank": 0
+            },
+            {
+              "rank": 1
+            },
+            {
+              "rank": 2
+            },
+            {
+              "rank": 3
+            }
+          ]
+        },
+        "contact_correction": null,
+        "cost": 5.294175573192945,
+        "nfev": 120,
+        "solver_success": false,
+        "solver_termination": "The maximum number of function evaluations is exceeded.",
+        "solver_status": 0,
+        "error_m": 9.356438520330678e-05,
+        "per_finger_error_m": [
+          9.356438520330678e-05,
+          9.350325700558512e-05
+        ],
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "normal_error_rad": [
+          0.18948898101958375,
+          0.19278020541489915
+        ],
+        "table_clearance_m": 0.009757062539553288,
+        "wall_s": 1.711397601000499,
+        "q": [
+          0.06920693853746088,
+          -0.05031675605025493,
+          0.1595793817711568,
+          -2.697916607471971,
+          0.6492170732237446,
+          2.120048074428356,
+          1.1967436055342662,
+          0.5721378748137282,
+          1.0000000000000002e-06,
+          -0.17399899999999996,
+          1.2101758824462685,
+          1.0000000000000002e-06,
+          3.3999593142652884e-05,
+          2e-06,
+          2e-06,
+          3.1555307941744104e-05,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "targets": [
+          [
+            -0.007903789965850574,
+            -0.01387634169581484,
+            0.011800000000000001
+          ],
+          [
+            -0.007770973023083736,
+            0.010787572633392643,
+            0.011800000000000001
+          ]
+        ],
+        "original_target_centers": [
+          [
+            -0.007903789965850574,
+            -0.01387634169581484,
+            0.011800000000000001
+          ],
+          [
+            -0.007770973023083736,
+            0.010787572633392643,
+            0.011800000000000001
+          ]
+        ],
+        "inward": [
+          [
+            0.005384993446579099,
+            0.999985500817677,
+            -0.0
+          ],
+          [
+            -0.005384993446579099,
+            -0.999985500817677,
+            0.0
+          ]
+        ],
+        "contact_intent": {
+          "targets": [
+            [
+              -0.017336115998033974,
+              -0.013809392750245302,
+              0.01
+            ],
+            [
+              -0.008438102047152958,
+              0.010790598550245304,
+              0.011105217045186931
+            ]
+          ],
+          "per_finger_error_m": [
+            0.009572633916136707,
+            0.0009912231161480335
+          ],
+          "normal_gap_m": [
+            0.0001551382562485857,
+            8.505232467786832e-05
+          ],
+          "tangential_outside_region_m": [
+            0.009571376714653903,
+            0.0009875673992457976
+          ],
+          "selected_facet_normals": [
+            [
+              -0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "finite_region_contacts": [
+            true,
+            true
+          ],
+          "height_search_uncertainty_m": 0.0015,
+          "height_offset_diagnostic_m": [
+            0.0,
+            0.0
+          ],
+          "tangential_center_shift_m": [
+            0.009602773377452866,
+            0.0009632204551540281
+          ],
+          "source": "public RGB facet including edge contacts; nearest finite contact point plus 0.3mm stand-off; static footprint size is a load-quality assumption",
+          "normal_chord_weight": 2.5,
+          "position_weight_per_m": 1500.0,
+          "position_limit_m": 0.0008,
+          "normal_limit_rad": 0.5
+        },
+        "joint_count": 18,
+        "finger_regularizer_normalization": 0.7071067811865476,
+        "geometry_cost": 5.294175573192945,
+        "geometry_nfev": 120,
+        "collision_refined": false,
+        "objective_phase": "contact_geometry",
+        "task_posture": {
+          "passed": true,
+          "forward_world": [
+            -0.039144609207573566,
+            0.6205701823098763,
+            -0.7831732556707188
+          ],
+          "angle_from_down_rad": 0.6710434753967763,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "source_clearance": {
+          "table_clearance_m": 0.009757062539553288,
+          "table_clearance_link": "left_hand_index_camera_component3_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "seed_source": "current measured joint state and limit-normalized geometry search",
+        "solver_prior": [
+          -0.033189015359347956,
+          0.04452996574562857,
+          0.1743857159622896,
+          -2.971963429715486,
+          0.2936486238045637,
+          2.7674376344952716,
+          2e-06,
+          -2.990654502355028e-05,
+          2e-06,
+          2.291819873789791e-05,
+          0.00013068914995528758,
+          2e-06,
+          3.3999593142652884e-05,
+          2e-06,
+          2e-06,
+          3.1555307941744104e-05,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "closure_reserve_preview": {
+          "squeeze_m": 0.0005,
+          "geometry": {
+            "table_clearance_m": 0.009743897974358207,
+            "table_clearance_link": "left_hand_index_camera_component3_link",
+            "thresholds": {
+              "table_clearance_m": 0.00065,
+              "self_overlap_m": 0.0,
+              "object_overlap_m": 0.0
+            },
+            "self_collisions": [],
+            "object_collisions": [],
+            "passed": true
+          },
+          "scope": "initial closure preview; full checked closure with backtracking is decisive"
+        },
+        "seed_attempts": [
+          {
+            "seed": 0,
+            "feasible": true,
+            "contact_feasible": true,
+            "error_m": 9.356438520330678e-05,
+            "normal_error_rad": [
+              0.18948898101958375,
+              0.19278020541489915
+            ],
+            "table_clearance_m": 0.009757062539553288,
+            "cost": 5.294175573192945,
+            "collision_refined": false,
+            "source_clearance": {
+              "table_clearance_m": 0.009757062539553288,
+              "table_clearance_link": "left_hand_index_camera_component3_link",
+              "thresholds": {
+                "table_clearance_m": 0.00065,
+                "self_overlap_m": 0.0,
+                "object_overlap_m": 0.0
+              },
+              "self_collisions": [],
+              "object_collisions": [],
+              "passed": true
+            }
+          }
+        ]
+      },
+      "common_endpoint_geometry": {
+        "table_clearance_m": 0.009757062539553288,
+        "table_clearance_link": "left_hand_index_camera_component3_link",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "cross_posture": {
+        "passed": true,
+        "forward_world": [
+          -0.039144609207573566,
+          0.6205701823098763,
+          -0.7831732556707188
+        ],
+        "angle_from_down_rad": 0.6710434753967763,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "position_normal_pass": true,
+      "endpoint_pass": true
+    },
+    {
+      "mode": "cross_old_seed_facet_targets",
+      "axis": [
+        0.005384993446579099,
+        0.999985500817677,
+        -0.0
+      ],
+      "height": 0.4,
+      "prior": [
+        -0.008573040031599576,
+        -0.07891231280019406,
+        0.16559672326214875,
+        -2.5307968489092505,
+        1.1721321599611505,
+        2.2478921551928965,
+        1.1605836158468348,
+        0.6512518512864729,
+        3.489994205309633e-05,
+        0.019076884000342836,
+        1.2408145334712122,
+        4.798343470295337e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "targets": [
+        [
+          -0.00788933522059488,
+          -0.013433504373853152,
+          0.012006970620721721
+        ],
+        [
+          -0.00775934617885758,
+          0.010719005631391285,
+          0.012013608276348798
+        ]
+      ],
+      "inward": [
+        [
+          -0.03485310360859277,
+          0.999122303446326,
+          -0.023235402405728536
+        ],
+        [
+          -0.04536092116265145,
+          -0.9979402655783318,
+          -0.04536092116265145
+        ]
+      ],
+      "cpu_s": 0.4151066270000001,
+      "solver_calls": [
+        {
+          "evaluations": 573,
+          "nfev": 33,
+          "first_x": [
+            -0.008573040031599576,
+            -0.07891231280019406,
+            0.16559672326214875,
+            2.8139290299786275,
+            8.340707616608762,
+            -2.867614184269381,
+            1.1605836158468348,
+            0.6512518512864729,
+            3.489994205309633e-05,
+            0.019076884000342836,
+            1.2408145334712122,
+            4.798343470295337e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06
+          ],
+          "first_cost": 1911.4651625134425,
+          "final_x": [
+            -0.011876283013851451,
+            -0.049580832752956897,
+            0.17874534936475092,
+            2.740777114917235,
+            1273.9801085629956,
+            -714.4051620374042,
+            1.1957826974621177,
+            0.5750548368259426,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.2115303298750777,
+            1.0000000000000002e-06,
+            1.0000000000000002e-06,
+            1.0000000000000002e-06,
+            1.0000000000000002e-06,
+            1.0000000000000002e-06,
+            1.0000000000000002e-06,
+            1.0000000000000002e-06
+          ],
+          "final_cost": 6.788825255601909,
+          "actual_residual_cost": 6.788825255601909,
+          "status": 2,
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "evaluations": 90,
+          "nfev": 9,
+          "first_x": [
+            -0.011876283013851451,
+            -0.049580832752956897,
+            0.17874534936475092,
+            1.1957826974621177,
+            0.5750548368259426,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.2115303298750777,
+            1.0000000000000002e-06
+          ],
+          "first_cost": 0.5625,
+          "final_x": [
+            -0.011894906987448198,
+            -0.049598592201289614,
+            0.17859819392422063,
+            1.1955334506834603,
+            0.5796459617074068,
+            1.0000000527657682e-07,
+            -0.17343013529549492,
+            1.2156869658877967,
+            1.0012004637801059e-07
+          ],
+          "final_cost": 1.9058119324038107e-05,
+          "actual_residual_cost": 1.9058119324038107e-05,
+          "status": 1,
+          "message": "`gtol` termination condition is satisfied."
+        }
+      ],
+      "meta": {
+        "seed": 0,
+        "normal_weight": 12.0,
+        "contact_objective_phase": "preferred_center",
+        "preferred_center": {
+          "cost": 6.788825255601909,
+          "error_m": [
+            0.00011356119333106733,
+            0.00011356070653909573
+          ],
+          "normal_error_rad": [
+            0.20198662916122095,
+            0.2311800151730862
+          ],
+          "nfev": 33
+        },
+        "finite_region_refined": false,
+        "seed_search": {
+          "source": "shared whole-hand FK, table and coarse-body ranked proposal bank; exact endpoint/path checks remain",
+          "selected": [
+            {
+              "source": "FK proposal",
+              "rank": 0
+            }
+          ]
+        },
+        "contact_correction": null,
+        "cost": 6.788825255601909,
+        "nfev": 33,
+        "solver_success": true,
+        "solver_termination": "`ftol` termination condition is satisfied.",
+        "solver_status": 2,
+        "error_m": 0.00011356119333106733,
+        "per_finger_error_m": [
+          0.00011356119333106733,
+          0.00011356070653909573
+        ],
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "normal_error_rad": [
+          0.20198662916122095,
+          0.2311800151730862
+        ],
+        "table_clearance_m": 0.010906338118169968,
+        "wall_s": 0.3987220029994205,
+        "q": [
+          -0.011876283013851451,
+          -0.049580832752956897,
+          0.17874534936475092,
+          -2.349838206276544,
+          1.0663273850641373,
+          2.5705717817788325,
+          1.1957826974621177,
+          0.5750548368259426,
+          1.0000000000000002e-06,
+          -0.17399899999999996,
+          1.2115303298750777,
+          1.0000000000000002e-06,
+          1.0000000000000002e-06,
+          1.0000000000000002e-06,
+          1.0000000000000002e-06,
+          1.0000000000000002e-06,
+          1.0000000000000002e-06,
+          1.0000000000000002e-06
+        ],
+        "targets": [
+          [
+            -0.00788933522059488,
+            -0.013433504373853152,
+            0.012006970620721721
+          ],
+          [
+            -0.00775934617885758,
+            0.010719005631391285,
+            0.012013608276348798
+          ]
+        ],
+        "original_target_centers": [
+          [
+            -0.00788933522059488,
+            -0.013433504373853152,
+            0.012006970620721721
+          ],
+          [
+            -0.00775934617885758,
+            0.010719005631391285,
+            0.012013608276348798
+          ]
+        ],
+        "inward": [
+          [
+            -0.03485310360859277,
+            0.999122303446326,
+            -0.023235402405728536
+          ],
+          [
+            -0.04536092116265145,
+            -0.9979402655783318,
+            -0.04536092116265145
+          ]
+        ],
+        "contact_intent": {
+          "targets": [
+            [
+              -0.007904352253588758,
+              -0.01343378535663043,
+              0.012017414827077902
+            ],
+            [
+              -0.007753322246172122,
+              0.010719555753724477,
+              0.011995481269748198
+            ]
+          ],
+          "per_finger_error_m": [
+            0.0001120779558198329,
+            0.00011194132028491421
+          ],
+          "normal_gap_m": [
+            0.00011207795581983287,
+            0.00011194132028491421
+          ],
+          "tangential_outside_region_m": [
+            6.008718235666072e-19,
+            1.1287266248708852e-18
+          ],
+          "selected_facet_normals": [
+            [
+              0.03485310360859277,
+              -0.999122303446326,
+              0.023235402405728536
+            ],
+            [
+              0.04536092116265145,
+              0.9979402655783318,
+              0.04536092116265145
+            ]
+          ],
+          "finite_region_contacts": [
+            true,
+            true
+          ],
+          "height_search_uncertainty_m": 0.0015,
+          "height_offset_diagnostic_m": [
+            0.0,
+            0.0
+          ],
+          "tangential_center_shift_m": [
+            1.829403393652738e-05,
+            1.910965117103414e-05
+          ],
+          "source": "public RGB facet including edge contacts; nearest finite contact point plus 0.3mm stand-off; static footprint size is a load-quality assumption",
+          "normal_chord_weight": 2.5,
+          "position_weight_per_m": 1500.0,
+          "position_limit_m": 0.0008,
+          "normal_limit_rad": 0.5
+        },
+        "joint_count": 18,
+        "finger_regularizer_normalization": 0.7071067811865476,
+        "geometry_cost": 6.788825255601909,
+        "geometry_nfev": 33,
+        "collision_refined": false,
+        "objective_phase": "contact_geometry",
+        "task_posture": {
+          "passed": true,
+          "forward_world": [
+            0.3458544400200227,
+            0.6167532101631599,
+            -0.7071069113450058
+          ],
+          "angle_from_down_rad": 0.7853979793255744,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "source_clearance": {
+          "table_clearance_m": 0.010906338118169968,
+          "table_clearance_link": "left_hand_thumb_camera_component3_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "seed_source": "current measured joint state and limit-normalized geometry search",
+        "solver_prior": [
+          -0.008573040031599576,
+          -0.07891231280019406,
+          0.16559672326214875,
+          -2.5307968489092505,
+          1.1721321599611505,
+          2.2478921551928965,
+          1.1605836158468348,
+          0.6512518512864729,
+          3.489994205309633e-05,
+          0.019076884000342836,
+          1.2408145334712122,
+          4.798343470295337e-06,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "closure_reserve_preview": {
+          "squeeze_m": 0.0005,
+          "geometry": {
+            "table_clearance_m": 0.01088700748370016,
+            "table_clearance_link": "left_hand_thumb_camera_component3_link",
+            "thresholds": {
+              "table_clearance_m": 0.00065,
+              "self_overlap_m": 0.0,
+              "object_overlap_m": 0.0
+            },
+            "self_collisions": [],
+            "object_collisions": [],
+            "passed": true
+          },
+          "scope": "initial closure preview; full checked closure with backtracking is decisive"
+        },
+        "seed_attempts": [
+          {
+            "seed": 0,
+            "feasible": true,
+            "contact_feasible": true,
+            "error_m": 0.00011356119333106733,
+            "normal_error_rad": [
+              0.20198662916122095,
+              0.2311800151730862
+            ],
+            "table_clearance_m": 0.010906338118169968,
+            "cost": 6.788825255601909,
+            "collision_refined": false,
+            "source_clearance": {
+              "table_clearance_m": 0.010906338118169968,
+              "table_clearance_link": "left_hand_thumb_camera_component3_link",
+              "thresholds": {
+                "table_clearance_m": 0.00065,
+                "self_overlap_m": 0.0,
+                "object_overlap_m": 0.0
+              },
+              "self_collisions": [],
+              "object_collisions": [],
+              "passed": true
+            }
+          }
+        ]
+      },
+      "common_endpoint_geometry": {
+        "table_clearance_m": 0.010906338118169968,
+        "table_clearance_link": "left_hand_thumb_camera_component3_link",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "cross_posture": {
+        "passed": true,
+        "forward_world": [
+          0.3458544400200227,
+          0.6167532101631599,
+          -0.7071069113450058
+        ],
+        "angle_from_down_rad": 0.7853979793255744,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "position_normal_pass": true,
+      "endpoint_pass": true
+    },
+    {
+      "mode": "cross_own_seeds_old_targets",
+      "axis": [
+        0.005384993446579099,
+        0.999985500817677,
+        -0.0
+      ],
+      "height": 0.6,
+      "prior": [
+        -0.032123081386089325,
+        0.09798803925514221,
+        0.283406525850296,
+        -0.24441170692443848,
+        0.2937344014644623,
+        2.7674472332000732,
+        -2.0222746144327175e-08,
+        -2.990654502355028e-05,
+        -4.1244357104966434e-13,
+        2.291819873789791e-05,
+        0.00013068914995528758,
+        -6.948947657292592e-07,
+        3.3999593142652884e-05,
+        -3.500134084788442e-07,
+        -3.896327882557671e-07,
+        3.1555307941744104e-05,
+        -3.3099490792665165e-07,
+        5.283404607325792e-05
+      ],
+      "targets": [
+        [
+          -0.007903789965850574,
+          -0.01387634169581484,
+          0.0177
+        ],
+        [
+          -0.007770973023083736,
+          0.010787572633392643,
+          0.0177
+        ]
+      ],
+      "inward": [
+        [
+          0.005384993446579099,
+          0.999985500817677,
+          -0.0
+        ],
+        [
+          -0.005384993446579099,
+          -0.999985500817677,
+          0.0
+        ]
+      ],
+      "cpu_s": 1.5816109969999999,
+      "solver_calls": [
+        {
+          "evaluations": 2172,
+          "nfev": 120,
+          "first_x": [
+            -0.033189015359347956,
+            0.04452996574562857,
+            0.1802857159622896,
+            1.9847831759675456,
+            0.0,
+            0.0,
+            2e-06,
+            -2.990654502355028e-05,
+            2e-06,
+            2.291819873789791e-05,
+            0.00013068914995528758,
+            2e-06,
+            3.3999593142652884e-05,
+            2e-06,
+            2e-06,
+            3.1555307941744104e-05,
+            2e-06,
+            5.283404607325792e-05
+          ],
+          "first_cost": 25087.88820017848,
+          "final_x": [
+            0.06571472797814756,
+            -0.050297729250965324,
+            0.1672544104055434,
+            2.5741798463344066,
+            1.6320247841762208,
+            0.054548402699021274,
+            1.19674319551674,
+            0.5721376417497418,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.2101760710058982,
+            1.0000000000000002e-06,
+            3.3999593142652884e-05,
+            2e-06,
+            2e-06,
+            3.1555307941744104e-05,
+            2e-06,
+            5.283404607325792e-05
+          ],
+          "final_cost": 5.294411861293463,
+          "actual_residual_cost": 5.294411861293463,
+          "status": 0,
+          "message": "The maximum number of function evaluations is exceeded."
+        },
+        {
+          "evaluations": 90,
+          "nfev": 9,
+          "first_x": [
+            0.06571472797814756,
+            -0.050297729250965324,
+            0.1672544104055434,
+            1.19674319551674,
+            0.5721376417497418,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.2101760710058982,
+            1.0000000000000002e-06
+          ],
+          "first_cost": 0.5625000000000004,
+          "final_x": [
+            0.06565647913403931,
+            -0.05029479489440089,
+            0.1671390470556999,
+            1.1964933613700204,
+            0.5765520570297853,
+            1.0000001460915006e-07,
+            -0.1734510734282689,
+            1.2145201741000848,
+            1.0038796544150136e-07
+          ],
+          "final_cost": 1.9058610418094665e-05,
+          "actual_residual_cost": 1.9058610418094665e-05,
+          "status": 1,
+          "message": "`gtol` termination condition is satisfied."
+        }
+      ],
+      "meta": {
+        "seed": 0,
+        "normal_weight": 12.0,
+        "contact_objective_phase": "preferred_center",
+        "preferred_center": {
+          "cost": 5.294411861293463,
+          "error_m": [
+            9.358591387810517e-05,
+            9.348923088270535e-05
+          ],
+          "normal_error_rad": [
+            0.18948714049237575,
+            0.1927819615606027
+          ],
+          "nfev": 120
+        },
+        "finite_region_refined": false,
+        "seed_search": {
+          "source": "measured articulation and selected-digit limit fractions; unused digits measured",
+          "selected": [
+            {
+              "rank": 0
+            },
+            {
+              "rank": 1
+            },
+            {
+              "rank": 2
+            },
+            {
+              "rank": 3
+            }
+          ]
+        },
+        "contact_correction": null,
+        "cost": 5.294411861293463,
+        "nfev": 120,
+        "solver_success": false,
+        "solver_termination": "The maximum number of function evaluations is exceeded.",
+        "solver_status": 0,
+        "error_m": 9.358591387810517e-05,
+        "per_finger_error_m": [
+          9.358591387810517e-05,
+          9.348923088270535e-05
+        ],
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "normal_error_rad": [
+          0.18948714049237575,
+          0.1927819615606027
+        ],
+        "table_clearance_m": 0.01581409584677925,
+        "wall_s": 1.5627824639996106,
+        "q": [
+          0.06571472797814756,
+          -0.050297729250965324,
+          0.1672544104055434,
+          -2.689939834425072,
+          0.670336127123853,
+          2.133062136327304,
+          1.19674319551674,
+          0.5721376417497418,
+          1.0000000000000002e-06,
+          -0.17399899999999996,
+          1.2101760710058982,
+          1.0000000000000002e-06,
+          3.3999593142652884e-05,
+          2e-06,
+          2e-06,
+          3.1555307941744104e-05,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "targets": [
+          [
+            -0.007903789965850574,
+            -0.01387634169581484,
+            0.0177
+          ],
+          [
+            -0.007770973023083736,
+            0.010787572633392643,
+            0.0177
+          ]
+        ],
+        "original_target_centers": [
+          [
+            -0.007903789965850574,
+            -0.01387634169581484,
+            0.0177
+          ],
+          [
+            -0.007770973023083736,
+            0.010787572633392643,
+            0.0177
+          ]
+        ],
+        "inward": [
+          [
+            0.005384993446579099,
+            0.999985500817677,
+            -0.0
+          ],
+          [
+            -0.005384993446579099,
+            -0.999985500817677,
+            0.0
+          ]
+        ],
+        "contact_intent": {
+          "targets": [
+            [
+              -0.017995304155596498,
+              -0.013809392750245302,
+              0.010988782236343786
+            ],
+            [
+              -0.009332885001966027,
+              0.010790598550245304,
+              0.012
+            ]
+          ],
+          "per_finger_error_m": [
+            0.012092276411408136,
+            0.005923138114804029
+          ],
+          "normal_gap_m": [
+            0.00015516622180889068,
+            8.504076911746393e-05
+          ],
+          "tangential_outside_region_m": [
+            0.012091280835937407,
+            0.005922527601846372
+          ],
+          "selected_facet_normals": [
+            [
+              -0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "finite_region_contacts": [
+            true,
+            true
+          ],
+          "height_search_uncertainty_m": 0.0015,
+          "height_offset_diagnostic_m": [
+            0.0,
+            0.0
+          ],
+          "tangential_center_shift_m": [
+            0.012119553814987206,
+            0.005910125056709781
+          ],
+          "source": "public RGB facet including edge contacts; nearest finite contact point plus 0.3mm stand-off; static footprint size is a load-quality assumption",
+          "normal_chord_weight": 2.5,
+          "position_weight_per_m": 1500.0,
+          "position_limit_m": 0.0008,
+          "normal_limit_rad": 0.5
+        },
+        "joint_count": 18,
+        "finger_regularizer_normalization": 0.7071067811865476,
+        "geometry_cost": 5.294411861293463,
+        "geometry_nfev": 120,
+        "collision_refined": false,
+        "objective_phase": "contact_geometry",
+        "task_posture": {
+          "passed": true,
+          "forward_world": [
+            -0.020738430744546593,
+            0.6204697348659272,
+            -0.7839561375521332
+          ],
+          "angle_from_down_rad": 0.6697834249763781,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "source_clearance": {
+          "table_clearance_m": 0.01581409584677925,
+          "table_clearance_link": "left_hand_index_camera_component3_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "seed_source": "current measured joint state and limit-normalized geometry search",
+        "solver_prior": [
+          -0.033189015359347956,
+          0.04452996574562857,
+          0.1802857159622896,
+          -2.971963429715486,
+          0.2936486238045637,
+          2.7674376344952716,
+          2e-06,
+          -2.990654502355028e-05,
+          2e-06,
+          2.291819873789791e-05,
+          0.00013068914995528758,
+          2e-06,
+          3.3999593142652884e-05,
+          2e-06,
+          2e-06,
+          3.1555307941744104e-05,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "closure_reserve_preview": {
+          "squeeze_m": 0.0005,
+          "geometry": {
+            "table_clearance_m": 0.015802651457763182,
+            "table_clearance_link": "left_hand_index_camera_component3_link",
+            "thresholds": {
+              "table_clearance_m": 0.00065,
+              "self_overlap_m": 0.0,
+              "object_overlap_m": 0.0
+            },
+            "self_collisions": [],
+            "object_collisions": [],
+            "passed": true
+          },
+          "scope": "initial closure preview; full checked closure with backtracking is decisive"
+        },
+        "seed_attempts": [
+          {
+            "seed": 0,
+            "feasible": true,
+            "contact_feasible": true,
+            "error_m": 9.358591387810517e-05,
+            "normal_error_rad": [
+              0.18948714049237575,
+              0.1927819615606027
+            ],
+            "table_clearance_m": 0.01581409584677925,
+            "cost": 5.294411861293463,
+            "collision_refined": false,
+            "source_clearance": {
+              "table_clearance_m": 0.01581409584677925,
+              "table_clearance_link": "left_hand_index_camera_component3_link",
+              "thresholds": {
+                "table_clearance_m": 0.00065,
+                "self_overlap_m": 0.0,
+                "object_overlap_m": 0.0
+              },
+              "self_collisions": [],
+              "object_collisions": [],
+              "passed": true
+            }
+          }
+        ]
+      },
+      "common_endpoint_geometry": {
+        "table_clearance_m": 0.01581409584677925,
+        "table_clearance_link": "left_hand_index_camera_component3_link",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "cross_posture": {
+        "passed": true,
+        "forward_world": [
+          -0.020738430744546593,
+          0.6204697348659272,
+          -0.7839561375521332
+        ],
+        "angle_from_down_rad": 0.6697834249763781,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "position_normal_pass": true,
+      "endpoint_pass": true
+    },
+    {
+      "mode": "cross_old_seed_facet_targets",
+      "axis": [
+        0.005384993446579099,
+        0.999985500817677,
+        -0.0
+      ],
+      "height": 0.6,
+      "prior": [
+        -0.008573040031599576,
+        -0.07891231280019406,
+        0.16559672326214875,
+        -2.5307968489092505,
+        1.1721321599611505,
+        2.2478921551928965,
+        1.1605836158468348,
+        0.6512518512864729,
+        3.489994205309633e-05,
+        0.019076884000342836,
+        1.2408145334712122,
+        4.798343470295337e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "targets": [
+        [
+          -0.007879961888102622,
+          -0.011959482736130964,
+          0.018138863640205356
+        ],
+        [
+          -0.0077735064983043565,
+          0.00984884399907738,
+          0.0180453033499509
+        ]
+      ],
+      "inward": [
+        [
+          -0.04025033049430489,
+          0.8855072708747075,
+          -0.46287880068450615
+        ],
+        [
+          -0.013728287863908274,
+          -0.988436726201395,
+          -0.151011166502991
+        ]
+      ],
+      "cpu_s": 0.4524339209999999,
+      "solver_calls": [
+        {
+          "evaluations": 649,
+          "nfev": 37,
+          "first_x": [
+            -0.008573040031599576,
+            -0.07891231280019406,
+            0.16559672326214875,
+            2.8139290299786275,
+            8.340707616608762,
+            -2.867614184269381,
+            1.1605836158468348,
+            0.6512518512864729,
+            3.489994205309633e-05,
+            0.019076884000342836,
+            1.2408145334712122,
+            4.798343470295337e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06
+          ],
+          "first_cost": 2326.2454032107926,
+          "final_x": [
+            -0.04322520478241039,
+            -0.021236181345637383,
+            0.18489017921326464,
+            2.879581543135694,
+            933.7194805123664,
+            -815.3337968106472,
+            1.2084691296055645,
+            0.5360257744471042,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.2681760627917533,
+            1.0000000000000002e-06,
+            1.0000000003240153e-06,
+            1.0000000003240153e-06,
+            1.0000000003240153e-06,
+            1.0000000003240153e-06,
+            1.0000000003240153e-06,
+            1.0000000003240153e-06
+          ],
+          "final_cost": 34.75180892843474,
+          "actual_residual_cost": 34.75180892843474,
+          "status": 2,
+          "message": "`ftol` termination condition is satisfied."
+        }
+      ],
+      "meta": {
+        "seed": 0,
+        "normal_weight": 12.0,
+        "contact_objective_phase": "preferred_center",
+        "preferred_center": {
+          "cost": 34.75180892843474,
+          "error_m": [
+            0.00026436115497567526,
+            0.0002643562292237471
+          ],
+          "normal_error_rad": [
+            0.46796905782237075,
+            0.5210308384505814
+          ],
+          "nfev": 37
+        },
+        "finite_region_refined": false,
+        "seed_search": {
+          "source": "shared whole-hand FK, table and coarse-body ranked proposal bank; exact endpoint/path checks remain",
+          "selected": [
+            {
+              "source": "FK proposal",
+              "rank": 0
+            }
+          ]
+        },
+        "contact_correction": null,
+        "cost": 34.75180892843474,
+        "nfev": 37,
+        "solver_success": true,
+        "solver_termination": "`ftol` termination condition is satisfied.",
+        "solver_status": 2,
+        "error_m": 0.00026436115497567526,
+        "per_finger_error_m": [
+          0.00026436115497567526,
+          0.0002643562292237471
+        ],
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "normal_error_rad": [
+          0.46796905782237075,
+          0.5210308384505814
+        ],
+        "table_clearance_m": 0.016061378375031868,
+        "wall_s": 0.45165162500052247,
+        "q": [
+          -0.04322520478241039,
+          -0.021236181345637383,
+          0.18489017921326464,
+          -1.8745280616926256,
+          1.0480146126208725,
+          3.0692262669747468,
+          1.2084691296055645,
+          0.5360257744471042,
+          1.0000000000000002e-06,
+          -0.17399899999999996,
+          1.2681760627917533,
+          1.0000000000000002e-06,
+          1.0000000003240153e-06,
+          1.0000000003240153e-06,
+          1.0000000003240153e-06,
+          1.0000000003240153e-06,
+          1.0000000003240153e-06,
+          1.0000000003240153e-06
+        ],
+        "targets": [
+          [
+            -0.007879961888102622,
+            -0.011959482736130964,
+            0.018138863640205356
+          ],
+          [
+            -0.0077735064983043565,
+            0.00984884399907738,
+            0.0180453033499509
+          ]
+        ],
+        "original_target_centers": [
+          [
+            -0.007879961888102622,
+            -0.011959482736130964,
+            0.018138863640205356
+          ],
+          [
+            -0.0077735064983043565,
+            0.00984884399907738,
+            0.0180453033499509
+          ]
+        ],
+        "inward": [
+          [
+            -0.04025033049430489,
+            0.8855072708747075,
+            -0.46287880068450615
+          ],
+          [
+            -0.013728287863908274,
+            -0.988436726201395,
+            -0.151011166502991
+          ]
+        ],
+        "contact_intent": {
+          "targets": [
+            [
+              -0.007891541082972764,
+              -0.011979749505411976,
+              0.018101099357668887
+            ],
+            [
+              -0.007775671262044545,
+              0.009866971947622776,
+              0.017926844359543087
+            ]
+          ],
+          "per_finger_error_m": [
+            0.00026060669496528403,
+            0.00023562339361357583
+          ],
+          "normal_gap_m": [
+            0.00026060669496528403,
+            0.00023562339361357586
+          ],
+          "tangential_outside_region_m": [
+            9.455741063471454e-19,
+            6.86759875895285e-19
+          ],
+          "selected_facet_normals": [
+            [
+              0.04025033049430489,
+              -0.8855072708747075,
+              0.46287880068450615
+            ],
+            [
+              0.013728287863908274,
+              0.988436726201395,
+              0.151011166502991
+            ]
+          ],
+          "finite_region_contacts": [
+            true,
+            true
+          ],
+          "height_search_uncertainty_m": 0.0015,
+          "height_offset_diagnostic_m": [
+            0.0,
+            0.0
+          ],
+          "tangential_center_shift_m": [
+            4.439550344826321e-05,
+            0.00011985758686438563
+          ],
+          "source": "public RGB facet including edge contacts; nearest finite contact point plus 0.3mm stand-off; static footprint size is a load-quality assumption",
+          "normal_chord_weight": 2.5,
+          "position_weight_per_m": 1500.0,
+          "position_limit_m": 0.0008,
+          "normal_limit_rad": 0.5
+        },
+        "joint_count": 18,
+        "finger_regularizer_normalization": 0.7071067811865476,
+        "geometry_cost": 34.75180892843474,
+        "geometry_nfev": 37,
+        "collision_refined": false,
+        "objective_phase": "contact_geometry",
+        "task_posture": {
+          "passed": true,
+          "forward_world": [
+            0.46509293493633314,
+            0.5326239821008886,
+            -0.7071069618970666
+          ],
+          "angle_from_down_rad": 0.7853979078341488,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "source_clearance": {
+          "table_clearance_m": 0.016061378375031868,
+          "table_clearance_link": "left_hand_index_camera_component3_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "seed_source": "current measured joint state and limit-normalized geometry search",
+        "solver_prior": [
+          -0.008573040031599576,
+          -0.07891231280019406,
+          0.16559672326214875,
+          -2.5307968489092505,
+          1.1721321599611505,
+          2.2478921551928965,
+          1.1605836158468348,
+          0.6512518512864729,
+          3.489994205309633e-05,
+          0.019076884000342836,
+          1.2408145334712122,
+          4.798343470295337e-06,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_attempts": [
+          {
+            "seed": 0,
+            "feasible": false,
+            "contact_feasible": false,
+            "error_m": 0.00026436115497567526,
+            "normal_error_rad": [
+              0.46796905782237075,
+              0.5210308384505814
+            ],
+            "table_clearance_m": 0.016061378375031868,
+            "cost": 34.75180892843474,
+            "collision_refined": false,
+            "source_clearance": {
+              "table_clearance_m": 0.016061378375031868,
+              "table_clearance_link": "left_hand_index_camera_component3_link",
+              "thresholds": {
+                "table_clearance_m": 0.00065,
+                "self_overlap_m": 0.0,
+                "object_overlap_m": 0.0
+              },
+              "self_collisions": [],
+              "object_collisions": [],
+              "passed": true
+            }
+          }
+        ]
+      },
+      "common_endpoint_geometry": {
+        "table_clearance_m": 0.016061378375031868,
+        "table_clearance_link": "left_hand_index_camera_component3_link",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "cross_posture": {
+        "passed": true,
+        "forward_world": [
+          0.46509293493633314,
+          0.5326239821008886,
+          -0.7071069618970666
+        ],
+        "angle_from_down_rad": 0.7853979078341488,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "position_normal_pass": false,
+      "endpoint_pass": false
+    },
+    {
+      "mode": "cross_own_seeds_old_targets",
+      "axis": [
+        0.999985500817677,
+        -0.005384993446579099,
+        0.0
+      ],
+      "height": 0.4,
+      "prior": [
+        -0.032123081386089325,
+        0.09798803925514221,
+        0.283406525850296,
+        -0.24441170692443848,
+        0.2937344014644623,
+        2.7674472332000732,
+        -2.0222746144327175e-08,
+        -2.990654502355028e-05,
+        -4.1244357104966434e-13,
+        2.291819873789791e-05,
+        0.00013068914995528758,
+        -6.948947657292592e-07,
+        3.3999593142652884e-05,
+        -3.500134084788442e-07,
+        -3.896327882557671e-07,
+        3.1555307941744104e-05,
+        -3.3099490792665165e-07,
+        5.283404607325792e-05
+      ],
+      "targets": [
+        [
+          -0.03065018697465948,
+          -0.001421535941998087,
+          0.011800000000000001
+        ],
+        [
+          0.01497542398572517,
+          -0.0016672331204241118,
+          0.011800000000000001
+        ]
+      ],
+      "inward": [
+        [
+          0.999985500817677,
+          -0.005384993446579099,
+          0.0
+        ],
+        [
+          -0.999985500817677,
+          0.005384993446579099,
+          -0.0
+        ]
+      ],
+      "cpu_s": 1.549855965,
+      "solver_calls": [
+        {
+          "evaluations": 2190,
+          "nfev": 120,
+          "first_x": [
+            0.03852468535264826,
+            0.02327717566784746,
+            0.17438571596228958,
+            0.4025180391063662,
+            0.0,
+            0.0,
+            2e-06,
+            -2.990654502355028e-05,
+            2e-06,
+            2.291819873789791e-05,
+            0.00013068914995528758,
+            2e-06,
+            3.3999593142652884e-05,
+            2e-06,
+            2e-06,
+            3.1555307941744104e-05,
+            2e-06,
+            5.283404607325792e-05
+          ],
+          "first_cost": 22369.277198171905,
+          "final_x": [
+            -0.05671960575702724,
+            -0.0913319332937806,
+            0.1547433727058581,
+            0.9796246872684009,
+            0.3043934435020762,
+            -1.7956757511920203,
+            1.2034010414714043,
+            0.4784429528063244,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.1214599270209917,
+            1.0000000000000002e-06,
+            3.3999593142652884e-05,
+            2e-06,
+            2e-06,
+            3.1555307941744104e-05,
+            2e-06,
+            5.283404607325792e-05
+          ],
+          "final_cost": 2.321468066782283,
+          "actual_residual_cost": 2.321468066782283,
+          "status": 0,
+          "message": "The maximum number of function evaluations is exceeded."
+        },
+        {
+          "evaluations": 90,
+          "nfev": 9,
+          "first_x": [
+            -0.05671960575702724,
+            -0.0913319332937806,
+            0.1547433727058581,
+            1.2034010414714043,
+            0.4784429528063244,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.1214599270209917,
+            1.0000000000000002e-06
+          ],
+          "first_cost": 0.5624999999999984,
+          "final_x": [
+            -0.05672132117997669,
+            -0.0912878795355952,
+            0.15467495549784258,
+            1.2030647472764944,
+            0.4828321205359998,
+            1.0000000263507849e-07,
+            -0.17337829017486098,
+            1.1256741476571794,
+            1.0000842878792738e-07
+          ],
+          "final_cost": 1.833181057901192e-05,
+          "actual_residual_cost": 1.833181057901192e-05,
+          "status": 1,
+          "message": "`gtol` termination condition is satisfied."
+        }
+      ],
+      "meta": {
+        "seed": 0,
+        "normal_weight": 12.0,
+        "contact_objective_phase": "preferred_center",
+        "preferred_center": {
+          "cost": 2.321468066782283,
+          "error_m": [
+            4.827354678694859e-05,
+            4.838393974670386e-05
+          ],
+          "normal_error_rad": [
+            0.12751367672537745,
+            0.12466618235508123
+          ],
+          "nfev": 120
+        },
+        "finite_region_refined": false,
+        "seed_search": {
+          "source": "measured articulation and selected-digit limit fractions; unused digits measured",
+          "selected": [
+            {
+              "rank": 0
+            },
+            {
+              "rank": 1
+            },
+            {
+              "rank": 2
+            },
+            {
+              "rank": 3
+            }
+          ]
+        },
+        "contact_correction": null,
+        "cost": 2.321468066782283,
+        "nfev": 120,
+        "solver_success": false,
+        "solver_termination": "The maximum number of function evaluations is exceeded.",
+        "solver_status": 0,
+        "error_m": 4.838393974670386e-05,
+        "per_finger_error_m": [
+          4.827354678694859e-05,
+          4.838393974670386e-05
+        ],
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "normal_error_rad": [
+          0.12751367672537745,
+          0.12466618235508123
+        ],
+        "table_clearance_m": 0.009438503912115676,
+        "wall_s": 1.5335254139972676,
+        "q": [
+          -0.05671960575702724,
+          -0.0913319332937806,
+          0.1547433727058581,
+          1.9970863994084322,
+          0.5827663825919682,
+          2.0706951994856144,
+          1.2034010414714043,
+          0.4784429528063244,
+          1.0000000000000002e-06,
+          -0.17399899999999996,
+          1.1214599270209917,
+          1.0000000000000002e-06,
+          3.3999593142652884e-05,
+          2e-06,
+          2e-06,
+          3.1555307941744104e-05,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "targets": [
+          [
+            -0.03065018697465948,
+            -0.001421535941998087,
+            0.011800000000000001
+          ],
+          [
+            0.01497542398572517,
+            -0.0016672331204241118,
+            0.011800000000000001
+          ]
+        ],
+        "original_target_centers": [
+          [
+            -0.03065018697465948,
+            -0.001421535941998087,
+            0.011800000000000001
+          ],
+          [
+            0.01497542398572517,
+            -0.0016672331204241118,
+            0.011800000000000001
+          ]
+        ],
+        "inward": [
+          [
+            0.999985500817677,
+            -0.005384993446579099,
+            0.0
+          ],
+          [
+            -0.999985500817677,
+            0.005384993446579099,
+            -0.0
+          ]
+        ],
+        "contact_intent": {
+          "targets": [
+            [
+              -0.030634496150245303,
+              -0.0013920560008154146,
+              0.012999999999999998
+            ],
+            [
+              0.014965495150245303,
+              -0.0015110125980339738,
+              0.003
+            ]
+          ],
+          "per_finger_error_m": [
+            0.001202185862374833,
+            0.008803023607870568
+          ],
+          "normal_gap_m": [
+            5.390488441300162e-05,
+            4.798942940913674e-05
+          ],
+          "tangential_outside_region_m": [
+            0.0012009767321352824,
+            0.00880289280040326
+          ],
+          "selected_facet_normals": [
+            [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              -0.0,
+              -0.0
+            ]
+          ],
+          "finite_region_contacts": [
+            true,
+            true
+          ],
+          "height_search_uncertainty_m": 0.0015,
+          "height_offset_diagnostic_m": [
+            0.0,
+            0.0
+          ],
+          "tangential_center_shift_m": [
+            0.0012004646054352961,
+            0.00880139213041834
+          ],
+          "source": "public RGB facet including edge contacts; nearest finite contact point plus 0.3mm stand-off; static footprint size is a load-quality assumption",
+          "normal_chord_weight": 2.5,
+          "position_weight_per_m": 1500.0,
+          "position_limit_m": 0.0008,
+          "normal_limit_rad": 0.5
+        },
+        "joint_count": 18,
+        "finger_regularizer_normalization": 0.7071067811865476,
+        "geometry_cost": 2.321468066782283,
+        "geometry_nfev": 120,
+        "collision_refined": false,
+        "objective_phase": "contact_geometry",
+        "task_posture": {
+          "passed": true,
+          "forward_world": [
+            0.6264057584956937,
+            0.1061849867557989,
+            -0.772230907378813
+          ],
+          "angle_from_down_rad": 0.6884512802510269,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "source_clearance": {
+          "table_clearance_m": 0.009438503912115676,
+          "table_clearance_link": "left_hand_index_camera_component3_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "seed_source": "current measured joint state and limit-normalized geometry search",
+        "solver_prior": [
+          0.03852468535264826,
+          0.02327717566784746,
+          0.17438571596228958,
+          1.7289567406029207,
+          0.29364862380456347,
+          2.7674376344952716,
+          2e-06,
+          -2.990654502355028e-05,
+          2e-06,
+          2.291819873789791e-05,
+          0.00013068914995528758,
+          2e-06,
+          3.3999593142652884e-05,
+          2e-06,
+          2e-06,
+          3.1555307941744104e-05,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "closure_reserve_preview": {
+          "squeeze_m": 0.0005,
+          "geometry": {
+            "table_clearance_m": 0.009428747341175742,
+            "table_clearance_link": "left_hand_index_camera_component3_link",
+            "thresholds": {
+              "table_clearance_m": 0.00065,
+              "self_overlap_m": 0.0,
+              "object_overlap_m": 0.0
+            },
+            "self_collisions": [],
+            "object_collisions": [],
+            "passed": true
+          },
+          "scope": "initial closure preview; full checked closure with backtracking is decisive"
+        },
+        "seed_attempts": [
+          {
+            "seed": 0,
+            "feasible": true,
+            "contact_feasible": true,
+            "error_m": 4.838393974670386e-05,
+            "normal_error_rad": [
+              0.12751367672537745,
+              0.12466618235508123
+            ],
+            "table_clearance_m": 0.009438503912115676,
+            "cost": 2.321468066782283,
+            "collision_refined": false,
+            "source_clearance": {
+              "table_clearance_m": 0.009438503912115676,
+              "table_clearance_link": "left_hand_index_camera_component3_link",
+              "thresholds": {
+                "table_clearance_m": 0.00065,
+                "self_overlap_m": 0.0,
+                "object_overlap_m": 0.0
+              },
+              "self_collisions": [],
+              "object_collisions": [],
+              "passed": true
+            }
+          }
+        ]
+      },
+      "common_endpoint_geometry": {
+        "table_clearance_m": 0.009438503912115676,
+        "table_clearance_link": "left_hand_index_camera_component3_link",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "cross_posture": {
+        "passed": true,
+        "forward_world": [
+          0.6264057584956937,
+          0.1061849867557989,
+          -0.772230907378813
+        ],
+        "angle_from_down_rad": 0.6884512802510269,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "position_normal_pass": true,
+      "endpoint_pass": true
+    },
+    {
+      "mode": "cross_old_seed_facet_targets",
+      "axis": [
+        0.999985500817677,
+        -0.005384993446579099,
+        0.0
+      ],
+      "height": 0.4,
+      "prior": [
+        -0.08520530976345012,
+        -0.000808725994078672,
+        0.16559672326214875,
+        2.181592131475439,
+        1.17213215996115,
+        2.2478921551928965,
+        1.1605836158468348,
+        0.6512518512864729,
+        3.489994205309633e-05,
+        0.019076884000342836,
+        1.2408145334712122,
+        4.798343470295337e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "targets": [
+        [
+          -0.030102828706079138,
+          -0.0014259284717440055,
+          0.011865835921350015
+        ],
+        [
+          0.013135300922042296,
+          -0.0016964016133929941,
+          0.012063864322476588
+        ]
+      ],
+      "inward": [
+        [
+          0.894427190999916,
+          -0.0,
+          0.447213595499958
+        ],
+        [
+          -0.9676412496452294,
+          0.135469774950332,
+          -0.2128810749219506
+        ]
+      ],
+      "cpu_s": 1.4774885730000005,
+      "solver_calls": [
+        {
+          "evaluations": 2100,
+          "nfev": 120,
+          "first_x": [
+            -0.08520530976345012,
+            -0.000808725994078672,
+            0.16559672326214875,
+            1.2431327031837305,
+            -2.8676141842693825,
+            -8.340707616608762,
+            1.1605836158468348,
+            0.6512518512864729,
+            3.489994205309633e-05,
+            0.019076884000342836,
+            1.2408145334712122,
+            4.798343470295337e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06
+          ],
+          "first_cost": 2323.4666057774443,
+          "final_x": [
+            -0.09186817397644999,
+            -0.0526887327397808,
+            0.16253448252193242,
+            0.9940872042881833,
+            -5.3386313465891,
+            -37.64161247223747,
+            1.1765933195133185,
+            0.6241268741502864,
+            0.009034259220929453,
+            -0.17399899999999996,
+            1.002622946409904,
+            1.0000000000000002e-06,
+            1.0999895569230805e-06,
+            1.0999895569230805e-06,
+            1.0999895569230805e-06,
+            1.0999895569230805e-06,
+            1.0999895569230805e-06,
+            1.0999895569230805e-06
+          ],
+          "final_cost": 2.631966588381644,
+          "actual_residual_cost": 2.631966588381644,
+          "status": 0,
+          "message": "The maximum number of function evaluations is exceeded."
+        },
+        {
+          "evaluations": 120,
+          "nfev": 12,
+          "first_x": [
+            -0.09186817397644999,
+            -0.0526887327397808,
+            0.16253448252193242,
+            1.1765933195133185,
+            0.6241268741502864,
+            0.009034259220929453,
+            -0.17399899999999996,
+            1.002622946409904,
+            1.0000000000000002e-06
+          ],
+          "first_cost": 0.5624999999999989,
+          "final_x": [
+            -0.0922939318110935,
+            -0.05257917172623557,
+            0.16246506615822187,
+            1.1760683948057682,
+            0.6369587042957467,
+            1.0334247860583826e-07,
+            -0.17291641817601186,
+            1.002984557349134,
+            1.0000001204561201e-07
+          ],
+          "final_cost": 7.3901340095835665e-06,
+          "actual_residual_cost": 7.3901340095835665e-06,
+          "status": 1,
+          "message": "`gtol` termination condition is satisfied."
+        }
+      ],
+      "meta": {
+        "seed": 0,
+        "normal_weight": 12.0,
+        "contact_objective_phase": "preferred_center",
+        "preferred_center": {
+          "cost": 2.631966588381644,
+          "error_m": [
+            0.0002474392190972479,
+            0.0002474023586526562
+          ],
+          "normal_error_rad": [
+            0.1214602526549829,
+            0.140982211244936
+          ],
+          "nfev": 120
+        },
+        "finite_region_refined": false,
+        "seed_search": {
+          "source": "shared whole-hand FK, table and coarse-body ranked proposal bank; exact endpoint/path checks remain",
+          "selected": [
+            {
+              "source": "FK proposal",
+              "rank": 0
+            }
+          ]
+        },
+        "contact_correction": null,
+        "cost": 2.631966588381644,
+        "nfev": 120,
+        "solver_success": false,
+        "solver_termination": "The maximum number of function evaluations is exceeded.",
+        "solver_status": 0,
+        "error_m": 0.0002474392190972479,
+        "per_finger_error_m": [
+          0.0002474392190972479,
+          0.0002474023586526562
+        ],
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "normal_error_rad": [
+          0.1214602526549829,
+          0.140982211244936
+        ],
+        "table_clearance_m": 0.010915376449070459,
+        "wall_s": 1.4578093139971315,
+        "q": [
+          -0.09186817397644999,
+          -0.0526887327397808,
+          0.16253448252193242,
+          1.9207341372430353,
+          0.8194895194464471,
+          2.0580882609655986,
+          1.1765933195133185,
+          0.6241268741502864,
+          0.009034259220929453,
+          -0.17399899999999996,
+          1.002622946409904,
+          1.0000000000000002e-06,
+          1.0999895569230805e-06,
+          1.0999895569230805e-06,
+          1.0999895569230805e-06,
+          1.0999895569230805e-06,
+          1.0999895569230805e-06,
+          1.0999895569230805e-06
+        ],
+        "targets": [
+          [
+            -0.030102828706079138,
+            -0.0014259284717440055,
+            0.011865835921350015
+          ],
+          [
+            0.013135300922042296,
+            -0.0016964016133929941,
+            0.012063864322476588
+          ]
+        ],
+        "original_target_centers": [
+          [
+            -0.030102828706079138,
+            -0.0014259284717440055,
+            0.011865835921350015
+          ],
+          [
+            0.013135300922042296,
+            -0.0016964016133929941,
+            0.012063864322476588
+          ]
+        ],
+        "inward": [
+          [
+            0.894427190999916,
+            -0.0,
+            0.447213595499958
+          ],
+          [
+            -0.9676412496452294,
+            0.135469774950332,
+            -0.2128810749219506
+          ]
+        ],
+        "contact_intent": {
+          "targets": [
+            [
+              -0.030195574447896497,
+              -0.0015567730282261849,
+              0.012051327502543058
+            ],
+            [
+              0.013197723688310205,
+              -0.0015655056256040254,
+              0.011863422156779824
+            ]
+          ],
+          "per_finger_error_m": [
+            3.312049180846921e-05,
+            7.098162597508956e-07
+          ],
+          "normal_gap_m": [
+            -3.312049180846921e-05,
+            7.098162597508955e-07
+          ],
+          "tangential_outside_region_m": [
+            1.3010646649452872e-18,
+            2.263273998533086e-18
+          ],
+          "selected_facet_normals": [
+            [
+              -0.894427190999916,
+              0.0,
+              -0.447213595499958
+            ],
+            [
+              0.9676412496452294,
+              -0.135469774950332,
+              0.2128810749219506
+            ]
+          ],
+          "finite_region_contacts": [
+            true,
+            true
+          ],
+          "height_search_uncertainty_m": 0.0015,
+          "height_offset_diagnostic_m": [
+            0.0,
+            0.0
+          ],
+          "tangential_center_shift_m": [
+            0.00024521255530613774,
+            0.0002474013402489908
+          ],
+          "source": "public RGB facet including edge contacts; nearest finite contact point plus 0.3mm stand-off; static footprint size is a load-quality assumption",
+          "normal_chord_weight": 2.5,
+          "position_weight_per_m": 1500.0,
+          "position_limit_m": 0.0008,
+          "normal_limit_rad": 0.5
+        },
+        "joint_count": 18,
+        "finger_regularizer_normalization": 0.7071067811865476,
+        "geometry_cost": 2.631966588381644,
+        "geometry_nfev": 120,
+        "collision_refined": false,
+        "objective_phase": "contact_geometry",
+        "task_posture": {
+          "passed": true,
+          "forward_world": [
+            0.6999103850711702,
+            -0.09926682934478698,
+            -0.7072987695884668
+          ],
+          "angle_from_down_rad": 0.78512661392274,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "source_clearance": {
+          "table_clearance_m": 0.010915376449070459,
+          "table_clearance_link": "left_hand_thumb_camera_component3_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "seed_source": "current measured joint state and limit-normalized geometry search",
+        "solver_prior": [
+          -0.08520530976345012,
+          -0.000808725994078672,
+          0.16559672326214875,
+          2.181592131475439,
+          1.17213215996115,
+          2.2478921551928965,
+          1.1605836158468348,
+          0.6512518512864729,
+          3.489994205309633e-05,
+          0.019076884000342836,
+          1.2408145334712122,
+          4.798343470295337e-06,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "closure_reserve_preview": {
+          "squeeze_m": 0.0005,
+          "geometry": {
+            "table_clearance_m": 0.010928737065473086,
+            "table_clearance_link": "left_hand_index_camera_component3_link",
+            "thresholds": {
+              "table_clearance_m": 0.00065,
+              "self_overlap_m": 0.0,
+              "object_overlap_m": 0.0
+            },
+            "self_collisions": [],
+            "object_collisions": [],
+            "passed": true
+          },
+          "scope": "initial closure preview; full checked closure with backtracking is decisive"
+        },
+        "seed_attempts": [
+          {
+            "seed": 0,
+            "feasible": true,
+            "contact_feasible": true,
+            "error_m": 0.0002474392190972479,
+            "normal_error_rad": [
+              0.1214602526549829,
+              0.140982211244936
+            ],
+            "table_clearance_m": 0.010915376449070459,
+            "cost": 2.631966588381644,
+            "collision_refined": false,
+            "source_clearance": {
+              "table_clearance_m": 0.010915376449070459,
+              "table_clearance_link": "left_hand_thumb_camera_component3_link",
+              "thresholds": {
+                "table_clearance_m": 0.00065,
+                "self_overlap_m": 0.0,
+                "object_overlap_m": 0.0
+              },
+              "self_collisions": [],
+              "object_collisions": [],
+              "passed": true
+            }
+          }
+        ]
+      },
+      "common_endpoint_geometry": {
+        "table_clearance_m": 0.010915376449070459,
+        "table_clearance_link": "left_hand_thumb_camera_component3_link",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "cross_posture": {
+        "passed": true,
+        "forward_world": [
+          0.6999103850711702,
+          -0.09926682934478698,
+          -0.7072987695884668
+        ],
+        "angle_from_down_rad": 0.78512661392274,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "position_normal_pass": true,
+      "endpoint_pass": true
+    },
+    {
+      "mode": "cross_own_seeds_old_targets",
+      "axis": [
+        0.999985500817677,
+        -0.005384993446579099,
+        0.0
+      ],
+      "height": 0.6,
+      "prior": [
+        -0.032123081386089325,
+        0.09798803925514221,
+        0.283406525850296,
+        -0.24441170692443848,
+        0.2937344014644623,
+        2.7674472332000732,
+        -2.0222746144327175e-08,
+        -2.990654502355028e-05,
+        -4.1244357104966434e-13,
+        2.291819873789791e-05,
+        0.00013068914995528758,
+        -6.948947657292592e-07,
+        3.3999593142652884e-05,
+        -3.500134084788442e-07,
+        -3.896327882557671e-07,
+        3.1555307941744104e-05,
+        -3.3099490792665165e-07,
+        5.283404607325792e-05
+      ],
+      "targets": [
+        [
+          -0.03065018697465948,
+          -0.001421535941998087,
+          0.0177
+        ],
+        [
+          0.01497542398572517,
+          -0.0016672331204241118,
+          0.0177
+        ]
+      ],
+      "inward": [
+        [
+          0.999985500817677,
+          -0.005384993446579099,
+          0.0
+        ],
+        [
+          -0.999985500817677,
+          0.005384993446579099,
+          -0.0
+        ]
+      ],
+      "cpu_s": 1.549798333,
+      "solver_calls": [
+        {
+          "evaluations": 2190,
+          "nfev": 120,
+          "first_x": [
+            0.03852468535264826,
+            0.02327717566784746,
+            0.18028571596228957,
+            0.4025180391063662,
+            0.0,
+            0.0,
+            2e-06,
+            -2.990654502355028e-05,
+            2e-06,
+            2.291819873789791e-05,
+            0.00013068914995528758,
+            2e-06,
+            3.3999593142652884e-05,
+            2e-06,
+            2e-06,
+            3.1555307941744104e-05,
+            2e-06,
+            5.283404607325792e-05
+          ],
+          "first_cost": 21504.762165885102,
+          "final_x": [
+            -0.05673411153851975,
+            -0.09397374830387026,
+            0.15894445969862797,
+            0.9730582843317447,
+            0.35161809677816647,
+            -1.827730514085882,
+            1.2034023619447538,
+            0.4784435760319243,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.12145926608042,
+            1.0000000000000002e-06,
+            3.3999593142652884e-05,
+            2e-06,
+            2e-06,
+            3.1555307941744104e-05,
+            2e-06,
+            5.283404607325792e-05
+          ],
+          "final_cost": 2.321384843647283,
+          "actual_residual_cost": 2.321384843647283,
+          "status": 0,
+          "message": "The maximum number of function evaluations is exceeded."
+        },
+        {
+          "evaluations": 90,
+          "nfev": 9,
+          "first_x": [
+            -0.05673411153851975,
+            -0.09397374830387026,
+            0.15894445969862797,
+            1.2034023619447538,
+            0.4784435760319243,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.12145926608042,
+            1.0000000000000002e-06
+          ],
+          "first_cost": 0.5624999999999984,
+          "final_x": [
+            -0.056735815598853725,
+            -0.09392842950997997,
+            0.1588768736200478,
+            1.203066051342578,
+            0.4828327093280628,
+            1.0000000248241898e-07,
+            -0.17337830348210712,
+            1.1256735261371442,
+            1.0000833857925503e-07
+          ],
+          "final_cost": 1.8331803790457876e-05,
+          "actual_residual_cost": 1.8331803790457876e-05,
+          "status": 1,
+          "message": "`gtol` termination condition is satisfied."
+        }
+      ],
+      "meta": {
+        "seed": 0,
+        "normal_weight": 12.0,
+        "contact_objective_phase": "preferred_center",
+        "preferred_center": {
+          "cost": 2.321384843647283,
+          "error_m": [
+            4.827863615503254e-05,
+            4.8365356976445144e-05
+          ],
+          "normal_error_rad": [
+            0.1275172610111812,
+            0.12466258259873512
+          ],
+          "nfev": 120
+        },
+        "finite_region_refined": false,
+        "seed_search": {
+          "source": "measured articulation and selected-digit limit fractions; unused digits measured",
+          "selected": [
+            {
+              "rank": 0
+            },
+            {
+              "rank": 1
+            },
+            {
+              "rank": 2
+            },
+            {
+              "rank": 3
+            }
+          ]
+        },
+        "contact_correction": null,
+        "cost": 2.321384843647283,
+        "nfev": 120,
+        "solver_success": false,
+        "solver_termination": "The maximum number of function evaluations is exceeded.",
+        "solver_status": 0,
+        "error_m": 4.8365356976445144e-05,
+        "per_finger_error_m": [
+          4.827863615503254e-05,
+          4.8365356976445144e-05
+        ],
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "normal_error_rad": [
+          0.1275172610111812,
+          0.12466258259873512
+        ],
+        "table_clearance_m": 0.015197994685336343,
+        "wall_s": 1.5343235440013814,
+        "q": [
+          -0.05673411153851975,
+          -0.09397374830387026,
+          0.15894445969862797,
+          1.9920810226512948,
+          0.5658625758892186,
+          2.0614776665190613,
+          1.2034023619447538,
+          0.4784435760319243,
+          1.0000000000000002e-06,
+          -0.17399899999999996,
+          1.12145926608042,
+          1.0000000000000002e-06,
+          3.3999593142652884e-05,
+          2e-06,
+          2e-06,
+          3.1555307941744104e-05,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "targets": [
+          [
+            -0.03065018697465948,
+            -0.001421535941998087,
+            0.0177
+          ],
+          [
+            0.01497542398572517,
+            -0.0016672331204241118,
+            0.0177
+          ]
+        ],
+        "original_target_centers": [
+          [
+            -0.03065018697465948,
+            -0.001421535941998087,
+            0.0177
+          ],
+          [
+            0.01497542398572517,
+            -0.0016672331204241118,
+            0.0177
+          ]
+        ],
+        "inward": [
+          [
+            0.999985500817677,
+            -0.005384993446579099,
+            0.0
+          ],
+          [
+            -0.999985500817677,
+            0.005384993446579099,
+            -0.0
+          ]
+        ],
+        "contact_intent": {
+          "targets": [
+            [
+              -0.030634496150245303,
+              -2.7808825168068276e-05,
+              0.015653315184531974
+            ],
+            [
+              0.014965495150245303,
+              -0.0015110125980339738,
+              0.003
+            ]
+          ],
+          "per_finger_error_m": [
+            0.002459881368213979,
+            0.0147016316296338
+          ],
+          "normal_gap_m": [
+            5.3861381779495704e-05,
+            4.800611912480872e-05
+          ],
+          "tangential_outside_region_m": [
+            0.0024592916250902575,
+            0.014701553250795495
+          ],
+          "selected_facet_normals": [
+            [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              -0.0,
+              -0.0
+            ]
+          ],
+          "finite_region_contacts": [
+            true,
+            true
+          ],
+          "height_search_uncertainty_m": 0.0015,
+          "height_offset_diagnostic_m": [
+            0.0,
+            0.0
+          ],
+          "tangential_center_shift_m": [
+            0.0024762148961722814,
+            0.01470083342648946
+          ],
+          "source": "public RGB facet including edge contacts; nearest finite contact point plus 0.3mm stand-off; static footprint size is a load-quality assumption",
+          "normal_chord_weight": 2.5,
+          "position_weight_per_m": 1500.0,
+          "position_limit_m": 0.0008,
+          "normal_limit_rad": 0.5
+        },
+        "joint_count": 18,
+        "finger_regularizer_normalization": 0.7071067811865476,
+        "geometry_cost": 2.321384843647283,
+        "geometry_nfev": 120,
+        "collision_refined": false,
+        "objective_phase": "contact_geometry",
+        "task_posture": {
+          "passed": true,
+          "forward_world": [
+            0.6264850447143984,
+            0.12052295312946226,
+            -0.7700588980838753
+          ],
+          "angle_from_down_rad": 0.691862859587659,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "source_clearance": {
+          "table_clearance_m": 0.015197994685336343,
+          "table_clearance_link": "left_hand_index_camera_component3_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "seed_source": "current measured joint state and limit-normalized geometry search",
+        "solver_prior": [
+          0.03852468535264826,
+          0.02327717566784746,
+          0.18028571596228957,
+          1.7289567406029207,
+          0.29364862380456347,
+          2.7674376344952716,
+          2e-06,
+          -2.990654502355028e-05,
+          2e-06,
+          2.291819873789791e-05,
+          0.00013068914995528758,
+          2e-06,
+          3.3999593142652884e-05,
+          2e-06,
+          2e-06,
+          3.1555307941744104e-05,
+          2e-06,
+          5.283404607325792e-05
+        ],
+        "closure_reserve_preview": {
+          "squeeze_m": 0.0005,
+          "geometry": {
+            "table_clearance_m": 0.015186643087979693,
+            "table_clearance_link": "left_hand_index_camera_component3_link",
+            "thresholds": {
+              "table_clearance_m": 0.00065,
+              "self_overlap_m": 0.0,
+              "object_overlap_m": 0.0
+            },
+            "self_collisions": [],
+            "object_collisions": [],
+            "passed": true
+          },
+          "scope": "initial closure preview; full checked closure with backtracking is decisive"
+        },
+        "seed_attempts": [
+          {
+            "seed": 0,
+            "feasible": true,
+            "contact_feasible": true,
+            "error_m": 4.8365356976445144e-05,
+            "normal_error_rad": [
+              0.1275172610111812,
+              0.12466258259873512
+            ],
+            "table_clearance_m": 0.015197994685336343,
+            "cost": 2.321384843647283,
+            "collision_refined": false,
+            "source_clearance": {
+              "table_clearance_m": 0.015197994685336343,
+              "table_clearance_link": "left_hand_index_camera_component3_link",
+              "thresholds": {
+                "table_clearance_m": 0.00065,
+                "self_overlap_m": 0.0,
+                "object_overlap_m": 0.0
+              },
+              "self_collisions": [],
+              "object_collisions": [],
+              "passed": true
+            }
+          }
+        ]
+      },
+      "common_endpoint_geometry": {
+        "table_clearance_m": 0.015197994685336343,
+        "table_clearance_link": "left_hand_index_camera_component3_link",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "cross_posture": {
+        "passed": true,
+        "forward_world": [
+          0.6264850447143984,
+          0.12052295312946226,
+          -0.7700588980838753
+        ],
+        "angle_from_down_rad": 0.691862859587659,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "position_normal_pass": true,
+      "endpoint_pass": true
+    },
+    {
+      "mode": "cross_old_seed_facet_targets",
+      "axis": [
+        0.999985500817677,
+        -0.005384993446579099,
+        0.0
+      ],
+      "height": 0.6,
+      "prior": [
+        -0.08520530976345012,
+        -0.000808725994078672,
+        0.16559672326214875,
+        2.181592131475439,
+        1.17213215996115,
+        2.2478921551928965,
+        1.1605836158468348,
+        0.6512518512864729,
+        3.489994205309633e-05,
+        0.019076884000342836,
+        1.2408145334712122,
+        4.798343470295337e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "targets": [
+        [
+          -0.02991505800485485,
+          -0.0014752271434205044,
+          0.018064234527308664
+        ],
+        [
+          0.011816295333563442,
+          -0.0016892986739562204,
+          0.018063864322476586
+        ]
+      ],
+      "inward": [
+        [
+          0.9635179096299407,
+          0.16058631827165676,
+          -0.21411509102887596
+        ],
+        [
+          -0.9676412496452294,
+          0.135469774950332,
+          -0.2128810749219506
+        ]
+      ],
+      "cpu_s": 0.4307605909999985,
+      "solver_calls": [
+        {
+          "evaluations": 590,
+          "nfev": 32,
+          "first_x": [
+            -0.08520530976345012,
+            -0.000808725994078672,
+            0.16559672326214875,
+            1.2431327031837305,
+            -2.8676141842693825,
+            -8.340707616608762,
+            1.1605836158468348,
+            0.6512518512864729,
+            3.489994205309633e-05,
+            0.019076884000342836,
+            1.2408145334712122,
+            4.798343470295337e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06
+          ],
+          "first_cost": 2600.243894397874,
+          "final_x": [
+            -0.05374415514627575,
+            0.005813047983602029,
+            0.18722707656596962,
+            1.1963498408055027,
+            -822.7135984061952,
+            -1427.7706589234213,
+            1.2026915901767081,
+            0.48490614181753877,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.1464259153026055,
+            1.0000000000000002e-06,
+            1.0000000000000736e-06,
+            1.0000000000000736e-06,
+            1.0000000000000736e-06,
+            1.0000000000000736e-06,
+            1.0000000000000736e-06,
+            1.0000000000000736e-06
+          ],
+          "final_cost": 15.336979066334532,
+          "actual_residual_cost": 15.336979066334532,
+          "status": 2,
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "evaluations": 110,
+          "nfev": 11,
+          "first_x": [
+            -0.05374415514627575,
+            0.005813047983602029,
+            0.18722707656596962,
+            1.2026915901767081,
+            0.48490614181753877,
+            1.0000000000000002e-06,
+            -0.17399899999999996,
+            1.1464259153026055,
+            1.0000000000000002e-06
+          ],
+          "first_cost": 0.5624999999999981,
+          "final_x": [
+            -0.05380475102510276,
+            0.005883908161495382,
+            0.18703610598906034,
+            1.2024129589838315,
+            0.4896241963287587,
+            1.0000190993846273e-07,
+            -0.17329525856022973,
+            1.1500128321829783,
+            1.0000000954257978e-07
+          ],
+          "final_cost": 1.7473206971200134e-05,
+          "actual_residual_cost": 1.7473206971200134e-05,
+          "status": 1,
+          "message": "`gtol` termination condition is satisfied."
+        }
+      ],
+      "meta": {
+        "seed": 0,
+        "normal_weight": 12.0,
+        "contact_objective_phase": "preferred_center",
+        "preferred_center": {
+          "cost": 15.336979066334532,
+          "error_m": [
+            0.00019593663637488819,
+            0.0001959358742196005
+          ],
+          "normal_error_rad": [
+            0.2984282425566067,
+            0.35310357375461504
+          ],
+          "nfev": 32
+        },
+        "finite_region_refined": false,
+        "seed_search": {
+          "source": "shared whole-hand FK, table and coarse-body ranked proposal bank; exact endpoint/path checks remain",
+          "selected": [
+            {
+              "source": "FK proposal",
+              "rank": 0
+            }
+          ]
+        },
+        "contact_correction": null,
+        "cost": 15.336979066334532,
+        "nfev": 32,
+        "solver_success": true,
+        "solver_termination": "`ftol` termination condition is satisfied.",
+        "solver_status": 2,
+        "error_m": 0.00019593663637488819,
+        "per_finger_error_m": [
+          0.00019593663637488819,
+          0.0001959358742196005
+        ],
+        "fingers": [
+          "left_hand_thumb_joint1",
+          "left_hand_index_spread_joint"
+        ],
+        "normal_error_rad": [
+          0.2984282425566067,
+          0.35310357375461504
+        ],
+        "table_clearance_m": 0.017139298838908218,
+        "wall_s": 0.4159274669982551,
+        "q": [
+          -0.05374415514627575,
+          0.005813047983602029,
+          0.18722707656596962,
+          2.425570706315376,
+          1.0724794249773009,
+          2.625070750173959,
+          1.2026915901767081,
+          0.48490614181753877,
+          1.0000000000000002e-06,
+          -0.17399899999999996,
+          1.1464259153026055,
+          1.0000000000000002e-06,
+          1.0000000000000736e-06,
+          1.0000000000000736e-06,
+          1.0000000000000736e-06,
+          1.0000000000000736e-06,
+          1.0000000000000736e-06,
+          1.0000000000000736e-06
+        ],
+        "targets": [
+          [
+            -0.02991505800485485,
+            -0.0014752271434205044,
+            0.018064234527308664
+          ],
+          [
+            0.011816295333563442,
+            -0.0016892986739562204,
+            0.018063864322476586
+          ]
+        ],
+        "original_target_centers": [
+          [
+            -0.02991505800485485,
+            -0.0014752271434205044,
+            0.018064234527308664
+          ],
+          [
+            0.011816295333563442,
+            -0.0016892986739562204,
+            0.018063864322476586
+          ]
+        ],
+        "inward": [
+          [
+            0.9635179096299407,
+            0.16058631827165676,
+            -0.21411509102887596
+          ],
+          [
+            -0.9676412496452294,
+            0.135469774950332,
+            -0.2128810749219506
+          ]
+        ],
+        "contact_intent": {
+          "targets": [
+            [
+              -0.029904948707212026,
+              -0.0014694292754188255,
+              0.018114074562901986
+            ],
+            [
+              0.011849084451039037,
+              -0.0016452117214132214,
+              0.01794287844704292
+            ]
+          ],
+          "per_finger_error_m": [
+            0.0001891331270324811,
+            0.00014399473873765337
+          ],
+          "normal_gap_m": [
+            0.0001891331270324811,
+            0.00014399473873765337
+          ],
+          "tangential_outside_region_m": [
+            3.350141127506198e-19,
+            2.2802202455528083e-18
+          ],
+          "selected_facet_normals": [
+            [
+              -0.9635179096299407,
+              -0.16058631827165676,
+              0.21411509102887596
+            ],
+            [
+              0.9676412496452294,
+              -0.135469774950332,
+              0.2128810749219506
+            ]
+          ],
+          "finite_region_contacts": [
+            true,
+            true
+          ],
+          "height_search_uncertainty_m": 0.0015,
+          "height_offset_diagnostic_m": [
+            0.0,
+            0.0
+          ],
+          "tangential_center_shift_m": [
+            5.118439527961381e-05,
+            0.0001328772654136434
+          ],
+          "source": "public RGB facet including edge contacts; nearest finite contact point plus 0.3mm stand-off; static footprint size is a load-quality assumption",
+          "normal_chord_weight": 2.5,
+          "position_weight_per_m": 1500.0,
+          "position_limit_m": 0.0008,
+          "normal_limit_rad": 0.5
+        },
+        "joint_count": 18,
+        "finger_regularizer_normalization": 0.7071067811865476,
+        "geometry_cost": 15.336979066334532,
+        "geometry_nfev": 32,
+        "collision_refined": false,
+        "objective_phase": "contact_geometry",
+        "task_posture": {
+          "passed": true,
+          "forward_world": [
+            0.6126713150965541,
+            -0.35303500540024585,
+            -0.707106883448257
+          ],
+          "angle_from_down_rad": 0.7853980187775413,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        },
+        "source_clearance": {
+          "table_clearance_m": 0.017139298838908218,
+          "table_clearance_link": "left_hand_index_camera_component3_link",
+          "thresholds": {
+            "table_clearance_m": 0.00065,
+            "self_overlap_m": 0.0,
+            "object_overlap_m": 0.0
+          },
+          "self_collisions": [],
+          "object_collisions": [],
+          "passed": true
+        },
+        "seed_source": "current measured joint state and limit-normalized geometry search",
+        "solver_prior": [
+          -0.08520530976345012,
+          -0.000808725994078672,
+          0.16559672326214875,
+          2.181592131475439,
+          1.17213215996115,
+          2.2478921551928965,
+          1.1605836158468348,
+          0.6512518512864729,
+          3.489994205309633e-05,
+          0.019076884000342836,
+          1.2408145334712122,
+          4.798343470295337e-06,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "closure_reserve_preview": {
+          "squeeze_m": 0.0005,
+          "geometry": {
+            "table_clearance_m": 0.017026778200711447,
+            "table_clearance_link": "left_hand_index_camera_component3_link",
+            "thresholds": {
+              "table_clearance_m": 0.00065,
+              "self_overlap_m": 0.0,
+              "object_overlap_m": 0.0
+            },
+            "self_collisions": [],
+            "object_collisions": [],
+            "passed": true
+          },
+          "scope": "initial closure preview; full checked closure with backtracking is decisive"
+        },
+        "seed_attempts": [
+          {
+            "seed": 0,
+            "feasible": true,
+            "contact_feasible": true,
+            "error_m": 0.00019593663637488819,
+            "normal_error_rad": [
+              0.2984282425566067,
+              0.35310357375461504
+            ],
+            "table_clearance_m": 0.017139298838908218,
+            "cost": 15.336979066334532,
+            "collision_refined": false,
+            "source_clearance": {
+              "table_clearance_m": 0.017139298838908218,
+              "table_clearance_link": "left_hand_index_camera_component3_link",
+              "thresholds": {
+                "table_clearance_m": 0.00065,
+                "self_overlap_m": 0.0,
+                "object_overlap_m": 0.0
+              },
+              "self_collisions": [],
+              "object_collisions": [],
+              "passed": true
+            }
+          }
+        ]
+      },
+      "common_endpoint_geometry": {
+        "table_clearance_m": 0.017139298838908218,
+        "table_clearance_link": "left_hand_index_camera_component3_link",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [],
+        "object_collisions": [],
+        "passed": true
+      },
+      "cross_posture": {
+        "passed": true,
+        "forward_world": [
+          0.6126713150965541,
+          -0.35303500540024585,
+          -0.707106883448257
+        ],
+        "angle_from_down_rad": 0.7853980187775413,
+        "maximum_angle_rad": 0.7853981633974483,
+        "measured_tracking_allowance_rad": 0.0,
+        "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+      },
+      "position_normal_pass": true,
+      "endpoint_pass": true
+    }
+  ]
+}

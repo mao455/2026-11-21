@@ -1,0 +1,6 @@
+{
+  "return_code": 0,
+  "wall_s": 915.605607509613,
+  "output": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/master_cross_trace/cross_v12_cylinder_correct_manifest",
+  "manifest": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_generalization_20261204/cases/convex_regression_objects.json"
+}

@@ -1,0 +1,250 @@
+[
+  {
+    "opening_m": 0.003,
+    "rise_m": 0.0225,
+    "passed": false,
+    "cpu_s": 18.129866424,
+    "first_rejection": "approach_close_path",
+    "detail": {
+      "node": 85,
+      "phase": "route_close",
+      "steps": 6,
+      "object_guard_enabled": true,
+      "commanded_q": [
+        0.01860984068072223,
+        0.1349380970229968,
+        0.1292494735039597,
+        -1.2981849527182403,
+        0.04877873068810512,
+        2.202124511313262,
+        1.0973025444379856,
+        0.42119481750927,
+        0.08592018791728312,
+        -0.16389545510408873,
+        1.1381449326334543,
+        0.05729147692642976,
+        0.6548529192274085,
+        0.23064386503938697,
+        0.2621058214236852,
+        0.17990240320719753,
+        2e-06,
+        5.283404607325792e-05
+      ],
+      "gate": "clearance_collision",
+      "geometry": {
+        "table_clearance_m": 0.01170594758304273,
+        "table_clearance_link": "left_hand_middle_link2",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [
+          [
+            "left_hand_index_link2",
+            "left_hand_middle_camera_component1_link"
+          ]
+        ],
+        "object_collisions": [],
+        "passed": false,
+        "clearance_witnesses": [
+          {
+            "kind": "table",
+            "links": [
+              "left_hand_middle_link2",
+              "table"
+            ],
+            "clearance_m": 0.01170594758304273,
+            "threshold_m": 0.00065,
+            "passed": true,
+            "measurement": "transformed full collision-mesh minimum z"
+          },
+          {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -2.274880533753576e-05,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 17,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        ],
+        "first_failed_guard": {
+          "kind": "self_collision",
+          "links": [
+            "left_hand_index_link2",
+            "left_hand_middle_camera_component1_link"
+          ],
+          "clearance_m": -2.274880533753576e-05,
+          "threshold_m": 0.0,
+          "passed": false,
+          "exact_mesh_overlap": true,
+          "contacts_returned": 17,
+          "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+        }
+      }
+    },
+    "opened": [
+      0.01866579518238888,
+      0.13471895574016493,
+      0.13955651063687954,
+      -1.2981849527182403,
+      0.04877873068810512,
+      2.202124511313262,
+      1.0970416182238218,
+      0.39839274422762994,
+      0.10801760892602638,
+      -0.16416928373785294,
+      1.1118405118982941,
+      0.08411311306519616,
+      0.6277876949481738,
+      0.1877307882556538,
+      0.2559812138624916,
+      0.17570584454524676,
+      2e-06,
+      5.283404607325792e-05
+    ]
+  },
+  {
+    "opening_m": 0.006,
+    "rise_m": 0.0225,
+    "passed": false,
+    "cpu_s": 15.015685656999999,
+    "first_rejection": "approach_close_path",
+    "detail": {
+      "node": 84,
+      "phase": "route_close",
+      "steps": 6,
+      "object_guard_enabled": true,
+      "commanded_q": [
+        0.01866579518238888,
+        0.1346422311592006,
+        0.12997541535357324,
+        -1.2981849527182403,
+        0.04877873068810512,
+        2.202124511313262,
+        1.0969746004166727,
+        0.3905886568830585,
+        0.11558177906771938,
+        -0.16424929650436573,
+        1.103614910622503,
+        0.09251118415587119,
+        0.6205357001809325,
+        0.2546334521296208,
+        0.2358726811664471,
+        0.1750249877217447,
+        2e-06,
+        5.283404607325792e-05
+      ],
+      "gate": "clearance_collision",
+      "geometry": {
+        "table_clearance_m": 0.011526694145635404,
+        "table_clearance_link": "left_hand_middle_link2",
+        "thresholds": {
+          "table_clearance_m": 0.00065,
+          "self_overlap_m": 0.0,
+          "object_overlap_m": 0.0
+        },
+        "self_collisions": [
+          [
+            "left_hand_index_link2",
+            "left_hand_middle_camera_component1_link"
+          ]
+        ],
+        "object_collisions": [],
+        "passed": false,
+        "clearance_witnesses": [
+          {
+            "kind": "table",
+            "links": [
+              "left_hand_middle_link2",
+              "table"
+            ],
+            "clearance_m": 0.011526694145635404,
+            "threshold_m": 0.00065,
+            "passed": true,
+            "measurement": "transformed full collision-mesh minimum z"
+          },
+          {
+            "kind": "self_collision",
+            "links": [
+              "left_hand_index_link2",
+              "left_hand_middle_camera_component1_link"
+            ],
+            "clearance_m": -7.180099709873031e-06,
+            "threshold_m": 0.0,
+            "passed": false,
+            "exact_mesh_overlap": true,
+            "contacts_returned": 14,
+            "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+          }
+        ],
+        "first_failed_guard": {
+          "kind": "self_collision",
+          "links": [
+            "left_hand_index_link2",
+            "left_hand_middle_camera_component1_link"
+          ],
+          "clearance_m": -7.180099709873031e-06,
+          "threshold_m": 0.0,
+          "passed": false,
+          "exact_mesh_overlap": true,
+          "contacts_returned": 14,
+          "measurement": "FCL triangle contact penetration; zero depth can still overlap"
+        }
+      }
+    },
+    "opened": [
+      0.01866579518238888,
+      0.13413652691112032,
+      0.13946506622788057,
+      -1.2981849527182403,
+      0.04877873068810512,
+      2.202124511313262,
+      1.0964014357190282,
+      0.34603572585146813,
+      0.15888843779445314,
+      -0.16462500137989547,
+      1.0567037635547458,
+      0.14034064781369718,
+      0.5714700625661908,
+      0.23485585619923693,
+      0.21110334091619667,
+      0.16774545180644454,
+      2e-06,
+      5.283404607325792e-05
+    ]
+  },
+  {
+    "opening_m": 0.0015,
+    "rise_m": 0.0225,
+    "passed": true,
+    "cpu_s": 16.881525080000003,
+    "first_rejection": null,
+    "detail": null,
+    "opened": [
+      0.018553886914511646,
+      0.13496333481686779,
+      0.1395370373276301,
+      -1.2981849527182403,
+      0.04877873068810512,
+      2.202124511313262,
+      1.0974338896674003,
+      0.42226415421319957,
+      0.08484818727284756,
+      -0.1638742899130644,
+      1.1415272741495064,
+      0.053892114537303804,
+      0.27717854898021804,
+      0.20769487356068664,
+      0.28039925691605916,
+      0.2027330496709518,
+      0.023918222972246203,
+      0.023940490949696004
+    ]
+  }
+]

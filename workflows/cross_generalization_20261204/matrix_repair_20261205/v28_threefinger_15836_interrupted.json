@@ -1,0 +1,11 @@
+{
+  "time_unix": 1796436808.3926482,
+  "pid": 223110,
+  "signal": "SIGINT to owned launcher only; host finally performs backend finish",
+  "elapsed_s": 1540.873601436615,
+  "steps": 5982,
+  "phase": "s5_orient",
+  "closures": [],
+  "reason": "Superseded v28 remained pre-closure after over25minutes; release this owned simulator slot for v31 physical validation under the global two-slot cap",
+  "status": "interrupted_not_a_completed_validation"
+}

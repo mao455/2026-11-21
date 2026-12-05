@@ -1,0 +1,10 @@
+{
+  "pid": 227811,
+  "time_unix": 1796436956.9576962,
+  "steps": 2820,
+  "phase": "observe_parallax",
+  "closures": [],
+  "reason": "Before physical closure: corrected Cartesian integrator to track ORIGINAL nominal task rather than compensated command; superseded by v32",
+  "signal": "SIGINT owned launcher; backend finishes in host finally",
+  "status": "interrupted_not_physical_validation"
+}

@@ -1,0 +1,14 @@
+{
+  "objects": [
+    {
+      "object_id": "abc_56856",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_56856_native.obj",
+      "sha256": "39e2ea8e858a9b9748206a8c0056c06dd2d72bfddfd9d17093498e4512b30580"
+    },
+    {
+      "object_id": "abc_15836",
+      "asset": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/assets/objects/manifest_native_obj/abc_15836_native.obj",
+      "sha256": "ced64d0c237f40db40bb16e0df33ee88df9dc47c8fad75ed15d649365ba55d6a"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "status": "incomplete_not_scored",
+  "reason": "Original baseline repeats known invalid-registration retries; prioritize full latest-fixed validation under global two-simulator cap",
+  "time": 1796379303.0773351
+}

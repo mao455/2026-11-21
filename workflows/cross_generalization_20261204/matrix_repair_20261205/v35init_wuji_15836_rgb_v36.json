@@ -1,0 +1,688 @@
+{
+  "original": {
+    "final": {
+      "step": 2076,
+      "valid": true,
+      "truncated": false,
+      "occupied_voxels": 6948,
+      "bounds_world_m": [
+        [
+          -0.01699997813582424,
+          -0.021021918425562523,
+          0.0005
+        ],
+        [
+          0.01700002186417579,
+          0.019978081574437513,
+          0.018500000000000003
+        ]
+      ],
+      "usable_views": 7
+    },
+    "history": [
+      {
+        "step": 1536,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10455,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1542,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10444,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1548,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10404,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1554,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10379,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1560,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10379,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1566,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10376,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1572,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10370,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1578,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10367,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1584,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10346,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1590,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10346,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1596,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10337,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1716,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 8457,
+        "bounds_world_m": [
+          [
+            -0.01699997813582424,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.019978081574437513,
+            0.0235
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1836,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 7917,
+        "bounds_world_m": [
+          [
+            -0.01699997813582424,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.019978081574437513,
+            0.0205
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 1956,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 7486,
+        "bounds_world_m": [
+          [
+            -0.01699997813582424,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.019978081574437513,
+            0.018500000000000003
+          ]
+        ],
+        "usable_views": 7
+      },
+      {
+        "step": 2076,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 6948,
+        "bounds_world_m": [
+          [
+            -0.01699997813582424,
+            -0.021021918425562523,
+            0.0005
+          ],
+          [
+            0.01700002186417579,
+            0.019978081574437513,
+            0.018500000000000003
+          ]
+        ],
+        "usable_views": 7
+      }
+    ],
+    "wall_s": 7.240653685003053
+  },
+  "include_background": {
+    "final": {
+      "step": 2076,
+      "valid": true,
+      "truncated": false,
+      "occupied_voxels": 6948,
+      "bounds_world_m": [
+        [
+          -0.01699997813582424,
+          -0.021021918425562523,
+          0.0005
+        ],
+        [
+          0.01700002186417579,
+          0.019978081574437513,
+          0.018500000000000003
+        ]
+      ],
+      "usable_views": 9
+    },
+    "history": [
+      {
+        "step": 1536,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10455,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1542,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10444,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1548,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10404,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1554,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10379,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1560,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10379,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1566,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10376,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1572,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10370,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1578,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10367,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1584,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10346,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1590,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10346,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1596,
+        "valid": false,
+        "truncated": true,
+        "occupied_voxels": 10337,
+        "bounds_world_m": [
+          [
+            -0.03599997813582426,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.032978081574437525,
+            0.0445
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1716,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 8457,
+        "bounds_world_m": [
+          [
+            -0.01699997813582424,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.019978081574437513,
+            0.0235
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1836,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 7917,
+        "bounds_world_m": [
+          [
+            -0.01699997813582424,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.019978081574437513,
+            0.0205
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 1956,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 7486,
+        "bounds_world_m": [
+          [
+            -0.01699997813582424,
+            -0.024021918425562526,
+            0.0005
+          ],
+          [
+            0.01800002186417579,
+            0.019978081574437513,
+            0.018500000000000003
+          ]
+        ],
+        "usable_views": 9
+      },
+      {
+        "step": 2076,
+        "valid": true,
+        "truncated": false,
+        "occupied_voxels": 6948,
+        "bounds_world_m": [
+          [
+            -0.01699997813582424,
+            -0.021021918425562523,
+            0.0005
+          ],
+          [
+            0.01700002186417579,
+            0.019978081574437513,
+            0.018500000000000003
+          ]
+        ],
+        "usable_views": 9
+      }
+    ],
+    "wall_s": 9.339988191990415
+  },
+  "parallax_clearance": {
+    "low_m": 0.060650000000000044,
+    "required_m": 0.045649999999999996,
+    "direct_comparison": true,
+    "same_tolerance_as_observation_route": true
+  },
+  "extra_cameras": {
+    "1536": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1542": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1548": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1554": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1560": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1566": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1572": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1578": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1584": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1590": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1596": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1716": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1836": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "1956": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ],
+    "2076": [
+      "left_finger2_fingereye_link_front1",
+      "left_finger3_fingereye_link_front1"
+    ]
+  }
+}

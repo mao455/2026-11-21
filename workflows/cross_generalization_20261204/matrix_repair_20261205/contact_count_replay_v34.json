@@ -1,0 +1,1232 @@
+{
+  "scope": "Fixed-bank comparison; this does not rerun perception, search, or physics.",
+  "source_sha256": "dd0c6f773e525b04d0d42c13d83555184716076c808ccdc2385a02beb8b4e6fb",
+  "banks": 24,
+  "changed": 1,
+  "rows": [
+    {
+      "episode": "v27_threefinger_124373",
+      "step": 3960,
+      "old": [
+        {
+          "id": "1-joint-regions-19",
+          "contacts": 2,
+          "height_m": [
+            0.006162077158786982,
+            0.00729314910740278
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-joint-regions-19",
+          "contacts": 2,
+          "height_m": [
+            0.006162077158786982,
+            0.00729314910740278
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_threefinger_128816",
+      "step": 4176,
+      "old": [
+        {
+          "id": "1-joint-regions-24",
+          "contacts": 2,
+          "height_m": [
+            0.007667248501187392,
+            0.0074980708888200895
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-48",
+          "contacts": 2,
+          "height_m": [
+            0.010399735097415812,
+            0.010211915597129903
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-25",
+          "contacts": 2,
+          "height_m": [
+            0.007469175238991273,
+            0.007535221395002151
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-joint-regions-24",
+          "contacts": 2,
+          "height_m": [
+            0.007667248501187392,
+            0.0074980708888200895
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-48",
+          "contacts": 2,
+          "height_m": [
+            0.010399735097415812,
+            0.010211915597129903
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-25",
+          "contacts": 2,
+          "height_m": [
+            0.007469175238991273,
+            0.007535221395002151
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_threefinger_15836",
+      "step": 4176,
+      "old": [
+        {
+          "id": "1-joint-regions-32",
+          "contacts": 2,
+          "height_m": [
+            0.00621487022915513,
+            0.005241743443718291
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-31",
+          "contacts": 2,
+          "height_m": [
+            0.006147949825864044,
+            0.005969873461366251
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-joint-regions-32",
+          "contacts": 2,
+          "height_m": [
+            0.00621487022915513,
+            0.005241743443718291
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-31",
+          "contacts": 2,
+          "height_m": [
+            0.006147949825864044,
+            0.005969873461366251
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_threefinger_56856",
+      "step": 4176,
+      "old": [
+        {
+          "id": "1-direct-23",
+          "contacts": 2,
+          "height_m": [
+            0.015384826355159802,
+            0.015972868363886467
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-43",
+          "contacts": 2,
+          "height_m": [
+            0.015935223447832325,
+            0.016070586717958416
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-23",
+          "contacts": 2,
+          "height_m": [
+            0.015384826355159802,
+            0.015972868363886467
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-43",
+          "contacts": 2,
+          "height_m": [
+            0.015935223447832325,
+            0.016070586717958416
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_threefinger_box",
+      "step": 4080,
+      "old": [
+        {
+          "id": "1-direct-11",
+          "contacts": 2,
+          "height_m": [
+            0.015005321652348913,
+            0.014998664502574578
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-3",
+          "contacts": 2,
+          "height_m": [
+            0.015053507703490877,
+            0.015026781998339882
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-7",
+          "contacts": 2,
+          "height_m": [
+            0.01499399261985044,
+            0.015021505242542078
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-11",
+          "contacts": 2,
+          "height_m": [
+            0.015005321652348913,
+            0.014998664502574578
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-3",
+          "contacts": 2,
+          "height_m": [
+            0.015053507703490877,
+            0.015026781998339882
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-7",
+          "contacts": 2,
+          "height_m": [
+            0.01499399261985044,
+            0.015021505242542078
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_threefinger_cylinder",
+      "step": 4080,
+      "old": [
+        {
+          "id": "1-direct-11",
+          "contacts": 2,
+          "height_m": [
+            0.016516615927190413,
+            0.016509241790851545
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-3",
+          "contacts": 2,
+          "height_m": [
+            0.0165259917484964,
+            0.016493588357275674
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-7",
+          "contacts": 2,
+          "height_m": [
+            0.016523836031443688,
+            0.01649587112200677
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-11",
+          "contacts": 2,
+          "height_m": [
+            0.016516615927190413,
+            0.016509241790851545
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-3",
+          "contacts": 2,
+          "height_m": [
+            0.0165259917484964,
+            0.016493588357275674
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-7",
+          "contacts": 2,
+          "height_m": [
+            0.016523836031443688,
+            0.01649587112200677
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_threefinger_cylinder",
+      "step": 12024,
+      "old": [
+        {
+          "id": "2-direct-3",
+          "contacts": 2,
+          "height_m": [
+            0.016506076563846346,
+            0.016498704874468976
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "2-direct-3",
+          "contacts": 2,
+          "height_m": [
+            0.016506076563846346,
+            0.016498704874468976
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_threefinger_cylinder",
+      "step": 16158,
+      "old": [
+        {
+          "id": "3-direct-3",
+          "contacts": 2,
+          "height_m": [
+            0.016505590602226443,
+            0.01649873823551813
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "3-direct-3",
+          "contacts": 2,
+          "height_m": [
+            0.016505590602226443,
+            0.01649873823551813
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_wuji_124373",
+      "step": 2652,
+      "old": [
+        {
+          "id": "1-joint-regions-11",
+          "contacts": 2,
+          "height_m": [
+            0.010407393055950238,
+            0.010397411214548674
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-joint-regions-11",
+          "contacts": 2,
+          "height_m": [
+            0.010407393055950238,
+            0.010397411214548674
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_wuji_15836",
+      "step": 2820,
+      "old": [
+        {
+          "id": "1-joint-regions-57-broad-1",
+          "contacts": 2,
+          "height_m": [
+            0.005874291119196726,
+            0.008225914190240578
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-57",
+          "contacts": 2,
+          "height_m": [
+            0.005754114172992458,
+            0.007073197269061797
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-57-load-repair",
+          "contacts": 2,
+          "height_m": [
+            0.0072800305560747035,
+            0.007140570260004529
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-57-broad-0",
+          "contacts": 2,
+          "height_m": [
+            0.0058930307714058355,
+            0.007175818888405863
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-joint-regions-57-broad-1",
+          "contacts": 2,
+          "height_m": [
+            0.005874291119196726,
+            0.008225914190240578
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-57",
+          "contacts": 2,
+          "height_m": [
+            0.005754114172992458,
+            0.007073197269061797
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-57-load-repair",
+          "contacts": 2,
+          "height_m": [
+            0.0072800305560747035,
+            0.007140570260004529
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-57-broad-0",
+          "contacts": 2,
+          "height_m": [
+            0.0058930307714058355,
+            0.007175818888405863
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_wuji_56856",
+      "step": 2988,
+      "old": [
+        {
+          "id": "1-joint-regions-24-broad-0",
+          "contacts": 2,
+          "height_m": [
+            0.014062401732662135,
+            0.02143062321887393
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-24",
+          "contacts": 2,
+          "height_m": [
+            0.011110584999488547,
+            0.012756646037843333
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-joint-regions-24-broad-0",
+          "contacts": 2,
+          "height_m": [
+            0.014062401732662135,
+            0.02143062321887393
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-24",
+          "contacts": 2,
+          "height_m": [
+            0.011110584999488547,
+            0.012756646037843333
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_wuji_box",
+      "step": 2916,
+      "old": [
+        {
+          "id": "1-joint-regions-14-load-repair",
+          "contacts": 2,
+          "height_m": [
+            0.017225276564234258,
+            0.01674514378451823
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-14",
+          "contacts": 2,
+          "height_m": [
+            0.017907840599239527,
+            0.017901860325531177
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-joint-regions-14-load-repair",
+          "contacts": 2,
+          "height_m": [
+            0.017225276564234258,
+            0.01674514378451823
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-joint-regions-14",
+          "contacts": 2,
+          "height_m": [
+            0.017907840599239527,
+            0.017901860325531177
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_wuji_cylinder",
+      "step": 3228,
+      "old": [
+        {
+          "id": "1-direct-26",
+          "contacts": 3,
+          "height_m": [
+            0.025147252714378045,
+            0.022485779032917062,
+            0.02550440562075667
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-26",
+          "contacts": 3,
+          "height_m": [
+            0.025147252714378045,
+            0.022485779032917062,
+            0.02550440562075667
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_wuji_cylinder",
+      "step": 12600,
+      "old": [
+        {
+          "id": "1-direct-11",
+          "contacts": 2,
+          "height_m": [
+            0.015102363112080946,
+            0.014991375495536224
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-11",
+          "contacts": 2,
+          "height_m": [
+            0.015102363112080946,
+            0.014991375495536224
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_xhand_124373",
+      "step": 2640,
+      "old": [
+        {
+          "id": "1-direct-21",
+          "contacts": 2,
+          "height_m": [
+            0.008498268402614223,
+            0.008501721086361269
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-1",
+          "contacts": 2,
+          "height_m": [
+            0.008494283899008442,
+            0.008510084940729426
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-21",
+          "contacts": 2,
+          "height_m": [
+            0.008498268402614223,
+            0.008501721086361269
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-1",
+          "contacts": 2,
+          "height_m": [
+            0.008494283899008442,
+            0.008510084940729426
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_xhand_128816",
+      "step": 2904,
+      "old": [
+        {
+          "id": "1-direct-20",
+          "contacts": 2,
+          "height_m": [
+            0.00849238853991826,
+            0.008511928418494762
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-0",
+          "contacts": 2,
+          "height_m": [
+            0.008498732033878659,
+            0.0085012197013834
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-20",
+          "contacts": 2,
+          "height_m": [
+            0.00849238853991826,
+            0.008511928418494762
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-0",
+          "contacts": 2,
+          "height_m": [
+            0.008498732033878659,
+            0.0085012197013834
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_xhand_128816",
+      "step": 12372,
+      "old": [
+        {
+          "id": "3-direct-0",
+          "contacts": 2,
+          "height_m": [
+            0.007796725889919864,
+            0.007803302282074091
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "3-direct-0",
+          "contacts": 2,
+          "height_m": [
+            0.007796725889919864,
+            0.007803302282074091
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_xhand_15836",
+      "step": 2904,
+      "old": [
+        {
+          "id": "1-direct-20",
+          "contacts": 2,
+          "height_m": [
+            0.00548865045028199,
+            0.00551181616445489
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-0",
+          "contacts": 2,
+          "height_m": [
+            0.005498773891307256,
+            0.005501175750064216
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-20",
+          "contacts": 2,
+          "height_m": [
+            0.00548865045028199,
+            0.00551181616445489
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-0",
+          "contacts": 2,
+          "height_m": [
+            0.005498773891307256,
+            0.005501175750064216
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_xhand_56856",
+      "step": 2544,
+      "old": [
+        {
+          "id": "1-direct-0",
+          "contacts": 2,
+          "height_m": [
+            0.011397569449874495,
+            0.011402515030139171
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-0",
+          "contacts": 2,
+          "height_m": [
+            0.011397569449874495,
+            0.011402515030139171
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_xhand_box",
+      "step": 2364,
+      "old": [
+        {
+          "id": "1-direct-1",
+          "contacts": 2,
+          "height_m": [
+            0.017497605463077846,
+            0.017502431364258067
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-1",
+          "contacts": 2,
+          "height_m": [
+            0.017497605463077846,
+            0.017502431364258067
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v27_xhand_cylinder",
+      "step": 2304,
+      "old": [
+        {
+          "id": "1-direct-1-load-repair",
+          "contacts": 2,
+          "height_m": [
+            0.01900016534760783,
+            0.01870940659767939
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-1",
+          "contacts": 2,
+          "height_m": [
+            0.017496817624169214,
+            0.017503280527357536
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-1-load-repair",
+          "contacts": 2,
+          "height_m": [
+            0.01900016534760783,
+            0.01870940659767939
+          ],
+          "margin": 0.0,
+          "coverage": null
+        },
+        {
+          "id": "1-direct-1",
+          "contacts": 2,
+          "height_m": [
+            0.017496817624169214,
+            0.017503280527357536
+          ],
+          "margin": 0.0,
+          "coverage": null
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v32_threefinger_cylinder",
+      "step": 4080,
+      "old": [
+        {
+          "id": "1-direct-19",
+          "contacts": 2,
+          "height_m": [
+            0.022219935662060257,
+            0.022202556237137697
+          ],
+          "margin": 0.0,
+          "coverage": 0.9348872036804315
+        },
+        {
+          "id": "1-direct-15",
+          "contacts": 2,
+          "height_m": [
+            0.01650995320741063,
+            0.016499047487054608
+          ],
+          "margin": 0.0,
+          "coverage": 0.3330352020107976
+        },
+        {
+          "id": "1-direct-11",
+          "contacts": 2,
+          "height_m": [
+            0.016508008647036547,
+            0.01649394626615779
+          ],
+          "margin": 0.0,
+          "coverage": 0.32903086516198066
+        },
+        {
+          "id": "1-direct-3",
+          "contacts": 2,
+          "height_m": [
+            0.01652599054244617,
+            0.016493588667695225
+          ],
+          "margin": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "id": "1-direct-7",
+          "contacts": 2,
+          "height_m": [
+            0.01652383580669782,
+            0.016495871262337366
+          ],
+          "margin": 0.0,
+          "coverage": 0.0
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-19",
+          "contacts": 2,
+          "height_m": [
+            0.022219935662060257,
+            0.022202556237137697
+          ],
+          "margin": 0.0,
+          "coverage": 0.9348872036804315
+        },
+        {
+          "id": "1-direct-15",
+          "contacts": 2,
+          "height_m": [
+            0.01650995320741063,
+            0.016499047487054608
+          ],
+          "margin": 0.0,
+          "coverage": 0.3330352020107976
+        },
+        {
+          "id": "1-direct-11",
+          "contacts": 2,
+          "height_m": [
+            0.016508008647036547,
+            0.01649394626615779
+          ],
+          "margin": 0.0,
+          "coverage": 0.32903086516198066
+        },
+        {
+          "id": "1-direct-3",
+          "contacts": 2,
+          "height_m": [
+            0.01652599054244617,
+            0.016493588667695225
+          ],
+          "margin": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "id": "1-direct-7",
+          "contacts": 2,
+          "height_m": [
+            0.01652383580669782,
+            0.016495871262337366
+          ],
+          "margin": 0.0,
+          "coverage": 0.0
+        }
+      ],
+      "first_changed": false
+    },
+    {
+      "episode": "v32_wuji_15836",
+      "step": 2820,
+      "old": [
+        {
+          "id": "1-third-2",
+          "contacts": 3,
+          "height_m": [
+            0.005829503213178669,
+            0.0071513920541087395,
+            0.014905428248354984
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        },
+        {
+          "id": "1-third-3",
+          "contacts": 3,
+          "height_m": [
+            0.005764200200289553,
+            0.007158660066608726,
+            0.014925024989563312
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        },
+        {
+          "id": "1-third-1",
+          "contacts": 3,
+          "height_m": [
+            0.005860200545774054,
+            0.007142915353530961,
+            0.01897040410849951
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        },
+        {
+          "id": "1-joint-regions-57",
+          "contacts": 2,
+          "height_m": [
+            0.005754114172992458,
+            0.007073197269061797
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        },
+        {
+          "id": "1-joint-regions-57-broad-0",
+          "contacts": 2,
+          "height_m": [
+            0.005893052870599852,
+            0.007175814985306221
+          ],
+          "margin": 0.0,
+          "coverage": 0.0
+        }
+      ],
+      "new": [
+        {
+          "id": "1-joint-regions-57",
+          "contacts": 2,
+          "height_m": [
+            0.005754114172992458,
+            0.007073197269061797
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        },
+        {
+          "id": "1-third-2",
+          "contacts": 3,
+          "height_m": [
+            0.005829503213178669,
+            0.0071513920541087395,
+            0.014905428248354984
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        },
+        {
+          "id": "1-third-3",
+          "contacts": 3,
+          "height_m": [
+            0.005764200200289553,
+            0.007158660066608726,
+            0.014925024989563312
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        },
+        {
+          "id": "1-third-1",
+          "contacts": 3,
+          "height_m": [
+            0.005860200545774054,
+            0.007142915353530961,
+            0.01897040410849951
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        },
+        {
+          "id": "1-joint-regions-57-broad-0",
+          "contacts": 2,
+          "height_m": [
+            0.005893052870599852,
+            0.007175814985306221
+          ],
+          "margin": 0.0,
+          "coverage": 0.0
+        }
+      ],
+      "first_changed": true
+    },
+    {
+      "episode": "v32_xhand_15836",
+      "step": 2904,
+      "old": [
+        {
+          "id": "1-direct-20",
+          "contacts": 2,
+          "height_m": [
+            0.00548865045028199,
+            0.00551181616445489
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        },
+        {
+          "id": "1-direct-0",
+          "contacts": 2,
+          "height_m": [
+            0.005498773891307256,
+            0.005501175750064216
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        }
+      ],
+      "new": [
+        {
+          "id": "1-direct-20",
+          "contacts": 2,
+          "height_m": [
+            0.00548865045028199,
+            0.00551181616445489
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        },
+        {
+          "id": "1-direct-0",
+          "contacts": 2,
+          "height_m": [
+            0.005498773891307256,
+            0.005501175750064216
+          ],
+          "margin": 0.0,
+          "coverage": 1.0
+        }
+      ],
+      "first_changed": false
+    }
+  ]
+}

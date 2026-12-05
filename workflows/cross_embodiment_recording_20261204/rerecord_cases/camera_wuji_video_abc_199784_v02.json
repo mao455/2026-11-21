@@ -1,0 +1,10 @@
+{
+  "object_id": "video_abc_199784",
+  "dx": 0.00385,
+  "dy": -0.003,
+  "yaw": 0.125,
+  "mass_kg": 0.007,
+  "friction": 0.82,
+  "noise_seed": 39002,
+  "rgb_noise_std": 0
+}

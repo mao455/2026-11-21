@@ -1,0 +1,140 @@
+{
+  "jobs": [
+    {
+      "hand": "wuji",
+      "object_id": "video_abc_78128",
+      "label": "rounded_barrel",
+      "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_78128_v2.json",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_78128_02"
+    },
+    {
+      "hand": "threefinger",
+      "object_id": "video_abc_78128",
+      "label": "rounded_barrel",
+      "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/threefinger_78128_v2.json",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_78128_02"
+    },
+    {
+      "hand": "wuji",
+      "object_id": "video_abc_199784",
+      "label": "beveled_wheel",
+      "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_199784_v2.json",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_199784_02"
+    },
+    {
+      "hand": "threefinger",
+      "object_id": "video_abc_199784",
+      "label": "beveled_wheel",
+      "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/threefinger_199784_v2.json",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/threefinger_199784_02"
+    }
+  ],
+  "results": [
+    {
+      "hand": "wuji",
+      "object_id": "video_abc_78128",
+      "label": "rounded_barrel",
+      "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_78128_v2.json",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_78128_02",
+      "argv": [
+        "/home/CNS2025331827/miniconda3/envs/isaaclab/bin/python",
+        "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/source/FingerEyeLab/experiments/rax_dexbin_tinyobj/run_stage17.py",
+        "--session",
+        "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/wuji_78128_02",
+        "--robot-urdf",
+        "/home/CNS2025331827/docs/for_feixin/models/wuji_left/xarm7_wuji_left_description/wuji_left_w_fingereye_6dof_floating_joint.urdf",
+        "--controller",
+        "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/source/FingerEyeLab/experiments/rax_dexbin_tinyobj/mainline/strategy.py",
+        "--registry-manifest",
+        "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_objects_v2.json",
+        "--case-file",
+        "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_78128_v2.json",
+        "--evaluation-mode",
+        "inline",
+        "--mode",
+        "full",
+        "--fingers",
+        "auto",
+        "--max-attempts",
+        "3",
+        "--no-preload",
+        "--phase",
+        "explore",
+        "--profile",
+        "fast",
+        "--color-mode",
+        "hs",
+        "--light-multiplier",
+        "1.0"
+      ],
+      "return_code": 0,
+      "wall_s": 646.3356568813324,
+      "success": false,
+      "receipt_status": "completed",
+      "physics": {
+        "success": false,
+        "steps": 2952,
+        "required_hold_steps": 240,
+        "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+        "protocol": "final continuous 2 s at commanded 30mm lift, actual object lift >=28mm (2mm tolerance), clearance >=5mm; geometry valid throughout; speed/rotation/contact diagnostic only",
+        "geometry_passed": true,
+        "first_invalid_step": null,
+        "hold_physics_passed": false,
+        "hold_min_table_clearance_m": -9.304782306418187e-09,
+        "hold_min_lift_m": -0.00010000186011893675,
+        "hold_relative_translation_drift_m": 0.07371539291950134,
+        "hold_relative_rotation_drift_rad": 6.747060763371255e-05,
+        "hold_max_linear_speed_m_s": 2.8964825553780203e-05,
+        "hold_max_angular_speed_rad_s": 0.0007247824038694068,
+        "hold_min_contact_force_n": 0.0,
+        "commanded_lift_m": 0.004458218812942505,
+        "protocol_id": "lift30_no_drop_v1",
+        "target_lift_m": 0.03,
+        "lift_tolerance_m": 0.002,
+        "minimum_actual_lift_m": 0.027999999999999997,
+        "minimum_commanded_lift_m": 0.0295,
+        "legacy_strict": {
+          "success": false,
+          "steps": 2952,
+          "required_hold_steps": 240,
+          "geometry_scope": "authored USD collision meshes; not internal cooked convex pieces",
+          "protocol": "final continuous 2 s, actual lift >=10mm, clearance >=5mm, stable relative pose, contact; geometry valid throughout",
+          "geometry_passed": true,
+          "first_invalid_step": null,
+          "hold_physics_passed": false,
+          "hold_min_table_clearance_m": -9.304782306418187e-09,
+          "hold_min_lift_m": -0.00010000186011893675,
+          "hold_relative_translation_drift_m": 0.07371539291950134,
+          "hold_relative_rotation_drift_rad": 6.747060763371255e-05,
+          "hold_max_linear_speed_m_s": 2.8964825553780203e-05,
+          "hold_max_angular_speed_rad_s": 0.0007247824038694068,
+          "hold_min_contact_force_n": 0.0,
+          "commanded_lift_m": 0.004458218812942505
+        },
+        "continuous_physics_evidence": true,
+        "hold_checks": {
+          "actual_lift": false,
+          "table_clearance": false,
+          "completed_commanded_lift": false
+        },
+        "hold_start_step": 2712,
+        "hold_end_step": 2951,
+        "hold_start_time_s": 22.6,
+        "hold_end_time_s": 24.6,
+        "hold_duration_s": 2.0,
+        "failure": "actual_lift"
+      },
+      "result_sha256": "5dd3cf5d45227df597933d1899e2e39695503429fc6f9ab4a31f6e8591103b17",
+      "recording": {
+        "encode_worker_s": 2.2855502732272726,
+        "frames": 739,
+        "fps": 30,
+        "duration_s": 24.633333333333333,
+        "first_sample_s": 0,
+        "last_sample_s": 24.6,
+        "error": null
+      }
+    }
+  ],
+  "status": "running"
+}

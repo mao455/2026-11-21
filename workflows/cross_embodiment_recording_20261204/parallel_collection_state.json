@@ -1,0 +1,128 @@
+{
+  "status": "running",
+  "workers": 4,
+  "started": 1796371567.2543993,
+  "updated": 1796371868.72361,
+  "counts": {},
+  "active": [
+    {
+      "hand": "wuji",
+      "object_id": "video_abc_78128",
+      "label": "rounded_barrel",
+      "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_78128_v2.json",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_wuji_video_abc_78128_v00"
+    },
+    {
+      "hand": "wuji",
+      "object_id": "video_abc_199784",
+      "label": "beveled_wheel",
+      "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_199784_v2.json",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_wuji_video_abc_199784_v00"
+    },
+    {
+      "hand": "threefinger",
+      "object_id": "video_abc_78128",
+      "label": "rounded_barrel",
+      "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/threefinger_78128_v2.json",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_threefinger_video_abc_78128_v00"
+    },
+    {
+      "hand": "threefinger",
+      "object_id": "video_abc_199784",
+      "label": "beveled_wheel",
+      "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/threefinger_199784_v2.json",
+      "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_threefinger_video_abc_199784_v00"
+    }
+  ],
+  "pending": {
+    "wuji": [
+      {
+        "hand": "wuji",
+        "object_id": "video_abc_699849",
+        "label": "pointed_cone",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_699849_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_wuji_video_abc_699849_v00"
+      },
+      {
+        "hand": "wuji",
+        "object_id": "video_abc_781904",
+        "label": "pyramid",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_781904_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_wuji_video_abc_781904_v00"
+      },
+      {
+        "hand": "wuji",
+        "object_id": "video_abc_328629",
+        "label": "asymmetric_wedge",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_328629_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_wuji_video_abc_328629_v00"
+      },
+      {
+        "hand": "wuji",
+        "object_id": "video_abc_83992",
+        "label": "slanted_prism",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_83992_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_wuji_video_abc_83992_v00"
+      },
+      {
+        "hand": "wuji",
+        "object_id": "video_abc_805600",
+        "label": "hexagonal_prism",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_805600_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_wuji_video_abc_805600_v00"
+      },
+      {
+        "hand": "wuji",
+        "object_id": "video_abc_181508",
+        "label": "thin_rounded_pin",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_181508_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_wuji_video_abc_181508_v00"
+      }
+    ],
+    "threefinger": [
+      {
+        "hand": "threefinger",
+        "object_id": "video_abc_699849",
+        "label": "pointed_cone",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/threefinger_699849_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_threefinger_video_abc_699849_v00"
+      },
+      {
+        "hand": "threefinger",
+        "object_id": "video_abc_781904",
+        "label": "pyramid",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/threefinger_781904_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_threefinger_video_abc_781904_v00"
+      },
+      {
+        "hand": "threefinger",
+        "object_id": "video_abc_328629",
+        "label": "asymmetric_wedge",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/threefinger_328629_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_threefinger_video_abc_328629_v00"
+      },
+      {
+        "hand": "threefinger",
+        "object_id": "video_abc_83992",
+        "label": "slanted_prism",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/threefinger_83992_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_threefinger_video_abc_83992_v00"
+      },
+      {
+        "hand": "threefinger",
+        "object_id": "video_abc_805600",
+        "label": "hexagonal_prism",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/threefinger_805600_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_threefinger_video_abc_805600_v00"
+      },
+      {
+        "hand": "threefinger",
+        "object_id": "video_abc_181508",
+        "label": "thin_rounded_pin",
+        "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/threefinger_181508_v2.json",
+        "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/parallel_threefinger_video_abc_181508_v00"
+      }
+    ]
+  },
+  "results": []
+}

@@ -1,0 +1,144 @@
+{
+  "scope": "public RGB/URDF view-path preview only; no new images or physics acquired",
+  "maximum_descent_m": 0.02,
+  "actual_descent_m": 0.02,
+  "required_minimum_world_z_m": 0.022000000000000002,
+  "proposed_minimum_world_z_m": 0.04065000000000005,
+  "path": {
+    "passed": true,
+    "audit_complete": true,
+    "total_nodes": 20,
+    "checked_nodes": 20,
+    "first_rejection": null,
+    "failed_path_nodes": [],
+    "min_table_clearance_m": 0.04065000000000005,
+    "commanded_peak_translation_m_s": 0.05727676867493495,
+    "commanded_peak_joint_rad_s": 0.0015333763580947096,
+    "native_rate_hz": 120,
+    "object_guard_scope": "original close/probe exemption retained"
+  },
+  "views": {
+    "original": [
+      {
+        "name": "left_finger1_fingereye_link_front1",
+        "frustum_fraction": 0.9502487562189055,
+        "distance_m": 0.1659562068856333
+      },
+      {
+        "name": "left_finger1_fingereye_link_front2",
+        "frustum_fraction": 0.9900497512437811,
+        "distance_m": 0.1600059539858454
+      },
+      {
+        "name": "left_finger1_fingereye_link_back",
+        "frustum_fraction": 1.0,
+        "distance_m": 0.1754562262861847
+      },
+      {
+        "name": "left_finger2_fingereye_link_front1",
+        "frustum_fraction": 0.0,
+        "distance_m": 0.0825531301247492
+      },
+      {
+        "name": "left_finger2_fingereye_link_front2",
+        "frustum_fraction": 0.4577114427860697,
+        "distance_m": 0.07418864963454541
+      },
+      {
+        "name": "left_finger2_fingereye_link_back",
+        "frustum_fraction": 1.0,
+        "distance_m": 0.09038766496262785
+      },
+      {
+        "name": "left_finger3_fingereye_link_front1",
+        "frustum_fraction": 0.16417910447761194,
+        "distance_m": 0.09703166768615396
+      },
+      {
+        "name": "left_finger3_fingereye_link_front2",
+        "frustum_fraction": 1.0,
+        "distance_m": 0.08972763338373314
+      },
+      {
+        "name": "left_finger3_fingereye_link_back",
+        "frustum_fraction": 0.8059701492537313,
+        "distance_m": 0.10725175946647027
+      }
+    ],
+    "closer": [
+      {
+        "name": "left_finger1_fingereye_link_front1",
+        "frustum_fraction": 0.7761194029850746,
+        "distance_m": 0.14890980582062918
+      },
+      {
+        "name": "left_finger1_fingereye_link_front2",
+        "frustum_fraction": 0.9950248756218906,
+        "distance_m": 0.1424338658082886
+      },
+      {
+        "name": "left_finger1_fingereye_link_back",
+        "frustum_fraction": 1.0,
+        "distance_m": 0.15783714857618797
+      },
+      {
+        "name": "left_finger2_fingereye_link_front1",
+        "frustum_fraction": 0.18407960199004975,
+        "distance_m": 0.06794454059752528
+      },
+      {
+        "name": "left_finger2_fingereye_link_front2",
+        "frustum_fraction": 0.9601990049751243,
+        "distance_m": 0.060461971386853414
+      },
+      {
+        "name": "left_finger2_fingereye_link_back",
+        "frustum_fraction": 0.4228855721393035,
+        "distance_m": 0.07867774027784372
+      },
+      {
+        "name": "left_finger3_fingereye_link_front1",
+        "frustum_fraction": 1.0,
+        "distance_m": 0.08425442999169616
+      },
+      {
+        "name": "left_finger3_fingereye_link_front2",
+        "frustum_fraction": 1.0,
+        "distance_m": 0.07794131245361716
+      },
+      {
+        "name": "left_finger3_fingereye_link_back",
+        "frustum_fraction": 0.1044776119402985,
+        "distance_m": 0.09654302518260781
+      }
+    ]
+  },
+  "target": [
+    -0.08847417164120769,
+    0.05034034651970136,
+    0.26122647616689676,
+    -0.631766448397191,
+    -0.07417411308275468,
+    2.9155041445102734,
+    0.43644999999999995,
+    0.129075,
+    0.04242499999999999,
+    0.036775,
+    0.27122500000000005,
+    -0.185,
+    0.028850000000000042,
+    0.04260000000000003,
+    0.26460000000000006,
+    -0.185,
+    0.03237500000000004,
+    0.042325,
+    0.27307499999999996,
+    -0.185,
+    0.029799999999999993,
+    0.03257500000000002,
+    0.267675,
+    -0.185,
+    0.029649999999999954,
+    0.042149999999999965
+  ]
+}

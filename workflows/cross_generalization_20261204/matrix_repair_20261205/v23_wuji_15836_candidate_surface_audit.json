@@ -1,0 +1,50 @@
+[
+  {
+    "candidate": "1-joint-regions-0",
+    "points_mm": [
+      [
+        17.757730482765062,
+        -13.419374694457007,
+        5.698550323261123
+      ],
+      [
+        -17.6375290672247,
+        -13.45040361978183,
+        5.985390917154339
+      ]
+    ],
+    "distance_mm": [
+      1.8827299827650634,
+      1.7625285672247006
+    ],
+    "forward_ray_hit_mm": [
+      1.882729982765065,
+      1.762528567224702
+    ],
+    "scope": "offline initial true mesh diagnostic only; not policy input or a physical contact certificate"
+  },
+  {
+    "candidate": "1-joint-regions-0-load-repair",
+    "points_mm": [
+      [
+        17.603069727181627,
+        -13.523700671378464,
+        6.190748581952704
+      ],
+      [
+        -17.602911529306073,
+        -12.570203227356119,
+        6.1082466385593035
+      ]
+    ],
+    "distance_mm": [
+      1.7335407271362284,
+      1.728790010257853
+    ],
+    "forward_ray_hit_mm": [
+      null,
+      null
+    ],
+    "scope": "offline initial true mesh diagnostic only; not policy input or a physical contact certificate"
+  }
+]

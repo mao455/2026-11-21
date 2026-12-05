@@ -1,0 +1,9 @@
+{
+  "hand": "wuji",
+  "object_id": "video_abc_199784",
+  "label": "beveled_wheel",
+  "case_file": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/convex_cases/wuji_199784_v2.json",
+  "controller": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/rerecord_controllers/wuji_commands.py",
+  "recording_method": "fresh physical command re-execution from an open pregrasp state",
+  "session": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/runs/camera_wuji_video_abc_199784_c00"
+}

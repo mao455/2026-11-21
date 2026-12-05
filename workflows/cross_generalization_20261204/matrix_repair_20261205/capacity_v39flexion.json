@@ -1,0 +1,13 @@
+{
+  "unix": 1796448452.5673678,
+  "ready": true,
+  "backends": [
+    301638,
+    301903
+  ],
+  "gpu_utilization_percent": 5.0,
+  "free_memory_mib": 15474.0,
+  "maximum_backends": 4,
+  "required_free_memory_mib": 8192,
+  "reason": "capacity_available"
+}

@@ -1,0 +1,203 @@
+{
+  "scope": "exact public RGB fusion reconstruction with25422voxels, original near target solve and local path; no physics command",
+  "first_carve_step": 3696,
+  "failure": {
+    "passed": false,
+    "cpu_s": 7.676558051000001,
+    "first_rejection": "approach_close_path",
+    "ik_target_error_m": [
+      0.00018373994276011058,
+      0.00039165848822393976
+    ],
+    "path": {
+      "passed": false,
+      "audit_complete": false,
+      "total_nodes": 176,
+      "checked_nodes": 56,
+      "first_rejection": {
+        "node": 55,
+        "phase": "descend",
+        "steps": 6,
+        "object_guard_enabled": true,
+        "commanded_q": [
+          0.059912551619650325,
+          -0.012707989786439186,
+          0.3102458681737267,
+          2.381825009644502,
+          2.416373211715856,
+          0.5127014967214433,
+          0.5153298711210488,
+          0.7212822304020826,
+          0.543026800924954,
+          0.5921747835532355,
+          1.497417968065379,
+          0.9376150526104209,
+          0.9909501695605807,
+          -0.24538643082021902,
+          0.844631999548578,
+          -0.5601745658331705,
+          -0.7352953305839878
+        ],
+        "gate": "vertical_grasp_task",
+        "posture": {
+          "passed": false,
+          "forward_world": [
+            -0.039583945673502804,
+            0.7128669114609665,
+            -0.700181317794912
+          ],
+          "angle_from_down_rad": 0.7951449028832526,
+          "maximum_angle_rad": 0.7853981633974483,
+          "measured_tracking_allowance_rad": 0.0,
+          "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+        }
+      },
+      "failed_path_nodes": [
+        55
+      ],
+      "min_table_clearance_m": 0.05560700059090609,
+      "commanded_peak_translation_m_s": 0.008860636725155357,
+      "commanded_peak_joint_rad_s": 0.48792271691425526,
+      "native_rate_hz": 120,
+      "object_guard_scope": "original close/probe exemption retained"
+    },
+    "local_route_trials": [
+      {
+        "opening_m": 0.006,
+        "palm_rise_m": 0.0,
+        "passed": false,
+        "first_rejection": "approach_close_path"
+      },
+      {
+        "opening_m": 0.003,
+        "palm_rise_m": 0.0,
+        "passed": false,
+        "first_rejection": "approach_close_path"
+      },
+      {
+        "opening_m": 0.0015,
+        "palm_rise_m": 0.0,
+        "passed": false,
+        "first_rejection": "approach_close_path"
+      }
+    ],
+    "fallback": "full approach from measured state"
+  },
+  "rows": [
+    {
+      "label": "original",
+      "q": [
+        0.06738479962285528,
+        -0.016752674841052088,
+        0.2609118749734342,
+        -0.2687371865849739,
+        0.3591445528654771,
+        3.127722177810044,
+        0.29282947770334783,
+        0.7638396738755341,
+        0.6770424641159497,
+        0.7309393170839147,
+        1.4975162744522095,
+        1.020721435546875,
+        1.0210628509521484,
+        -0.0006821569264698036,
+        0.806610588901134,
+        -0.5877036843983239,
+        -0.8641875585528188
+      ],
+      "steps": 912,
+      "path": {
+        "passed": false,
+        "audit_complete": false,
+        "total_nodes": 152,
+        "checked_nodes": 46,
+        "first_rejection": {
+          "node": 45,
+          "phase": "descend",
+          "steps": 6,
+          "object_guard_enabled": true,
+          "commanded_q": [
+            0.05991562551740951,
+            -0.012627632021282,
+            0.31022227870887076,
+            2.3805260244654387,
+            2.4153650069125154,
+            0.5139830637461715,
+            0.5950151900111654,
+            0.7140848962839479,
+            0.541731275039887,
+            0.5861286354532016,
+            1.497418015935362,
+            0.9376151951231755,
+            0.9909501761625331,
+            -0.29855280109541493,
+            0.8413754695707754,
+            -0.5590401833488151,
+            -0.7343091959853261
+          ],
+          "gate": "vertical_grasp_task",
+          "posture": {
+            "passed": false,
+            "forward_world": [
+              -0.03809930294208742,
+              0.713922585291786,
+              -0.6991873749758498
+            ],
+            "angle_from_down_rad": 0.7965360991830962,
+            "maximum_angle_rad": 0.7853981633974483,
+            "measured_tracking_allowance_rad": 0.0,
+            "source": "task: broadly vertical from above; 45deg interpretation; axis from all neutral finger roots and pads; measured allowance: .05rad/s settled wrist bound /20Hz control"
+          }
+        },
+        "failed_path_nodes": [
+          45
+        ],
+        "min_table_clearance_m": 0.05560886430561629,
+        "commanded_peak_translation_m_s": 0.010023529447883428,
+        "commanded_peak_joint_rad_s": 0.5519589475321318,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained"
+      },
+      "palm_difference": 0.0,
+      "pad_difference_m": 0.0
+    },
+    {
+      "label": "equivalent",
+      "q": [
+        0.06738479962285528,
+        -0.016752674841052088,
+        0.2609118749734342,
+        2.872855467004819,
+        2.782448100724316,
+        -0.013870475779748759,
+        0.29282947770334783,
+        0.7638396738755341,
+        0.6770424641159497,
+        0.7309393170839147,
+        1.4975162744522095,
+        1.020721435546875,
+        1.0210628509521484,
+        -0.0006821569264698036,
+        0.806610588901134,
+        -0.5877036843983239,
+        -0.8641875585528188
+      ],
+      "steps": 240,
+      "path": {
+        "passed": true,
+        "audit_complete": true,
+        "total_nodes": 40,
+        "checked_nodes": 40,
+        "first_rejection": null,
+        "failed_path_nodes": [],
+        "min_table_clearance_m": 0.010653785086158371,
+        "commanded_peak_translation_m_s": 0.05402837994996079,
+        "commanded_peak_joint_rad_s": 0.27354149460318,
+        "native_rate_hz": 120,
+        "object_guard_scope": "original close/probe exemption retained"
+      },
+      "palm_difference": 6.106226635438361e-16,
+      "pad_difference_m": 1.5959455978986625e-16
+    }
+  ]
+}

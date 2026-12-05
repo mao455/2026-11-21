@@ -1,0 +1,32 @@
+{
+  "status": "superseded_by_three_finger_priority",
+  "target_per_hand": 2,
+  "source": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/wuji_threefinger_videos_20261205/source_v33_recording",
+  "priority_objects": [
+    "abc_15836",
+    "abc_56856"
+  ],
+  "excluded": [
+    "box",
+    "cylinder"
+  ],
+  "counts": {
+    "wuji": 0,
+    "threefinger": 0
+  },
+  "active": {
+    "wuji": {
+      "object": "abc_15836",
+      "status": "recording",
+      "pid": 234901,
+      "started_unix": 1796438367.2190924
+    },
+    "threefinger": {
+      "object": "abc_15836",
+      "status": "waiting_for_slot"
+    }
+  },
+  "attempts": [],
+  "started_unix": 1796438258.4889207,
+  "superseded_unix": 1796438741.4890492
+}

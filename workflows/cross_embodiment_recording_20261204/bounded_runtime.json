@@ -1,0 +1,19 @@
+{
+  "workers": 2,
+  "shared_simulator_slots": [
+    0,
+    1
+  ],
+  "runtime": "/home/CNS2025331827/docs/grasp_small_obj/FingerEyeLab/outputs/cross_embodiment_recording_20261204/bounded_source/FingerEyeLab/experiments/rax_dexbin_tinyobj",
+  "admission_limits": {
+    "gpu_used_mib": 8192,
+    "gpu_temperature_c": 76,
+    "gpu_power_w": 300,
+    "minimum_available_ram_gib": 18
+  },
+  "expected_peak_gpu_mib": 10000,
+  "controller_unchanged": true,
+  "evaluator_unchanged": true,
+  "physics_unchanged": true,
+  "reason": "Conservative resource limits requested after host restart"
+}

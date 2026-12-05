@@ -1,0 +1,13 @@
+{
+  "reason": "user requested corrected initial orientation and open posture",
+  "unix": 1796442255.7860603,
+  "owned_pids": [
+    256045,
+    256079,
+    256356,
+    256573,
+    256575,
+    256576
+  ],
+  "status": "interrupted_not_scored"
+}

@@ -3,6 +3,38 @@ import hashlib,json,re
 from pathlib import Path
 import numpy as np
 from visual_observation import CAMERAS,OBS_KEYS,FRAME_KEYS,TOP_KEYS,ROBOT_KEYS,CALIBRATION_KEYS
+
+def validate_initial_posture_description(description):
+    fields={'initial_q','initialization','task_frame'}
+    if not (fields & description.keys()):return
+    assert fields <= description.keys()
+    q=np.asarray(description['initial_q'],dtype=float)
+    limits=np.asarray(description['joint_limits'],dtype=float)
+    assert q.shape==(len(description['joint_names']),) and np.isfinite(q).all()
+    assert np.all(q>=limits[:,0]-1e-6) and np.all(q<=limits[:,1]+1e-6)
+    frame=description['task_frame']
+    required={'forward_axis_in_palm','source'}
+    anatomy={'version','approach_kind','flexion_coherence','maximum_tilt_rad','planning_joint_bounds','digits'}
+    assert required<=set(frame)<=required|anatomy
+    if 'version' in frame:
+        assert set(frame)==required|anatomy and frame['version']=='flexion_side_v1'
+        assert frame['approach_kind'] in ('palmar_normal','finger_cage_axis')
+        assert 0.<frame['maximum_tilt_rad']<=np.pi/4
+        for name,bounds in frame['planning_joint_bounds'].items():
+            assert name in description['joint_names']
+            index=description['joint_names'].index(name)
+            assert limits[index,0]<=bounds[0]<bounds[1]<=limits[index,1]
+        for digit in frame['digits']:
+            assert set(digit)=={'finger','link','root_link','flexion_side_local','flexion_side_in_root'}
+            for key in ('flexion_side_local','flexion_side_in_root'):
+                direction=np.asarray(digit[key],float)
+                assert direction.shape==(3,) and np.isfinite(direction).all() and abs(np.linalg.norm(direction)-1.)<1e-8
+    axis=np.asarray(frame['forward_axis_in_palm'],dtype=float)
+    assert axis.shape==(3,) and np.isfinite(axis).all() and abs(np.linalg.norm(axis)-1.)<1e-8
+    initialization=description['initialization']
+    assert set(initialization)=={'version','source','opening_goal'}
+    assert initialization['version']=='urdf_open_down_v1'
+
 class ObservationGuard:
     def __init__(self,public):
         self.public=Path(public).resolve();self.last=-1;self.frame=-1;self.top=None;self.seen=set();self.cameras=None;self.dimension=None;self.initial_geometry=None;self.geometry_stat=None
@@ -10,6 +42,7 @@ class ObservationGuard:
         assert set(response)==({'ok','observation','robot_description'} if initial else {'ok','observation'})
         if initial:
             r=response['robot_description']
+            validate_initial_posture_description(r)
             self.cameras=set(r['fingereye_calibration'])
             self.dimension=len(r['joint_names'])
             from hand_description import HandDescription
@@ -73,7 +106,7 @@ class ObservationGuard:
             a=np.load(p,allow_pickle=False,mmap_mode='r');assert a.dtype==np.uint8 and a.shape==(120,160,3)
             self.seen.add(p.name)
         if initial:
-            r=response['robot_description'];assert ROBOT_KEYS<=set(r)<=ROBOT_KEYS|{'contact_mode','source_urdf_path','base_joint_names','palm_link','root_link','finger_chains','source_to_runtime_joint_names','pads'} and set(r['fingereye_calibration'])==self.cameras
+            r=response['robot_description'];assert ROBOT_KEYS<=set(r)<=ROBOT_KEYS|{'contact_mode','source_urdf_path','base_joint_names','palm_link','root_link','finger_chains','source_to_runtime_joint_names','pads','initial_q','initialization','task_frame'} and set(r['fingereye_calibration'])==self.cameras
             for n,v in r['fingereye_calibration'].items():assert set(v)==CALIBRATION_KEYS and v['logical_name']==n
         self.top=frozen;self.last=o['step']
         if complete:self.frame=max(self.frame,c['step']//4)

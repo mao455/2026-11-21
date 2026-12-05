@@ -1,0 +1,16 @@
+{
+  "original_worktree": "/home/CNS2025331827/docs/grasp_small_obj",
+  "unchanged": true,
+  "before": {
+    "status_sha256": "8d3e00100b5936ba6e8bdcb07feaf92126a9f05b2c4941310ceff18b89fbaa83",
+    "index_sha256": "e147ccfbb8d09b36fc36a8b54a51cba759711af09bc6c2e04e3291d5ca2feea5",
+    "unstaged_diff_sha256": "c1eaf395806416271d34b776eeef3c8813b26884184ae58c73f114395fd9e592",
+    "staged_diff_sha256": "3037eed4954b699c802045499a3065acbc045eec0329dc1035cb7383ac71f90c"
+  },
+  "after": {
+    "status_sha256": "8d3e00100b5936ba6e8bdcb07feaf92126a9f05b2c4941310ceff18b89fbaa83",
+    "index_sha256": "e147ccfbb8d09b36fc36a8b54a51cba759711af09bc6c2e04e3291d5ca2feea5",
+    "unstaged_diff_sha256": "c1eaf395806416271d34b776eeef3c8813b26884184ae58c73f114395fd9e592",
+    "staged_diff_sha256": "3037eed4954b699c802045499a3065acbc045eec0329dc1035cb7383ac71f90c"
+  }
+}
