@@ -19,7 +19,7 @@ def validate_initial_posture_description(description):
     if 'version' in frame:
         assert set(frame)==required|anatomy and frame['version']=='flexion_side_v1'
         assert frame['approach_kind'] in ('palmar_normal','finger_cage_axis')
-        assert 0.<frame['maximum_tilt_rad']<=np.pi/4
+        assert 0.<frame['maximum_tilt_rad']<=np.pi/2
         for name,bounds in frame['planning_joint_bounds'].items():
             assert name in description['joint_names']
             index=description['joint_names'].index(name)

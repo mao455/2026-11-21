@@ -158,8 +158,10 @@ class NonconvexObjectAuditTests(unittest.TestCase):
     def test_native_dagger_object_remains_nonconvex_and_auditable(self):
         # Optional integration regression when run inside the full FingerEye
         # workspace; the copied package does not depend on the external object.
-        path = Path(__file__).resolve().parents[4] / 'FingerEyeLab/assets/objects/manifest_native_obj/abc_268985_native.obj'
-        if not path.exists():
+        parents = Path(__file__).resolve().parents
+        path = (parents[4] / 'FingerEyeLab/assets/objects/manifest_native_obj/abc_268985_native.obj'
+                if len(parents) > 4 else None)
+        if path is None or not path.exists():
             self.skipTest('Original DAgger object is not included in this package location')
         obj = trimesh.load_mesh(path, process=True)
         audit = ConcaveAudit({'hand': trimesh.creation.box(extents=[.001] * 3)}, obj)

@@ -1,252 +1,302 @@
 [
   {
     "path": "anatomical_grasp.py",
-    "lines": 102,
-    "purpose": "从 URDF 计算解剖闭合方向"
+    "lines": 209,
+    "purpose": "从 URDF 计算解剖闭合方向",
+    "sha256": "975b64bbb1c11d1d15085149fa818b382bf0956da3fabb85d087f30558fb436e"
   },
   {
     "path": "closure_task.py",
     "lines": 146,
-    "purpose": "闭合 IK 与有限行程验证"
+    "purpose": "闭合 IK 与有限行程验证",
+    "sha256": "8b9f24720c200cd27f7c9fd727dc6e983f77ff8854ea329726ae647a774bcdcf"
   },
   {
     "path": "concave_acceleration.py",
     "lines": 53,
-    "purpose": "凹形几何审计加速"
+    "purpose": "凹形几何审计加速",
+    "sha256": "98e0758c45befb37fcbae8d53ff076c1c966ed865ec13e11886d955416e8818c"
   },
   {
     "path": "contact_affordance.py",
     "lines": 61,
-    "purpose": "共享功能接触面判断"
+    "purpose": "共享功能接触面判断",
+    "sha256": "fe93d2626ead7f407d0307926ca7babe6991addb719c9107dbb9e7ff76e0dd07"
   },
   {
     "path": "contact_diagnostics.py",
     "lines": 116,
-    "purpose": "原生接触诊断侧车，仅离线"
+    "purpose": "原生接触诊断侧车，仅离线",
+    "sha256": "56cafd56ca5c3b835163fe3a95da0eb0172a0c847e9329acc56d694349736869"
   },
   {
     "path": "contact_intent.py",
-    "lines": 276,
-    "purpose": "有限物面目标与误差"
+    "lines": 282,
+    "purpose": "有限物面目标与误差",
+    "sha256": "ffee83670b1cd9ef5d32a2cfbff9a0c6230f4a4a45aa31769170488c2c54bfdc"
   },
   {
     "path": "contact_regions.py",
     "lines": 1346,
-    "purpose": "有限接触面与候选组合"
+    "purpose": "有限接触面与候选组合",
+    "sha256": "dd0c6f773e525b04d0d42c13d83555184716076c808ccdc2385a02beb8b4e6fb"
   },
   {
     "path": "convex_geometry.py",
     "lines": 54,
-    "purpose": "凸物体几何审计"
+    "purpose": "凸物体几何审计",
+    "sha256": "eaa690269030f548fae56f267a558349ad6dcd77d57f0480751a70f8c7a00a0c"
   },
   {
     "path": "diagnostics.py",
     "lines": 40,
-    "purpose": "原生接触读取，仅离线"
+    "purpose": "原生接触读取，仅离线",
+    "sha256": "06d0c2156fa7bd68f595c6dbd3967b14a08a4f6400900c406ac367b60a9d16d7"
   },
   {
     "path": "evaluator.py",
     "lines": 153,
-    "purpose": "原评分器"
+    "purpose": "原评分器",
+    "sha256": "31ddc54031124d2f561a512edb96e0adce2da94c1cae174692e982034a93b22b"
   },
   {
     "path": "fingereye_camera_cfg.py",
     "lines": 78,
-    "purpose": "共享镜头模块参数"
+    "purpose": "共享镜头模块参数",
+    "sha256": "f6ff242f819dac29ef835a7360f3c9be24949ea4f283cf0d46113bb5d4786737"
   },
   {
     "path": "geometry.py",
     "lines": 136,
-    "purpose": "原作者网格严格几何审计"
+    "purpose": "原作者网格严格几何审计",
+    "sha256": "b7c23bbfb3c6c7f55226a9dfd76f753022738c807803b63a0fc62f8716d1a181"
   },
   {
     "path": "geometry_acceleration.py",
     "lines": 75,
-    "purpose": "相同几何语义的加速"
+    "purpose": "相同几何语义的加速",
+    "sha256": "e451ede2686c42d6f5860993747e42e55bf7b4bd677fbb8bec3717f480900ed0"
   },
   {
     "path": "grasp_mechanics.py",
     "lines": 1021,
-    "purpose": "接触承重及抗扭评分"
+    "purpose": "接触承重及抗扭评分",
+    "sha256": "4836ff647a1420b8a8bed0396c92a251193b0278ee10dc5629adaf7426f846e1"
   },
   {
     "path": "gravity.py",
     "lines": 30,
-    "purpose": "物体的世界重力"
+    "purpose": "物体的世界重力",
+    "sha256": "957fb78cb4c4069b8574d4d06aa4f258cab496c17201280a77781749aef6eecb"
   },
   {
     "path": "hand_description.py",
     "lines": 255,
-    "purpose": "运动链、FK、碰撞结构和关节语义"
+    "purpose": "运动链、FK、碰撞结构和关节语义",
+    "sha256": "7f9510261358cf16c46bcaa6941b988a8991ea4bf1bdf664af427c0198705d99"
   },
   {
     "path": "hand_runtime.py",
     "lines": 974,
-    "purpose": "URDF 规范化、表面候选、相机装配和物理驱动"
+    "purpose": "URDF 规范化、表面候选、相机装配和物理驱动",
+    "sha256": "ab04cb77fb54fde853567ab9b7078baf4e79135dd8a7f91f70299a993911d11d"
   },
   {
     "path": "host.py",
     "lines": 342,
-    "purpose": "子进程协议与原 evaluator 汇总"
+    "purpose": "子进程协议与原 evaluator 汇总",
+    "sha256": "174bc4964fb0eaff1021ea92e26032672c742b96666e2b18d67d57db2ae53bab"
   },
   {
     "path": "initial_image.py",
     "lines": 4,
-    "purpose": "实时初始俯视图接口，拒绝历史回放"
+    "purpose": "实时初始俯视图接口，拒绝历史回放",
+    "sha256": "ba884f57f423561a94552d45d067f3ea18a5ac99ffe54e6599137cbbbdddf4dd"
   },
   {
     "path": "initial_rgb_geometry.py",
     "lines": 127,
-    "purpose": "初始公共 RGB 几何接口"
+    "purpose": "初始公共 RGB 几何接口",
+    "sha256": "24cfd2a490853b958c0a4bf224fa567c3acf21a6975753628be5de06eae2b9c1"
   },
   {
     "path": "joint_path.py",
     "lines": 215,
-    "purpose": "整手关节路径与避碰"
+    "purpose": "整手关节路径与避碰",
+    "sha256": "0b8e0a3da135878d141adeb64ed0636c1e3e6bcd17ab89854ccc4d900191847a"
   },
   {
     "path": "kinematic_candidates.py",
-    "lines": 129,
-    "purpose": "按整手 FK 排名的种子"
+    "lines": 130,
+    "purpose": "按整手 FK 排名的种子",
+    "sha256": "7e97b6c14ea2fda3ce6d63488b962a88d7c6d68a62de1100da0cdb954113f3ce"
   },
   {
     "path": "lighting.py",
     "lines": 26,
-    "purpose": "固定场景光照"
+    "purpose": "固定场景光照",
+    "sha256": "7a3f71c49b0e8216d51993cf093ae9af7e7c8c3afa9b0636bd17bd4ab5928156"
   },
   {
     "path": "motor_feedback.py",
     "lines": 196,
-    "purpose": "逐指命令/实测响应与阻滞反馈"
+    "purpose": "逐指命令/实测响应与阻滞反馈",
+    "sha256": "2158df71dd2d4fb325f571a4cbf584164f45ca7533bf420cca752167b5d79bfd"
   },
   {
     "path": "nonconvex_object_audit.py",
     "lines": 214,
-    "purpose": "master 的 CPU 凹形网格距离、三角形和包含检查"
+    "purpose": "master 的 CPU 凹形网格距离、三角形和包含检查",
+    "sha256": "97c9d216418d0330a2f17221fe999e341b9d06624a6f7bc2636ad378c421e1a6"
   },
   {
     "path": "object_geometry.py",
     "lines": 25,
-    "purpose": "按原网格分派凸/凹物体几何审计"
+    "purpose": "按原网格分派凸/凹物体几何审计",
+    "sha256": "49e676a6cfcfbab2e99ee4ca8ab31b7c02125b2f9dbb950f6dd6c8dfac49926e"
   },
   {
     "path": "objects.py",
     "lines": 13,
-    "purpose": "私有物体资源清单"
+    "purpose": "私有物体资源清单",
+    "sha256": "b296d16704c008ac4640fe1062257abdccf44e462a301affe56ba9c725d44f20"
   },
   {
     "path": "observation_guard.py",
     "lines": 112,
-    "purpose": "维度自适应在线观测边界检查"
+    "purpose": "维度自适应在线观测边界检查",
+    "sha256": "54ef4fb52137367312bcef1e67919e8835da7b0eed1fd36fa0f7b9dc7a0042db"
   },
   {
     "path": "open_hand_initialization.py",
     "lines": 135,
-    "purpose": "URDF 张手和掌朝下初始姿态"
+    "purpose": "URDF 张手和掌朝下初始姿态",
+    "sha256": "89aabd0a03c612df50a8be52e2799c5d34ede57a507b560b740ef74d714e2112"
   },
   {
     "path": "recording.py",
-    "lines": 5,
-    "purpose": "最小 RGB 记录模式接口"
+    "lines": 94,
+    "purpose": "最小 RGB 记录模式接口",
+    "sha256": "80a676a76ef1373eb21f16f752ccb9ab695c339db802269ac3f2121b5961c9dc"
   },
   {
     "path": "resources.py",
     "lines": 38,
-    "purpose": "仿真进程资源租约"
+    "purpose": "仿真进程资源租约",
+    "sha256": "f07765589edbb0106d24d268b8227793365d88c87e54cdd76527690587d271a9"
   },
   {
     "path": "run_grasp.py",
     "lines": 34,
-    "purpose": "唯一用户入口，选手与默认场景、自动输出"
+    "purpose": "唯一用户入口，选手与默认场景、自动输出",
+    "sha256": "e1e9665c9531a136c21357aeeac08de2f2bab7de2a73b61645426c61df88043e"
   },
   {
     "path": "sandbox.py",
     "lines": 42,
-    "purpose": "观测隔离挂载"
+    "purpose": "观测隔离挂载",
+    "sha256": "bd84a0616c87b76594732405048d286950bc2146a743420dce8ad48c95ea6322"
   },
   {
     "path": "self_contacts.py",
     "lines": 52,
-    "purpose": "整手自接触记录，仅离线"
+    "purpose": "整手自接触记录，仅离线",
+    "sha256": "fa30d5f21824978f5b9a7749f8abb052545dabc510dfd9c0b728da45929eb15f"
   },
   {
     "path": "sim_backend.py",
-    "lines": 411,
-    "purpose": "固定的 120/20/30 Hz 物理与观测循环"
+    "lines": 412,
+    "purpose": "固定的 120/20/30 Hz 物理与观测循环",
+    "sha256": "26d2e69e5a40d55997631fdb8e4d06c2c292f505090a0c0c8ed52c37cc6b4433"
   },
   {
     "path": "sim_env/__init__.py",
     "lines": 0,
-    "purpose": "仿真环境包"
+    "purpose": "仿真环境包",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
     "path": "sim_env/base_config.py",
     "lines": 279,
-    "purpose": "Isaac 基础配置"
+    "purpose": "Isaac 基础配置",
+    "sha256": "fb0ff70c895aa2b650e2e62027c8191732f893a9dfce1d68eff9ead2168e2466"
   },
   {
     "path": "sim_env/base_environment.py",
     "lines": 1239,
-    "purpose": "Isaac 基础环境"
+    "purpose": "Isaac 基础环境",
+    "sha256": "1ee0864d9caff1343375813ad9b3c448c7b609f4c46e8d636bc495847cb19604"
   },
   {
     "path": "sim_env/camera_config.py",
     "lines": 416,
-    "purpose": "镜头内参和装配元数据"
+    "purpose": "镜头内参和装配元数据",
+    "sha256": "c7bafd9f9b966e74f722fac1fdf9172d60148d06eaa66438d955fa8f98b928a3"
   },
   {
     "path": "sim_env/camera_recorder.py",
     "lines": 577,
-    "purpose": "相机采样工具"
+    "purpose": "相机采样工具",
+    "sha256": "66f76d4d13f2577c805d3e518e10688b52c922466d146fc2595a038c3fa1ef80"
   },
   {
     "path": "sim_env/hand_config.py",
     "lines": 23,
-    "purpose": "URDF 关节数量与初态驱动的场景配置"
+    "purpose": "URDF 关节数量与初态驱动的场景配置",
+    "sha256": "8c0e6aa3134fd2e43fa3305a85771914c8400c3ac4e2d90f10fe0645064aad9f"
   },
   {
     "path": "sim_env/hand_environment.py",
     "lines": 9,
-    "purpose": "公共掌手场景类"
+    "purpose": "公共掌手场景类",
+    "sha256": "ef5e729910def4654aa5e4fb49a7d767c17d070b46354a105753d54450c86ef7"
   },
   {
     "path": "sim_env/scene_config.py",
     "lines": 104,
-    "purpose": "物体物理配置"
+    "purpose": "物体物理配置",
+    "sha256": "b2ccace41ff82a7533474ede9caec0536b9e719a1fae402dc1088f8f87650d1e"
   },
   {
     "path": "sim_env/scene_environment.py",
     "lines": 810,
-    "purpose": "物体场景环境"
+    "purpose": "物体场景环境",
+    "sha256": "d418946aec2f42021dfcefba64a668f84080b9aa3951aed81bd9fa0b69d9b01c"
   },
   {
     "path": "sim_env/scene_tools.py",
     "lines": 381,
-    "purpose": "场景几何工具"
+    "purpose": "场景几何工具",
+    "sha256": "a8354b464379a688498e1caa24abc705b158f3ca62d3ceb43a60b6798f19a1af"
   },
   {
     "path": "simulator.py",
     "lines": 427,
-    "purpose": "Isaac 启动和关节名映射"
+    "purpose": "Isaac 启动和关节名映射",
+    "sha256": "edec0755edf979c5a18974605308aa4b0acfe9891ee12a0c249056748d1a8c95"
   },
   {
     "path": "strategy.py",
-    "lines": 6764,
-    "purpose": "唯一共享抓取策略"
+    "lines": 6953,
+    "purpose": "唯一共享抓取策略",
+    "sha256": "f95cdb0d012a20af7843b7a6f4309419891a22915925a66f3ee305cc6fe2dfad"
   },
   {
     "path": "surface_repair.py",
     "lines": 74,
-    "purpose": "同面修正和可执行替代接触"
+    "purpose": "同面修正和可执行替代接触",
+    "sha256": "f0bb016b46f3a362ce74c25cbf044f9eb66581bfd67d6608320ad5a8e3167ce1"
   },
   {
     "path": "visual_observation.py",
     "lines": 14,
-    "purpose": "观测字段白名单"
+    "purpose": "观测字段白名单",
+    "sha256": "56a05105c33122dc113c4d919ec258bad2d0eef5549ddc834702579c9457de31"
   },
   {
     "path": "worker.py",
     "lines": 67,
-    "purpose": "策略 RPC 运行器"
+    "purpose": "策略 RPC 运行器",
+    "sha256": "1c6b53cbc7200c6e596b39b08eea8b587ae905ead266d47c479520d70143e466"
   }
 ]

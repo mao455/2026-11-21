@@ -20,8 +20,8 @@ class LegalRepairTests(unittest.TestCase):
 
     def test_encoder_roundoff_is_projected_only_in_the_command_path(self):
         state=self.fixture(3.73e-8);measured=state['obs']['actual_q'].copy();prefixes=[]
-        def complete(*args,command_prefix,**kw):
-            prefixes.append(command_prefix)
+        def complete(*args,command_prefix=None,**kw):
+            if command_prefix is not None:prefixes.append(command_prefix)
             return None
         with ExitStack() as ctx:
             for name in ('s5_note','apply_contact_geometry','s13_log'):

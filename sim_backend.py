@@ -218,6 +218,7 @@ def main():
             if capture_state is not None and capture_state['step']==len(records):return
             start=time.perf_counter()
             names=['third_view',*finger_names] if observation_index==0 or FULL else finger_names
+            if FULL:recorder.frame_scene()
             frames=_measure('policy_rgb_render_readback',capture_cameras,env,cfg,names)
             done=time.perf_counter()
             q=backend._env_to_canonical_q(env,env.hand.data.joint_pos[0].cpu().numpy())
@@ -391,7 +392,7 @@ _S16_MODE='deferred'
 _s16_finalize_records=finalize_records
 _measure=measured
 _marks={};_active_requests=[];_idle=[0.]
-FULL=False
+FULL=os.environ.get('FINGEREYE_RECORD_VIDEO','0')=='1'
 
 def _measure_idle(seconds):_idle[0]+=seconds
 

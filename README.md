@@ -1,3 +1,75 @@
+# FingerEye 跨手抓取：当前公开核心（2026-12-07）
+
+本次公开的是实验机当前维护工作树的完整可公开核心，包含此前未提交的有效修改。唯一物理执行入口是根目录 `run_grasp.py`；唯一在线共享策略是根目录 `strategy.py`。`host.py` 将该文件逐字节复制为运行目录的 `program/controller.py`，再由隔离 worker 加载 `/workspace/controller.py`。运行副本和 `harness_snapshot` 是证据，不是开发入口。实验机的 `scripts/crossembodiment` 是同一维护目录的符号链接。
+
+当前公开范围和逐文件 SHA256 见 [RELEASE_MANIFEST.json](RELEASE_MANIFEST.json)，50 个运行模块的职责、行数及哈希见 [RUNTIME_FILES.json](RUNTIME_FILES.json)。共 162 个公开核心、资产、测试和说明文件；发布清单自身不写入自引用哈希，Git 提交固定其字节。原公开仓库中无关的 `workflows/`、`validation/` 历史内容原样保留，不是当前运行依赖，也不用于拼接当前策略。本次没有新增源码实现、策略副本、启动器或版本目录。
+
+## 当前版本与验证范围
+
+上次四例物理执行与本次发布的运行源码一致。两份关键文件：
+
+| 文件 | SHA256 |
+| --- | --- |
+| `strategy.py` | `f95cdb0d012a20af7843b7a6f4309419891a22915925a66f3ee305cc6fe2dfad` |
+| `contact_intent.py` | `ffee83670b1cd9ef5d32a2cfbff9a0c6230f4a4a45aa31769170488c2c54bfdc` |
+
+当前策略保留 RGB 配准/重新融合状态与体素坐标朝向的正确性修复；没有加入未经证实的 IK 回退。此前已生效的未变目标轴执行保护、闭合连接预检和候选预算修复一并发布。已退出维护的 `relative_clearance.py`、对应测试和 runtime_v3 构建器没有放回，host 白名单也不依赖它们。
+
+本次仅做发布组装和 CPU 验证，没有重跑物理矩阵，也没有修改算法、物理、驱动、保护或双评分。相对上次四例，新增改动仅有本说明、两个文件清单，以及既有 `test_nonconvex_object_audit.py` 对浅目录下可选外部资产路径的边界检查；测试断言保持不变。这些发布改动没有另做物理实跑。
+
+在干净公开检出、清除 `PYTHONPATH` 和 `FINGEREYE_*` 环境注入后，完整原测试共 **234 项：232 通过、2 跳过、0 失败/错误**。`git diff --check` 通过。50 个运行模块来源、根策略动态加载、相机配置来源及真实入口到 host 的派发参数均核对；入口派发检查在物理边界使用替身，没有启动仿真。
+
+相对实验机上轮的 233 通过、1 跳过，少通过的一项是依赖未公开回放集合的 `test_grasp_replay.ReplayTests.test_real_default_frames_against_independent_steps`。另一项仍是可选原始 DAgger 网格回归。初次浅目录检出曾在后者的固定祖先层级访问处报 `IndexError`；已修正缺失资产处理，未修改任何评分断言或用空资产代替。
+
+```bash
+python -m unittest discover -p 'test_*.py'
+git diff --check
+```
+
+四例同源码历史实跑如下，主评分和严格评分分列；几何与完整性均通过。三指 15836 没有完成保持，其末段指标不能解释成抓取成功。没有完成新的同版全矩阵，不更新总体成功率。
+
+| 手型 / 物体 | 步数 | 真实闭合 | 末 240 步最低抬升 mm | 峰值世界角速度 rad/s | 主评分 / 严格评分 |
+| --- | ---: | --- | ---: | ---: | --- |
+| 三指 / abc_15836 | 3000 | 否 | -0.100001 | 0.000067457 | 失败 / 失败 |
+| 三指 / abc_56856 | 8310 | 是 | 30.473282 | 1.783297350 | 通过 / 失败 |
+| Wuji / abc_15836 | 12750 | 是 | 31.747056 | 0.687337374 | 通过 / 通过 |
+| XHand / abc_15836 | 8160 | 是 | 31.790355 | 1.387311629 | 通过 / 失败 |
+
+原 24 回合属于冻结的 `source_execution_v2`，策略 SHA256 `2b77b2482c7291b343f8147362c2bb66bcdd7327717e0808815e7d950d97efef`，主评分 8/24、严格评分 4/24，原始成绩不变。旧 `8813940c24d06737559dda19a6936567103891da9cedc97c081f8043e538293c` 版的三指 56856 双通过也不是本版的成绩。原始输入、录像、公共观测和新运行归档保留在实验机，未随此次发布上传。
+
+## 安装与运行
+
+使用 Linux 上已安装 Isaac Sim 5.1 / Isaac Lab 2.3 的 Python 环境，保留其 torch/CUDA；需要兼容 RTX 的 NVIDIA GPU/驱动和系统 `bubblewrap`。Isaac/Omniverse、torch、gymnasium 由仿真环境提供。其余运行依赖见 `requirements.txt`；shapely 是 trimesh 相关几何依赖，本次检查为 2.1.2，gymnasium 为 1.2.1。完整测试还会导入现有离线回放模块，需要 `requirements-replay.txt` 中的依赖；回放不参与在线策略。不要用安装这些文件的过程替换 Isaac 的 torch。
+
+```bash
+python -m pip install -r requirements.txt -r requirements-replay.txt
+python run_grasp.py --robot-urdf robots/wuji/hand.urdf
+python run_grasp.py --robot-urdf robots/xhand/hand.urdf --output /path/to/new_output
+```
+
+默认场景、盒体网格与物体清单位于 `examples/`。`--output` 必须为尚不存在的目录，默认写入 `outputs/<时间戳>/`。自备物体使用 `--objects /path/to/objects.json --case-file /path/to/case.json`；物体清单沿用 `object_id`、相对 `asset` 和可选 `sha256` 字段，场景格式参照 `examples/box.json`。物体真值仅进入宿主仿真和评分，在线策略仍只读公共 RGB、编码器和静态手描述。
+
+运行流程：`run_grasp.py → host.py → sandbox.py/worker.py → strategy.py`；宿主 `sim_backend.py → simulator.py → sim_env/` 负责物理与相机，`evaluator.py` 和几何模块负责原双评分。手描述、相机适配、重建、候选、IK、执行、录制与现有测试均在根目录或原 `sim_env/` 路径，完整文件映射见两个清单。`grasp_replay.py`、`trace_native_preservation.py`、`trace_probe_coverage.py` 是既有离线诊断工具，不是替代物理入口。
+
+未打包的外部依赖及本地提供方式：
+
+- Isaac Sim / Isaac Lab、对应 GPU 驱动、torch 和系统 bubblewrap：在本地按供应方方式安装，在该 Python 环境运行。
+- 三指手供应方 URDF 与配套网格：自行放置完整资源目录，通过 `--robot-urdf /path/to/hand.urdf` 传入；不以其他手或空模型代替。Wuji、XHand 的现有公开 URDF/网格、Wuji 许可、相机名义标定和 authored collider 配置已包含。
+- 原始 abc 实验物体和可选 DAgger 测试网格：取得合法本地资产后用物体清单/场景传入。可选测试仍使用原工作区祖先目录下的 `FingerEyeLab/assets/objects/manifest_native_obj/abc_268985_native.obj`；缺失时明确跳过。
+- 实验回放集合和轨迹：本地提供 `validation/viser_replay/combined_collection.json` 及其中引用的原记录，或给现有 `grasp_replay.py --manifest /path/to/collection.json`。这些数据不是在线运行依赖；仅使用可信本地 pickle。未上传原始观测、视频或新输出目录。
+
+`selfcollisions.json` 和 `xhand_collision.json` 中的旧绝对路径是已公开资产的来源记录；运行配置 `config/authored_collision.json` 使用仓库内相对资源。精确 URDF 不匹配缓存时沿用现有 URDF 转换路径，不需要原实验目录。
+
+## 持续维护约定
+
+只修改已有文件；禁止新增开发、测试、验证、录制、启动或临时脚本，禁止 `strategy_vN`、`source_vN`、平行入口、手型/物体专用实现及同名函数末尾覆盖。测试加到既有测试文件，临时检查直接用命令行。重复逻辑合入现有职责最接近的函数，证实废弃后直接删除，不以改名、搬移或整块注释代替。结果进入新的数据输出目录；冻结归档、原始输入/哈希/录像及用户已有工作保留。运行期间不得修改 host 完整性覆盖文件，包括 validation JSON；不从 `program/controller.py` 或 `harness_snapshot` 开发，不按旧 HEAD 重置工作树。
+
+## 历史说明（按各自版本解读）
+
+以下保留此前公开说明，仅代表各段注明的旧版本和当时实验。旧工作流、源码快照和未完成队列描述不构成本次发布的运行依赖或新成功率；当前入口、文件范围、哈希及测试以本文上半部分和当前清单为准。历史链接沿用公开仓库原内容。
+
+---
+
 # 2026-12-05 代码与脚本快照
 
 本次同步截至 **2026-12-05 13:35（北京时间）** 的跨手型抓取工作区，包含当时尚未提交的源码修改。运行入口仍为根目录 `run_grasp.py`；`recording.py` 与 `sim_env/camera_recorder.py` 保留录制接口。

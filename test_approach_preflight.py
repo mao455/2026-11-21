@@ -28,6 +28,7 @@ class ApproachPreflightTests(unittest.TestCase):
     def run_approach(self,blocked):
         robot,closed,initial,clear,route=fixture(blocked)
         with patch.object(s,'close_ik',side_effect=lambda r,q,p:q.copy()), \
+             patch.object(s,'pregrasp_open_ik',side_effect=lambda r,q,p:q.copy()), \
              patch.object(s,'clear_unused_digits',side_effect=clear), \
              patch('joint_path.plan_finger_rrt_connect',side_effect=route) as rrt:
             acts=s._S3_APPROACH(robot,closed,np.zeros((1,3)),np.zeros((1,3)),initial)

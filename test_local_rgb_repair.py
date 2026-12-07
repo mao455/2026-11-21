@@ -58,6 +58,7 @@ class LocalCandidateTests(unittest.TestCase):
         robot,q,initial,clear,_=fixture(False)
         robot.tips=lambda q:(np.array([q[:3]]),None)
         with patch.object(s,'close_ik',side_effect=lambda r,q,p:q.copy()), \
+             patch.object(s,'pregrasp_open_ik',side_effect=lambda r,q,p:q.copy()), \
              patch.object(s,'clear_unused_digits',side_effect=clear), \
              patch.object(s,'stage3_approach',side_effect=AssertionError('global route')), \
              patch.object(s,'_s5_servo_preview',return_value=([],dict(passed=True,min_table_clearance_m=.001))):

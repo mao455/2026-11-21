@@ -1,0 +1,5 @@
+# Use alongside the repository's existing environment; no Isaac/torch changes.
+viser==1.0.30
+fast-simplification==0.2.0
+# Only needed for the optional browser validation script:
+playwright==1.65.3

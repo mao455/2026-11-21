@@ -69,6 +69,63 @@ class RGBRegistrationTests(unittest.TestCase):
         for frame in volume.frame_set.values():frame['robot_depth'][:]=.05
         self.assertTrue(register(volume)[1]['valid'])
 
+    def test_registration_fusion_registration_preserves_reference_but_rebuilds_voxel_axes(self):
+        from contact_intent import ObservedContactSupport, observed_opposition_tangent
+        volume=OrthoVolume(shift=.003)
+        first,report=register(volume)
+        # A nonidentity accumulated reference must not orient a new world grid.
+        rotation=s.Rotation.from_euler('z',.4).as_matrix()
+        first['rgb_pose_matrix'][:3,:3]=rotation
+        first.update(rgb_voxel_rotation=rotation,half=np.array([.01,.01,.006]),table_z=0.)
+        volume.resolution=.001;volume.points=np.array([[x,y,z] for x in [-.006,.006] for y in [-.002,.002] for z in [.004,.008]])
+        volume.boundary=volume.points.copy()
+        state=dict(info=first,volume=volume,obs=dict(image_state=dict(step=8)))
+        fused,_=s.s5_rgb_envelope(state,dict(valid=True))
+        self.assertEqual(fused['rgb_update_kind'],'fusion')
+        self.assertNotIn('rgb_incremental_rotation',fused)
+        np.testing.assert_array_equal(fused['rgb_pose_matrix'],first['rgb_pose_matrix'])
+        np.testing.assert_array_equal(fused['rgb_voxel_rotation'],np.eye(3))
+        clean=dict(fused,rgb_pose_matrix=np.eye(4))
+        query=np.array([[.0066,.0024,.004]])
+        np.testing.assert_allclose(ObservedContactSupport(fused).offsets(query),[[.0001,0,0]],atol=1e-12)
+        np.testing.assert_allclose(ObservedContactSupport(fused).ray_entries(query,[[-1,0,0]]),[.0001],atol=1e-12)
+        args=([1.,0,0],.004,[-.0065,.0065],.002,.003)
+        self.assertEqual(observed_opposition_tangent(fused,*args),observed_opposition_tangent(clean,*args))
+        # Register the freshly fused volume; voxel orientation composes from
+        # its own frame, while contact references retain the cumulative pose.
+        fresh=OrthoVolume(shift=.003)
+        fused.update(rgb_occupied_points=fresh.points.copy(),rgb_boundary_points=fresh.points.copy(),collision_points=fresh.points.copy(),center=np.array([0.,0.,.011]))
+        with patch.object(s,'s9_exposure',side_effect=lambda obs:obs):
+            again,check=s.register_rgb_rigid(fresh,dict(image_state=dict(step=12)),fused)
+        self.assertTrue(check['valid'],check)
+        np.testing.assert_allclose(again['rgb_voxel_rotation'],again['rgb_incremental_rotation'])
+        np.testing.assert_allclose(again['rgb_pose_matrix'][:3,:3],again['rgb_incremental_rotation']@rotation)
+        self.assertEqual(again['rgb_geometry_epoch'],8)
+
+    def test_two_registrations_compose_points_normals_and_voxel_frame(self):
+        volume=OrthoVolume(shift=.003);first,report=register(volume)
+        fresh=OrthoVolume(shift=.004)
+        with patch.object(s,'s9_exposure',side_effect=lambda obs:obs):
+            second,check=s.register_rgb_rigid(fresh,dict(image_state=dict(step=8)),first)
+        self.assertTrue(check['valid'],check)
+        np.testing.assert_allclose(second['rgb_voxel_rotation'],second['rgb_incremental_rotation']@first['rgb_voxel_rotation'])
+        targets=np.array([[-.01,0,.011],[.01,0,.011]]);inward=np.array([[1.,0,0],[-1.,0,0]])
+        meta=dict(targets=targets,contact_fingers=['a','b'],hand_contact_regions=[0,0],rgb_contact_pose=np.eye(4))
+        state=dict(robot=SimpleNamespace(select_pair=lambda *a:None),c=dict(meta=meta,inward=inward),ctx=None,last=np.zeros(7),obs=dict(actual_q=np.zeros(7)))
+        with patch.object(s,'s5_note'):
+            update=s._s5_selected_surface_change(state,second,0.)
+        pose=second['rgb_pose_matrix']
+        np.testing.assert_allclose(update['updated_targets_m'],targets@pose[:3,:3].T+pose[:3,3])
+        np.testing.assert_allclose(update['updated_normals'],-inward@pose[:3,:3].T)
+        # A contact intent predating a fusion cannot be transported by pose
+        # alone, even if the newest observation is another registration.
+        second['rgb_geometry_epoch']=4
+        with patch.object(s,'s5_note'),patch.object(s,'ContactIntent') as intent:
+            intent.return_value.goals.return_value=targets
+            intent.return_value.normals=-inward
+            s._s5_selected_surface_change(state,second,0.)
+            intent.assert_called_once()
+
 
 class StationaryRetryTests(unittest.TestCase):
     def run_case(self,*,duplicate=False,moving=False,valid_after=None,unstable=False):

@@ -115,9 +115,10 @@ def joint_region_proposals(bank,targets,inward,limit=8):
   world=np.einsum('nij,nkj->nki',rot,source)+targets.mean(0);wn=np.einsum('nij,nkj->nki',rot,n)
   normal=np.arccos(np.clip(np.sum(wn*inward,axis=2),-1,1));err=np.linalg.norm(world-targets,axis=2)
   source_axis=fk[r.palm_link][:3,:3]@r.palm_forward_axis;axis=np.einsum('nij,j->ni',rot,source_axis);tilt=np.arccos(np.clip(-axis[:,2],-1,1))
-  costs=np.sum(err**2,axis=1)*1500**2/2+np.sum((wn-inward)**2,axis=(1,2))*12**2/2+penalties[k]+(np.maximum(tilt-np.pi/4+.01,0)*30)**2
+  tilt_limit=float(getattr(r,"maximum_tilt",np.pi/4))
+  costs=np.sum(err**2,axis=1)*1500**2/2+np.sum((wn-inward)**2,axis=(1,2))*12**2/2+penalties[k]+(.2*(1-np.cos(tilt)))**2
   for j in np.argsort(costs,kind='stable')[:5]:
-   if tilt[j]>np.pi/4-.005:continue
+   if tilt[j]>tilt_limit-.005:continue
    T=rot[j];q=configs[k].copy();q[r.base_indices[:3]]=targets.mean(0)-T@center[j];q[r.base_indices[3:]]=Rotation.from_matrix(T).as_euler('ZYX');q=np.clip(q,r.lo+2e-6,r.hi-2e-6)
    fk2=r.fk(q);clear=float(r.vertices(fk2)[:,2].min()-bank.checker.table_z);cost=float(costs[j]+.5*(min(clear-.001,0)*5000)**2)
    result.append(dict(score=cost,regions=tuple(int(i)for i in ids[j]),q=q,normal_error_rad=normal[j].tolist(),position_error_m=err[j].tolist(),table_clearance_m=clear,source='joint source-region SVD with whole-hand measured/Sobol articulation; exact endpoint/path still required'))

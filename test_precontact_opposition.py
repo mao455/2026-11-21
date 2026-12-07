@@ -55,6 +55,19 @@ class ApproachIntentTests(unittest.TestCase):
         np.testing.assert_allclose(update['updated_normals'],[[-1.,0.,0.],[1.,0.,0.]])
         self.assertTrue(update['material'])
 
+    def test_fusion_ignores_stale_incremental_registration_fields(self):
+        info=wedge();rows=s._s12_precontact_opposition(info,[1.,0,0],.4)
+        targets=np.array([r['point_world_m'] for r in rows])
+        meta=dict(contact_fingers=['a','b'],hand_contact_regions=[0,0],targets=targets,
+            contact_target_method='precontact_opposition',height_fraction=.4)
+        state=dict(robot=SimpleNamespace(select_pair=lambda *a:None),c=dict(meta=meta,inward=np.array([[1.,0,0],[-1.,0,0]])),last=np.zeros(7),obs=dict(actual_q=np.zeros(7)),ctx=None)
+        refined=dict(info,rgb_update_kind='fusion',rgb_incremental_rotation=np.eye(3),
+            rgb_pose_matrix=np.eye(4),collision_points=info['collision_points']+[.002,0,0])
+        with patch.object(s,'s5_note'):
+            update=s._s5_selected_surface_change(state,refined,.002)
+        np.testing.assert_allclose(update['updated_targets_m'],targets+[.002,0,0])
+        self.assertTrue(update['material'])
+
 
     def test_rejected_direct_candidates_retain_both_region_families(self):
         # Exercise producer and fallback consumer together after all direct IK
@@ -126,7 +139,7 @@ class SelectedChordRevalidationTests(unittest.TestCase):
     def test_near_replan_retains_observed_low_height_hypotheses(self):
         info=wedge();info['rgb_occupied_points']=np.array([[0.,0.,.004],[0.,0.,.005],[0.,0.,.006]])
         q=np.zeros(8);state=dict(robot=SimpleNamespace(),info=info,obs={'actual_q':q,'step':0},last=q,checker=None,ctx=None,c={'inward':np.array([[1.,0.,0.],[-1.,0.,0.]])})
-        with patch.object(s,'s13_legal_start',return_value=q),patch.object(s,'_s5_motion_path',return_value=[]),patch.object(s,'_s12_path_gate',return_value={'passed':True}),patch.object(s,'s5_note'),patch.object(s,'s11_contact_candidates',return_value=([],[]))as plan:
+        with patch.object(s,'s13_legal_start',return_value=q),patch.object(s,'_s5_motion_path',return_value=[]),patch.object(s,'_s12_path_gate',return_value={'passed':True}),patch.object(s,'s5_note'),patch.object(s,'rank_contact_candidates',return_value=([],[]))as plan:
             s.s5_full_rgb_replan(state)
         heights=plan.call_args.args[7]
         self.assertTrue(any(abs(h*2*info['half'][2]-.0045)<1e-10 for h in heights))

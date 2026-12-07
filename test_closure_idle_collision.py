@@ -50,6 +50,7 @@ class IdleClosureTests(unittest.TestCase):
         q = np.zeros(7)
         with patch.object(strategy, '_s5_unused_links', return_value={'idle_link'}), \
              patch.object(strategy, 'close_ik', return_value=q), \
+             patch.object(strategy, 'pregrasp_open_ik', return_value=q), \
              patch.object(strategy, '_s12_path_gate', return_value=dict(
                  passed=True, checked_nodes=1, min_table_clearance_m=.01,
                  first_rejection=None)):

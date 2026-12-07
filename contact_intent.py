@@ -25,11 +25,17 @@ def observed_height_fractions(info, legacy=(.85, .6, .4)):
     height = 2 * float(info['half'][2])
     if height <= 0:
         raise ValueError('Positive observed envelope height required')
-    result = list(legacy)
-    for z in np.quantile(points[:, 2], [.25, .5, .75]):
+    side=np.asarray(info.get('rgb_side_supported_points',np.empty((0,3))),float)
+    if side.ndim!=2 or side.shape[1]!=3 or not np.isfinite(side).all():
+        raise ValueError('Invalid side-supported RGB points')
+    preferred=side if len(side) else points
+    result = []
+    for z in np.quantile(preferred[:, 2], [.5, .25, .75]):
         fraction = max(.004, float(z) - table) / height
-        if not any(abs(fraction - old) * height < .0005 for old in result):
+        if not any(abs(fraction - old) * height < .0005-1e-12 for old in result):
             result.append(fraction)
+    for fraction in legacy:
+        if not any(abs(fraction-old)*height<.0005-1e-12 for old in result):result.append(fraction)
     return tuple(result)
 
 
@@ -48,7 +54,7 @@ def observed_opposition_tangent(info, axis, z, bounds, tangent_center, probe_cap
         raise ValueError('Invalid observed RGB occupied points')
     axis=np.asarray(axis,float);tangent=np.cross([0.,0.,1.],axis)
     voxel=float(info.get('rgb_voxel_m',.001));half=.5*voxel
-    rotation=np.asarray(info.get('rgb_pose_matrix',np.eye(4)),float)[:3,:3]
+    rotation=np.asarray(info.get('rgb_voxel_rotation',np.asarray(info.get('rgb_pose_matrix',np.eye(4)))[:3,:3]),float)
     z_half=half*np.sum(abs(rotation[2]))
     section=points[abs(points[:,2]-float(z))<=z_half+1e-12]
     report=dict(available=True,passed=False,probe_cap_m=float(probe_cap),
@@ -120,7 +126,7 @@ class ObservedContactSupport:
         points = info.get('rgb_occupied_points')
         self.points = None if points is None else np.asarray(points, float)
         self.half = .5 * float(info.get('rgb_voxel_m', .001))
-        self.axes = np.asarray(info.get('rgb_pose_matrix', np.eye(4)), float)[:3,:3]
+        self.axes = np.asarray(info.get('rgb_voxel_rotation', np.asarray(info.get('rgb_pose_matrix', np.eye(4)))[:3,:3]), float)
         if not np.allclose(self.axes.T @ self.axes, np.eye(3), atol=1e-7):
             raise ValueError('RGB voxel frame must be orthonormal')
         if self.points is not None:

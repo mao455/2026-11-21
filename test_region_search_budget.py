@@ -42,4 +42,23 @@ class RegionSearchBudgetTests(unittest.TestCase):
         self.assertEqual(self.inspect(True,102.)['deadline'],102.)
 
 
+
+    def test_candidate_count_is_independent_of_palm_tilt_limit(self):
+        from kinematic_candidates import joint_region_proposals
+        poses={k:np.eye(4) for k in ['a','b','palm']}
+        robot=SimpleNamespace(
+            patch_options=[[dict(point=np.array([x,y,0.]),normal=np.array([n,0.,0.]))
+                for y in [0.,.001]] for x,n in [(-.01,1),(.01,-1)]],
+            contact_links=['a','b'],palm_link='palm',palm_forward_axis=np.array([0.,0.,-1.]),
+            maximum_tilt=np.pi/4,base_indices=np.arange(6),lo=np.full(6,-10.),hi=np.full(6,10.),
+            fk=lambda q:poses,vertices=lambda fk:np.array([[0.,0.,.01]]))
+        bank=SimpleNamespace(robot=robot,checker=SimpleNamespace(table_z=0.),
+            group_bank=lambda:([np.zeros(6)],[poses],np.array([.01]),np.array([0.])))
+        for limit in [1,2,4]:
+            with self.subTest(limit=limit):
+                rows=joint_region_proposals(bank,np.array([[-.01,0.,.02],[.01,0.,.02]]),
+                    np.array([[1.,0.,0.],[-1.,0.,0.]]),limit=limit)
+                self.assertEqual(len(rows),limit)
+                self.assertEqual(len({x['regions'] for x in rows}),limit)
+
 if __name__=='__main__':unittest.main()
