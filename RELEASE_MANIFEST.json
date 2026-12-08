@@ -1,8 +1,8 @@
 {
   "kind": "current_public_core_release",
-  "snapshot_at": "2026-12-08T03:15:52.908322+00:00",
-  "public_parent_commit": "0147db5ca06b9f572518130b28529b85a2c01993",
-  "source": "Sole maintenance working tree; D6 runtime frozen for 24 physical episodes. Publication updates documentation only and overlays the explicit core inventory on public main.",
+  "snapshot_at": "2026-12-08T06:46:16.810835+00:00",
+  "public_parent_commit": "fda3c92aa6f735ee5ebaf226fe8b01ffa60c096d",
+  "source": "Sole maintenance working tree. Frozen D6 online core unchanged; publication includes documentation and curated experimental reports only. The 162-file core inventory is separate from the report inventory.",
   "entry": "run_grasp.py",
   "policy": "strategy.py",
   "loading_chain": [
@@ -24,8 +24,8 @@
     {
       "path": "README.md",
       "role": "documentation",
-      "bytes": 29238,
-      "sha256": "768e959fdcb2f3e1ca2f80aea48309c7f3142c909b74ef7a79fa526e6ff98552"
+      "bytes": 31354,
+      "sha256": "2eb7326b842d93c93499103bd0eba056106a67cf4495f4eec37e2f4f9f52a593"
     },
     {
       "path": "RUNTIME_FILES.json",
@@ -1146,7 +1146,7 @@
       "test_transfer_fix.py"
     ]
   },
-  "publication_status": "Public core release snapshot; the enclosing Git commit identifies the release. Remote publication is verified separately.",
+  "publication_status": "Code and curated reports only. Raw-data release cancelled; original experiment directories remain local. The enclosing Git commit identifies this snapshot.",
   "public_base_commit": "0147db5ca06b9f572518130b28529b85a2c01993",
   "current_research_changes": {
     "runtime": [
@@ -1230,5 +1230,11 @@
       "RELEASE_MANIFEST.json"
     ],
     "new_physical_runs": 0
+  },
+  "report_publication": {
+    "index": "validation/research_20261208/PUBLICATION_INDEX.json",
+    "scope": "code and experimental reports only",
+    "raw_data_published": false,
+    "online_algorithm_changed": false
   }
 }

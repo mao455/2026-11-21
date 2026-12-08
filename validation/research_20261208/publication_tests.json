@@ -1,0 +1,19 @@
+{
+  "tests_run": 256,
+  "passed": 254,
+  "skipped": [
+    {
+      "test": "test_real_default_frames_against_independent_steps (test_grasp_replay.ReplayTests.test_real_default_frames_against_independent_steps)",
+      "reason": "Local experiment collection unavailable"
+    },
+    {
+      "test": "test_native_dagger_object_remains_nonconvex_and_auditable (test_nonconvex_object_audit.NonconvexObjectAuditTests.test_native_dagger_object_remains_nonconvex_and_auditable)",
+      "reason": "Original DAgger object is not included in this package location"
+    }
+  ],
+  "failures": 0,
+  "errors": 0,
+  "source_tree_import_leaks": {},
+  "elapsed_seconds": 5.566103482968174,
+  "physical_matrix_rerun": false
+}

@@ -1,0 +1,51 @@
+{
+  "scope": "Preregistered new-shape validation after D6 code freeze; all three hands, two previously unused stable flat-base convex shapes, shared +/-2mm xy and .31/-.27rad yaw perturbations. Not a paired source comparison; no retuning after reveal.",
+  "n": 6,
+  "main": 1,
+  "strict": 1,
+  "geometry": 4,
+  "rows": [
+    {
+      "label": "xhand_octagonal_frustum",
+      "main": false,
+      "strict": false,
+      "geometry": false,
+      "failure": "invalid_episode_geometry"
+    },
+    {
+      "label": "threefinger_octagonal_frustum",
+      "main": false,
+      "strict": false,
+      "geometry": true,
+      "failure": "actual_lift"
+    },
+    {
+      "label": "wuji_octagonal_frustum",
+      "main": false,
+      "strict": false,
+      "geometry": false,
+      "failure": "invalid_episode_geometry"
+    },
+    {
+      "label": "xhand_skew_frustum",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "failure": null
+    },
+    {
+      "label": "threefinger_skew_frustum",
+      "main": false,
+      "strict": false,
+      "geometry": true,
+      "failure": "actual_lift"
+    },
+    {
+      "label": "wuji_skew_frustum",
+      "main": false,
+      "strict": false,
+      "geometry": true,
+      "failure": "actual_lift"
+    }
+  ]
+}

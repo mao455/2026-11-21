@@ -1,0 +1,24 @@
+功能,原XHand设计及依赖,当前通用实现,证据边界/未解,证据
+历史来源,Stage17两个开发物体三照明主6/6、严格3/6；c559为命令回放等价祖先,按源码哈希、Git路径和回放核对，不以分支名或D111混合成绩代替,同宿主原始A尚未复现,history_audit.txt;historical_strategy_sources.json;single_replay.json
+关节表示,18维固定顺序与固定thumb/index角色,URDF运动链、合法关节限位、自动两指/三指组合,已泛化；闭链和mimic传动尚不支持,README.md;strategy.py:Robot;hand_description.py
+初态与掌姿,PRIMITIVE历史关节抓姿、接近轨迹和闲置指弯曲,刚性末端组件中心、铰轴/带符号限位、FK和碰撞检查形成开手向下姿态,本轮移除assembly任务先验；未改驱动,removed_grasp_priors.json;removed_assembly_1.json;removed_assembly_2.json
+接触生成,手工POINTS/NORMALS/DISTALS与component3毫米采样,末节及固定附件碰撞三角网格密集远端射线；原13射线暴露/支撑门限,历史点不抄入代码；旧候选有生成缺口,initial_region_geometry.json;offline_reproduction.json;functional_frontier.json
+候选压缩,少量人工已选区域,先功能面筛选再压缩；尺度2*max(norm(p-mean(p)))保持刚体不变,修复有用区域被压缩损失及旋转造成排序变化,compression_audit.json;d2_manifest.json
+默认区域,历史XHand两标定片,内侧对齐>=0.5后优先完整支撑圆盘，再比较远端伸出,XHand离线8/8恢复；Wuji默认区域产生回归,deployed_offline.json;wuji_successful_regions_available.json;wuji_contact_factorial.json
+区域与法向,历史法向不等于真实网格局部法向,保存源表面法向；控制参考点、预接触闭合方向、目标表面法向分开,直接替换法向未恢复旧自动片；边缘接触法向仍不确定,normal_ablation.json;wuji_normal_cone_sensitivity.json
+IK与端点,固定2指几何与姿态先验,统一FK/逐指误差/限位/整手桌面及源碰撞门限,本轮没有放宽原门限或加入历史轨迹种子,offline_comparison.csv;deployed_offline.json
+全路径与闭合,已验证单手接近和有限闭合逻辑,完整路径、闭合预览、原5.5/7.5mm总帽、28轮及逐增量检查,保留；端点通过不等于路径或承重通过,centroid_global_corridor.json;local_region_search.json
+重力力矩,固定成功姿态隐含合理的夹持线,D3按abs(u dot ((公共占用均值-两目标中点) cross 重力单位向量))排序,均匀密度共享假设；毫米分桶；仅改变原预算内机会,d3_changes.patch;gravity_lever_summary.json
+同输入因果定位,历史任务与当前物体不同，不能混作物理配对,冻结地图、目标、实测初态、区域、通用种子和原门限，分离地图/目标敏感性；逐指令比较12例,D6新覆盖丢失分支12例均未触发；地图在新分支前已不同，不能把两例改善唯一归于D6,d6_extended_execution_audit.json;d6_same_input_quality_replay.json;d6_wuji_map_target_factorial.json
+RGB融合,单手固定相机角色与曝光配对,动态相机装配、原RGB修复保留；融合窗内等待静止；原3mm缓冲前观察,原240步观察预算、90%后备和总预算不变,prebuffer_fusion_replay.json;d2_manifest.json
+编码器阻滞与预载,位置跟踪亏差作为接触代理,保留逐指反馈、耦合保护及原预载帽；离线由合法编码器/命令拟合自由驱动响应,Wuji自由响应系数约0.38；简单残差分类在三指手反而更差，未部署；不将残差当接触力,public_drive_identifiability.json;public_drive_contact_audit.json;public_drive_response_summary.json
+承重质量模型,成功轨迹隐含接触与力学经验,共享摩擦/质量/法向不确定性假设+URDF effort与Jacobian,当前LP仍用包络中心；源法向和视觉面法向替换均有敏感性,occupied_reference_quality.json;wuji_normal_cone_sensitivity.json
+试抬、保持、恢复,RGB支持分类、试抬、保持和有限恢复,沿用任务逻辑；完整原物理、几何和双评分,D3三指抬升转动显著减小；Wuji未解,d2_d3_loaded_motion_private.json;d3_matrix_receipts.json
+光学与硬件,真实相机光学和驱动物理配置,保留必要校准；剔除抓取pads及task frame注入,真实摩擦/刚度不能由URDF独断；须共享假设/合法标定/在线估计,removed_grasp_priors.json;before_manifest.json;d3_manifest.json
+未知物体,历史高通过率仅两个开发物体,D6冻结后新增两种截锥及平移/朝向扰动，三手共6例；修正原点六例单列,两队列仍运行；旧椭球第92步初始几何违规不作为抓取能力证据,d6_fresh_shape_plan.json;d6_corrected_shape_plan.json;d5_corrected_ellipsoid_initial_geometry_audit.json
+配对解释,公开B最低四例主3/4、严格1/4,D5全12主6/12、严格3/12、几何9/12；D6主8/12、严格4/12、几何12/12,B无等价完整12例；D6最低四例主3/4严格2/4；Wuji15836退化，不用缺失基线宣称总体提升,paired_results.json;d6_matrix_receipts.json
+指令与实测接近连接,原单手初态/轨迹使连接差异隐含较小,D4分别验证上一指令及当前编码器到首路径节点的连接；所需时间计入原总步数,受控连接由6步改为24步，峰值1.414→0.561rad/s；D4十二例此修复未激活，不能用其解释物理差异,approach_command_connection_replay.json;d4_geometry_connection_audit.json
+整手闭合耦合,固定闲置指安排隐含了有效自由度,D5仅在原闭合解失败后开放未接触指关节，满足相同整手几何与原目标残差,保留100微米残差、50微米有效进给、逐段路径及原行程帽；不是放宽闭合门限,pending_whole_hand_closure.json;d5_threefinger_56856_audit.json;final_changes.patch
+RGB更新后的计划有效性,旧计划的闭合行程通常与旧视觉目标一起使用,D6新地图重算实际FK行程对可见入口的覆盖；局部修复重新计算同一承重质量,几何安全短行程不保证能接触；同输入22组一致；物理变化仍有输入/时限混杂,pending_rgb_task_freshness_replay.json;d6_same_input_quality_replay.json;d6_extended_execution_audit.json
+预接触目标集合,历史固定点/抓姿隐含了可解的控制目标,"离线从视觉不确定性u、原闭合帽C与可见入口e构造U=min(u,max(0,C-e-u))；试验U/2外移",未部署。Wuji15836原有界规划恢复一个完整覆盖候选，稳健承重余量为0；另两候选路径过但覆盖不足,precontact_interval_full_planner.json;precontact_interval_screen.json;precontact_target_set_review.txt
+冻结后新形状验证,三手共用冻结D6，六个新形状/扰动回合,原预算和双评分，逐例失败保留,冻结后预登记的新形状六例（八边形截锥/偏心四边形截锥，平移±2mm、朝向+.31/-.27rad）已完成：主 1/6、严格 1/6、几何 4/6。三手使用同一冻结算法、原物理和预算，输入哈希不变；这是新形状验证，不是前后源码配对。 xhand：主1/2、严格1/2。 wuji：主0/2、严格0/2。 threefinger：主0/2、严格0/2。 不是配对源码对照或重复成功率估计,d6_fresh_shape_receipts.json

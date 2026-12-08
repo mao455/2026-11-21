@@ -1,0 +1,126 @@
+{
+  "kind": "code_and_reports_only",
+  "code_commit": "fda3c92aa6f735ee5ebaf226fe8b01ffa60c096d",
+  "raw_data_included": false,
+  "release_assets": [],
+  "notes": "Original reports are preserved byte for byte. References to local raw evidence do not imply those files are public. The inventory excludes its own hash.",
+  "file_count_excluding_this_index": 17,
+  "files": [
+    {
+      "path": "followup_summary.json",
+      "bytes": 2762,
+      "sha256": "caf688124f70dfe3d35d47bff30e6a1717b61706c50df8c37076b7fb205e3706",
+      "kind": "summary_or_publication_report"
+    },
+    {
+      "path": "near_rgb_4320_20261207/final_report.txt",
+      "source": "near_rgb_4320_20261207/final_report.txt",
+      "bytes": 19071,
+      "sha256": "fb1b8c73f95f5c274a625c656c27a1c2887a3f916244310e2f7e11f9daefe275",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "pregrasp_endpoint_20261207/final_report.txt",
+      "source": "pregrasp_endpoint_20261207/final_report.txt",
+      "bytes": 10822,
+      "sha256": "b4ac69d495dd7ce2ff20556936796f6d3b34b2aa11880346cfd91d6d3016cef6",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "pregrasp_endpoint_20261207/target_runs.csv",
+      "source": "pregrasp_endpoint_20261207/target_runs.csv",
+      "bytes": 1257,
+      "sha256": "b68bcb27266d74a3e76da1cd1f2d8590c1ee7db8ecc6ba67ae645f69a3907b8c",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "publication_status.txt",
+      "bytes": 1543,
+      "sha256": "9d3fe5c3ab3a1e031c1b10514d7be9688647c5b9c3aeb6793761d6c1231cc5e2",
+      "kind": "summary_or_publication_report"
+    },
+    {
+      "path": "publication_tests.json",
+      "bytes": 705,
+      "sha256": "4f2758c0e975b1ed2101714a47077a7bb9cfd20735f10af6c494752659d7fe83",
+      "kind": "summary_or_publication_report"
+    },
+    {
+      "path": "urdf_functional_contact_20261207/d6_corrected_shape_final.json",
+      "source": "urdf_functional_contact_20261207/d6_corrected_shape_final.json",
+      "bytes": 1065,
+      "sha256": "c9c42aa1d4e735ffd8beaec68c271962b83494be5c2a64b36b364d007bb8dddc",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "urdf_functional_contact_20261207/d6_fresh_shape_final.json",
+      "source": "urdf_functional_contact_20261207/d6_fresh_shape_final.json",
+      "bytes": 1262,
+      "sha256": "d0a18ca7319fecd746443837fd7598a6bd3bc8d7e277c998fa22e93af1eb9e06",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "urdf_functional_contact_20261207/d6_matrix_final.json",
+      "source": "urdf_functional_contact_20261207/d6_matrix_final.json",
+      "bytes": 1764,
+      "sha256": "05a62ea86947bff67c284987c0f0db50a17a354bf7b8ad872f3c0d51f445acab",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "urdf_functional_contact_20261207/d6_paired_results.pdf",
+      "source": "urdf_functional_contact_20261207/d6_paired_results.pdf",
+      "bytes": 21292,
+      "sha256": "add599e8516bb373f04e56d927f5d4a3f0f64c9920db350583fe1b6fb314eced",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "urdf_functional_contact_20261207/d6_paired_results.png",
+      "source": "urdf_functional_contact_20261207/d6_paired_results.png",
+      "bytes": 115359,
+      "sha256": "a30323541db237264e7444f144b27b09b5ef72015727d505963f2ee21b600c85",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "urdf_functional_contact_20261207/final_report.txt",
+      "source": "urdf_functional_contact_20261207/final_report.txt",
+      "bytes": 17550,
+      "sha256": "566ba819b74a28b5e5fa1a97fc3590f202f9b9407a7a918461c2d46497ffcc45",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "urdf_functional_contact_20261207/history_audit.txt",
+      "source": "urdf_functional_contact_20261207/history_audit.txt",
+      "bytes": 2016,
+      "sha256": "8f7a9923f06d4e96e6d984306850379d19eb79a2f70d49b6f7f42d53bb7c0bec",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "urdf_functional_contact_20261207/offline_comparison.csv",
+      "source": "urdf_functional_contact_20261207/offline_comparison.csv",
+      "bytes": 10736,
+      "sha256": "293f23abf7f81d1fd2c585616c5c847c1060717af6f243fb24bc0aa9d1c455f8",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "urdf_functional_contact_20261207/paired_results.csv",
+      "source": "urdf_functional_contact_20261207/paired_results.csv",
+      "bytes": 2667,
+      "sha256": "d7cadedf3249febaa15d8ef02ed3f2dce03906d59416de44e0dd2bd00a4a20df",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "urdf_functional_contact_20261207/policy_dependency_audit.csv",
+      "source": "urdf_functional_contact_20261207/policy_dependency_audit.csv",
+      "bytes": 7196,
+      "sha256": "fc6714fb4257e6c6ab48d173e9abfcb0bc8a1a40d9a7d5fe97644533d108a8e0",
+      "kind": "research_report_or_summary"
+    },
+    {
+      "path": "urdf_functional_contact_20261207/precontact_target_set_review.txt",
+      "source": "urdf_functional_contact_20261207/precontact_target_set_review.txt",
+      "bytes": 4005,
+      "sha256": "4300442bca55760aafa9d8939c3e493a6affb5998647f7c379c4027041581a8d",
+      "kind": "research_report_or_summary"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "scope": "twelve paired development cases",
+  "n": 12,
+  "main": 8,
+  "strict": 4,
+  "geometry": 12,
+  "rows": [
+    {
+      "label": "threefinger_56856",
+      "main": true,
+      "strict": false,
+      "geometry": true,
+      "failure": null
+    },
+    {
+      "label": "wuji_15836",
+      "main": false,
+      "strict": false,
+      "geometry": true,
+      "failure": "actual_lift"
+    },
+    {
+      "label": "xhand_15836",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "failure": null
+    },
+    {
+      "label": "threefinger_15836",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "failure": null
+    },
+    {
+      "label": "xhand_cylinder",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "failure": null
+    },
+    {
+      "label": "xhand_56856",
+      "main": true,
+      "strict": false,
+      "geometry": true,
+      "failure": null
+    },
+    {
+      "label": "xhand_box",
+      "main": true,
+      "strict": false,
+      "geometry": true,
+      "failure": null
+    },
+    {
+      "label": "wuji_56856",
+      "main": false,
+      "strict": false,
+      "geometry": true,
+      "failure": "actual_lift"
+    },
+    {
+      "label": "wuji_box",
+      "main": false,
+      "strict": false,
+      "geometry": true,
+      "failure": "actual_lift"
+    },
+    {
+      "label": "wuji_cylinder",
+      "main": false,
+      "strict": false,
+      "geometry": true,
+      "failure": "actual_lift"
+    },
+    {
+      "label": "threefinger_box",
+      "main": true,
+      "strict": false,
+      "geometry": true,
+      "failure": null
+    },
+    {
+      "label": "threefinger_cylinder",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "failure": null
+    }
+  ]
+}

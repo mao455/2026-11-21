@@ -1,0 +1,88 @@
+{
+  "code_commit": "fda3c92aa6f735ee5ebaf226fe8b01ffa60c096d",
+  "strategy_sha256": "bc96d5b92a03b4e4b9e90741c47814498e2f0b77ca62738955d49bfdc5b0ea59",
+  "online_algorithm_changed_since_D6": false,
+  "baseline_repeats": [
+    {
+      "reset": 1,
+      "returncode": 0,
+      "source_drift": [],
+      "main_success": false,
+      "strict_success": false,
+      "geometry_passed": true,
+      "controller_completed": true,
+      "steps": 10188,
+      "case_sha256": "35e8f2bac496441e1acf1f1aeb6daedbebc79534e6cb0f76eb3f69f63c0ca799"
+    },
+    {
+      "reset": 2,
+      "returncode": 0,
+      "source_drift": [],
+      "main_success": false,
+      "strict_success": false,
+      "geometry_passed": true,
+      "controller_completed": true,
+      "steps": 10050,
+      "case_sha256": "35e8f2bac496441e1acf1f1aeb6daedbebc79534e6cb0f76eb3f69f63c0ca799"
+    },
+    {
+      "reset": 3,
+      "returncode": 0,
+      "source_drift": [],
+      "main_success": false,
+      "strict_success": false,
+      "geometry_passed": true,
+      "controller_completed": true,
+      "steps": 10470,
+      "case_sha256": "35e8f2bac496441e1acf1f1aeb6daedbebc79534e6cb0f76eb3f69f63c0ca799"
+    }
+  ],
+  "offline_same_input_ablation": [
+    {
+      "method": "D6",
+      "input_sha256": "376f794df457822cf9c77297d6ce0f4b6e1e2366d8b3c7c64381b40007d9d347",
+      "cpu_s": 542.2224267360001,
+      "accepted": 0,
+      "rejected": 263,
+      "reasons": {
+        "per_finger_position": 121,
+        "observed_RGB_contact_support": 140,
+        "endpoint_clearance_collision": 2
+      }
+    },
+    {
+      "method": "down",
+      "input_sha256": "376f794df457822cf9c77297d6ce0f4b6e1e2366d8b3c7c64381b40007d9d347",
+      "cpu_s": 417.046624894,
+      "accepted": 2,
+      "rejected": 54,
+      "reasons": {
+        "per_finger_position": 44,
+        "observed_RGB_contact_support": 10
+      }
+    },
+    {
+      "method": "interval",
+      "input_sha256": "376f794df457822cf9c77297d6ce0f4b6e1e2366d8b3c7c64381b40007d9d347",
+      "cpu_s": 26.313668428999996,
+      "accepted": 1,
+      "rejected": 5,
+      "reasons": {
+        "per_finger_position": 1,
+        "observed_RGB_contact_support": 4
+      }
+    },
+    {
+      "method": "both",
+      "input_sha256": "376f794df457822cf9c77297d6ce0f4b6e1e2366d8b3c7c64381b40007d9d347",
+      "cpu_s": 26.385108754999997,
+      "accepted": 1,
+      "rejected": 5,
+      "reasons": {
+        "per_finger_position": 1,
+        "observed_RGB_contact_support": 4
+      }
+    }
+  ],
+  "interpretation": "Offline substitutions only; accepted candidates are not physical successes. Down-only candidates lack closure coverage. Interval has closure coverage but zero robust load margin and has not been physically validated. Research remains incomplete."
+}

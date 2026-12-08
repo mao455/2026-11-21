@@ -1,0 +1,56 @@
+已保留 RGB 状态正确性修复；三指 abc_15836 从原初态的新实跑仍未完成抓取。没有加入未经证实的 IK 回退，已按限定停止扩展。
+
+唯一维护目录：/home/CNS2025331827/docs/fingereye_transfer_fix_20261205
+实际入口：run_grasp.py → host → 根目录 strategy.py。scripts/crossembodiment 的 realpath 仍指向同一目录。四轮 program/controller.py 的哈希和运行时 contact_intent.py 均与冻结维护源码一致。
+策略 SHA256：f95cdb0d012a20af7843b7a6f4309419891a22915925a66f3ee305cc6fe2dfad
+contact_intent.py SHA256：ffee83670b1cd9ef5d32a2cfbff9a0c6230f4a4a45aa31769170488c2c54bfdc
+改前策略：8813940c24d06737559dda19a6936567103891da9cedc97c081f8043e538293c。开始时原 692 项清单一致，没有覆盖后续工作。
+本次只改现有 strategy.py、contact_intent.py、test_rgb_registration.py、test_precontact_opposition.py；新增开发代码文件 0，删除文件 0。README 原维护约定继续有效。未重新清理项目、未新增入口或策略。原归档、输入、成绩和用户工作保留。
+
+保留的正确性修复：
+1. register_rgb_rigid 明确标记本次为 registration；s5_rgb_envelope 的重新融合明确标记 fusion，不再用遗留 rgb_incremental_rotation 判断更新方式。融合清除仅描述上次增量的四个字段，保留累计 rgb_pose_matrix。
+2. 新增状态字段 rgb_voxel_rotation 区分体素盒朝向与累计接触参考。世界轴生成的新网格使用单位朝向；刚体配准从上次网格朝向左乘本次旋转。ObservedContactSupport 和 observed_opposition_tangent 使用网格朝向；旧公共记录仍兼容原 pose 朝向。
+3. s12_select_contacts 绑定当前几何 epoch；_s5_selected_surface_change 仅在同一几何 epoch 的纯配准中用 T_new × inverse(T_source) 变换点，法向只旋转。融合或跨几何 epoch 均重新查询新包络上的目标、法向和对向支持，避免配准后重建或重建后再配准时继续沿用旧表面。
+4. 三项新增测试覆盖配准→融合→配准、连续两次配准、融合不受旧增量字段误导；同时验证体素距离、射线、累计变换、点与法向。完整测试 234 项：233 通过、1 跳过，比原 231 项增加 3 项有效测试；git diff --check 通过。四轮期间及结束后全部冻结文件一致。
+
+固定 4296 步的离线对照（仅原公共输入，无物理派发）：
+原 3916 曝光是配准，4296 曝光是重新融合，4320 是同步后的旧报错步。修正后 4819 个体素使用世界坐标轴，对向通道仍有支持；两指目标变化重新计算为 1.265213 / 2.215152 mm，法向变化 0。原零位移结论已消除。累计刚体参考保留。
+同一候选 1-joint-regions-148、同一目标和约束重新求解：q0 误差 1.150550 / 1.163030 mm、完整几何通过；q1 全量修正误差 1.144598 / 1.770855 微米，但 Empty_Link7 和 Empty_Link11 与公共 RGB 碰撞包络相交。未重做备用 144。
+现场实际手描述确认 hand_joint_5→Empty_Link7、hand_joint_8→Empty_Link11，选中区域 [0,3]。用原全分辨率碰撞网格记录 FCL 相交三角面、最近点、FK 和片内坐标。q1 返回 63 / 64 个相交见证；相对选中片中心的切向距离分别为 3.743–6.122 / 3.780–5.676 mm，大于片半径 1.2 / 0.88 mm，全部在所选片圆盘之外。属于同一末节的突出部分，不能整根末节豁免。这里只证实与公共包络相交，不声称已接触真实物体。q0 两末节最近间隙为 0.086969 mm / 0.000006507 mm。
+q(alpha) 仅在内存中找初值：0..1 粗间隔 0.025，再在每个观察到的误差/碰撞状态切换区间细化到 0.001，共 113 个不同样本；没有假设碰撞单调。每点记录真实 FK、双指误差/法向、限位、掌姿、桌面、自碰撞、物体包络碰撞及局部支持查询。预抓按原有对向射线支持口径，不额外要求预抓点已经贴上体素。
+双指误差首次同时合格的采样 alpha 为 0.309（阈值切换在 0.308..0.309），但 Empty_Link11 在 0..0.001 间已发生干涉；两个末节同时相交的采样起点为 0.095。全部条件通过的样本为 0。该结论只针对这个修正方向的采样，不证明全局无解。没有把插值线段下发，也没有将密集扫描加入全局候选循环。
+仅做一次 q0 热启动对照：复用原 upright 参数、原最小二乘和原几何查询，原目标误差目标带内留 0.6 mm 余量，并对冲突末节添加 0.1 mm 间隙目标；原接受门限仍为 0.8 mm。0.537 CPU 秒后 xtol 结束，完整几何通过，误差 1.003719 / 1.194162 mm，仍在 per_finger_position 被拒。没有保留此优化实验到在线代码。最好无碰撞基准 q0 的最大误差仍超门限 0.363030 mm。
+原 solve_target_ik / close_ik / solve_close_ik / _solve_close_ik_bounded 未修改；真实闭合原允许物体接触的语义保留。固定现场调用完整 _s5_local_rgb_repair 耗时 0.988 CPU 秒，首拒绝 per_finger_position，完整端点未通过，因此接近、闭合和抬升预览未进入。未绕过拒绝，也未启动新的全局搜索实验。
+
+同版、原入口、原初态的四次新物理执行：展示录像关闭，策略相机保留，单物理进程串行，OMP/OPENBLAS/MKL 均为 1。驱动、几何、限位、速度、物理、评分、规划预算均未改。
+首轮规划列是原 s9_io_audit 中最后观测派发至首次接近派发的无 RPC 墙钟区间（含末次感知与几何检查）；失败轮取最后观测之后至退出的无 RPC 尾段。不是纯 IK CPU；部分 s11 计时不冒充完整规划。完整回合时间来自原 result.elapsed_s，启动器墙钟另见 target_runs.csv。
+
+案例 | 首轮规划区间(s) | 完整回合(s) | 总步数 | 首次闭合起点/票据步 | 首次试抬/正式抬升步 | 末240步最低抬升(mm) | 峰值世界角速度(rad/s) | 主评分/严格评分 | 几何/完整性
+threefinger_15836 | 468.132 | 663.157 | 3000 | None/None | None/None | -0.100001 | 0.000067457 | False/False | True/True
+threefinger_56856 | 313.067 | 1076.898 | 8310 | 4584/4590 | 5586/5874 | 30.473282 | 1.783297350 | True/False | True/True
+wuji_15836 | 72.414 | 723.994 | 12750 | 7368/7374 | 8586/8874 | 31.747056 | 0.687337374 | True/True | True/True
+xhand_15836 | 44.673 | 445.095 | 8160 | 4800/4806 | 5436/5724 | 31.790355 | 1.387311629 | True/False | True/True
+
+三指 abc_15836：没有越过旧阻塞，也未到 4296 近场；新的初轮规划在 3000 步即没有完整候选，最终 finite_contact_search_exhausted。最早端点拒绝为 per_finger_position，首个被拒假设的误差 10.654158 / 12.564723 mm。没有真实闭合、试抬、正式抬升或保持；表中末240步指标是原评分器对最终观测段的统计，不代表完成保持。
+已定位第一处分歧：第 0 步公共 RGB 就有 89 个像素的 1 灰阶差异；全程到 3000 步的 500 条命令及全部共同公共观测的 q/qvel 完全一致。3000 步融合体素 6059→6065，最小 x 边界移动一个 1mm 体素，候选数 2→0。不能把这轮当作同一个 4296 输入的线上对照。固定同一旧初轮包络，改前/改后 s5_rgb_envelope 的原有数值数组逐项完全一致，仅增加明确状态元数据。具体像素差异的底层产生原因未在本轮继续追查，也未改渲染/PhysX。
+三指 abc_56856：完整端点、接近、闭合/抬升预览和真实执行均通过；早期/近场两次局部修复为 49.423 / 6.109 CPU 秒。完成抓取保持，主评分通过，严格评分失败；相较历史双通过轮属于需明确保留的结果退化，不能据不同 RGB 轨迹单独归因于此次状态修复。
+Wuji abc_15836：完整路径与执行通过；早期一次局部修复在位置误差拒绝后，原全局回退获得合法候选，局部拒绝耗时 4.640 CPU 秒。最终 12750 步、最低抬升与角速度和历史通过轮一致，双评分通过。
+XHand abc_15836：完整路径、闭合与保持通过；最低抬升 31.790355 mm，主评分通过、严格评分失败。沿用原角速度口径，未调增益。
+四例均没有 s5_rgb_full_restart 近场全局重启记录；主目标新轨迹在初轮已停止，因此不能说省去了原 278.883 秒。该数字仅是旧 4320 现场的历史回退成本。固定现场局部修复仍失败，若在线到达同一现场，原全局回退仍是下一条可达分支。
+
+历史记录单列（不同版本，不混作本轮结果）：
+原 24 回合冻结 source_execution_v2，SHA256 2b77b2482c7291b343f8147362c2bb66bcdd7327717e0808815e7d950d97efef，原主评分 8/24、严格评分 4/24。原始文件未修改，本轮没有重跑同版全矩阵，不发布新的总体成功率。
+历史 cleanup_15836：sha=2663b828da38e9163d299d3da2f341dfb88a6705b773de0b4251e9688c7fc6f0，steps=7236，最低抬升=31.798130mm，峰值角速度=1.399141221rad/s，主/严格=True/False。
+历史 final_wuji_15836：sha=8813940c24d06737559dda19a6936567103891da9cedc97c081f8043e538293c，steps=12750，最低抬升=31.747056mm，峰值角速度=0.687337374rad/s，主/严格=True/True。
+历史 final_threefinger_56856：sha=8813940c24d06737559dda19a6936567103891da9cedc97c081f8043e538293c，steps=7614，最低抬升=29.963098mm，峰值角速度=0.980957263rad/s，主/严格=True/True。
+历史 final_threefinger_15836：sha=8813940c24d06737559dda19a6936567103891da9cedc97c081f8043e538293c，steps=4320，最低抬升=-0.100001mm，峰值角速度=0.000070825rad/s，主/严格=False/False。
+
+证据索引（本报告同目录）：
+source_changes.patch / final_source_manifest.json / final_verification.json：本轮差异、冻结哈希、测试及零新增开发代码核验。
+input_receipts.json：原11项收据与本轮指定5份证据哈希核验，全部保留。
+corrected_fixture.json / fixed_local_replay.json：修正后的同现场公共输入、q0/q1 和完整局部修复首拒绝。
+endpoint_scan.json / warm_start_comparison.json / collision_witnesses.json / offline_summary.json：逐点端点检查、唯一热启动对照和三角面见证。
+initial_semantics_comparison.json / first_execution_divergence.json：相同初轮数值等价与新物理轨迹最早公共 RGB 分歧。
+physical_receipts.json / target_runs.json / target_runs.csv：原入口命令、环境、每例结果及计时口径。
+每例 episode/result.json、agent_trace.jsonl、steps.jsonl、backend_timing.json 和 public/：原始物理执行、双评分与公共观测；program/controller.py、harness_snapshot 仅作为运行证据。
+本轮没有新增求解器、备用池策略、对象/手型特例或开发源码目录。主目标未达成，已留下具体首拒绝与最好结果，停止扩展。

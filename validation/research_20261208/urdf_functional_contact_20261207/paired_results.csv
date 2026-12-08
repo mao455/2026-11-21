@@ -1,0 +1,13 @@
+hand,object,B_main,B_strict,D2_main,D2_strict,D2_geometry,D3_main,D3_strict,D3_geometry,D4_main,D4_strict,D4_geometry,D4_min_lift_mm,D4_steps,D5_main,D5_strict,D5_geometry,D5_min_lift_mm,D5_steps,D5_controller_completed,D5_error,D6_main,D6_strict,D6_geometry,D6_min_lift_mm,D6_steps,D6_controller_completed,D6_error
+xhand,15836,True,False,True,True,True,True,True,True,True,True,True,30.864704232953954,8388,True,True,True,30.716748740815092,7584,True,,True,True,True,30.84277531161206,8388,True,
+xhand,56856,,,True,False,True,True,False,True,True,False,True,28.943816032551695,7572,True,False,True,29.091721233271528,7572,True,,True,False,True,28.943816032551695,7572,True,
+xhand,box,,,True,False,True,True,False,True,True,False,True,31.815441157959867,8412,True,False,True,31.774679031514097,8412,True,,True,False,True,31.772626396559644,8364,True,
+xhand,cylinder,,,True,True,True,False,False,True,True,True,True,31.83604201331036,7440,True,True,True,31.83604201331036,7440,True,,True,True,True,31.83604201331036,7440,True,
+wuji,15836,True,True,False,False,True,False,False,True,False,False,True,-0.10000023030443117,9792,False,False,True,-0.10000092879636213,9738,True,,False,False,True,-0.10000069596571848,1824,True,
+wuji,56856,,,False,False,True,False,False,True,False,False,True,-0.004495661414694041,16308,False,False,True,-0.004501249350141734,19488,True,,False,False,True,2.0330676998128183,17718,True,
+wuji,box,,,False,False,True,False,False,True,False,False,True,-0.10000558540923521,18618,False,False,True,-0.10008847311837599,14676,False,RuntimeError: process exited without response: 137,False,False,True,-0.1004386504064314,12924,False,RuntimeError: process exited without response: 137
+wuji,cylinder,,,False,False,False,False,False,True,False,False,False,-0.10000372276408598,14712,False,False,False,-0.10000279144151136,14604,True,,False,False,True,-0.10000558540923521,14652,True,
+threefinger,15836,False,False,False,True,True,True,True,True,True,True,True,32.092621382616926,8334,False,False,False,32.375925984524656,10296,True,,True,True,True,32.057670709036756,8394,True,
+threefinger,56856,True,False,False,False,False,True,False,True,False,False,True,-1.3520821739803068,13668,False,False,False,-2.4146858413587324,7944,True,,True,False,True,29.9312675560941,7782,True,
+threefinger,box,,,True,False,True,True,False,True,True,False,True,32.067945059679914,8658,True,False,True,32.067945059679914,8658,True,,True,False,True,32.067945059679914,8658,True,
+threefinger,cylinder,,,True,True,True,True,True,True,True,True,True,31.8611392940511,8652,True,True,True,31.87108954443829,8688,True,,True,True,True,31.853256579779554,8724,True,

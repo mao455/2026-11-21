@@ -1,5 +1,17 @@
 # FingerEye 跨手抓取：D6 核心代码（2026-12-08）
 
+## 代码与实验报告公开（2026-12-08）
+
+当前在线核心仍是已公开的冻结 D6，策略 SHA256 为 `bc96d5b92a03b4e4b9e90741c47814498e2f0b77ca62738955d49bfdc5b0ea59`。本次同步实验报告、对照汇总表和结果图；后续目标区间、掌姿消歧等假设仍属于离线研究，未部署为新在线策略。
+
+- [D6 完整研究报告](validation/research_20261208/urdf_functional_contact_20261207/final_report.txt)、[原预抓端点对照](validation/research_20261208/pregrasp_endpoint_20261207/final_report.txt)和[近场 RGB 对照](validation/research_20261208/near_rgb_4320_20261207/final_report.txt)。
+- [版本配对汇总表](validation/research_20261208/urdf_functional_contact_20261207/paired_results.csv)、[离线接触区域对照表](validation/research_20261208/urdf_functional_contact_20261207/offline_comparison.csv)、[D6 结果图](validation/research_20261208/urdf_functional_contact_20261207/d6_paired_results.pdf)和[后续实验摘要](validation/research_20261208/followup_summary.json)。
+- [报告文件清单与 SHA256](validation/research_20261208/PUBLICATION_INDEX.json)、[发布范围说明](validation/research_20261208/publication_status.txt)和[公开检出测试摘要](validation/research_20261208/publication_tests.json)。
+
+本次仅公开代码与报告，不公开原始实验数据。RGB 数组、逐步轨迹、原始运行日志、私有评分/接触诊断、数值回放载荷和完整实验归档均保留在本地；没有原始数据 Release。报告中原有文件名、绝对路径和证据引用是实验溯源说明，不表示相应原始记录已上传。
+
+新增三次独立重置的 Wuji / abc_15836 基线：主评分 0/3、严格评分 0/3、几何 3/3、控制器完整返回 3/3，三次源码清单均无漂移。同输入离线四组实验中，原 D6 无候选通过；仅固定向下掌姿有 2 个候选通过规划但闭合覆盖均不足；目标区间及组合各有 1 个覆盖通过的候选，但鲁棒承重余量为零且尚无对应 PhysX 验证。不把离线候选通过记作物理成功。
+
 唯一维护入口是根目录 `run_grasp.py`，唯一在线共享策略是根目录 `strategy.py`。`host.py` 将策略逐字节复制到运行目录，再由隔离 worker 加载。所有手型使用相同源码。当前工作树保留本轮开始前的有效修改与已有删除，没有为匹配旧提交重置工作树。本节记录当前核心代码对应的研究结果与验证边界。
 
 ## 本轮修改与依据
@@ -41,7 +53,7 @@ D5 同十二例为主 6/12、严格 3/12、几何 9/12；D6 为主 8/12、严格
 
 Wuji 目标可达性、受载接触/预载、预算瓶颈、三指形状退化、多初态重复验证仍未解决。URDF 无法确定真实摩擦、柔顺性和驱动动态；现有力学参数仍是共享假设。离线目标区间和驱动辨识研究未部署。
 
-50 个运行模块见 [RUNTIME_FILES.json](RUNTIME_FILES.json)，本次同步的 162 个核心文件清单与 SHA256 见 [RELEASE_MANIFEST.json](RELEASE_MANIFEST.json)。完整报告、逐例原始裁决、输入哈希、源码审计、补丁和图表保存在实验机输出目录 `../grasp_small_obj/FingerEyeLab/outputs/urdf_functional_contact_20261207/`；未随公开仓库上传。本次核心代码更新基于公开仓库 `main` 的 `0147db5ca06b9f572518130b28529b85a2c01993`，保留已有公开历史内容；没有新增源码文件、平行策略或入口。
+50 个运行模块见 [RUNTIME_FILES.json](RUNTIME_FILES.json)，本次同步的 162 个核心文件清单与 SHA256 见 [RELEASE_MANIFEST.json](RELEASE_MANIFEST.json)。完整报告、配对汇总表、历史与机制审查和结果图见本页顶部的报告索引；逐例原始裁决、观测、轨迹及其他实验原始记录仅保存在本地，原实验机目录保持不变。本次核心代码更新基于公开仓库 `main` 的 `0147db5ca06b9f572518130b28529b85a2c01993`，保留已有公开历史内容；没有新增源码文件、平行策略或入口。
 
 ## 安装与运行
 
@@ -62,7 +74,7 @@ python run_grasp.py --robot-urdf robots/xhand/hand.urdf --output /path/to/new_ou
 - Isaac Sim / Isaac Lab、对应 GPU 驱动、torch 和系统 bubblewrap：在本地按供应方方式安装，在该 Python 环境运行。
 - 三指手供应方 URDF 与配套网格：自行放置完整资源目录，通过 `--robot-urdf /path/to/hand.urdf` 传入；不以其他手或空模型代替。Wuji、XHand 的现有公开 URDF/网格、Wuji 许可、相机名义标定和 authored collider 配置已包含。
 - 原始 abc 实验物体和可选 DAgger 测试网格：取得合法本地资产后用物体清单/场景传入。可选测试仍使用原工作区祖先目录下的 `FingerEyeLab/assets/objects/manifest_native_obj/abc_268985_native.obj`；缺失时明确跳过。
-- 实验回放集合和轨迹：本地提供 `validation/viser_replay/combined_collection.json` 及其中引用的原记录，或给现有 `grasp_replay.py --manifest /path/to/collection.json`。这些数据不是在线运行依赖；仅使用可信本地 pickle。未上传原始观测、视频或新输出目录。
+- 实验回放集合和轨迹：本地提供 `validation/viser_replay/combined_collection.json` 及其中引用的原记录，或给现有 `grasp_replay.py --manifest /path/to/collection.json`。这些数据不是在线运行依赖；仅使用可信本地 pickle。原始观测、轨迹与实验回放集合不在本次公开范围。
 
 `selfcollisions.json` 和 `xhand_collision.json` 中的旧绝对路径是已公开资产的来源记录；运行配置 `config/authored_collision.json` 使用仓库内相对资源。精确 URDF 不匹配缓存时沿用现有 URDF 转换路径，不需要原实验目录。
 
