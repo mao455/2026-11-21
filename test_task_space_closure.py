@@ -266,3 +266,61 @@ class ClosureTwistGateTests(unittest.TestCase):
         robot,targets,base,trial,coupled=self.fixture(radius=.003,turn=.02)
         with patch.object(s,'_solve_close_ik_bounded',side_effect=[base,coupled]):
             np.testing.assert_array_equal(s.solve_close_ik(robot,base,targets),coupled)
+
+
+class WholeHandClosureTests(unittest.TestCase):
+    class Hand:
+        # Analytic geometry: active flexion raises pads; palm descent is needed
+        # to keep their height. An idle digit must retract to clear the table.
+        def __init__(self):
+            self.base_indices=np.arange(6);self.active_finger_indices=np.array([6,7])
+            self.unused_finger_indices=np.array([8]);self.palm_link='palm'
+            self.names=[str(i) for i in range(9)]
+            self.lo=np.full(9,-1.);self.hi=np.full(9,1.)
+            self.selected_patches=[dict(support_radius_m=.003)]*2
+            self.ik_checker=self
+        def tips(self,q):
+            q=np.asarray(q);palm=np.eye(4);palm[:3,3]=q[:3]
+            points=np.array([[-.01+.01*q[6],0.,.005+.01*q[6]],
+                             [.01-.01*q[7],0.,.005+.01*q[7]]])+q[:3]
+            idle=np.eye(4);idle[2,3]=.001+q[2]+.01*q[8]
+            return points,np.array([[1.,0.,0.],[-1.,0.,0.]]),None,{'palm':palm,'idle':idle}
+        def optimization_clearance(self,poses,object_check=False):
+            return np.array([max(.0008-poses['idle'][2,3],0.)])
+        def check(self,q,object_check=False):
+            height=self.tips(q)[3]['idle'][2,3]
+            return dict(passed=bool(height>=.00065),table_clearance_m=float(height),object_collisions=[])
+
+    def test_idle_motion_restores_target_with_same_table_constraint(self):
+        robot=self.Hand();q=np.zeros(9)
+        targets=robot.tips(q)[0]+[[.002,0,0],[-.002,0,0]]
+        fixed=s._solve_close_ik_bounded(robot,q,targets)
+        self.assertFalse(robot.check(fixed)['passed'] and
+            np.linalg.norm(robot.tips(fixed)[0]-targets,axis=1).max()<=.0001)
+        whole=s.solve_close_ik(robot,q,targets)
+        self.assertLessEqual(np.linalg.norm(robot.tips(whole)[0]-targets,axis=1).max(),.0001)
+        self.assertTrue(robot.check(whole)['passed'])
+        self.assertGreater(whole[8],.1)
+        np.testing.assert_array_equal(whole[3:6],q[3:6])
+
+    def test_reachable_solution_preserves_idle_joint_and_original_result(self):
+        robot=self.Hand();q=np.zeros(9);q[8]=.5
+        targets=robot.tips(q)[0]+[[.002,0,0],[-.002,0,0]]
+        old=s._solve_close_ik_bounded(robot,q,targets)
+        np.testing.assert_array_equal(s.solve_close_ik(robot,q,targets),old)
+        self.assertEqual(old[8],q[8])
+
+    def test_whole_hand_endpoint_does_not_exempt_idle_object_collision(self):
+        robot=self.Hand();q=np.zeros(9)
+        targets=robot.tips(q)[0]+[[.002,0,0],[-.002,0,0]]
+        whole=s.solve_close_ik(robot,q,targets)
+        check=robot.check
+        def obstacle(cur,object_check=True):
+            report=check(cur,object_check)
+            if object_check and cur[8]>.01:
+                report.update(passed=False,object_collisions=['idle'])
+            return report
+        robot.check=obstacle
+        with patch.object(s,'_s5_unused_links',return_value={'idle'}):
+            _,report=s._s5_incremental_close_plan(robot,robot,q,q,whole,cpu_deadline=0.)
+        self.assertFalse(report['passed'])

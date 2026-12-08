@@ -50,4 +50,49 @@ class ApproachPreflightTests(unittest.TestCase):
         self.assertFalse(any(a.get('selected') for a in robot.approach_search))
 
 
+class PrecontactObservationTests(unittest.TestCase):
+    def run_case(self, *, starts_open=True, blocked=False, changed_path=False):
+        # Six palm coordinates and millimetre moves keep this fixture within
+        # the real command-rate contract while testing observation order.
+        nodes=[(np.array([i*.001,0.,0.,0.,0.,0.]),6,'descend') for i in range(1,11)]
+        robot=SimpleNamespace(tips=lambda q:(np.zeros((2,3)),None))
+        state=dict(c=dict(prefix=nodes,points=np.zeros((2,3))),robot=robot,checker=object(),
+            last=np.zeros(6),obs=dict(step=0,actual_q=np.zeros(6)),ctx=None,
+            rgb_static_fusion_open=starts_open)
+        events=[];revalidated=False
+        def predict(state,q):
+            if q[0]>=.004-1e-12:state['rgb_static_fusion_open']=False
+        def dispatch(state,q,n,*args,**kw):
+            events.append(('move',int(round(q[0]*1000))));state['last']=q;state['obs'].update(step=state['obs']['step']+n,actual_q=q)
+            predict(state,q)
+        def refine(state):
+            events.append(('observe',int(round(state['last'][0]*1000))))
+            return dict(status='blocked' if blocked else 'unchanged')
+        def path(*args,**kw):return dict(passed=not(changed_path and any(e[0]=='observe' for e in events)))
+        with patch.object(s,'s5_early_rgb_checkpoint',return_value=dict(status='unchanged')), \
+             patch.object(s,'_s5_track_static_fusion_clearance',side_effect=predict), \
+             patch.object(s,'s5_approach_edge',return_value=dict(passed=True)), \
+             patch.object(s,'_s12_path_gate',side_effect=path), \
+             patch.object(s,'s5_step',side_effect=dispatch),patch.object(s,'s5_refine',side_effect=refine), \
+             patch.object(s,'s5_note'),patch.object(s,'s5_vision_block'):
+            passed=s.s5_approach(state)
+        return passed,events
+
+    def test_observes_before_first_buffer_entry_and_retains_original_commands(self):
+        passed,events=self.run_case()
+        self.assertTrue(passed);self.assertEqual([e for e in events if e[0]=='observe'],[('observe',3)])
+        self.assertLess(events.index(('observe',3)),events.index(('move',4)))
+        self.assertEqual([e[1] for e in events if e[0]=='move'],list(range(1,11)))
+
+    def test_closed_fusion_keeps_original_near_checkpoint(self):
+        passed,events=self.run_case(starts_open=False)
+        self.assertTrue(passed);self.assertEqual([e for e in events if e[0]=='observe'],[('observe',9)])
+
+    def test_invalid_observation_or_new_geometry_never_dispatches_buffer_entry(self):
+        for flags in [dict(blocked=True),dict(changed_path=True)]:
+            with self.subTest(flags=flags):
+                passed,events=self.run_case(**flags)
+                self.assertFalse(passed);self.assertNotIn(('move',4),events)
+
+
 if __name__=='__main__':unittest.main()

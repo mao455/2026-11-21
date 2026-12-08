@@ -76,3 +76,47 @@ class AnatomicalGraspTests(unittest.TestCase):
         self.assertLess(abs((r@np.array([0,0,1]))[2]),.1)
 
 if __name__=='__main__':unittest.main()
+
+
+class FunctionalCompressionTests(unittest.TestCase):
+    def test_dorsal_coverage_cannot_evict_the_supported_distal_default(self):
+        regions=[dict(point=[0,i*.0001,.01],normal=[1,0,0],radius_m=.001)
+                 for i in range(70)]
+        regions += [dict(point=[0,i*.0001,.04],normal=[-1,0,0],radius_m=.002)
+                    for i in range(70)]
+        frontier=dict(point=[0,0,.03],normal=[.8,0,.6],radius_m=.001)
+        regions.append(frontier)
+        row=dict(finger='unknown_digit',distal_direction=[0,0,1],contact_model={},regions=regions)
+        frame=dict(digits=[dict(finger='unknown_digit',flexion_side_local=[1,0,0])])
+        restrict_contact_regions([row],frame)
+        self.assertEqual(len(row['regions']),48)
+        np.testing.assert_allclose(row['point_m'],frontier['point'])
+        self.assertTrue(all(r['anatomical_flexion_cosine']>=.5 for r in row['regions']))
+        self.assertEqual(row['anatomical_region_filter']['eligible_count'],71)
+
+    def test_coverage_selection_is_invariant_to_rigid_coordinate_changes(self):
+        from scipy.spatial.transform import Rotation
+        rng=np.random.default_rng(812)
+        points=rng.normal(size=(150,3))*[.012,.003,.04]
+        normals=np.c_[np.ones(150),rng.uniform(-.8,.8,(150,2))]
+        normals/=np.linalg.norm(normals,axis=1)[:,None]
+        regions=[dict(point=p.tolist(),normal=n.tolist(),radius_m=.001,identity=i)
+                 for i,(p,n) in enumerate(zip(points,normals))]
+        original=dict(finger='digit',distal_direction=[0,0,1],contact_model={},regions=regions)
+        frame=dict(digits=[dict(finger='digit',flexion_side_local=[1,0,0])])
+        reference=copy.deepcopy(original)
+        restrict_contact_regions([reference],frame)
+        selected=[r['identity'] for r in reference['regions']]
+        for scale in (.5,1.,2.):
+            for rotation in Rotation.from_euler('xyz',[[.4,.8,-.6],[-.9,.3,.7]]).as_matrix():
+                row=copy.deepcopy(original)
+                translation=np.array([.02,-.03,.04])
+                row['distal_direction']=(rotation@original['distal_direction']).tolist()
+                for region in row['regions']:
+                    region['point']=(scale*(rotation@region['point'])+translation).tolist()
+                    region['normal']=(rotation@region['normal']).tolist()
+                    region['radius_m']*=scale
+                transformed=dict(digits=[dict(finger='digit',flexion_side_local=(rotation@[1,0,0]).tolist())])
+                restrict_contact_regions([row],transformed)
+                self.assertEqual(selected,[r['identity'] for r in row['regions']])
+                np.testing.assert_allclose(row['point_m'],scale*(rotation@reference['point_m'])+translation,atol=1e-12)

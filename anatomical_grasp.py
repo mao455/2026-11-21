@@ -164,12 +164,26 @@ def restrict_contact_regions(pads,frame):
         keep=[dict(r,anatomical_flexion_cosine=float(np.dot(r['normal'],normal))) for r in original
             if np.dot(r['normal'],normal)>=.5 or (np.dot(r['normal'],distal)>=.8 and np.dot(r['normal'],normal)>=-1e-6)]
         if not keep:raise ValueError('No mesh-supported flexion-side patch: '+row['finger'])
-        # Prefer the distal part of the anatomical finger face, not joint backs.
-        distal=np.asarray(row['distal_direction']);points=np.array([r['point'] for r in keep]);length=max(float(np.ptp(points@distal)),1e-5)
-        best=max(keep,key=lambda r:r['anatomical_flexion_cosine']+.2*float(np.dot(r['point'],distal))/length)
+        from contact_affordance import preferred_closing_region
+        best=keep[preferred_closing_region(keep,normal,distal)]
+        eligible_count=len(keep)
+        # The original 48-region limit now covers useful faces only. Preserve
+        # the functional default before choosing farthest physical coverage.
+        if len(keep)>48:
+            points=np.asarray([r['point'] for r in keep])
+            scale=max(float(2*np.max(np.linalg.norm(points-points.mean(0),axis=1))),1e-6)
+            chosen=[best];remaining=[r for r in keep if r is not best]
+            while len(chosen)<48 and remaining:
+                def separation(candidate):
+                    return round(min(np.linalg.norm(np.asarray(candidate['point'])-r['point'])/scale
+                        +.5*(1-np.dot(candidate['normal'],r['normal'])) for r in chosen),8)
+                index=max(range(len(remaining)),key=lambda i:separation(remaining[i]))
+                chosen.append(remaining.pop(index))
+            keep=chosen
         row.update(regions=keep,point_m=best['point'],outward_normal=best['normal'],support_radius_m=best['radius_m'],
-            anatomical_region_filter=dict(original_count=len(original),kept_count=len(keep),minimum_flexion_cosine=.5,distal_cap_cosine=.8),
-            selection_source='distal mesh-supported flexion side; exterior/back/hinge-side patches excluded')
+            anatomical_region_filter=dict(original_count=len(original),eligible_count=eligible_count,
+                kept_count=len(keep),maximum_regions=48,minimum_flexion_cosine=.5,distal_cap_cosine=.8),
+            selection_source='largest exposed support disc on flexion side, then distal reach; filter before coverage compression')
         row['contact_model']['support_radius_m']=best['radius_m']
 
 

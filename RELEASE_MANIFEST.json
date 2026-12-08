@@ -1,8 +1,8 @@
 {
   "kind": "current_public_core_release",
-  "snapshot_at": "2026-12-07T13:24:56.719293+00:00",
-  "public_parent_commit": "ca96a92efed2812f8bbcdf81e4afd1dcb21cf0de",
-  "source": "current active maintenance working tree, including effective uncommitted modifications and deletions",
+  "snapshot_at": "2026-12-08T03:15:52.908322+00:00",
+  "public_parent_commit": "0147db5ca06b9f572518130b28529b85a2c01993",
+  "source": "Sole maintenance working tree; D6 runtime frozen for 24 physical episodes. Publication updates documentation only and overlays the explicit core inventory on public main.",
   "entry": "run_grasp.py",
   "policy": "strategy.py",
   "loading_chain": [
@@ -13,7 +13,7 @@
     "worker.py loads /workspace/controller.py"
   ],
   "public_file_count_including_manifest": 162,
-  "manifest_self_hash": "Excluded to avoid self-reference; fixed by the enclosing Git commit. External publication receipt checks all 162 blobs including this manifest.",
+  "manifest_self_hash": "Excluded to avoid self-reference; the external publication receipt records the final manifest SHA256 and remote commit. Historical research receipts remain unchanged.",
   "files": [
     {
       "path": ".gitignore",
@@ -24,20 +24,20 @@
     {
       "path": "README.md",
       "role": "documentation",
-      "bytes": 27719,
-      "sha256": "b9186874c6cfa5b39528e3edc6a3a48b34e4c738e750ee9589df411ccdc47fb1"
+      "bytes": 29238,
+      "sha256": "768e959fdcb2f3e1ca2f80aea48309c7f3142c909b74ef7a79fa526e6ff98552"
     },
     {
       "path": "RUNTIME_FILES.json",
       "role": "documentation",
       "bytes": 9519,
-      "sha256": "a14e3652fee73fa2f98b8ccfaab947f064e6dc56afaedb6f18309ba41ccdf32b"
+      "sha256": "2bc5818e4cc5307156699f3f670e9aeecbdc58bd249bc09a24efa063a8a265c1"
     },
     {
       "path": "anatomical_grasp.py",
       "role": "runtime",
-      "bytes": 12330,
-      "sha256": "975b64bbb1c11d1d15085149fa818b382bf0956da3fabb85d087f30558fb436e"
+      "bytes": 13093,
+      "sha256": "3d598f42cbd5ebe840c635664753e56d6c0095ac3b95f22d660717ce07d4e915"
     },
     {
       "path": "calibration/assemblies.json",
@@ -48,20 +48,20 @@
     {
       "path": "calibration/assembly_1.json",
       "role": "configuration",
-      "bytes": 19885,
-      "sha256": "099d5028b83d3b8aca20a1ddfedf4390c306c99653ad034df1ab62dc3b50981a"
+      "bytes": 1080,
+      "sha256": "55f05acf47a8efe6066342acbfba106419c0fa0f6cb77e8a9a3eef137629e181"
     },
     {
       "path": "calibration/assembly_2.json",
       "role": "configuration",
-      "bytes": 3037,
-      "sha256": "b701f2398402fdaa27af2e9ca5295a2e93caab6d2261d55fc15967d8cae17a24"
+      "bytes": 2642,
+      "sha256": "35e580a13f885c258c403fd43695bf43c7f70a2b7ae71dd4a436473761036bd0"
     },
     {
       "path": "calibration/assembly_3.json",
       "role": "configuration",
-      "bytes": 3317,
-      "sha256": "814a50fc2bd9921b51e34813d3758500afba73c0827d00b734a84cf9f696abda"
+      "bytes": 1136,
+      "sha256": "5048c305b611ef25120471137611829ec337af9e2befafb60b114ffaf55c4cab"
     },
     {
       "path": "calibration/shared_simulation_modules_v1.json",
@@ -90,8 +90,8 @@
     {
       "path": "contact_affordance.py",
       "role": "runtime",
-      "bytes": 2547,
-      "sha256": "fe93d2626ead7f407d0307926ca7babe6991addb719c9107dbb9e7ff76e0dd07"
+      "bytes": 3065,
+      "sha256": "6f47ac172ea3d76780c21b9cafcef68f4763fc7b0ed7cbea47cc2097d9367a52"
     },
     {
       "path": "contact_diagnostics.py",
@@ -192,8 +192,8 @@
     {
       "path": "hand_runtime.py",
       "role": "runtime",
-      "bytes": 60209,
-      "sha256": "ab04cb77fb54fde853567ab9b7078baf4e79135dd8a7f91f70299a993911d11d"
+      "bytes": 56044,
+      "sha256": "372d42ea73b138d69cd1aa01e9c7efb271544ee5d1efac9fce17611459e19d74"
     },
     {
       "path": "host.py",
@@ -750,8 +750,8 @@
     {
       "path": "strategy.py",
       "role": "runtime",
-      "bytes": 433514,
-      "sha256": "f95cdb0d012a20af7843b7a6f4309419891a22915925a66f3ee305cc6fe2dfad"
+      "bytes": 440014,
+      "sha256": "bc96d5b92a03b4e4b9e90741c47814498e2f0b77ca62738955d49bfdc5b0ea59"
     },
     {
       "path": "surface_repair.py",
@@ -762,20 +762,20 @@
     {
       "path": "test_anatomical_grasp.py",
       "role": "test",
-      "bytes": 5063,
-      "sha256": "f86861134e55fd6f9584c7b9422e366ff6d91f900e3f4479880efbc0aa121fc6"
+      "bytes": 7815,
+      "sha256": "5c5c846a72db65fa559e657014d47dfa0aa68d6e69168f8dd358abe6872c7263"
     },
     {
       "path": "test_approach_preflight.py",
       "role": "test",
-      "bytes": 2600,
-      "sha256": "86cf74289fb8d7213f20803dbc6526dae1cc07a197835cec4daa204ff420e3b9"
+      "bytes": 5407,
+      "sha256": "aa7c33e7e60f1ae8a8efa7a236a3af9f6fcd8f496381d63a177a93eb2817daa7"
     },
     {
       "path": "test_approach_tracking.py",
       "role": "test",
-      "bytes": 5109,
-      "sha256": "c78ffd59c463b319cb5871e3c1dd7ee632f0f0dd182b59bf54c036565fb44f61"
+      "bytes": 6810,
+      "sha256": "99d86148122814541d4484c0cbe282e4b1d99965e80e9d88134d7a5de0494d06"
     },
     {
       "path": "test_backend_timing.py",
@@ -810,8 +810,8 @@
     {
       "path": "test_contact_affordance.py",
       "role": "test",
-      "bytes": 2610,
-      "sha256": "ab70b92cbd51836c850ffea7cf09be0f73fe7acc740f42a1198418cf692a7d03"
+      "bytes": 4931,
+      "sha256": "f62ac71714adf7d89107641a3b35c277774ae83165885a3ec548f6247e61799d"
     },
     {
       "path": "test_coupled_probe_feedback.py",
@@ -882,8 +882,8 @@
     {
       "path": "test_precontact_opposition.py",
       "role": "test",
-      "bytes": 9643,
-      "sha256": "81e5c3e5676f7899879dcbb8d5ac66827cb14687a57a26d8615137a81bef4c99"
+      "bytes": 17101,
+      "sha256": "a551652af48dfd43091439364ff7d7a466fb34d6aa60172a59ff9257473f3764"
     },
     {
       "path": "test_pregrasp_reserve.py",
@@ -912,8 +912,8 @@
     {
       "path": "test_rgb_registration.py",
       "role": "test",
-      "bytes": 16961,
-      "sha256": "09ad0c4bc27d00590ccdb9a9619b42cc5466878e4671b7b730f39c532ea71bc4"
+      "bytes": 19605,
+      "sha256": "d27e7ba26f9b5b71fdeca68e44c89237f83073d0c2926818829b7dc3ee9cf301"
     },
     {
       "path": "test_strategy_support.py",
@@ -930,8 +930,8 @@
     {
       "path": "test_task_space_closure.py",
       "role": "test",
-      "bytes": 14807,
-      "sha256": "a5375c71aa2951b972c63d1e40e5d18b85fb35cd8d5da4ba25b6f2949f0700e6"
+      "bytes": 17853,
+      "sha256": "60e511c15f8633fc58d518f3455e07367dfc26787de5e851c0bededda92a236d"
     },
     {
       "path": "test_transfer_fix.py",
@@ -942,8 +942,8 @@
     {
       "path": "test_wrist_branches.py",
       "role": "test",
-      "bytes": 5567,
-      "sha256": "cc0559e55453844a2bfb1f4b3cc16f8d36a2b7db735b15e1fc12d83cfcb98b99"
+      "bytes": 6242,
+      "sha256": "fa470e87b6a1dbcadf637950f83d11f924d743bf357c9323dfaa080aefe7f938"
     },
     {
       "path": "trace_native_preservation.py",
@@ -982,15 +982,7 @@
       "sha256": "8e71b5d55604a26dd78bd7d75d79c8d699fc54edc50f6119b830a35c9dc72807"
     }
   ],
-  "public_existing_files_first_added_here": [
-    "grasp_replay.py",
-    "requirements-replay.txt",
-    "test_approach_tracking.py",
-    "test_grasp_replay.py",
-    "test_local_contact_clearance.py",
-    "test_pregrasp_reserve.py",
-    "test_transfer_fix.py"
-  ],
+  "public_existing_files_first_added_here": [],
   "newly_authored_code_files": 0,
   "obsolete_core_confirmed_absent": [
     "relative_clearance.py",
@@ -1010,18 +1002,6 @@
     "raw observations",
     "local historical source copies"
   ],
-  "changes_after_last_four_physical_runs": {
-    "algorithm": [],
-    "documentation": [
-      "README.md",
-      "RUNTIME_FILES.json",
-      "RELEASE_MANIFEST.json"
-    ],
-    "test_portability": [
-      "test_nonconvex_object_audit.py: guard unavailable ancestor in optional external asset lookup; all test assertions unchanged"
-    ],
-    "new_physical_runs": 0
-  },
   "external_dependencies": [
     {
       "name": "Isaac Sim 5.1 / Isaac Lab 2.3 and compatible torch/CUDA/RTX driver",
@@ -1049,9 +1029,9 @@
     }
   ],
   "checks": {
-    "command": "python -m unittest discover -p 'test_*.py'",
-    "tests_run": 234,
-    "passed": 232,
+    "command": "Isolated Python unittest discovery of test_*.py in clean public checkout; local source imports audited",
+    "tests_run": 256,
+    "passed": 254,
     "skipped": [
       {
         "test": "test_real_default_frames_against_independent_steps (test_grasp_replay.ReplayTests.test_real_default_frames_against_independent_steps)",
@@ -1062,12 +1042,15 @@
         "reason": "Original DAgger object is not included in this package location"
       }
     ],
+    "skipped_count": 2,
     "failures": 0,
     "errors": 0,
     "clean_public_checkout": true,
     "source_tree_import_leaks": 0,
-    "initial_packaging_error": "Optional DAgger fixture lookup indexed parents[4] in shallow checkout. Fixed only the path-depth guard; original assertions unchanged.",
-    "difference_from_local_233_pass_1_skip": "One additional skip because private recorded experiment collection was intentionally excluded.",
+    "checkout_module_count": 58,
+    "elapsed_seconds": 5.43784255196806,
+    "test_log": "publication_tests.log",
+    "physical_matrix_rerun": false,
     "dependency_versions": {
       "numpy": "1.26.0",
       "scipy": "1.15.3",
@@ -1078,7 +1061,174 @@
       "torch": "2.7.0+cu128",
       "viser": "1.0.30"
     },
-    "physical_matrix_rerun": false,
-    "diff_check": "checked after final assembly"
+    "physical_validation": {
+      "development": {
+        "n": 12,
+        "main": 8,
+        "strict": 4,
+        "geometry": 12,
+        "controller_completed": 11
+      },
+      "corrected_repeat": {
+        "n": 6,
+        "main": 1,
+        "strict": 1,
+        "geometry": 2,
+        "controller_completed": 5
+      },
+      "fresh": {
+        "n": 6,
+        "main": 1,
+        "strict": 1,
+        "geometry": 4,
+        "controller_completed": 5
+      }
+    },
+    "diff_check": "Passed after final inventory assembly",
+    "difference_from_local_255_pass_1_skip": "One additional skip because the private recorded experiment collection is intentionally excluded."
+  },
+  "previous_public_snapshot": {
+    "kind": "current_public_core_release",
+    "snapshot_at": "2026-12-07T13:24:56.719293+00:00",
+    "public_parent_commit": "ca96a92efed2812f8bbcdf81e4afd1dcb21cf0de",
+    "checks": {
+      "command": "python -m unittest discover -p 'test_*.py'",
+      "tests_run": 234,
+      "passed": 232,
+      "skipped": [
+        {
+          "test": "test_real_default_frames_against_independent_steps (test_grasp_replay.ReplayTests.test_real_default_frames_against_independent_steps)",
+          "reason": "Local experiment collection unavailable"
+        },
+        {
+          "test": "test_native_dagger_object_remains_nonconvex_and_auditable (test_nonconvex_object_audit.NonconvexObjectAuditTests.test_native_dagger_object_remains_nonconvex_and_auditable)",
+          "reason": "Original DAgger object is not included in this package location"
+        }
+      ],
+      "failures": 0,
+      "errors": 0,
+      "clean_public_checkout": true,
+      "source_tree_import_leaks": 0,
+      "initial_packaging_error": "Optional DAgger fixture lookup indexed parents[4] in shallow checkout. Fixed only the path-depth guard; original assertions unchanged.",
+      "difference_from_local_233_pass_1_skip": "One additional skip because private recorded experiment collection was intentionally excluded.",
+      "dependency_versions": {
+        "numpy": "1.26.0",
+        "scipy": "1.15.3",
+        "trimesh": "4.5.1",
+        "python-fcl": "0.7.0.11",
+        "shapely": "2.1.2",
+        "gymnasium": "1.2.1",
+        "torch": "2.7.0+cu128",
+        "viser": "1.0.30"
+      },
+      "physical_matrix_rerun": false,
+      "diff_check": "checked after final assembly"
+    },
+    "changes_after_last_four_physical_runs": {
+      "algorithm": [],
+      "documentation": [
+        "README.md",
+        "RUNTIME_FILES.json",
+        "RELEASE_MANIFEST.json"
+      ],
+      "test_portability": [
+        "test_nonconvex_object_audit.py: guard unavailable ancestor in optional external asset lookup; all test assertions unchanged"
+      ],
+      "new_physical_runs": 0
+    },
+    "public_existing_files_first_added_here": [
+      "grasp_replay.py",
+      "requirements-replay.txt",
+      "test_approach_tracking.py",
+      "test_grasp_replay.py",
+      "test_local_contact_clearance.py",
+      "test_pregrasp_reserve.py",
+      "test_transfer_fix.py"
+    ]
+  },
+  "publication_status": "Public core release snapshot; the enclosing Git commit identifies the release. Remote publication is verified separately.",
+  "public_base_commit": "0147db5ca06b9f572518130b28529b85a2c01993",
+  "current_research_changes": {
+    "runtime": [
+      "anatomical_grasp.py",
+      "strategy.py",
+      "contact_affordance.py",
+      "hand_runtime.py"
+    ],
+    "tests": [
+      "test_contact_affordance.py",
+      "test_approach_tracking.py",
+      "test_wrist_branches.py",
+      "test_precontact_opposition.py",
+      "test_anatomical_grasp.py",
+      "test_approach_preflight.py",
+      "test_rgb_registration.py",
+      "test_task_space_closure.py"
+    ],
+    "calibration": [
+      "calibration/assembly_2.json",
+      "calibration/assembly_3.json",
+      "calibration/assembly_1.json"
+    ],
+    "documentation": [
+      "README.md",
+      "RUNTIME_FILES.json",
+      "RELEASE_MANIFEST.json"
+    ]
+  },
+  "checks_before_publication": {
+    "command": "python -m unittest discover -p 'test_*.py'",
+    "tests_run": 256,
+    "passed": 255,
+    "skipped_count": 1,
+    "failures": 0,
+    "errors": 0,
+    "scope": "Local maintenance environment, D6 runtime bytes unchanged after the recorded full suite",
+    "test_log": "d6_tests_full.log",
+    "clean_public_checkout": false,
+    "physical_validation": {
+      "development": {
+        "n": 12,
+        "main": 8,
+        "strict": 4,
+        "geometry": 12,
+        "controller_completed": 11
+      },
+      "corrected_repeat": {
+        "n": 6,
+        "main": 1,
+        "strict": 1,
+        "geometry": 2,
+        "controller_completed": 5
+      },
+      "fresh": {
+        "n": 6,
+        "main": 1,
+        "strict": 1,
+        "geometry": 4,
+        "controller_completed": 5
+      }
+    },
+    "source_drift_during_physics": [],
+    "fresh_input_drift": [],
+    "diff_check": "passed after documentation update; final validation repeated after manifest write",
+    "dependency_versions": {
+      "numpy": "1.26.0",
+      "scipy": "1.15.3",
+      "trimesh": "4.5.1",
+      "python-fcl": "0.7.0.11",
+      "shapely": "2.1.2",
+      "gymnasium": "1.2.1",
+      "torch": "2.7.0+cu128",
+      "viser": "1.0.30"
+    }
+  },
+  "changes_after_frozen_physical_runs": {
+    "runtime": [],
+    "documentation": [
+      "README.md",
+      "RELEASE_MANIFEST.json"
+    ],
+    "new_physical_runs": 0
   }
 }

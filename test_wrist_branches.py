@@ -39,7 +39,7 @@ class WristBranchTests(unittest.TestCase):
             self.assertIs(build.call_args.kwargs['command_prefix'],prefix)
 
 class LocalWristRebuildTests(unittest.TestCase):
-    def run_repair(self, allow_alternate):
+    def run_repair(self, allow_alternate, covered=True):
         from contextlib import ExitStack
         robot,q,initial=WristBranchTests().fixture()
         robot.unused_finger_indices=np.array([],int)
@@ -64,8 +64,11 @@ class LocalWristRebuildTests(unittest.TestCase):
                 meta['first_rejection']='original_geometry_gate';return None
             meta.update(path_audit={'passed':True},per_finger_error_m=[0.,0.])
             return dict(q=endpoint.copy(),meta=meta,points=robot.tips(endpoint)[0],inward=inward)
+        def quality(robot,candidate,info):
+            candidate['meta']['closure_coverage']={'all_budgeted':covered}
+            return {'recomputed_on_repaired_endpoint':True}
         with ExitStack() as stack:
-            replacements=dict(s13_legal_start=lambda st:initial.copy(),
+            replacements=dict(s12_task_quality=quality,s13_legal_start=lambda st:initial.copy(),
                 apply_contact_geometry=lambda *args:None,
                 solve_target_ik=lambda *args:(q.copy(),{'per_finger_error_m':[0.,0.]}),
                 _s12_endpoint_gate=lambda *args:True,
@@ -74,13 +77,20 @@ class LocalWristRebuildTests(unittest.TestCase):
                 s12_select_contacts=lambda *args:None,s5_note=lambda *args:None,
                 ContactIntent=lambda *args:SimpleNamespace(errors=lambda pts:np.zeros(2)))
             for name,value in replacements.items():stack.enter_context(patch.object(s,name,value))
-            self.assertTrue(s._s5_local_rgb_repair(state,update))
+            self.assertEqual(s._s5_local_rgb_repair(state,update),covered)
         return q,alternate,state,submitted
     def test_local_repair_binds_rebuilt_prefix_to_equivalent_endpoint(self):
         q,alternate,state,submitted=self.run_repair(True)
         np.testing.assert_array_equal(state['c']['q'],alternate)
         np.testing.assert_array_equal(state['pending_rgb_command_comparison']['new_solution_q'],alternate)
         self.assertEqual(len(submitted),1)
+    def test_local_repair_recomputes_quality_before_binding(self):
+        _,_,state,_=self.run_repair(True)
+        self.assertTrue(state['c']['meta']['task_quality']['recomputed_on_repaired_endpoint'])
+    def test_lost_closure_budget_returns_to_full_comparison(self):
+        q,_,state,_=self.run_repair(True,covered=False)
+        np.testing.assert_array_equal(state['c']['q'],q)
+        self.assertNotIn('pending_rgb_command_comparison',state)
     def test_refused_alternate_keeps_original_checked_fallback(self):
         q,alternate,state,submitted=self.run_repair(False)
         np.testing.assert_array_equal(state['c']['q'],q)

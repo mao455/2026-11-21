@@ -42,3 +42,42 @@ class ClosingFaceTests(unittest.TestCase):
     def test_no_fabricated_direction_for_zero_terminal_lever(self):
         hand,chain,_=self.hand()
         self.assertIsNone(distal_closing_direction(hand,chain,np.zeros(3)))
+
+
+class FunctionalRegionTests(unittest.TestCase):
+    def regions(self):
+        return [dict(point=[0,0,.01],normal=[1,0,0],radius_m=.001),
+                dict(point=[0,0,.03],normal=[.8,0,.6],radius_m=.001),
+                dict(point=[0,0,.04],normal=[1,0,0],radius_m=.000125),
+                dict(point=[0,0,.05],normal=[-1,0,0],radius_m=.002)]
+
+    def test_full_supported_distal_face_beats_flat_housing_and_thin_edge(self):
+        self.assertEqual(preferred_closing_region(self.regions(),[1,0,0],[0,0,1]),1)
+
+    def test_default_is_invariant_to_chart_translation_rotation_and_scale(self):
+        rotation=Rotation.from_rotvec([.3,-.8,.6]).as_matrix()
+        for scale in (.4,1.,3.):
+            rows=[dict(r,point=scale*(rotation@r['point'])+[.1,-.2,.3],
+                       normal=rotation@r['normal'],radius_m=scale*r['radius_m'])
+                  for r in self.regions()]
+            self.assertEqual(preferred_closing_region(rows,rotation@[1,0,0],rotation@[0,0,1]),1)
+
+    def test_contact_catalog_ignores_grasp_annotations_in_lens_calibration(self):
+        import trimesh
+        from unittest.mock import patch
+        import hand_runtime
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);mesh=trimesh.creation.box(extents=[.01,.02,.04])
+            mesh.apply_translation([0,0,.03]);mesh.export(root/'body.stl')
+            (root/'hand.urdf').write_text('<robot name="unknown"><link name="root"/>'
+                '<link name="tip"><collision><geometry><mesh filename="body.stl"/></geometry></collision></link>'
+                '<joint name="hinge" type="revolute"><parent link="root"/><child link="tip"/>'
+                '<axis xyz="0 1 0"/><limit lower="0" upper="1.5"/></joint></robot>')
+            hand=HandDescription(root/'hand.urdf');chains,_=hand.discover_finger_chains()
+            with patch.object(hand_runtime,'assembly_configuration',return_value={
+                    'pads':[dict(finger='invented_grasp',point_m=[9,9,9])]}):
+                rows=hand_runtime._build_pad_catalog(hand,chains,'diagnostic')
+            self.assertEqual(len(rows),1)
+            self.assertEqual(rows[0]['finger'],'hinge')
+            self.assertTrue(rows[0]['regions'])
+            self.assertLess(np.max(np.abs([r['point'] for r in rows[0]['regions']])),.1)

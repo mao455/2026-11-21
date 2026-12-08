@@ -78,4 +78,31 @@ class ApproachTrackingTests(unittest.TestCase):
             audit=s.s5_approach_edge(state,q,6,'raise')
         self.assertFalse(audit['passed']);self.assertEqual(state['obs']['step'],1824)
 
+
+    def test_approach_connects_previous_command_with_checked_smooth_timing(self):
+        state=self.state(actual=-.071);target=np.asarray(state['obs']['actual_q'])
+        state['robot'].tips=lambda q:(np.zeros((2,3)),None,None,None)
+        state['c']=dict(prefix=[(target,6,'raise')],points=np.zeros((2,3)),
+            q=target,inward=np.array([[1.,0.,0.],[-1.,0.,0.]]),close_route=[],
+            meta=dict(contact_fingers=['renamed_a','renamed_b'],hand_contact_regions=[0,0]))
+        self.assertFalse(s.s5_approach_edge(state,target,6,'raise')['passed'])
+        sent=[]
+        def advance(st,q,n,phase,**kw):
+            rate=np.abs(np.asarray(q)-st['last'])/(n/120.)
+            self.assertLessEqual(rate[:3].max(),.14)
+            self.assertLessEqual(rate[3:].max(),1.4)
+            sent.append((np.asarray(q).copy(),n))
+            st['last']=np.asarray(q).copy();st['obs']['actual_q']=np.asarray(q).tolist();st['obs']['step']+=n
+        with patch.object(s,'s5_step',side_effect=advance):self.assertTrue(s.s5_approach(state))
+        self.assertGreater(len(sent),1)
+        np.testing.assert_allclose(sent[-1][0],target)
+        self.assertEqual(state['obs']['step'],1800+sum(n for _,n in sent))
+
+    def test_approach_connection_geometry_failure_dispatches_nothing(self):
+        state=self.state(actual=-.071);target=np.asarray(state['obs']['actual_q'])
+        state['c']=dict(prefix=[(target,6,'raise')],meta={})
+        state['checker'].check=lambda q,**kw:dict(passed=not(-.05<float(q[3])<-.02),table_clearance_m=.1)
+        with patch.object(s,'s5_step')as send:self.assertFalse(s.s5_approach(state))
+        send.assert_not_called();self.assertEqual(state['obs']['step'],1800)
+
 if __name__=='__main__':unittest.main()

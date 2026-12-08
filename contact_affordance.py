@@ -47,15 +47,21 @@ def distal_closing_direction(hand, chain, centroid_local):
 
 
 def preferred_closing_region(regions, direction, distal):
-    """Prefer the face which distal flexion advances into an object.
+    """Choose a distal region with the largest available supported footprint.
 
-    This only ranks exposed patches; it does not certify contact or discard
-    alternate surface regions. A 0.2 distal preference cannot favour a dorsal
-    patch over a face aligned with closing motion.
+    First require an inward face when one exists. Among regions supporting
+    the same maximal disc, prefer distal reach; a flat proximal housing cannot
+    win merely by matching a reference normal more closely. Small edge discs
+    remain alternatives, but do not displace a fully supported default.
+    This ranks geometry only; IK, actual normals and all path guards remain.
     """
-    points = np.asarray([r['point'] for r in regions])
-    distal = np.asarray(distal)
-    span = max(float(np.ptp(points @ distal)), 1e-6)
-    return max(range(len(regions)), key=lambda i:
-        float(np.dot(regions[i]['normal'], direction))
-        + .2*float((points[i]-points.mean(0)) @ distal)/span)
+    points=np.asarray([r['point'] for r in regions]);distal=np.asarray(distal)
+    span=max(float(np.ptp(points@distal)),1e-6)
+    alignment=np.asarray([np.dot(r['normal'],direction) for r in regions])
+    eligible=np.flatnonzero(alignment>=.5).tolist() or list(range(len(regions)))
+    radii=np.asarray([r.get('radius_m',0.) for r in regions])
+    maximum=max(radii[i] for i in eligible)
+    supported=[i for i in eligible if radii[i]>=maximum-1e-12]
+    return max(supported,key=lambda i:(round(float(points[i]@distal)/span,8),
+        round(float(alignment[i]),8),
+        -round(float(np.linalg.norm(points[i]-points.mean(0)))/span,8)))

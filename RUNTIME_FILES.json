@@ -1,9 +1,9 @@
 [
   {
     "path": "anatomical_grasp.py",
-    "lines": 209,
+    "lines": 223,
     "purpose": "从 URDF 计算解剖闭合方向",
-    "sha256": "975b64bbb1c11d1d15085149fa818b382bf0956da3fabb85d087f30558fb436e"
+    "sha256": "3d598f42cbd5ebe840c635664753e56d6c0095ac3b95f22d660717ce07d4e915"
   },
   {
     "path": "closure_task.py",
@@ -19,9 +19,9 @@
   },
   {
     "path": "contact_affordance.py",
-    "lines": 61,
+    "lines": 67,
     "purpose": "共享功能接触面判断",
-    "sha256": "fe93d2626ead7f407d0307926ca7babe6991addb719c9107dbb9e7ff76e0dd07"
+    "sha256": "6f47ac172ea3d76780c21b9cafcef68f4763fc7b0ed7cbea47cc2097d9367a52"
   },
   {
     "path": "contact_diagnostics.py",
@@ -97,9 +97,9 @@
   },
   {
     "path": "hand_runtime.py",
-    "lines": 974,
+    "lines": 917,
     "purpose": "URDF 规范化、表面候选、相机装配和物理驱动",
-    "sha256": "ab04cb77fb54fde853567ab9b7078baf4e79135dd8a7f91f70299a993911d11d"
+    "sha256": "372d42ea73b138d69cd1aa01e9c7efb271544ee5d1efac9fce17611459e19d74"
   },
   {
     "path": "host.py",
@@ -277,9 +277,9 @@
   },
   {
     "path": "strategy.py",
-    "lines": 6953,
+    "lines": 7061,
     "purpose": "唯一共享抓取策略",
-    "sha256": "f95cdb0d012a20af7843b7a6f4309419891a22915925a66f3ee305cc6fe2dfad"
+    "sha256": "bc96d5b92a03b4e4b9e90741c47814498e2f0b77ca62738955d49bfdc5b0ea59"
   },
   {
     "path": "surface_repair.py",

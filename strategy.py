@@ -3005,8 +3005,8 @@ def stage3_recover(ctx, state, local_probe=None):
     s5_note(ctx, 'stage3_recovery_stop', dict(reason='released_hand_not_clear_of_fresh_envelope'))
     return None
 
-def _solve_close_ik_bounded(robot, q, targets, normal_weight=1.0, translation_limit=None, seed=None, rotation_limit=0.):
-    """Track pad targets with declared palm pose and selected finger joints.
+def _solve_close_ik_bounded(robot, q, targets, normal_weight=1.0, translation_limit=None, seed=None, rotation_limit=0., include_unused=False):
+    """Track pad targets with bounded palm motion and optional idle-joint freedom.
 
     Preserve original target/normal/movement/clearance residual weights, solver
     evaluation ceilings and final source guard. Use physical bounded Euler
@@ -3016,6 +3016,8 @@ def _solve_close_ik_bounded(robot, q, targets, normal_weight=1.0, translation_li
     reference = np.asarray(q, float).copy()
     desired = robot.tips(reference)[1]
     selected = np.r_[robot.base_indices[:6 if rotation_limit > 0 else 3], robot.active_finger_indices]
+    if include_unused:
+        selected = np.r_[selected, np.asarray(getattr(robot, 'unused_finger_indices', ()), dtype=int)]
     lower, upper = robot.lo + 1e-7, robot.hi - 1e-7
     radius = (min(patch['support_radius_m'] for patch in robot.selected_patches)
               if translation_limit is None else float(translation_limit))
@@ -3094,28 +3096,36 @@ def closure_rotation_limit(robot, reference, targets):
 def solve_close_ik(robot, q, targets, normal_weight=1.0):
     base=_solve_close_ik_bounded(robot,q,targets,normal_weight)
     error=lambda candidate:float(np.linalg.norm(robot.tips(candidate)[0]-targets,axis=1).max())
-    if error(base)<=.0001:return base
+    checker=getattr(robot,'ik_checker',None)
+    if error(base)<=.0001 and (checker is None or checker.check(base,object_check=False)['passed']):return base
     limit=closure_translation_limit(robot,q,targets)
     radius=min(patch['support_radius_m'] for patch in robot.selected_patches)
-    checker=getattr(robot,'ik_checker',None)
     trial=base
     if limit>radius+1e-10:
         trial=_solve_close_ik_bounded(robot,q,targets,normal_weight,translation_limit=limit,seed=base)
         if error(trial)<=.0001 and (checker is None or checker.check(trial,object_check=False)['passed']):
             return trial
-    if len(getattr(robot,'base_indices',()))<6:return base
-    angle=closure_rotation_limit(robot,q,targets)
-    if angle<=1e-10:return base
-    reference_palm=robot.tips(q)[3][robot.palm_link][:3,:3]
-    for seed in (trial,q):
-        coupled=_solve_close_ik_bounded(robot,q,targets,normal_weight,
-            translation_limit=limit,seed=seed,rotation_limit=angle)
-        palm=robot.tips(coupled)[3][robot.palm_link][:3,:3]
-        turn=float(Rotation.from_matrix(palm@reference_palm.T).magnitude())
-        if error(coupled)>.0001 or turn>angle+1e-8:continue
-        if hasattr(robot,'grasp_posture') and not robot.grasp_posture(coupled)['passed']:continue
-        if checker is not None and not checker.check(coupled,object_check=False)['passed']:continue
-        return coupled
+    angle=closure_rotation_limit(robot,q,targets) if len(getattr(robot,'base_indices',()))>=6 else 0.
+    if angle>1e-10:
+        reference_palm=robot.tips(q)[3][robot.palm_link][:3,:3]
+        for seed in (trial,q):
+            coupled=_solve_close_ik_bounded(robot,q,targets,normal_weight,
+                translation_limit=limit,seed=seed,rotation_limit=angle)
+            palm=robot.tips(coupled)[3][robot.palm_link][:3,:3]
+            turn=float(Rotation.from_matrix(palm@reference_palm.T).magnitude())
+            if error(coupled)>.0001 or turn>angle+1e-8:continue
+            if hasattr(robot,'grasp_posture') and not robot.grasp_posture(coupled)['passed']:continue
+            if checker is not None and not checker.check(coupled,object_check=False)['passed']:continue
+            return coupled
+    # A noncontacting digit can obstruct redundant palm compensation. Let its
+    # model-derived joints satisfy the same geometry residual before giving up.
+    # The original successful solves remain first; full path/idle guards follow.
+    if len(getattr(robot,'unused_finger_indices',())):
+        whole=_solve_close_ik_bounded(robot,q,targets,normal_weight,
+            translation_limit=limit,seed=base,include_unused=True)
+        if error(whole)<=.0001 and (checker is None or checker.check(whole,object_check=False)['passed']):
+            if not hasattr(robot,'grasp_posture') or robot.grasp_posture(whole)['passed']:
+                return whole
     return base
 
 
@@ -3660,6 +3670,23 @@ def s11_contact_quality(robot, candidate, initial):
     score = terms['mean_position'] + terms['mean_normal'] + 0.02 * time_s + 0.001 / max(clearance, 0.00065) - min(span / 0.01, 1.0) * 0.2
     return (score, terms)
 
+def s12_probe_coverage(robot, candidate, info):
+    """Recheck the current public backing with the already verified FK budget."""
+    meta=candidate['meta']
+    preview=meta.get('lift_tail_audits',{}).get('servo',{})
+    available=preview.get('achievable_squeeze_per_contact_m',preview.get('achievable_squeeze_m'))
+    regions=meta.get('contact_regions',[])
+    if available is None or not regions:
+        return None
+    points=robot.tips(candidate['q'])[0]
+    if len(regions)!=len(points):
+        return None
+    entry=ObservedContactSupport(info).ray_entries(points,candidate['inward'])
+    if entry is None:
+        return None
+    return probe_coverage(available,entry,[r['position_uncertainty_m'] for r in regions])
+
+
 def s12_task_quality(robot, candidate, info):
     """Same world-frame tasks/COM assumption for both groups, no private inputs."""
     from grasp_mechanics import task_wrench_margin
@@ -3676,13 +3703,10 @@ def s12_task_quality(robot, candidate, info):
     limits = {joint.get('name'): float(joint.find('limit').get('effort', 'inf')) for joint in ET.parse(robot.urdf_path).getroot().findall('joint') if joint.find('limit') is not None}
     effort = np.array([limits.get(robot.names[i], np.inf) for i in indices])
     actual_points,actual_normals,_,_=robot.tips(q)
-    entry=ObservedContactSupport(info).ray_entries(actual_points,candidate['inward'])
-    preview=candidate['meta'].get('lift_tail_audits',{}).get('servo',{})
-    available=preview.get('achievable_squeeze_per_contact_m',preview.get('achievable_squeeze_m'))
-    regions=candidate['meta'].get('contact_regions',[])
-    if entry is not None and available is not None and len(regions)==count:
-        candidate['meta']['closure_coverage']=probe_coverage(available,entry,
-            [region['position_uncertainty_m'] for region in regions])
+    coverage=s12_probe_coverage(robot,candidate,info)
+    candidate['meta'].pop('closure_coverage',None)
+    if coverage is not None:
+        candidate['meta']['closure_coverage']=coverage
     intent=ContactIntent(robot,candidate['meta']['targets'],candidate['inward'],info)
     points=intent.goals(actual_points)
     parameters = dict(S11_CONFIG['task_wrench'])
@@ -4249,11 +4273,20 @@ def _rank_contact_candidates_search(s, robot, info, prior, checker, initial, axe
                         proposals.append((score,group,regions,goals,inward,contacts,height,hints))
     # Prefer the observed occupied-volume centroid, reducing gravity lever
     # arms and dependence on unconstrained upper silhouette extrusion.
-    centroid=np.asarray(info.get('rgb_centroid_world_m',info['center'])).copy()
+    centroid=np.asarray(info.get('rgb_centroid_world_m',np.mean(info.get('rgb_occupied_points',[info['center']]),axis=0))).copy()
     side_points=np.asarray(info.get('rgb_side_supported_points',np.empty((0,3))))
     if len(side_points):centroid[2]=float(np.median(side_points[:,2]))
+    # Ideal point forces cannot create torque along their connecting line.
+    # Occupied-volume centroid assumes uniform density; this only orders
+    # proposals within the original budget, never certifies loaded contact.
+    def gravity_lever(row):
+        if len(row[3])!=2:return 0.
+        chord=row[3][1]-row[3][0]
+        chord/=max(np.linalg.norm(chord),1e-12)
+        return abs(float(chord@np.cross(centroid-row[3].mean(0),[0.,0.,-1.])))
     proposals.sort(key=lambda row:(row[2]!=default_regions[row[1]],
         row[5][0].get('intent_type')!='precontact_opposition',
+        round(gravity_lever(row),3),
         round(abs(float(np.mean(row[3][:,2]))-centroid[2]),3),round(row[0],6)))
     # Interleave groups, retaining their best geometry first. An unsuccessful
     # seed cannot exhaust the whole hand's candidate budget.
@@ -4615,8 +4648,8 @@ def s5_stationary_rgb(s, phase, max_wait_steps=240):
     """Retry transient visibility at the current checked motor target.
 
     Fresh RGB is projected at its measured exposure q, including while a
-    joint tracks its held target. Settling is diagnostic for this geometry
-    update, not a prerequisite for mapping. Physical instability is terminal;
+    joint tracks its held target. A safe static-fusion opportunity waits for
+    settled exposure within the same budget. Physical instability is terminal;
     visibility timeout is a candidate refusal. Waiting authorizes no motion.
     """
     entry = int(s['obs']['step'])
@@ -4658,8 +4691,14 @@ def s5_stationary_rgb(s, phase, max_wait_steps=240):
                                     and exposure_base[:3].max() < .005
                                     and exposure_base[3:].max() < .05)
             if fresh:
-                if (current_settled and exposure_settled
-                        and _s5_static_rgb_fusion_allowed(s, phase, exposure)):
+                fusion_allowed = _s5_static_rgb_fusion_allowed(s, phase, exposure)
+                if fusion_allowed and not (current_settled and exposure_settled):
+                    # A valid pose fit to the old hull does not complete a safe
+                    # shape observation. Retain the same held command and wait
+                    # within this checkpoint's original budget for fusion.
+                    report = dict(valid=False,
+                        reason='safe_static_fusion_waiting_for_settled_exposure')
+                elif fusion_allowed:
                     # Additional views of a still-untouched object refine its
                     # visual hull. A first silhouette envelope is not exact shape.
                     s.pop('pending_registered_info', None)
@@ -4971,8 +5010,15 @@ def _s5_selected_surface_change(s,refined,extent_change):
             updated=intent.goals(targets);normals=np.asarray(intent.normals)
     normal_change=np.arccos(np.clip(np.sum(normals*(-inward),axis=1),-1.,1.))
     shifts=np.linalg.norm(updated-targets,axis=1)
-    material=bool(not corridor_available or extent_change>=S6_UPDATE_MM or shifts.max()>=S6_UPDATE_MM or normal_change.max()>=.15)
+    # Carving can remove backing without moving a convex facet or the global
+    # bounds. A stale reachable-contact hypothesis cannot authorize closure.
+    coverage=s12_probe_coverage(robot,s['c'],refined)
+    previous_coverage=meta.get('closure_coverage')
+    coverage_lost=bool(previous_coverage and previous_coverage.get('all_budgeted')
+        and (coverage is None or not coverage['all_budgeted']))
+    material=bool(not corridor_available or coverage_lost or extent_change>=S6_UPDATE_MM or shifts.max()>=S6_UPDATE_MM or normal_change.max()>=.15)
     report=dict(material=material,extent_change_m=extent_change,observed_contact_corridor_available=corridor_available,
+        closure_coverage_lost=coverage_lost,previous_closure_coverage=previous_coverage,updated_closure_coverage=coverage,
         rgb_update_kind=refined.get('rgb_update_kind','unclassified_shape'),rgb_geometry_epoch=refined.get('rgb_geometry_epoch'),
         visual_target_change_m=shifts.tolist(),visual_normal_change_rad=normal_change.tolist(),
         previous_targets_m=targets.tolist(),updated_targets_m=updated.tolist(),
@@ -5157,6 +5203,16 @@ def _s5_local_rgb_repair(s,update):
             trials.append(dict(route='full_raised_route',passed=candidate is not None,
                 first_rejection=meta.get('first_rejection')))
         meta['local_route_trials']=trials
+    if candidate is not None:
+        # Local repair is a shortcut around the full candidate comparison.
+        # Recompute both contact reach and the conditional load model on this
+        # endpoint and preview. Insufficient travel returns to that comparison;
+        # its original incomplete-hypothesis fallbacks and budgets stay intact.
+        meta['task_quality']=s12_task_quality(robot,candidate,s['info'])
+        coverage=meta.get('closure_coverage')
+        if coverage is not None and not coverage['all_budgeted']:
+            meta['first_rejection']='closure_budget_after_rgb_repair'
+            candidate=None
     if candidate is not None:
         connection=meta['path_audit'];meta['local_connection']=connection
         _s12_candidate_identity(candidate)
@@ -5345,10 +5401,47 @@ def s5_approach_edge(s, q, n, phase):
     return audit
 
 
+
+def _s5_approach_rgb_checkpoint(s, descended, total, *, reason):
+    before=int(s['obs']['step'])
+    result=s5_refine(s)
+    s5_note(s['ctx'],'s5_approach_observation',dict(step=s['obs']['step'],
+        observation_step=before,descent_steps_completed=descended,
+        descent_steps_planned=total,checkpoint_reason=reason,
+        remaining_prefix_replaced=result['status'] in ('refined','replanned'),
+        map_status=result))
+    return result
+
+
 def s5_approach(s):
     prefix = s['c']['prefix']
     early_checked = False
     while True:
+        # A measured-state route can begin behind the previous servo target.
+        # Reconnect those commands smoothly using the existing timing model;
+        # both measured and commanded connections retain the full path gate.
+        if prefix:
+            target, count, phase = prefix[0]
+            delta = np.asarray(target) - np.asarray(s['last'])
+            rate = abs(delta) / (count / 120.)
+            if rate[:3].max() > .14 or rate[3:].max() > 1.4:
+                steps = _s3_steps(delta, minimum=count, translation=.1, joint=1.)
+                connection = smooth_segment(np.asarray(s['last']), np.asarray(target), steps, phase)
+                command = _s12_path_gate(s['robot'], s['checker'], s['last'], connection)
+                measured = _s12_path_gate(s['robot'], s['checker'], np.asarray(s['obs']['actual_q']), connection)
+                if not command['passed'] or not measured['passed']:
+                    s5_vision_block(s, 'approach_command_connection_refused',
+                        command_path=command, measured_path=measured)
+                    return False
+                previous = s['c']['meta'].get('command_plan_sha256')
+                prefix = connection + prefix[1:]
+                s['c']['prefix'] = prefix
+                _s12_candidate_identity(s['c'])
+                s5_note(s['ctx'], 's5_approach_connection_retimed', dict(
+                    step=s['obs']['step'], phase=phase, original_steps=count,
+                    steps=steps, command_path=command, measured_path=measured,
+                    previous_command_plan_sha256=previous,
+                    command_plan_sha256=s['c']['meta'].get('command_plan_sha256')))
         total = sum(n for _, n, phase in prefix if phase == 'descend')
         descended, checked = 0, 0
         replaced = False
@@ -5371,6 +5464,25 @@ def s5_approach(s):
                 if not remaining['passed']:
                     s5_vision_block(s, 'unchanged_rgb_remaining_path_invalid', path=remaining)
                     return False
+            # Observe while the entire hand is still separated. A fixed
+            # descent percentage can already be inside the no-fusion buffer
+            # for a different terminal assembly or articulated approach.
+            if checked < 1 and s.get('rgb_static_fusion_open', False):
+                predicted = dict(s)
+                _s5_track_static_fusion_clearance(predicted, q)
+                if not predicted['rgb_static_fusion_open']:
+                    checked += 1
+                    s['rgb_previous_next_command'] = np.asarray(q).tolist()
+                    result = _s5_approach_rgb_checkpoint(s, descended, total,
+                        reason='before_first_possible_object_proximity')
+                    if result['status'] == 'blocked':return False
+                    if result['status'] == 'replanned':
+                        prefix=s['c']['prefix'];early_checked=False;replaced=True
+                        break
+                    remaining=_s12_path_gate(s['robot'],s['checker'],s['last'],prefix[index:])
+                    if not remaining['passed']:
+                        s5_vision_block(s,'unchanged_rgb_remaining_path_invalid',path=remaining)
+                        return False
             current_path = s5_approach_edge(s, q, n, phase)
             if not current_path['passed']:
                 s5_vision_block(s,'approach_current_state_path_refused',path=current_path)
@@ -5379,14 +5491,10 @@ def s5_approach(s):
             if phase == 'descend':
                 descended += n
                 if checked < 1 and descended >= .9 * total:
-                    before = int(s['obs']['step'])
                     checked += 1
                     s['rgb_previous_next_command']=np.asarray(prefix[index+1][0]if index+1<len(prefix)else q).tolist()
-                    result = s5_refine(s)
-                    s5_note(s['ctx'], 's5_approach_observation', dict(step=s['obs']['step'],
-                        observation_step=before, descent_steps_completed=descended,
-                        descent_steps_planned=total, remaining_prefix_replaced=result['status'] == 'refined',
-                        map_status=result))
+                    result = _s5_approach_rgb_checkpoint(s, descended, total,
+                        reason='original_descent_checkpoint')
                     if result['status'] == 'blocked':
                         return False
                     if result['status'] == 'replanned':

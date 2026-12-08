@@ -143,3 +143,113 @@ class SelectedChordRevalidationTests(unittest.TestCase):
             s.s5_full_rgb_replan(state)
         heights=plan.call_args.args[7]
         self.assertTrue(any(abs(h*2*info['half'][2]-.0045)<1e-10 for h in heights))
+
+
+class FreshProbeCoverageTests(unittest.TestCase):
+    def test_removed_backing_invalidates_unchanged_convex_target(self):
+        for angle in (0.,.73):
+            rotation=Rotation.from_euler('z',angle).as_matrix()
+            shift=np.array([.12,-.08,.025])
+            points=np.array([[-.01,0.,.008],[.01,0.,.008]])@rotation.T+shift
+            inward=np.array([[1.,0.,0.],[-1.,0.,0.]])@rotation.T
+            robot=SimpleNamespace(select_pair=lambda *a:None,tips=lambda q:(points,None))
+            meta=dict(contact_fingers=['a','b'],hand_contact_regions=[0,0],targets=points,
+                contact_regions=[{'position_uncertainty_m':.0015}]*2,
+                lift_tail_audits={'servo':{'achievable_squeeze_per_contact_m':[.0055,.0055]}},
+                closure_coverage={'all_budgeted':True})
+            candidate=dict(meta=meta,q=np.zeros(7),points=points,inward=inward)
+            state=dict(robot=robot,c=candidate,last=np.zeros(7),obs={'actual_q':np.zeros(7)},ctx=None)
+            for removed in (False,True):
+                occupied=np.array([[-.009,0.,.008],[.001 if removed else .009,0.,.008]])@rotation.T+shift
+                info=dict(rgb_occupied_points=occupied,rgb_voxel_rotation=rotation,rgb_voxel_m=.001)
+                with patch.object(s,'s5_note'),patch.object(s,'ContactIntent') as intent:
+                    intent.return_value.goals.return_value=points
+                    intent.return_value.normals=-inward
+                    report=s._s5_selected_surface_change(state,info,.0005)
+                self.assertEqual(report['closure_coverage_lost'],removed)
+                self.assertEqual(report['material'],removed)
+                np.testing.assert_allclose(report['visual_target_change_m'],[0.,0.])
+                self.assertEqual(report['updated_closure_coverage']['all_budgeted'],not removed)
+
+
+    def test_small_registered_motion_rechecks_the_unmoved_command(self):
+        points=np.array([[-.01,0.,.008],[.01,0.,.008]])
+        inward=np.array([[1.,0.,0.],[-1.,0.,0.]])
+        robot=SimpleNamespace(select_pair=lambda *a:None,tips=lambda q:(points,None))
+        pose=np.eye(4);pose[0,3]=.0006
+        meta=dict(contact_fingers=['a','b'],hand_contact_regions=[0,0],targets=points,
+            contact_regions=[{'position_uncertainty_m':.0015}]*2,
+            lift_tail_audits={'servo':{'achievable_squeeze_per_contact_m':[.0055,.0055]}},
+            closure_coverage={'all_budgeted':True},rgb_contact_geometry_epoch=7,
+            rgb_contact_pose=np.eye(4).tolist())
+        state=dict(robot=robot,c=dict(meta=meta,q=np.zeros(7),points=points,inward=inward),
+            last=np.zeros(7),obs={'actual_q':np.zeros(7)},ctx=None)
+        info=dict(rgb_occupied_points=np.array([[-.0058,0.,.008],[.0058,0.,.008]])+pose[:3,3],
+            rgb_voxel_m=.001,rgb_voxel_rotation=np.eye(3),rgb_update_kind='registration',
+            rgb_geometry_epoch=7,rgb_pose_matrix=pose)
+        with patch.object(s,'s5_note'):
+            report=s._s5_selected_surface_change(state,info,.0006)
+        self.assertTrue(report['closure_coverage_lost'])
+        self.assertTrue(report['material'])
+        np.testing.assert_allclose(report['visual_target_change_m'],[.0006,.0006])
+
+    def test_missing_current_backing_cannot_preserve_a_prior_certificate(self):
+        points=np.array([[-.01,0.,.008],[.01,0.,.008]])
+        inward=np.array([[1.,0.,0.],[-1.,0.,0.]])
+        robot=SimpleNamespace(select_pair=lambda *a:None,tips=lambda q:(points,None))
+        meta=dict(contact_fingers=['a','b'],hand_contact_regions=[0,0],targets=points,
+            contact_regions=[{'position_uncertainty_m':.0015}]*2,
+            lift_tail_audits={'servo':{'achievable_squeeze_per_contact_m':[.0055,.0055]}},
+            closure_coverage={'all_budgeted':True})
+        state=dict(robot=robot,c=dict(meta=meta,q=np.zeros(7),points=points,inward=inward),
+            last=np.zeros(7),obs={'actual_q':np.zeros(7)},ctx=None)
+        with patch.object(s,'s5_note'),patch.object(s,'ContactIntent') as intent:
+            intent.return_value.goals.return_value=points
+            intent.return_value.normals=-inward
+            report=s._s5_selected_surface_change(state,{},0.)
+        self.assertIsNone(report['updated_closure_coverage'])
+        self.assertTrue(report['closure_coverage_lost'])
+        self.assertTrue(report['material'])
+
+
+class GravityLeverSchedulingTests(unittest.TestCase):
+    def test_public_volume_lever_precedes_easy_fk_and_is_scene_equivariant(self):
+        for angle in [0.,.73,-1.2]:
+            with self.subTest(angle=angle):
+                rotation=Rotation.from_euler('z',angle).as_matrix()
+                shift=np.array([.12,-.08,.025]);axis=rotation@np.array([1.,0.,0.])
+                far=np.array([[-.02,.008,.008],[.02,.008,.008]])@rotation.T+shift
+                near=np.array([[0.,-.02,.008],[0.,.02,.008]])@rotation.T+shift
+                points=np.array([[0.,0.,.008],[0.,0.,.01]])@rotation.T+shift
+                info=dict(center=np.array([.012,.008,.01])@rotation.T+shift,
+                    collision_points=far,rgb_occupied_points=points)
+                robot=SimpleNamespace(catalog={'renamed_a':{},'renamed_b':{}},
+                    contact_region_indices=(0,0),unused_finger_indices=np.array([],int),
+                    select_pair=lambda *a:None,select_regions=lambda *a:None,
+                    selected_patches=[{'contact_model':{'friction_coefficient':.3}}]*2,
+                    tips=lambda q:(far,np.array([axis,-axis]),None,None))
+                state=dict(ctx=SimpleNamespace(robot_description={'contact_mode':'two'}),attempt=1)
+                seen=[]
+                class FirstSolve(Exception):pass
+                def contacts(info,direction,height):
+                    direction=np.asarray(direction)
+                    targets=far if abs(direction@axis)>.5 else near
+                    if direction@((targets[1]-targets[0])/np.linalg.norm(targets[1]-targets[0]))<0:targets=targets[::-1]
+                    return [dict(point_world_m=p.tolist(),outward_normal_world=n.tolist(),
+                        intent_type='precontact_opposition',normal_uncertainty_rad=.15)
+                        for p,n in zip(targets,[-direction,direction])]
+                def solve(robot,seed,goals,inward):
+                    seen.append(goals.copy());raise FirstSolve()
+                with ExitStack() as stack:
+                    bank=stack.enter_context(patch('kinematic_candidates.KinematicCandidateBank'))
+                    bank.return_value.rank.return_value=(0.,[])
+                    stack.enter_context(patch.object(s,'_s12_precontact_opposition',side_effect=contacts))
+                    stack.enter_context(patch.object(s,'_s12_rgb_contact_regions',side_effect=lambda i,a,h,t:contacts(i,a,h[0])))
+                    stack.enter_context(patch.object(s,'grasp_seed',return_value=np.zeros(8)))
+                    stack.enter_context(patch.object(s,'optimize',side_effect=solve))
+                    stack.enter_context(patch.object(s,'s5_note'))
+                    stack.enter_context(patch.object(s.time,'process_time',return_value=1.))
+                    with self.assertRaises(FirstSolve):
+                        s._rank_contact_candidates_search(state,robot,info,np.zeros(8),None,np.zeros(8),[axis],[.4],0.,'public fixture')
+                self.assertEqual(len(seen),1)
+                np.testing.assert_allclose(seen[0].mean(0),near.mean(0),atol=1e-12)

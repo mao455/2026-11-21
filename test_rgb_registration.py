@@ -172,6 +172,47 @@ class StationaryRetryTests(unittest.TestCase):
 
 
 
+class SettledFusionOpportunityTests(unittest.TestCase):
+    def run_case(self, *, fusion_allowed=True, settle_at=6):
+        robot=SimpleNamespace(base_indices=list(range(6)),lo=np.full(7,-1.))
+        obs=dict(step=0,actual_q=np.zeros(7),actual_qvel=np.r_[.01,np.zeros(6)],
+                 image_state=dict(step=0))
+        volume=SimpleNamespace(carve=lambda obs,**kw:dict(valid=True,method='fusion'))
+        state=dict(robot=robot,obs=obs,hand={},volume=volume,info={},last=np.zeros(7),
+                   ctx=None,initial_observation_complete=True,rgb_static_fusion_floor=.03)
+        held=[]
+        def advance(state,q,n,*args,**kw):
+            held.append(np.asarray(q).copy());obs['step']+=n
+            obs['image_state']['step']=obs['step']
+            if settle_at is not None and obs['step']>=settle_at:obs['actual_qvel'][:]=0.
+        with patch.object(s,'s9_exposure',side_effect=lambda o:dict(step=o['step'],
+                actual_q=o['actual_q'],actual_qvel=o['actual_qvel'])), \
+             patch.object(s,'stable_joint_response',return_value=(True,0.)), \
+             patch.object(s,'_s5_static_rgb_fusion_allowed',return_value=fusion_allowed), \
+             patch.object(s,'register_rgb_rigid',return_value=({},dict(valid=True))) as registration, \
+             patch.object(volume,'carve',wraps=volume.carve) as carve, \
+             patch.object(s,'s5_step',side_effect=advance),patch.object(s,'s5_note'):
+            result=s.s5_stationary_rgb(state,'s5_early_rgb_settle',max_wait_steps=24)
+        return result,state,held,registration.call_count,carve.call_count
+
+    def test_safe_shape_observation_waits_for_settling_before_fusion(self):
+        result,state,held,registered,fused=self.run_case()
+        self.assertEqual(result['method'],'fusion');self.assertEqual(state['obs']['step'],6)
+        self.assertEqual((registered,fused),(0,1))
+        np.testing.assert_array_equal(held,[np.zeros(7)])
+
+    def test_closed_fusion_still_allows_measured_pose_registration(self):
+        result,state,held,registered,fused=self.run_case(fusion_allowed=False)
+        self.assertTrue(result['valid']);self.assertEqual(state['obs']['step'],0)
+        self.assertEqual((registered,fused),(1,0));self.assertFalse(held)
+
+    def test_unsettled_fusion_exhausts_original_budget_without_false_validity(self):
+        result,state,held,registered,fused=self.run_case(settle_at=None)
+        self.assertIsNone(result);self.assertEqual(state['obs']['step'],24)
+        self.assertEqual((registered,fused),(0,0));self.assertEqual(len(held),4)
+        self.assertEqual(state['stationary_rgb_state']['retry_stop'],'step_budget')
+
+
 class StaticFusionTests(unittest.TestCase):
     def state(self):
         robot=SimpleNamespace(fk=lambda q:q,vertices=lambda q:np.array([[0.,0.,q[0]]]))

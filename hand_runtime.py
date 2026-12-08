@@ -667,8 +667,7 @@ def pad_catalog(hand,chains,source_digest):
     # Cache immutable static surfaces, not current articulation or observations.
     # The kinematic/mesh signature also protects numerical URDF-frame audits.
     signature=(source_digest,repr(hand.joints),repr(hand.collision_meshes),repr(chains))
-    static=assembly_configuration(ET.parse(hand.urdf_path).getroot())
-    key=signature+(json.dumps(static,sort_keys=True),)
+    key=signature
     if key not in _PAD_CATALOG_CACHE:
         if len(_PAD_CATALOG_CACHE)>=8:_PAD_CATALOG_CACHE.pop(next(iter(_PAD_CATALOG_CACHE)))
         _PAD_CATALOG_CACHE[key]=_build_pad_catalog(hand,chains,source_digest)
@@ -676,28 +675,15 @@ def pad_catalog(hand,chains,source_digest):
 
 
 def _build_pad_catalog(hand, chains, source_digest):
-    """Load static contact data by asset hash, or propose mesh-supported patches.
+    """Propose exposed contact regions from the complete terminal assembly.
 
-    Mesh proposals are metric geometric contact candidates, not measured pad
-    compliance/friction. Native contacts remain private physical diagnostics.
+    Lens calibration supplies no grasp points, normals or posture priors.
+    Geometric support is not measured friction, compliance or load capacity.
     """
     import trimesh
-    static=assembly_configuration(ET.parse(hand.urdf_path).getroot())
-    rows=copy.deepcopy(static.get('pads', []))
-    groups={c['finger']:c for c in chains}
-    for row in rows:
-        if row['finger'] not in groups:
-            raise ValueError('Static contact calibration names an unavailable finger: '+row['finger'])
-        row['joint_names']=groups[row['finger']]['joint_names']
-        row['geometry_class']='legacy_static_contact_surface'
-        row['physical_pad_validation']='legacy contact location retained; surface identity and load require offline contact-point verification'
-        for region in row.get('regions', []):
-            region.setdefault('source', row.get('source', 'static calibration'))
-    calibrated={row['finger'] for row in rows}
+    rows=[]
     zero_poses=hand.fk(np.clip(np.zeros(len(hand.joint_names)),hand.lower,hand.upper))
     for chain in chains:
-        # Never replace an established calibration with a mesh proposal.
-        # Other digits remain available even when a partial sidecar exists.
         link=chain['terminal_link']
         # Fixed descendants are one physical contact assembly, independently
         # of component names, inertial tags, or camera ownership.
@@ -810,9 +796,9 @@ def _build_pad_catalog(hand, chains, source_digest):
         for normal_axis in (1,2,0):
           tangents=[axis for axis in range(3) if axis != normal_axis]
           for sign in (-1.,1.):
-            fractions=(.95,.8,.65,.4,.2) if normal_axis else (.5,)
+            fractions=(.995,.99,.98,.97,.96,.95,.9,.85,.8,.65,.4,.2) if normal_axis else (.5,)
             for fraction in fractions:
-              for cross_fraction in (0.,-.3,.3):
+              for cross_fraction in (0.,-.3,.3,-.15,.15):
                 center=bounds.mean(0)
                 if normal_axis:
                     center[0]=bounds[0,0]+fraction*extents[0]
@@ -884,7 +870,7 @@ def _build_pad_catalog(hand, chains, source_digest):
         for normal_axis in (1,2,0):
             tangents=[i for i in range(3)if i!=normal_axis]
             for sign in (-1.,1.):
-                for fraction in ((.95,.8,.65,.4,.2)if normal_axis else (.5,)):
+                for fraction in ((.995,.99,.98,.97,.96,.95,.9,.85,.8,.65,.4,.2)if normal_axis else (.5,)):
                     coordinate=pb.mean(0)
                     if normal_axis:coordinate[0]=pb[0,0]+fraction*span[0]
                     coordinate[normal_axis]=pb[0,normal_axis]-.02 if sign<0 else pb[1,normal_axis]+.02
@@ -897,42 +883,17 @@ def _build_pad_catalog(hand, chains, source_digest):
                         if region is None:continue
                         if not any(np.linalg.norm(np.asarray(old['point'])-point)<.0002 and np.dot(old['normal'],normal)>.99 for old in regions):regions.append(region)
                         break
-        # Bound combinatorics with farthest physical coverage, independent
-        # of link/frame names and source triangle tessellation.
-        if len(regions)>48:
-            chosen=[regions[0]];remaining=regions[1:]
-            scale=max(float(extents.max()),1e-6)
-            while len(chosen)<48 and remaining:
-                def separation(candidate):
-                    return round(min(np.linalg.norm(np.asarray(candidate['point'])-old['point'])/scale+
-                               .5*(1-np.dot(candidate['normal'],old['normal'])) for old in chosen),8)
-                best=max(range(len(remaining)),key=lambda i:separation(remaining[i]))
-                chosen.append(remaining.pop(best))
-            regions=chosen
+        # Preserve distal surface detail until the anatomical side is known.
+        # Compression follows filtering, with the functional default retained.
         for region in regions:
             region['point']=(np.asarray(region['point'])@terminal_basis+terminal_origin).tolist()
             region['normal']=(np.asarray(region['normal'])@terminal_basis).tolist()
         if not regions:continue
-        if chain['finger'] in calibrated:
-            row=next(row for row in rows if row['finger']==chain['finger'])
-            row['assembly_centroid_local_m']=terminal_origin.tolist()
-            # Each point is expressed in the same terminal link frame. Keep
-            # calibrated locations first and preserve their selected defaults.
-            existing=row.setdefault('regions',[])
-            # Preserve a static surface description and do not multiply its
-            # search budget with numerically equivalent generated patches.
-            for region in regions:
-                duplicate=any(old.get('surface_link',row.get('surface_link',link))==region['surface_link']
-                    and np.linalg.norm(np.asarray(old['point'])-region['point'])<.0002
-                    and np.dot(old['normal'],region['normal'])>.99 for old in existing)
-                if not duplicate:existing.append(region)
-            row['additional_region_source']='exposed collision surfaces of complete fixed terminal assembly'
-        else:
-            best=regions[0]
-            rows.append(dict(finger=chain['finger'],link=link,surface_link=link,point_m=best['point'],
-                outward_normal=best['normal'],joint_names=chain['joint_names'],support_radius_m=best['radius_m'],
-                distal_direction=distal.tolist(),assembly_centroid_local_m=terminal_origin.tolist(),regions=regions,
-                source='source URDF fixed terminal assembly exterior; rigid surface, no measured compliance'))
+        best=regions[0]
+        rows.append(dict(finger=chain['finger'],link=link,surface_link=link,point_m=best['point'],
+            outward_normal=best['normal'],joint_names=chain['joint_names'],support_radius_m=best['radius_m'],
+            distal_direction=distal.tolist(),assembly_centroid_local_m=terminal_origin.tolist(),regions=regions,
+            source='source URDF fixed terminal assembly exterior; rigid surface, no measured compliance'))
     for row in rows:
         radius=float(row.get('support_radius_m', .0012))
         row['contact_model']=dict(
@@ -941,34 +902,16 @@ def _build_pad_catalog(hand, chains, source_digest):
             source='explicit conservative simulation assumptions, not hardware measurements',
             force_limit_source='shared task-model cap; URDF effort and Jacobian additionally bound force',
             friction_source='shared planning assumption; environment material is separately configured',
-            support_radius_source='static calibration' if row['finger'] in calibrated else '13-ray collision-mesh patch disc',
+            support_radius_source='13-ray collision-mesh patch disc',
             compliance_source='unknown; online motor tracking is only a contact proxy')
         row.setdefault('geometry_class','terminal_body_mesh_patch')
         row.setdefault('physical_pad_validation','geometric solid-body support only; material/pad and sustained load unmeasured')
-    if rows:
-        poses=hand.fk(np.clip(np.zeros(len(hand.joint_names)),hand.lower,hand.upper))
-        center=np.mean([poses[r['link']][:3,3] for r in rows],axis=0)
-        for row in rows:
-            if row['finger'] in calibrated:continue
-            pose=poses[row['link']]
-            def inward_score(region):
-                point=pose[:3,:3]@region['point']+pose[:3,3]
-                toward=center-point
-                distal=pose[:3,:3]@row['distal_direction']
-                toward-=distal*(toward@distal)
-                return float((pose[:3,:3]@region['normal'])@toward/max(np.linalg.norm(toward),1e-9))
-            world_points=np.asarray([r['point']for r in row['regions']])
-            length=max(float(np.ptp(world_points@np.asarray(row['distal_direction']))),1e-6)
-            from contact_affordance import distal_closing_direction, preferred_closing_region
-            direction=distal_closing_direction(hand,next(c for c in chains if c['finger']==row['finger']),np.asarray(row['assembly_centroid_local_m']))
-            if direction is None:
-                best=max(row['regions'],key=lambda r:inward_score(r)+.2*float(np.asarray(r['point'])@row['distal_direction'])/length)
-                row['selection_source']='static FK: mesh-supported patch facing the other finger chains; distal closing direction ambiguous'
-            else:
-                best=row['regions'][preferred_closing_region(row['regions'],direction,row['distal_direction'])]
-                row['closing_direction_local']=direction.tolist()
-                row['selection_source']='URDF distal flexion reducing root-to-tip reach; prefer the exposed face advanced by closing'
-                for region in row['regions']:
-                    region['distal_closing_alignment']=float(np.dot(region['normal'],direction))
-            row['point_m']=best['point'];row['outward_normal']=best['normal'];row['support_radius_m']=best['radius_m'];row['contact_model']['support_radius_m']=best['radius_m']
+    from contact_affordance import distal_closing_direction
+    for row in rows:
+        chain=next(c for c in chains if c['finger']==row['finger'])
+        direction=distal_closing_direction(hand,chain,np.asarray(row['assembly_centroid_local_m']))
+        if direction is not None:
+            row['closing_direction_local']=direction.tolist()
+            for region in row['regions']:
+                region['distal_closing_alignment']=float(np.dot(region['normal'],direction))
     return rows
