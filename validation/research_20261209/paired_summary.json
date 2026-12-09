@@ -1,0 +1,107 @@
+{
+  "scope": "Same scenes and input hashes; public RGB and timing-limited planning can differ across resets. This is not evidence of a pure causal effect.",
+  "before": {
+    "n": 14,
+    "main": 10,
+    "strict": 9,
+    "both": 8,
+    "geometry": 14
+  },
+  "after": {
+    "n": 14,
+    "main": 10,
+    "strict": 8,
+    "both": 7,
+    "geometry": 14
+  },
+  "primary_12_case_before": {
+    "n": 12,
+    "main": 8,
+    "strict": 7,
+    "both": 6,
+    "geometry": 12
+  },
+  "primary_12_case_after": {
+    "n": 12,
+    "main": 8,
+    "strict": 6,
+    "both": 5,
+    "geometry": 12
+  },
+  "by_hand_primary": [
+    {
+      "hand": "xhand",
+      "before": {
+        "n": 4,
+        "main": 3,
+        "strict": 4,
+        "both": 3,
+        "geometry": 4
+      },
+      "after": {
+        "n": 4,
+        "main": 3,
+        "strict": 4,
+        "both": 3,
+        "geometry": 4
+      }
+    },
+    {
+      "hand": "wuji",
+      "before": {
+        "n": 4,
+        "main": 1,
+        "strict": 1,
+        "both": 1,
+        "geometry": 4
+      },
+      "after": {
+        "n": 4,
+        "main": 1,
+        "strict": 1,
+        "both": 1,
+        "geometry": 4
+      }
+    },
+    {
+      "hand": "threefinger",
+      "before": {
+        "n": 4,
+        "main": 4,
+        "strict": 2,
+        "both": 2,
+        "geometry": 4
+      },
+      "after": {
+        "n": 4,
+        "main": 4,
+        "strict": 1,
+        "both": 1,
+        "geometry": 4
+      }
+    }
+  ],
+  "changed_outcomes": [
+    {
+      "case": "threefinger_15836",
+      "before_source_sha256": "a64a34e75d5186178de36834eea29d81f3a26e36c0bb0c19002ffcba01dd85aa",
+      "after_source_sha256": "1cccf09897dba82ddb9639917ea2a292fe77c51bd49233bb7212d32ab6ac49a4",
+      "before_main": true,
+      "after_main": true,
+      "before_strict": true,
+      "after_strict": false,
+      "before_geometry": true,
+      "after_geometry": true,
+      "before_steps": 8148,
+      "after_steps": 8694,
+      "before_closure_count": 1,
+      "after_closure_count": 1,
+      "before_hold_min_lift_mm": 31.555322762869764,
+      "after_hold_min_lift_mm": 29.225623067759443,
+      "before_hold_min_contact_force_n": 0.9053519070148468,
+      "after_hold_min_contact_force_n": 0.6244269907474518,
+      "before_hold_max_angular_speed_rad_s": 0.472431581339274,
+      "after_hold_max_angular_speed_rad_s": 1.329820627356516
+    }
+  ]
+}

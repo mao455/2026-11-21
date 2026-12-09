@@ -91,6 +91,7 @@ class ApproachIntentTests(unittest.TestCase):
             stack.enter_context(patch.object(s,'optimize',side_effect=lambda *a:(q.copy(),{})))
             stack.enter_context(patch.object(s,'_s12_retry_near_contact',side_effect=lambda r,p,g,n,q,m:(q,m)))
             stack.enter_context(patch.object(s,'_s12_endpoint_gate',return_value=False))
+            stack.enter_context(patch.object(s,'_s12_retry_target_interval',side_effect=lambda r,p,q,m,*a:(q,m,False)))
             stack.enter_context(patch.object(s,'s5_note'))
             stack.enter_context(patch.object(s.time,'process_time',return_value=1.))
             with self.assertRaises(ReachedFallback):
@@ -253,3 +254,67 @@ class GravityLeverSchedulingTests(unittest.TestCase):
                         s._rank_contact_candidates_search(state,robot,info,np.zeros(8),None,np.zeros(8),[axis],[.4],0.,'public fixture')
                 self.assertEqual(len(seen),1)
                 np.testing.assert_allclose(seen[0].mean(0),near.mean(0),atol=1e-12)
+
+
+class TargetIntervalTests(unittest.TestCase):
+    def fixture(self):
+        targets=np.array([[-.01,0.,.008],[.01,0.,.008]])
+        inward=np.array([[1.,0.,0.],[-1.,0.,0.]])
+        info=dict(rgb_occupied_points=np.array([[-.009,0.,.008],[.006,0.,.008]]),rgb_voxel_m=.001)
+        return targets,inward,info
+
+    def test_asymmetric_interval_is_rigidly_equivariant_and_does_not_mutate_inputs(self):
+        from contact_intent import precontact_target_interval
+        targets,inward,info=self.fixture();original=targets.copy()
+        result=precontact_target_interval(info,targets,inward,[.0015,.0015],.0055)
+        np.testing.assert_allclose(result['upper_m'],[.0015,.0005],atol=1e-12)
+        np.testing.assert_allclose(result['approach_retreat_m'],[.00075,.00025],atol=1e-12)
+        rotation=Rotation.from_euler('xyz',[.2,-.3,.71]).as_matrix();shift=np.array([.1,-.2,.04])
+        moved=dict(info,rgb_occupied_points=info['rgb_occupied_points']@rotation.T+shift,rgb_voxel_rotation=rotation)
+        transformed=precontact_target_interval(moved,targets@rotation.T+shift,inward@rotation.T,[.0015,.0015],.0055)
+        np.testing.assert_allclose(transformed['targets_m'],np.asarray(result['targets_m'])@rotation.T+shift,atol=1e-12)
+        np.testing.assert_array_equal(targets,original)
+
+    def test_missing_backing_or_exhausted_travel_produces_no_interval(self):
+        from contact_intent import precontact_target_interval
+        targets,inward,info=self.fixture()
+        self.assertIsNone(precontact_target_interval({},targets,inward,.0015,.0055))
+        self.assertIsNone(precontact_target_interval(dict(info,rgb_occupied_points=np.array([[0.,.01,.008]])),targets,inward,.0015,.0055))
+        self.assertIsNone(precontact_target_interval(info,targets,inward,.0015,.001))
+
+    def test_retry_inherits_clock_and_copies_cached_contacts(self):
+        import copy
+        targets,inward,info=self.fixture();q=np.zeros(8)
+        contacts=[dict(point_world_m=p.tolist(),outward_normal_world=(-n).tolist(),position_uncertainty_m=.0015)for p,n in zip(targets,inward)]
+        before=copy.deepcopy(contacts)
+        meta=dict(contact_target_method='precontact_opposition',targets=targets.tolist(),inward=inward.tolist(),contact_regions=contacts,first_rejection='per_finger_position')
+        robot=SimpleNamespace(ik_call_deadline=18.,ik_deadline_ceiling=100.,ik_seed_hints=None,defer_finite_contact=False)
+        seen=[]
+        def solve(robot,prior,goals,directions):
+            seen.append((robot.ik_deadline_ceiling,goals.copy()))
+            return q.copy(),dict(targets=goals.tolist(),inward=directions.tolist(),per_finger_error_m=[0.,0.])
+        with patch.object(s.time,'process_time',return_value=10.),patch.object(s,'optimize',side_effect=solve),patch.object(s,'_s12_endpoint_gate',return_value=True):
+            _,updated,passed=s._s12_retry_target_interval(robot,q,q,meta,info,None,q,40.)
+        self.assertTrue(passed);self.assertEqual(seen[0][0],18.)
+        self.assertEqual(contacts,before);self.assertIsNot(updated['contact_regions'],contacts)
+        self.assertEqual(robot.ik_deadline_ceiling,100.)
+        with patch.object(s.time,'process_time',return_value=18.),patch.object(s,'optimize')as solve:
+            self.assertFalse(s._s12_retry_target_interval(robot,q,q,meta,info,None,q,40.)[2])
+        solve.assert_not_called()
+
+    def test_fusion_preserves_retreat_and_registration_does_not_double_it(self):
+        info=wedge();base=s._s12_precontact_opposition(info,[1.,0.,0.],.4)
+        targets=np.array([r['point_world_m']for r in base]);inward=np.array([[1.,0.,0.],[-1.,0.,0.]])
+        retreat=np.array([.0005,.0003]);targets-=inward*retreat[:,None]
+        meta=dict(contact_fingers=['a','b'],hand_contact_regions=[0,0],targets=targets.tolist(),contact_regions=base,contact_target_method='precontact_opposition',height_fraction=.4,approach_retreat_m=retreat.tolist(),rgb_contact_geometry_epoch=1,rgb_contact_pose=np.eye(4).tolist())
+        state=dict(robot=SimpleNamespace(select_pair=lambda *a:None),c=dict(meta=meta,inward=inward),last=np.zeros(8),obs=dict(actual_q=np.zeros(8)),ctx=None)
+        shift=np.array([.002,0.,0.]);moved=dict(info,rgb_update_kind='fusion',collision_points=info['collision_points']+shift)
+        with patch.object(s,'s5_note'):
+            update=s._s5_selected_surface_change(state,moved,.002)
+        np.testing.assert_allclose(update['updated_targets_m'],targets+shift)
+        np.testing.assert_allclose([r['point_world_m']for r in update['updated_contact_regions']],targets+shift)
+        rotation=Rotation.from_euler('z',.3).as_matrix();pose=np.eye(4);pose[:3,:3]=rotation;pose[:3,3]=shift
+        registered=dict(info,rgb_update_kind='registration',rgb_geometry_epoch=1,rgb_pose_matrix=pose)
+        with patch.object(s,'s5_note'):
+            update=s._s5_selected_surface_change(state,registered,.002)
+        np.testing.assert_allclose(update['updated_targets_m'],targets@rotation.T+shift)

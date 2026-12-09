@@ -96,6 +96,26 @@ def observed_opposition_tangent(info, axis, z, bounds, tangent_center, probe_cap
         selection='retained_supported_center' if original else 'maximum_bilateral_probe_reserve')
 
 
+def precontact_target_interval(info, targets, inward, uncertainty, cap):
+    """Outward task freedom limited by public backing and existing probe travel.
+
+    The midpoint maximizes distance to the interval ends. This is only a
+    necessary travel bound; actual FK closure coverage remains decisive.
+    """
+    targets=np.asarray(targets,float);inward=np.asarray(inward,float)
+    uncertainty=np.broadcast_to(np.asarray(uncertainty,float),(len(targets),))
+    entry=ObservedContactSupport(info).ray_entries(targets,inward)
+    if entry is None or not np.isfinite(entry).all():return None
+    upper=np.minimum(uncertainty,np.maximum(0.,float(cap)-entry-uncertainty))
+    if not np.any(upper>0.):return None
+    retreat=upper/2
+    return dict(base_targets_m=targets.tolist(),entry_m=entry.tolist(),
+        upper_m=upper.tolist(),approach_retreat_m=retreat.tolist(),
+        targets_m=(targets-inward*retreat[:,None]).tolist(),
+        uncertainty_m=uncertainty.tolist(),probe_cap_m=float(cap),
+        source='public occupied-voxel ray entry and original closure cap; actual FK coverage still required')
+
+
 def clip_facet_height(vertices, height, uncertainty):
     """Intersect an ordered convex facet with a world-height hypothesis slab."""
     polygon = np.asarray(vertices, float)

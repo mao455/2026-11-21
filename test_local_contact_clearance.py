@@ -27,7 +27,7 @@ class LocalClearanceTests(unittest.TestCase):
 
     def test_corrected_endpoint_retains_original_targets(self):
         r,q,meta,checker=self.setup_case();before=copy.deepcopy(meta)
-        with patch.object(s,'solve_close_ik',side_effect=lambda r,q,t:t.reshape(-1)):
+        with patch.object(s,'solve_close_ik',side_effect=lambda r,q,t,**kw:t.reshape(-1)):
             new,result,passed=s._s5_precontact_clearance_repair(r,q,meta,checker,q)
         self.assertTrue(passed)
         self.assertTrue(checker.check(new)['passed'])

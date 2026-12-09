@@ -1,0 +1,51 @@
+{
+  "kind": "curated_reports_only",
+  "published_at": "2026-12-09T19:42:36.166231+08:00",
+  "public_parent_commit": "e1b8b0d73f9e4954486263f6ddf5f1acd6ba116f",
+  "policy_sha256": "1cccf09897dba82ddb9639917ea2a292fe77c51bd49233bb7212d32ab6ac49a4",
+  "raw_experiment_data_included": false,
+  "scope": "Per-episode aggregate outcomes, paired summaries, research report, code hashes and independent test summary. No raw RGB/depth, trajectory, contact/pose streams, replay payloads, video, or archive.",
+  "files": [
+    {
+      "path": "completed_batches.json",
+      "bytes": 62890,
+      "sha256": "0fefe8da2369858857ec1e6e5eea262e59e1bd8fd00b098699ffbfea4e45f96c"
+    },
+    {
+      "path": "conditional_wrench_report.txt",
+      "bytes": 1959,
+      "sha256": "7aaf07649df879423014a2467c9c33550fe399f8791111194698ef51605b3513"
+    },
+    {
+      "path": "final_report.txt",
+      "bytes": 11887,
+      "sha256": "5213359d1f5a8ec3c3773aa13f037971b80fe21716bab61b589231679fd0b597"
+    },
+    {
+      "path": "historical_and_cross_ablation.json",
+      "bytes": 3574,
+      "sha256": "e1837b3bc01b0295071aadacb3fb4aab397ea30545a5a67547b891f1b6c810ed"
+    },
+    {
+      "path": "paired_results.csv",
+      "bytes": 4575,
+      "sha256": "c8b7851d7c7c4dd1b50fb91ed9dae5a24e5c57319d3c8eac861eaea92127a545"
+    },
+    {
+      "path": "paired_summary.json",
+      "bytes": 2375,
+      "sha256": "35667b9d96f8cbd185cdf3a9657959fdaf31c48084665963fd7055f3b55cbd50"
+    },
+    {
+      "path": "publication_tests.json",
+      "bytes": 764,
+      "sha256": "6a3181781d15de6bdbc735cab78300352c3b6935c43b876f3bc07c598dbb19d1"
+    },
+    {
+      "path": "source_identity.json",
+      "bytes": 7137,
+      "sha256": "d034929f01876500dff611fca3b9d046169a05a5566a4ed4ac82e0a714b972b5"
+    }
+  ],
+  "index_self_hash": "Excluded to avoid self reference; Git commit identifies the exact index."
+}

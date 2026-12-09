@@ -1,0 +1,124 @@
+{
+  "historical_B_git_commit": "0147db5ca06b9f572518130b28529b85a2c01993",
+  "historical_B_totals": {
+    "n": 3,
+    "main": 3,
+    "strict": 3,
+    "both": 3,
+    "geometry": 3
+  },
+  "historical_B_resets": [
+    {
+      "label": "historical_B_repeat_wuji_15836_reset1",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "steps": 12750,
+      "controller_sha256": "f95cdb0d012a20af7843b7a6f4309419891a22915925a66f3ee305cc6fe2dfad",
+      "source_drift": [],
+      "evaluator_and_adapter_unchanged": true,
+      "receipt_sha256": "1b8f0638abe53d2b4dc32a1c4851942109c762470d48f3fd70ecc587abd24967"
+    },
+    {
+      "label": "historical_B_repeat_wuji_15836_reset2",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "steps": 12750,
+      "controller_sha256": "f95cdb0d012a20af7843b7a6f4309419891a22915925a66f3ee305cc6fe2dfad",
+      "source_drift": [],
+      "evaluator_and_adapter_unchanged": true,
+      "receipt_sha256": "0f1ecb440cc33c423fca7744f849bfc8faa4d02900415c737ac818436c0983af"
+    },
+    {
+      "label": "historical_B_repeat_wuji_15836_reset3",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "steps": 12750,
+      "controller_sha256": "f95cdb0d012a20af7843b7a6f4309419891a22915925a66f3ee305cc6fe2dfad",
+      "source_drift": [],
+      "evaluator_and_adapter_unchanged": true,
+      "receipt_sha256": "37b4d015b0f55690ed8ab96800060a12bb4ed58cb241a69020f2ea0d9638af80"
+    }
+  ],
+  "functional_cross_rows": [
+    {
+      "label": "cross_PC_EC_G_B_S_C_wuji_15836_reset1",
+      "main": false,
+      "strict": false,
+      "geometry": true,
+      "completed": true,
+      "steps": 10050,
+      "source_drift": []
+    },
+    {
+      "label": "cross_PC_EC_G_B_S_C_wuji_15836_reset2",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "completed": true,
+      "steps": 15180,
+      "source_drift": []
+    },
+    {
+      "label": "cross_PB_EC_G_B_S_C_wuji_15836_reset1",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "completed": true,
+      "steps": 14820,
+      "source_drift": []
+    },
+    {
+      "label": "cross_PB_EC_G_B_S_C_wuji_15836_reset2",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "completed": true,
+      "steps": 14820,
+      "source_drift": []
+    },
+    {
+      "label": "cross_PC_EB_G_B_S_C_wuji_15836_reset1",
+      "main": false,
+      "strict": false,
+      "geometry": true,
+      "completed": true,
+      "steps": 9804,
+      "source_drift": []
+    },
+    {
+      "label": "cross_PC_EB_G_B_S_C_wuji_15836_reset2",
+      "main": true,
+      "strict": true,
+      "geometry": true,
+      "completed": true,
+      "steps": 15792,
+      "source_drift": []
+    },
+    {
+      "label": "cross_PB_EB_G_B_S_C_wuji_15836_reset1",
+      "main": false,
+      "strict": false,
+      "geometry": true,
+      "completed": false,
+      "steps": 24000,
+      "source_drift": []
+    },
+    {
+      "label": "cross_PB_EB_G_B_S_C_wuji_15836_reset2",
+      "main": true,
+      "strict": false,
+      "geometry": true,
+      "completed": true,
+      "steps": 10230,
+      "source_drift": []
+    }
+  ],
+  "limitations": [
+    "Historical B reproduction is for one fixed Wuji scenario, not the historical high-success XHand A baseline.",
+    "Closure IK also affects planning preview, approach, RGB repair and recovery, so the functional 2x2 is not an orthogonal planner/executor swap.",
+    "Historical successful trajectories and private contact truth are diagnostic evidence only, never online policy inputs."
+  ]
+}

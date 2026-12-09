@@ -31,9 +31,9 @@
   },
   {
     "path": "contact_intent.py",
-    "lines": 282,
+    "lines": 302,
     "purpose": "有限物面目标与误差",
-    "sha256": "ffee83670b1cd9ef5d32a2cfbff9a0c6230f4a4a45aa31769170488c2c54bfdc"
+    "sha256": "94c3d207a1b70ed4cf98794f2a2f739e29921e44898720514f000e6f29f44f3b"
   },
   {
     "path": "contact_regions.py",
@@ -127,9 +127,9 @@
   },
   {
     "path": "kinematic_candidates.py",
-    "lines": 130,
+    "lines": 214,
     "purpose": "按整手 FK 排名的种子",
-    "sha256": "7e97b6c14ea2fda3ce6d63488b962a88d7c6d68a62de1100da0cdb954113f3ce"
+    "sha256": "7c9094c96359baa4762f5dab6302bdc5064a2e2e2f9cab4650928b752e79a125"
   },
   {
     "path": "lighting.py",
@@ -139,9 +139,9 @@
   },
   {
     "path": "motor_feedback.py",
-    "lines": 196,
+    "lines": 206,
     "purpose": "逐指命令/实测响应与阻滞反馈",
-    "sha256": "2158df71dd2d4fb325f571a4cbf584164f45ca7533bf420cca752167b5d79bfd"
+    "sha256": "d05238dd490e262bc6d6a158ba1d79a17aade526e5e5da75a4c79894dc7baae7"
   },
   {
     "path": "nonconvex_object_audit.py",
@@ -277,15 +277,15 @@
   },
   {
     "path": "strategy.py",
-    "lines": 7061,
+    "lines": 7530,
     "purpose": "唯一共享抓取策略",
-    "sha256": "bc96d5b92a03b4e4b9e90741c47814498e2f0b77ca62738955d49bfdc5b0ea59"
+    "sha256": "1cccf09897dba82ddb9639917ea2a292fe77c51bd49233bb7212d32ab6ac49a4"
   },
   {
     "path": "surface_repair.py",
-    "lines": 74,
+    "lines": 233,
     "purpose": "同面修正和可执行替代接触",
-    "sha256": "f0bb016b46f3a362ce74c25cbf044f9eb66581bfd67d6608320ad5a8e3167ce1"
+    "sha256": "2a304996b279c75806130e40d11b6e76521ac188899f47313aa88c6557666f65"
   },
   {
     "path": "visual_observation.py",

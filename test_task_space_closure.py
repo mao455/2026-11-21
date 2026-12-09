@@ -324,3 +324,62 @@ class WholeHandClosureTests(unittest.TestCase):
         with patch.object(s,'_s5_unused_links',return_value={'idle'}):
             _,report=s._s5_incremental_close_plan(robot,robot,q,q,whole,cpu_deadline=0.)
         self.assertFalse(report['passed'])
+
+
+class ContinuousNormalRetryTests(unittest.TestCase):
+    class Hand:
+        def __init__(self):
+            self.base_indices=np.arange(6);self.active_finger_indices=np.array([6,7])
+            self.unused_finger_indices=np.array([],int);self.palm_link='palm'
+            self.lo=np.full(8,-1.);self.hi=np.full(8,1.)
+            self.selected_patches=[dict(support_radius_m=.001)]*2
+        def tips(self,q):
+            from scipy.spatial.transform import Rotation
+            q=np.asarray(q);T=np.eye(4);T[:3,:3]=Rotation.from_euler('xyz',q[3:6]).as_matrix();T[:3,3]=q[:3]
+            points=np.array([[-.02+q[6],0.,.01],[.02-q[7],0.,.01]])
+            normals=np.array([[1.,0.,0.],[-1.,0.,0.]])
+            return points@T[:3,:3].T+q[:3],normals@T[:3,:3].T,None,{'palm':T}
+        def grasp_posture(self,q):return dict(passed=True)
+    def setUp(self):
+        self.robot=self.Hand();self.ref=np.zeros(8);self.current=np.array([.001,.002])
+        self.command=self.ref.copy();self.command[6:]=self.current
+        self.points,self.inward=self.robot.tips(self.ref)[:2]
+        self.proposed=self.current+[0.,.0002]
+        self.actual=self.command.copy();self.actual[6]-=.0005
+    def run_retry(self):
+        return s._s5_continuous_close_plan(self.robot,object(),self.actual,self.command,
+            self.ref,self.points,self.inward,self.current,self.proposed,
+            deadline=s.time.process_time()+10.)
+    def test_held_digit_need_not_move_and_actual_state_path_is_required(self):
+        self.command[6]+=.00002
+        with patch.object(s,'_s5_incremental_close_plan',return_value=([(self.command,6,'test')],dict(passed=True))) as audit:
+            nodes,report=self.run_retry()
+        self.assertTrue(report['passed']);self.assertTrue(report['meaningful_progress'])
+        self.assertLess(max(report['closure_reach']['target_error_m']),.0001)
+        self.assertGreaterEqual(report['driven_progress_m'][1],.00005)
+        np.testing.assert_array_equal(audit.call_args.args[2],self.actual)
+        np.testing.assert_array_equal(audit.call_args.args[3],self.command)
+        np.testing.assert_array_equal(self.ref,np.zeros(8))
+    def test_accurate_endpoint_does_not_override_failed_path(self):
+        with patch.object(s,'_s5_incremental_close_plan',return_value=([],dict(passed=False,first_rejection={'gate':'clearance_collision'}))):
+            nodes,report=self.run_retry()
+        self.assertFalse(report['passed']);self.assertEqual(nodes,[])
+    def test_tracking_tolerance_cannot_manufacture_driven_progress(self):
+        self.proposed=self.current+[0.,.00005]
+        with patch.object(s,'_solve_close_ik_bounded',return_value=self.command),patch.object(s,'_s5_incremental_close_plan') as path:
+            nodes,report=self.run_retry()
+        self.assertFalse(report['passed']);self.assertFalse(report['meaningful_progress']);path.assert_not_called()
+    def test_total_pose_bound_uses_nominal_not_current_command(self):
+        bad=self.command.copy();bad[0]=.005;bad[6]-=.005;bad[7]+=.0052
+        with patch.object(s,'_solve_close_ik_bounded',return_value=bad),patch.object(s,'_s5_incremental_close_plan') as path:
+            nodes,report=self.run_retry()
+        self.assertFalse(report['passed']);self.assertTrue(report['closure_reach']['passed']);path.assert_not_called()
+    def test_expired_budget_never_starts_solver_or_path(self):
+        with patch.object(s,'_solve_close_ik_bounded') as solve,patch.object(s,'_s5_incremental_close_plan') as path:
+            nodes,report=s._s5_continuous_close_plan(self.robot,object(),self.actual,self.command,
+                self.ref,self.points,self.inward,self.current,self.proposed,deadline=0.)
+        self.assertFalse(report['passed']);solve.assert_not_called();path.assert_not_called()
+    def test_solver_timeout_returns_refusal_without_dispatch(self):
+        with patch.object(s,'_solve_close_ik_bounded',side_effect=TimeoutError),patch.object(s,'_s5_incremental_close_plan') as path:
+            nodes,report=self.run_retry()
+        self.assertFalse(report['passed']);path.assert_not_called()

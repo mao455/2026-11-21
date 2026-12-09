@@ -128,6 +128,14 @@ def held_pad_coupling_guard(motors, fingers, increments, resistance_seen):
     seen=np.asarray(resistance_seen,bool)
     if delta.shape!=(len(fingers),) or seen.shape!=delta.shape:
         raise ValueError('Coupling evidence must match the selected fingers')
+    # The requested next increment is not evidence of a past peer motion.
+    # Require a resolved command in the same public encoder interval before
+    # attributing displacement to coupling and latching the stop in s5_close.
+    observed_probes=[]
+    for finger in fingers:
+        command=motors.get(finger,{}).get('commanded_pad_increment_m')
+        if command is not None and np.isfinite(command) and command>=.00005:
+            observed_probes.append(finger)
     witnesses=[]
     if np.any(delta>1e-7):
         for k,finger in enumerate(fingers):
@@ -137,12 +145,14 @@ def held_pad_coupling_guard(motors, fingers, increments, resistance_seen):
             error=row.get('pad_tracking_error_m')
             if (not seen[k] or delta[k]>=1e-7 or moved.shape!=(3,)
                     or command is None or error is None):continue
-            if (np.isfinite(np.r_[moved,command,error]).all()
+            peers=[name for name in observed_probes if name!=finger]
+            if (peers and np.isfinite(np.r_[moved,command,error]).all()
                     and command<.00005 and np.linalg.norm(moved)>.00005 and error>.0003):
-                witnesses.append(dict(finger=finger,commanded_pad_increment_m=float(command),
+                witnesses.append(dict(finger=finger,observed_peer_probes=peers,commanded_pad_increment_m=float(command),
                     measured_pad_increment_m=float(np.linalg.norm(moved)),
                     pad_tracking_error_m=float(error)))
     return dict(hold_all=bool(witnesses),witnesses=witnesses,
+                observed_peer_probes=observed_probes,
                 frame='palm local',contact_confirmed=False,force_observable=False,
                 reason='other_digit_probe_displaced_previously_held_pad' if witnesses else None)
 

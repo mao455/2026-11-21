@@ -1,0 +1,210 @@
+{
+  "public_parent_commit": "e1b8b0d73f9e4954486263f6ddf5f1acd6ba116f",
+  "strategy_sha256": "1cccf09897dba82ddb9639917ea2a292fe77c51bd49233bb7212d32ab6ac49a4",
+  "contact_intent_sha256": "94c3d207a1b70ed4cf98794f2a2f739e29921e44898720514f000e6f29f44f3b",
+  "runtime_module_count": 50,
+  "runtime_matches_frozen_physical_batch": true,
+  "runtime": [
+    {
+      "path": "anatomical_grasp.py",
+      "sha256": "3d598f42cbd5ebe840c635664753e56d6c0095ac3b95f22d660717ce07d4e915"
+    },
+    {
+      "path": "closure_task.py",
+      "sha256": "8b9f24720c200cd27f7c9fd727dc6e983f77ff8854ea329726ae647a774bcdcf"
+    },
+    {
+      "path": "concave_acceleration.py",
+      "sha256": "98e0758c45befb37fcbae8d53ff076c1c966ed865ec13e11886d955416e8818c"
+    },
+    {
+      "path": "contact_affordance.py",
+      "sha256": "6f47ac172ea3d76780c21b9cafcef68f4763fc7b0ed7cbea47cc2097d9367a52"
+    },
+    {
+      "path": "contact_diagnostics.py",
+      "sha256": "56cafd56ca5c3b835163fe3a95da0eb0172a0c847e9329acc56d694349736869"
+    },
+    {
+      "path": "contact_intent.py",
+      "sha256": "94c3d207a1b70ed4cf98794f2a2f739e29921e44898720514f000e6f29f44f3b"
+    },
+    {
+      "path": "contact_regions.py",
+      "sha256": "dd0c6f773e525b04d0d42c13d83555184716076c808ccdc2385a02beb8b4e6fb"
+    },
+    {
+      "path": "convex_geometry.py",
+      "sha256": "eaa690269030f548fae56f267a558349ad6dcd77d57f0480751a70f8c7a00a0c"
+    },
+    {
+      "path": "diagnostics.py",
+      "sha256": "06d0c2156fa7bd68f595c6dbd3967b14a08a4f6400900c406ac367b60a9d16d7"
+    },
+    {
+      "path": "evaluator.py",
+      "sha256": "31ddc54031124d2f561a512edb96e0adce2da94c1cae174692e982034a93b22b"
+    },
+    {
+      "path": "fingereye_camera_cfg.py",
+      "sha256": "f6ff242f819dac29ef835a7360f3c9be24949ea4f283cf0d46113bb5d4786737"
+    },
+    {
+      "path": "geometry.py",
+      "sha256": "b7c23bbfb3c6c7f55226a9dfd76f753022738c807803b63a0fc62f8716d1a181"
+    },
+    {
+      "path": "geometry_acceleration.py",
+      "sha256": "e451ede2686c42d6f5860993747e42e55bf7b4bd677fbb8bec3717f480900ed0"
+    },
+    {
+      "path": "grasp_mechanics.py",
+      "sha256": "4836ff647a1420b8a8bed0396c92a251193b0278ee10dc5629adaf7426f846e1"
+    },
+    {
+      "path": "gravity.py",
+      "sha256": "957fb78cb4c4069b8574d4d06aa4f258cab496c17201280a77781749aef6eecb"
+    },
+    {
+      "path": "hand_description.py",
+      "sha256": "7f9510261358cf16c46bcaa6941b988a8991ea4bf1bdf664af427c0198705d99"
+    },
+    {
+      "path": "hand_runtime.py",
+      "sha256": "372d42ea73b138d69cd1aa01e9c7efb271544ee5d1efac9fce17611459e19d74"
+    },
+    {
+      "path": "host.py",
+      "sha256": "174bc4964fb0eaff1021ea92e26032672c742b96666e2b18d67d57db2ae53bab"
+    },
+    {
+      "path": "initial_image.py",
+      "sha256": "ba884f57f423561a94552d45d067f3ea18a5ac99ffe54e6599137cbbbdddf4dd"
+    },
+    {
+      "path": "initial_rgb_geometry.py",
+      "sha256": "24cfd2a490853b958c0a4bf224fa567c3acf21a6975753628be5de06eae2b9c1"
+    },
+    {
+      "path": "joint_path.py",
+      "sha256": "0b8e0a3da135878d141adeb64ed0636c1e3e6bcd17ab89854ccc4d900191847a"
+    },
+    {
+      "path": "kinematic_candidates.py",
+      "sha256": "7c9094c96359baa4762f5dab6302bdc5064a2e2e2f9cab4650928b752e79a125"
+    },
+    {
+      "path": "lighting.py",
+      "sha256": "7a3f71c49b0e8216d51993cf093ae9af7e7c8c3afa9b0636bd17bd4ab5928156"
+    },
+    {
+      "path": "motor_feedback.py",
+      "sha256": "d05238dd490e262bc6d6a158ba1d79a17aade526e5e5da75a4c79894dc7baae7"
+    },
+    {
+      "path": "nonconvex_object_audit.py",
+      "sha256": "97c9d216418d0330a2f17221fe999e341b9d06624a6f7bc2636ad378c421e1a6"
+    },
+    {
+      "path": "object_geometry.py",
+      "sha256": "49e676a6cfcfbab2e99ee4ca8ab31b7c02125b2f9dbb950f6dd6c8dfac49926e"
+    },
+    {
+      "path": "objects.py",
+      "sha256": "b296d16704c008ac4640fe1062257abdccf44e462a301affe56ba9c725d44f20"
+    },
+    {
+      "path": "observation_guard.py",
+      "sha256": "54ef4fb52137367312bcef1e67919e8835da7b0eed1fd36fa0f7b9dc7a0042db"
+    },
+    {
+      "path": "open_hand_initialization.py",
+      "sha256": "89aabd0a03c612df50a8be52e2799c5d34ede57a507b560b740ef74d714e2112"
+    },
+    {
+      "path": "recording.py",
+      "sha256": "80a676a76ef1373eb21f16f752ccb9ab695c339db802269ac3f2121b5961c9dc"
+    },
+    {
+      "path": "resources.py",
+      "sha256": "f07765589edbb0106d24d268b8227793365d88c87e54cdd76527690587d271a9"
+    },
+    {
+      "path": "run_grasp.py",
+      "sha256": "e1e9665c9531a136c21357aeeac08de2f2bab7de2a73b61645426c61df88043e"
+    },
+    {
+      "path": "sandbox.py",
+      "sha256": "bd84a0616c87b76594732405048d286950bc2146a743420dce8ad48c95ea6322"
+    },
+    {
+      "path": "self_contacts.py",
+      "sha256": "fa30d5f21824978f5b9a7749f8abb052545dabc510dfd9c0b728da45929eb15f"
+    },
+    {
+      "path": "sim_backend.py",
+      "sha256": "26d2e69e5a40d55997631fdb8e4d06c2c292f505090a0c0c8ed52c37cc6b4433"
+    },
+    {
+      "path": "sim_env/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sim_env/base_config.py",
+      "sha256": "fb0ff70c895aa2b650e2e62027c8191732f893a9dfce1d68eff9ead2168e2466"
+    },
+    {
+      "path": "sim_env/base_environment.py",
+      "sha256": "1ee0864d9caff1343375813ad9b3c448c7b609f4c46e8d636bc495847cb19604"
+    },
+    {
+      "path": "sim_env/camera_config.py",
+      "sha256": "c7bafd9f9b966e74f722fac1fdf9172d60148d06eaa66438d955fa8f98b928a3"
+    },
+    {
+      "path": "sim_env/camera_recorder.py",
+      "sha256": "66f76d4d13f2577c805d3e518e10688b52c922466d146fc2595a038c3fa1ef80"
+    },
+    {
+      "path": "sim_env/hand_config.py",
+      "sha256": "8c0e6aa3134fd2e43fa3305a85771914c8400c3ac4e2d90f10fe0645064aad9f"
+    },
+    {
+      "path": "sim_env/hand_environment.py",
+      "sha256": "ef5e729910def4654aa5e4fb49a7d767c17d070b46354a105753d54450c86ef7"
+    },
+    {
+      "path": "sim_env/scene_config.py",
+      "sha256": "b2ccace41ff82a7533474ede9caec0536b9e719a1fae402dc1088f8f87650d1e"
+    },
+    {
+      "path": "sim_env/scene_environment.py",
+      "sha256": "d418946aec2f42021dfcefba64a668f84080b9aa3951aed81bd9fa0b69d9b01c"
+    },
+    {
+      "path": "sim_env/scene_tools.py",
+      "sha256": "a8354b464379a688498e1caa24abc705b158f3ca62d3ceb43a60b6798f19a1af"
+    },
+    {
+      "path": "simulator.py",
+      "sha256": "edec0755edf979c5a18974605308aa4b0acfe9891ee12a0c249056748d1a8c95"
+    },
+    {
+      "path": "strategy.py",
+      "sha256": "1cccf09897dba82ddb9639917ea2a292fe77c51bd49233bb7212d32ab6ac49a4"
+    },
+    {
+      "path": "surface_repair.py",
+      "sha256": "2a304996b279c75806130e40d11b6e76521ac188899f47313aa88c6557666f65"
+    },
+    {
+      "path": "visual_observation.py",
+      "sha256": "56a05105c33122dc113c4d919ec258bad2d0eef5549ddc834702579c9457de31"
+    },
+    {
+      "path": "worker.py",
+      "sha256": "1c6b53cbc7200c6e596b39b08eea8b587ae905ead266d47c479520d70143e466"
+    }
+  ],
+  "note": "Local directory reorganization occurred after the frozen batch. This publication copies the runtime bytes used in that batch; local history JSON path edits are not included."
+}

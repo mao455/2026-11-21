@@ -1,0 +1,19 @@
+{
+  "successful": true,
+  "tests_run": 325,
+  "passed": 323,
+  "failures": [],
+  "errors": [],
+  "skipped": [
+    [
+      "test_real_default_frames_against_independent_steps (test_grasp_replay.ReplayTests.test_real_default_frames_against_independent_steps)",
+      "Local experiment collection unavailable"
+    ],
+    [
+      "test_native_dagger_object_remains_nonconvex_and_auditable (test_nonconvex_object_audit.NonconvexObjectAuditTests.test_native_dagger_object_remains_nonconvex_and_auditable)",
+      "Original DAgger object is not included in this package location"
+    ]
+  ],
+  "elapsed_seconds": 5.898524317002739,
+  "scope": "Independent publication checkout; no maintenance-tree modules on sys.path; original external experiment assets not supplied."
+}

@@ -1,8 +1,8 @@
 {
   "kind": "current_public_core_release",
-  "snapshot_at": "2026-12-08T06:46:16.810835+00:00",
-  "public_parent_commit": "fda3c92aa6f735ee5ebaf226fe8b01ffa60c096d",
-  "source": "Sole maintenance working tree. Frozen D6 online core unchanged; publication includes documentation and curated experimental reports only. The 162-file core inventory is separate from the report inventory.",
+  "snapshot_at": "2026-12-09T19:42:36.166231+08:00",
+  "public_parent_commit": "e1b8b0d73f9e4954486263f6ddf5f1acd6ba116f",
+  "source": "Exact frozen encoder_interval_alignment runtime from the sole maintenance tree; existing code and tests plus curated reports. Experimental research snapshot with unresolved load-bearing failures and one paired strict-score regression.",
   "entry": "run_grasp.py",
   "policy": "strategy.py",
   "loading_chain": [
@@ -24,14 +24,14 @@
     {
       "path": "README.md",
       "role": "documentation",
-      "bytes": 31354,
-      "sha256": "2eb7326b842d93c93499103bd0eba056106a67cf4495f4eec37e2f4f9f52a593"
+      "bytes": 27554,
+      "sha256": "607c9685de2e67f9e6e8bb677d33627c3e9a874a1a85eeaca3a0cbf42229982d"
     },
     {
       "path": "RUNTIME_FILES.json",
       "role": "documentation",
-      "bytes": 9519,
-      "sha256": "2bc5818e4cc5307156699f3f670e9aeecbdc58bd249bc09a24efa063a8a265c1"
+      "bytes": 9520,
+      "sha256": "fc90349d81e762851f1bc39efdd06ae54be16c814c72eb201ac006cabc4abf7c"
     },
     {
       "path": "anatomical_grasp.py",
@@ -102,8 +102,8 @@
     {
       "path": "contact_intent.py",
       "role": "runtime",
-      "bytes": 15216,
-      "sha256": "ffee83670b1cd9ef5d32a2cfbff9a0c6230f4a4a45aa31769170488c2c54bfdc"
+      "bytes": 16324,
+      "sha256": "94c3d207a1b70ed4cf98794f2a2f739e29921e44898720514f000e6f29f44f3b"
     },
     {
       "path": "contact_regions.py",
@@ -222,8 +222,8 @@
     {
       "path": "kinematic_candidates.py",
       "role": "runtime",
-      "bytes": 8442,
-      "sha256": "7e97b6c14ea2fda3ce6d63488b962a88d7c6d68a62de1100da0cdb954113f3ce"
+      "bytes": 15012,
+      "sha256": "7c9094c96359baa4762f5dab6302bdc5064a2e2e2f9cab4650928b752e79a125"
     },
     {
       "path": "lighting.py",
@@ -234,8 +234,8 @@
     {
       "path": "motor_feedback.py",
       "role": "runtime",
-      "bytes": 11258,
-      "sha256": "2158df71dd2d4fb325f571a4cbf584164f45ca7533bf420cca752167b5d79bfd"
+      "bytes": 11887,
+      "sha256": "d05238dd490e262bc6d6a158ba1d79a17aade526e5e5da75a4c79894dc7baae7"
     },
     {
       "path": "nonconvex_object_audit.py",
@@ -750,14 +750,14 @@
     {
       "path": "strategy.py",
       "role": "runtime",
-      "bytes": 440014,
-      "sha256": "bc96d5b92a03b4e4b9e90741c47814498e2f0b77ca62738955d49bfdc5b0ea59"
+      "bytes": 470536,
+      "sha256": "1cccf09897dba82ddb9639917ea2a292fe77c51bd49233bb7212d32ab6ac49a4"
     },
     {
       "path": "surface_repair.py",
       "role": "runtime",
-      "bytes": 4794,
-      "sha256": "f0bb016b46f3a362ce74c25cbf044f9eb66581bfd67d6608320ad5a8e3167ce1"
+      "bytes": 16033,
+      "sha256": "2a304996b279c75806130e40d11b6e76521ac188899f47313aa88c6557666f65"
     },
     {
       "path": "test_anatomical_grasp.py",
@@ -768,8 +768,8 @@
     {
       "path": "test_approach_preflight.py",
       "role": "test",
-      "bytes": 5407,
-      "sha256": "aa7c33e7e60f1ae8a8efa7a236a3af9f6fcd8f496381d63a177a93eb2817daa7"
+      "bytes": 7842,
+      "sha256": "c1e5ec1f5b7113f3c87a6b075d1c3f563e8fbf8678d777fdca0c0a3a072007e3"
     },
     {
       "path": "test_approach_tracking.py",
@@ -816,14 +816,14 @@
     {
       "path": "test_coupled_probe_feedback.py",
       "role": "test",
-      "bytes": 1365,
-      "sha256": "2bfc371d4c4358c72abfac642f2aaf10ae1ad6cb992c6fb7b3d9f105b044f2cd"
+      "bytes": 8818,
+      "sha256": "0f64220609452abff031cf1406b9d19ff1e9e6a011838f6cca613bc975d925dd"
     },
     {
       "path": "test_encoder_hold_window.py",
       "role": "test",
-      "bytes": 3125,
-      "sha256": "00152c2bbbd7b9752755280e42979dfa3bf1821a039219ac23fc54107eaa229c"
+      "bytes": 6282,
+      "sha256": "04234449d4e8f662df6e6441fcc2945a8d5ff91116a97c8e1f3b2af23414803b"
     },
     {
       "path": "test_grasp_replay.py",
@@ -834,8 +834,8 @@
     {
       "path": "test_local_contact_clearance.py",
       "role": "test",
-      "bytes": 2853,
-      "sha256": "6563f246d0d69938159351de05a2340ccc3bdf0a739486abf1c205757f04a3bb"
+      "bytes": 2858,
+      "sha256": "4120c862b1b6728a4d413859dcaf7c64bd536d0ea0eee875da234cdb453d2e09"
     },
     {
       "path": "test_local_rgb_legal_start.py",
@@ -846,8 +846,8 @@
     {
       "path": "test_local_rgb_repair.py",
       "role": "test",
-      "bytes": 4674,
-      "sha256": "88d32d7cdcfc413b99c14877ffc15a7a4ce06026760f957090d9a5f79d5446bf"
+      "bytes": 19247,
+      "sha256": "36de73298961ef3b718e7355c646984863fcdc94f151cfff8c72c9d5ed0d4243"
     },
     {
       "path": "test_nonconvex_object_audit.py",
@@ -882,8 +882,8 @@
     {
       "path": "test_precontact_opposition.py",
       "role": "test",
-      "bytes": 17101,
-      "sha256": "a551652af48dfd43091439364ff7d7a466fb34d6aa60172a59ff9257473f3764"
+      "bytes": 22198,
+      "sha256": "1846b2bb6f300a0b0c07d7fa2ed53f08c30f7bc3beb5af31b5b71da1a650d5e0"
     },
     {
       "path": "test_pregrasp_reserve.py",
@@ -906,8 +906,8 @@
     {
       "path": "test_region_search_budget.py",
       "role": "test",
-      "bytes": 3309,
-      "sha256": "97300e4350e7f44a1d6b69d93065940dc8a6db8a1075d314fae46042aaf6f55a"
+      "bytes": 16182,
+      "sha256": "eacc9770cdecb92e5b166d3c543a8a9c12298dde9293352f7f4c910abeaa04b5"
     },
     {
       "path": "test_rgb_registration.py",
@@ -924,14 +924,14 @@
     {
       "path": "test_tangent_tracking.py",
       "role": "test",
-      "bytes": 6333,
-      "sha256": "629dddd7833d2d7177b12adb908b905665b433b465f4ebd34d8cfd244cfb26e4"
+      "bytes": 20288,
+      "sha256": "8ce6f212fc5964d9e4cbd4bc8f16bf775f8593a1c4557a70ae6784631e9fdccc"
     },
     {
       "path": "test_task_space_closure.py",
       "role": "test",
-      "bytes": 17853,
-      "sha256": "60e511c15f8633fc58d518f3455e07367dfc26787de5e851c0bededda92a236d"
+      "bytes": 21940,
+      "sha256": "6c05b1326e015b862af2cad1899451722a0a3e071d6d9a4fabadd66b8027ab4c"
     },
     {
       "path": "test_transfer_fix.py",
@@ -1236,5 +1236,7 @@
     "scope": "code and experimental reports only",
     "raw_data_published": false,
     "online_algorithm_changed": false
-  }
+  },
+  "strategy_sha256": "1cccf09897dba82ddb9639917ea2a292fe77c51bd49233bb7212d32ab6ac49a4",
+  "report_index": "validation/research_20261209/PUBLICATION_INDEX.json"
 }

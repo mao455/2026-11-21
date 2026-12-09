@@ -128,3 +128,87 @@ def joint_region_proposals(bank,targets,inward,limit=8):
   seen.add(row['regions']);chosen.append(row)
   if len(chosen)>=limit:break
  return chosen
+
+
+def local_joint_region_proposals(r,prior,targets,inward,checker,minimum_radii,different_from,limit=8,iterations=80,deadline=float('inf'),check_jacobian=False):
+    """Rank bilateral source regions with bounded articulated local motion.
+
+    Geometric proposals only: the original endpoint/path/coverage admission
+    remains mandatory. No measured contact or historical pose enters here.
+    """
+    started=time.process_time();completed_iterations=0
+    if started>=deadline:return []
+    prior=np.asarray(prior,float);targets=np.asarray(targets);inward=np.asarray(inward)
+    ids=np.array([(i,j)for i,a in enumerate(r.patch_options[0])for j,b in enumerate(r.patch_options[1])
+        if i!=different_from[0]and j!=different_from[1]
+        and a['radius_m']+1e-12>=minimum_radii[0]and b['radius_m']+1e-12>=minimum_radii[1]],int)
+    if not len(ids):return []
+    local=np.array([[r.patch_options[k][i]['point']for k,i in enumerate(pair)]for pair in ids])
+    local_normals=np.array([[r.patch_options[k][i]['normal']for k,i in enumerate(pair)]for pair in ids])
+    selected=np.r_[r.base_indices,r.active_finger_indices];columns={int(v):i for i,v in enumerate(selected)}
+    scale=np.where(np.isin(selected,r.base_indices[:3]),.01,.3);count=len(ids);width=len(selected)
+    parents={r.description.root:()}
+    for a,b,T,axis,kind,index in r.joints:parents[b]=parents[a]+(()if index is None else(index,))
+    q=np.broadcast_to(prior,(count,len(prior))).copy();identity=np.eye(width);damping=np.full(count,.001)
+    def state(q,jacobian=True):
+        poses={r.description.root:np.broadcast_to(np.eye(4),(count,4,4))};axes={};origins={};kinds={}
+        for a,b,T,axis,kind,index in r.joints:
+            base=poses[a]@T
+            if index is not None:
+                axes[index]=base[:,:3,:3]@axis;origins[index]=base[:,:3,3];kinds[index]=kind
+                moving=np.broadcast_to(np.eye(4),(count,4,4)).copy()
+                if kind in ('revolute','continuous'):moving[:,:3,:3]=Rotation.from_rotvec(q[:,index,None]*axis).as_matrix()
+                elif kind=='prismatic':moving[:,:3,3]=q[:,index,None]*axis
+                poses[b]=base@moving
+            else:poses[b]=base
+        points=np.stack([np.einsum('nij,nj->ni',poses[link][:,:3,:3],local[:,k])+poses[link][:,:3,3]for k,link in enumerate(r.contact_links)],axis=1)
+        normals=np.stack([np.einsum('nij,nj->ni',poses[link][:,:3,:3],local_normals[:,k])for k,link in enumerate(r.contact_links)],axis=1)
+        low=np.full(count,np.inf);lowest=np.zeros((count,3));low_link=np.zeros(count,int)
+        for k,(link,vertices)in enumerate(r.meshes):
+            T=poses[link];z=vertices@T[:,2,:3].T+T[:,2,3];idx=np.argmin(z,axis=0);value=z[idx,np.arange(count)];improve=value<low
+            world=np.einsum('nij,nj->ni',T[:,:3,:3],vertices[idx])+T[:,:3,3]
+            low[improve]=value[improve];lowest[improve]=world[improve];low_link[improve]=k
+        clearance=low-checker.table_z;table=np.minimum(clearance-.001,0.)*5000
+        forward=poses[r.palm_link][:,:3,:3]@r.palm_forward_axis
+        regularizer=(q[:,selected]-prior[selected])*.08
+        residual=np.concatenate([(points-targets).reshape(count,6)*1500,(normals-inward).reshape(count,6)*12,table[:,None],regularizer],axis=1)
+        if not jacobian:return residual,points,normals,clearance,forward
+        J=np.zeros((count,residual.shape[1],width))
+        def derivative(link,point,index):
+            if index not in parents[link]:return np.zeros_like(point)
+            return axes[index]if kinds[index]=='prismatic'else np.cross(axes[index],point-origins[index])
+        for index,column in columns.items():
+            for k,link in enumerate(r.contact_links):
+                J[:,3*k:3*k+3,column]=derivative(link,points[:,k],index)*1500
+                if index in parents[link]and kinds[index]!='prismatic':J[:,6+3*k:9+3*k,column]=np.cross(axes[index],normals[:,k])*12
+            for k,(link,_)in enumerate(r.meshes):
+                active=(low_link==k)&(clearance<.001)
+                if np.any(active):J[active,12,column]=derivative(link,lowest,index)[active,2]*5000
+            J[:,13+column,column]=.08
+        return residual,J,points,normals,clearance,forward
+    initial=state(q)if check_jacobian else None;jacobian_check=None
+    for column in range(width)if check_jacobian else ():
+        if jacobian_check is None:jacobian_check=0.
+        plus=q.copy();minus=q.copy();plus[:,selected[column]]+=1e-6;minus[:,selected[column]]-=1e-6
+        numerical=(state(plus,False)[0][:,:12]-state(minus,False)[0][:,:12])/2e-6
+        jacobian_check=max(jacobian_check,float(np.max(np.abs(numerical-initial[1][:,:12,column]))))
+    for iteration in range(iterations):
+        if time.process_time()>=deadline:break
+        residual,J,*_=state(q);Js=J*scale;cost=np.sum(residual**2,axis=1)
+        gradient=np.einsum('nri,nr->ni',Js,residual)
+        blocked=((q[:,selected]<=r.lo[selected]+2e-6)&(gradient>0))|((q[:,selected]>=r.hi[selected]-2e-6)&(gradient<0))
+        free=(~blocked).astype(float)
+        H=(Js.transpose(0,2,1)@Js)*free[:,:,None]*free[:,None,:]+(damping[:,None]+blocked)[:,:,None]*identity
+        step=np.linalg.solve(H,(-gradient*free)[...,None])[...,0]
+        step*=np.minimum(1.,.5/np.maximum(np.linalg.norm(step,axis=1),1e-30))[:,None]
+        trial=q.copy();trial[:,selected]+=step*scale;trial=np.clip(trial,r.lo+1e-6,r.hi-1e-6)
+        new_cost=np.sum(state(trial,False)[0]**2,axis=1);better=new_cost<cost;q[better]=trial[better]
+        damping=np.where(better,np.maximum(damping*.5,1e-6),np.minimum(damping*4,1e6))
+        completed_iterations+=1
+    residual,points,normals,clearance,forward=state(q,False);tilt=np.arccos(np.clip(-forward[:,2],-1,1));cost=np.sum(residual**2,axis=1)/2
+    eligible=np.flatnonzero(tilt<=r.maximum_tilt-.005);rows=[]
+    near=(np.max(np.linalg.norm(points-targets,axis=2),axis=1)<.0008)&(clearance>=.00065)
+    order=sorted(eligible,key=lambda j:(not bool(near[j]),float(cost[j])))
+    for j in order[:limit]:
+        rows.append(dict(regions=ids[j].tolist(),q=q[j],score=float(cost[j]),normal_error_rad=np.arccos(np.clip(np.sum(normals[j]*inward,axis=1),-1,1)).tolist(),position_error_m=np.linalg.norm(points[j]-targets,axis=1).tolist(),table_clearance_m=float(clearance[j]),source='URDF bounded bilateral articulated Jacobian proposal; full original admission still required',jacobian_max_abs_error=jacobian_check,pairs_examined=count,iteration_limit=iterations,completed_iterations=completed_iterations,ranking_cpu_s=time.process_time()-started))
+    return rows
